@@ -1,0 +1,92 @@
+# Œuvre VI — Nombres d’or dans l’anti-cathédrale (Chantier α)
+# Génomes spectraux f_k = f_0 · k^α, chimères sur 20 bandes de Bark, glossolalie 6D à double glotte
+# et trois acoustiques non-euclidiennes : anti-cathédrale, alchimie, möbius.
+
+titre « Nombres d’or dans l’anti-cathédrale »
+sous-titre « Pré-échos, chimères de Bark et double glotte en dérive de Phi »
+auteur « CLINAMEN »
+graine 1618
+tempo 66
+durée 3:28
+espace anti-cathédrale
+clinamen 0.14
+mode la lydien
+
+# ==============================================================================
+section « I. Avant la cause »
+# ==============================================================================
+à 0:00 fondu 0.92
+à 0:00 lumière mémoire 0.945 noir-blanc 0 intensité 0.95 teinte 0
+de 0:00 à 0:46 pluie densité 0.08→0.2 hauteur la4 étendue 2.2 eau 0.14 force 0.24→0.32 dévie 0.12
+à 0:01 pensée « Avant que la cloche ne soit frappée, l’anti-cathédrale se souvient déjà de son écho. » durée 7s
+
+# Pré-échos causaux de 2 secondes : l'avenir enfle à rebours puis se coupe net à l'impact
+à 0:07 cloche la4 mi5 force 0.56 résonance 1.1 pré-écho 2.0s pan -0.35 dévie 0.1
+à 0:15 spectre fondamentale 110Hz partiels 28 étirement 1.0 impairs 0.85 pente 1.15 durée 5.5s pré-écho 2.2s force 0.54 pan 0.25 dévie 0.08
+à 0:23 cloche ré#5 la5 force 0.54 résonance 1.15 pré-écho 2.2s pan 0.4 dévie 0.22
+à 0:30 spectre fondamentale 146.8Hz partiels 32 étirement 1.0→1.22 impairs 0.65 pente 1.05 durée 6.5s pré-écho 2.2s force 0.56 pan -0.25 dévie 0.15
+à 0:39 verre la5 ré#6 force 0.48 résonance 1.25 pré-écho 2.4s pan 0 dévie 0.25
+à 0:40 pensée « L’effet précède la cause : la lumière implose vers son foyer. » durée 6s
+
+# ==============================================================================
+section « II. L’éventail de Phi »
+# ==============================================================================
+de 0:48 à 1:38 clinamen 0.2→0.58
+de 0:48 à 1:38 lumière mémoire 0.955→0.965 intensité 1.0→1.14 teinte 0→55
+
+# Un accord harmonique pur (α = 1.0) s'ouvre continûment vers le nombre d'or (α = φ = 1.618034)
+de 0:48 à 1:26 spectre fondamentale 55Hz partiels 48 étirement 1.0→or pente 1.16→0.96 durée 38s pré-écho 2.2s force 0.42→0.56 pan -0.18 dévie 0
+& spectre fondamentale 110Hz partiels 36 étirement 1.0→or impairs 0→0.45 pente 1.05→0.92 voyelle ou→i pré-écho 0 force 0.36→0.5 pan 0.22 dévie 0.16
+
+à 0:58 pensée « À mesure que α atteint le nombre d’or, aucune octave n’existe plus. » durée 7s
+à 1:04 verre mi5 si5 ré#6 force 0.42 résonance 1.15 pré-écho 1.6s pan -0.48 dévie 0.76
+
+# Paradoxe infini de Shepard-Risset : escalier spectral ascendant sans fin au-dessus de la dérive de Phi
+de 1:12 à 1:39 spectre fondamentale 220Hz etirement or spirale 0.32 voyelle a→i pré-écho 0 force 0.26→0.44 pan 0 dévie 0.2
+à 1:19 verre la5 do#6 mi6 force 0.38 résonance 1.1 pré-écho 1.2s pan 0.42 dévie 0.82
+de 1:22 à 1:40 spectre fondamentale 82.4Hz partiels 40 étirement or pente 0.96 voyelle é→a pré-écho 0 force 0.48→0.44 pan 0.15 dévie 0.35
+à 1:29 cloche la4 do#5 ré#5 la5 force 0.46 résonance 1.05 pré-écho 1.6s pan 0.45 dévie 0.78
+
+# ==============================================================================
+section « III. La porte qui apprenait à chanter »
+# ==============================================================================
+# Bascule acoustique en plein morceau vers `alchimie` (résonateurs φ + formants vocaux tardifs)
+à 1:40 espace alchimie
+de 1:40 à 2:32 clinamen 0.38→0.74
+de 1:40 à 2:32 lumière mémoire 0.952→0.962 intensité 1.08→1.18 teinte 55→115
+à 1:41 pensée « Une porte grince — puis ses bandes de Bark apprennent le chant du cristal. » durée 7s
+
+# Chimères inter-espèces (vocodeur 20 bandes critiques de Bark)
+de 1:41 à 1:58 chimère fondamentale 73.4Hz corps porte âme spectre hybridation 0.08→0.88 étirement 1.08→or partiels 40 tension 0.38→0.84 force 0.58→0.68 pan -0.32 dévie 0.14
+de 1:51 à 2:08 chimère ré3 corps soupir âme verre hybridation 0.22→0.9 voyelle ou→a resonance 1.3 force 0.48→0.58 pan 0.38 dévie 0.24
+
+# Glossolalie vectorielle continue 6D + Double Glotte couplée (anatomie vocale non humaine)
+à 1:58 pensée « Une seule bouche, deux glottes, et l’océan entre deux mots. » durée 7s
+de 1:56 à 2:24 chœur « avant la cause la matière hésite et s’ouvre » sur ré3 mi3 fa#3 la3 sol#3 mi3 ré3 continu 0.92 glottes 2 écart 22c→702c voix 3 registre alto vibrato 0.45 souffle 0.22 glossolalie 0.15→0.55 force 0.48→0.58 pan -0.15 dévie 0.22
+& chœur « avant la cause le nombre respire » sur la2 ré3 mi3 fa#3 mi3 ré3 la2 continu 0.95 glottes 2 écart 15c→498c voix 2 registre basse vibrato 0.35 souffle 0.18 glossolalie 0.1→0.4 force 0.36→0.44 pan 0.2 dévie 0.16
+
+de 2:08 à 2:31 chimère fondamentale 92.5Hz corps porte âme corde hybridation 0.28→0.86 tension 0.5→0.85 sature 0.72 force 0.46→0.54 pan 0.35 dévie 0.32
+à 2:18 verre la5 do#6 mi6 force 0.4 résonance 1.15 pan -0.45 dévie 0.84
+à 2:25 verre ré#5 la5 si5 force 0.38 résonance 1.35 pan 0.2 dévie 0.76
+de 2:26 à 2:34 soupir voyelle o→ou force 0.3→0.06 pan -0.18
+
+# ==============================================================================
+section « IV. Sous le plomb et retour au vide »
+# ==============================================================================
+# Bascule acoustique vers le ruban de Möbius binaural (ITD + pinna + torsion de phase)
+à 2:33 espace möbius
+de 2:33 à 3:24 clinamen 0.42→0.05
+de 2:33 à 3:24 lumière mémoire 0.962→0.935 intensité 1.12→0.86 teinte 115→0
+à 2:35 pensée « De l’or vers le plomb sous-harmonique : tout timbre retourne au vide. » durée 7s
+
+# Compression spectrale de φ (1.618) vers le sous-harmonique dense (0.76) + spirale descendante
+de 2:34 à 3:04 spectre fondamentale 110Hz→65.4Hz partiels 42 étirement or→0.76 pente 0.9→1.38 voyelle i→ou pré-écho 2.2s force 0.56→0.38 pan -0.1 dévie 0.18
+de 2:39 à 3:04 spectre fondamentale 196Hz étirement 1.0 spirale -0.28 voyelle é→ou force 0.36→0.2 pan 0.18 dévie 0.12
+à 2:53 verre la4 mi5 force 0.34 résonance 1.3 pan -0.35 dévie 0.35
+
+# Éclaircie finale : un unique spectre harmonique pur, puis la pluie blanche parallèle
+à 3:05 cloche la4 force 0.42 résonance 1.4 pré-écho 1.8s pan 0 dévie 0
+de 3:07 à 3:20 spectre fondamentale 220Hz partiels 8 étirement 1.0 pente 1.85 force 0.34→0.06 pan 0 dévie 0
+de 3:08 à 3:26 pluie densité 0.16→0.03 hauteur la4 étendue 2 eau 0.08 force 0.24→0.04 dévie 0.05
+à 3:12 pensée « Un accord n’est qu’un timbre dilaté ; le silence est leur origine commune. » durée 8s
+de 3:20 à 3:28 fondu 0.92→0

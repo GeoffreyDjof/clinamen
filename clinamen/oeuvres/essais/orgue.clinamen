@@ -1,0 +1,12 @@
+titre « Essai — Orgue »
+graine 15
+tempo 72
+durée 0:20
+espace cathédrale
+clinamen 0
+mode ré dorien
+
+de 0:00.5 à 0:04.5 orgue ré3 la3 fa4 jeu flûte force 0.6
+de 0:05 à 0:09.5 orgue ré2 la2 ré3 fa3 jeu céleste force 0.65
+de 0:10 à 0:14.5 orgue ré2 la2 ré3 fa3 la3 jeu pleinjeu force 0.4→0.75
+de 0:15 à 0:19.2 orgue mi3 sol3 si3 mi4 jeu roue trémolo 0.8 force 0.7

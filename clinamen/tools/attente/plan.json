@@ -1,0 +1,27 @@
+{
+  "modele": { "depot": "allenai/OLMo-2-0425-1B", "revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf" },
+  "p": 53,
+  "depart": [0, 17, 31, 0, 43],
+  "unite": 10000,
+  "rythme": { "base": 0.12, "parPossible": 0.022 },
+  "parties": [
+    {
+      "nom": "net",
+      "prefixe": "net",
+      "relache": {},
+      "debut": 12,
+      "fin": 102,
+      "force": [[0, 0.3], [0.5, 0.46], [1, 0.3]],
+      "ligne": "verre tire {loi} température 1 durée 1.2s halo 0.6 force {force} résonance 0.7 réverbe 0.35 dévie 0"
+    },
+    {
+      "nom": "relâché",
+      "prefixe": "relâché",
+      "relache": { "taire": [[12, 7], [4, 6], [12, 0], [8, 6], [1, 13], [13, 10], [11, 14], [14, 5]] },
+      "debut": 112,
+      "fin": 202,
+      "force": [[0, 0.3], [0.5, 0.46], [1, 0.3]],
+      "ligne": "verre tire {loi} température 1 durée 1.2s halo 0.6 force {force} résonance 0.7 réverbe 0.35 dévie 0"
+    }
+  ]
+}

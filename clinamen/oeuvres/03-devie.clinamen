@@ -1,0 +1,188 @@
+# Œuvre III — Dévie (pour Johnny) — Révision 2 (arc dynamique creusé, sommet sur la modulation Fa mineur)
+# Ballade rock en 12/8 lent, Mi mineur puis modulation d'un demi-ton (Fa mineur) au dernier refrain.
+titre « Dévie (pour Johnny) »
+sous-titre « Ballade en 12/8 pour guitares saturées, chœur et stade en feu »
+auteur « CLINAMEN »
+graine 1998
+tempo 60
+durée 3:58
+espace stade
+clinamen 0.08
+mode mi éolien
+
+# ==============================================================================
+section « I. Nuit du stade »
+# ==============================================================================
+à 0:00 fondu 0.86
+à 0:00 lumière mémoire 0.945 noir-blanc 0 briquets 0 intensité 0.9
+à 0:00 pensée « Quatre-vingt mille ombres dans le froid. Une seule corde. » durée 7s
+de 0:00 à 0:34 pluie densité 0.06→0.12 hauteur mi4 étendue 2 eau 0.14 force 0.12→0.18
+
+# Arpège clair et intime en 12/8 (toutes 0.333t = croches ternaires, 4 s par mesure)
+à 0:04 corde motif mi2 si2 mi3 sol3 si3 mi4 si3 sol3 mi3 si2 sol2 si2 toutes 0.333t force 0.3 sature 0.04 pan -0.18 dévie 0.04
+à 0:08 corde motif ré2 la2 ré3 fa#3 la3 ré4 la3 fa#3 ré3 la2 fa#2 la2 toutes 0.333t force 0.3 sature 0.04 pan 0.18 dévie 0.04
+à 0:12 corde motif do2 sol2 do3 mi3 sol3 do4 sol3 mi3 do3 sol2 mi2 sol2 toutes 0.333t force 0.32 sature 0.06 pan -0.15 dévie 0.05
+à 0:16 corde motif si1 fa#2 si2 ré#3 fa#3 si3 fa#3 ré#3 si2 fa#2 ré#2 fa#2 toutes 0.333t force 0.34 sature 0.08 pan 0.15 dévie 0.05
+
+# L'orgue Hammond (roue) s'éveille en sourdine
+de 0:20 à 0:28 orgue mi2 si2 mi3 sol3 jeu roue trémolo 0.45 force 0.1→0.22 réverbe 0.55
+de 0:28 à 0:36 orgue do2 sol2 do3 mi3 jeu roue trémolo 0.5 force 0.2→0.28 réverbe 0.55
+à 0:20 corde motif mi2 si2 mi3 sol3 si3 mi4 si3 sol3 mi3 si2 sol2 si2 toutes 0.333t force 0.34 sature 0.08 pan -0.2
+à 0:24 corde motif ré2 la2 ré3 fa#3 la3 ré4 la3 fa#3 ré3 la2 fa#2 la2 toutes 0.333t force 0.35 sature 0.08 pan 0.2
+à 0:28 corde motif do2 sol2 do3 mi3 sol3 do4 sol3 mi3 do3 sol2 mi2 sol2 toutes 0.333t force 0.36 sature 0.12 pan -0.18
+à 0:32 corde motif si1 fa#2 si2 ré3 fa#3 si3 toutes 0.666t force 0.4 sature 0.2 pan 0.18
+à 0:34.67 batterie motif "t.t.s." toutes 0.333t force 0.48
+
+# ==============================================================================
+section « II. Premier couplet »
+# ==============================================================================
+à 0:36 clinamen 0.12
+à 0:36 lumière mémoire 0.94 intensité 0.96 briquets 0.04
+
+# Batterie lente 12/8 retenue pour laisser la voix respirer
+à 0:36 batterie motif "khhkhhshhkho" toutes 0.333t répète 9 force 0.46 dévie 0.04
+à 1:12 batterie motif "khhkhhshhtsc" toutes 0.333t force 0.56 dévie 0.04
+
+# Guitares mi-saturées en retenue + orgue roue
+à 0:36 corde mi2 si2 mi3 sature 0.32 durée 3.8s force 0.36 pan -0.25
+à 0:40 corde ré2 la2 ré3 sature 0.32 durée 3.8s force 0.36 pan 0.25
+à 0:44 corde do2 sol2 do3 sature 0.34 durée 3.8s force 0.38 pan -0.25
+à 0:48 corde sol2 ré3 sol3 sature 0.34 durée 3.8s force 0.38 pan 0.25
+à 0:52 corde mi2 si2 mi3 sature 0.38 durée 3.8s force 0.4 pan -0.25
+à 0:56 corde ré2 la2 ré3 sature 0.38 durée 3.8s force 0.4 pan 0.25
+à 1:00 corde do2 sol2 do3 sature 0.42 durée 3.8s force 0.42 pan -0.25
+à 1:04 corde la2 mi3 la3 sature 0.46 durée 3.8s force 0.44 pan 0.25
+à 1:08 corde si1 fa#2 si2 sature 0.58 durée 7.6s force 0.42→0.58 pan 0
+
+de 0:36 à 0:52 orgue mi2 si2 sol3 jeu roue trémolo 0.55 force 0.22 réverbe 0.45
+de 0:52 à 1:08 orgue do2 sol2 mi3 jeu roue trémolo 0.6 force 0.25 réverbe 0.45
+de 1:08 à 1:16 orgue si2 ré#3 fa#3 si3 jeu roue trémolo 0.7 force 0.28→0.42 réverbe 0.45
+
+# Voix du couplet devant le mix
+de 0:37 à 0:44.5 chœur « On tombait droit dans la nuit sans fin » sur mi3 sol3 la3 si3 la3 sol3 fa#3 mi3 voix 4 registre ténor vibrato 0.65 souffle 0.2 force 0.52 dévie 0.08
+de 0:45.5 à 0:53 chœur « Chacun sa ligne, chacun son destin » sur sol3 la3 si3 do4 si3 la3 sol3 fa#3 sol3 voix 4 registre ténor vibrato 0.65 souffle 0.2 force 0.54 dévie 0.08
+de 0:54.5 à 1:03.5 chœur « Il a suffi d’un rien, d’un écart de la main » sur mi3 sol3 la3 si3 do4 si3 la3 sol3 la3 si3 la3 sol3 voix 4 registre ténor vibrato 0.7 souffle 0.2 force 0.56 dévie 0.1
+de 1:04.5 à 1:13.5 chœur « Pour que je te rencontre en chemin » sur la3 si3 do4 si3 la3 sol3 fa#3 sol3 fa#3 voix 5 registre ténor vibrato 0.72 souffle 0.2 force 0.58 dévie 0.1
+
+# ==============================================================================
+section « III. Refrain — Dévie »
+# ==============================================================================
+à 1:16 clinamen 0.26
+de 1:16 à 1:56 lumière mémoire 0.942 intensité 1.06 briquets 0.1→0.22
+à 1:16 pensée « Que la matière chante, que le vide ait froid. » durée 6s
+
+à 1:16 batterie motif "chhkhhshhkho" toutes 0.333t force 0.68 dévie 0.05
+à 1:20 batterie motif "khhkhhshhkho" toutes 0.333t répète 3 force 0.62 dévie 0.05
+à 1:32 batterie motif "chhkhhshhkho" toutes 0.333t force 0.68 dévie 0.05
+à 1:36 batterie motif "khhkhhshhkho" toutes 0.333t répète 4 force 0.62 dévie 0.05
+à 1:52 batterie motif "khhkhhshhtsc" toutes 0.333t force 0.68 dévie 0.05
+
+# Accords de puissance saturés (Em → C → G → D, ×2)
+à 1:16 corde mi2 si2 mi3 sature 0.8 durée 3.9s force 0.54 pan -0.35
+à 1:20 corde do2 sol2 do3 sature 0.8 durée 3.9s force 0.54 pan 0.35
+à 1:24 corde sol2 ré3 sol3 sature 0.8 durée 3.9s force 0.54 pan -0.35
+à 1:28 corde ré2 la2 ré3 sature 0.8 durée 3.9s force 0.54 pan 0.35
+à 1:32 corde mi2 si2 mi3 sature 0.82 durée 3.9s force 0.56 pan -0.35
+à 1:36 corde do2 sol2 do3 sature 0.82 durée 3.9s force 0.56 pan 0.35
+à 1:40 corde sol2 ré3 sol3 sature 0.82 durée 3.9s force 0.56 pan -0.35
+à 1:44 corde ré2 la2 ré3 sature 0.82 durée 3.9s force 0.56 pan 0.35
+à 1:48 corde mi2 si2 mi3 sature 0.82 durée 7.6s force 0.54 larsen 0.4 pan 0
+
+de 1:16 à 1:32 orgue mi3 sol3 si3 mi4 jeu roue trémolo 0.75 force 0.3 réverbe 0.42
+de 1:32 à 1:55 orgue sol3 si3 ré4 mi4 jeu roue trémolo 0.8 force 0.34 réverbe 0.42
+
+de 1:16.5 à 1:24.5 chœur « Dévie, dévie, viens brûler avec moi » sur si3 mi4 si3 mi4 mi4 ré4 do4 si3 la3 voix 5 registre ténor vibrato 0.72 souffle 0.18 force 0.58 pan -0.15 dévie 0.14
+& chœur « Dévie, dévie, viens brûler avec moi » sur mi4 sol4 mi4 sol4 sol4 fa#4 mi4 ré4 do4 voix 4 registre alto vibrato 0.65 souffle 0.14 force 0.44 pan 0.2 dévie 0.14
+
+de 1:25 à 1:33.5 chœur « Que la matière chante, que le vide ait froid » sur sol3 la3 si3 do4 si3 la3 sol3 la3 si3 la3 sol3 fa#3 voix 5 registre ténor vibrato 0.72 souffle 0.18 force 0.58 pan -0.15 dévie 0.14
+& chœur « Que la matière chante, que le vide ait froid » sur si3 do4 ré4 mi4 ré4 do4 si3 do4 ré4 do4 si3 la3 voix 4 registre alto vibrato 0.65 souffle 0.14 force 0.44 pan 0.2 dévie 0.14
+
+de 1:34 à 1:42.5 chœur « Dévie, dévie, on n’est que des atomes » sur si3 mi4 si3 mi4 mi4 ré4 do4 si3 la3 sol3 voix 5 registre ténor vibrato 0.75 souffle 0.18 force 0.6 pan -0.15 dévie 0.16
+& chœur « Dévie, dévie, on n’est que des atomes » sur mi4 sol4 mi4 sol4 sol4 fa#4 mi4 ré4 do4 si3 voix 4 registre alto vibrato 0.68 souffle 0.14 force 0.46 pan 0.2 dévie 0.16
+
+de 1:43.5 à 1:54 chœur « Mais ce soir le stade est un royaume » sur sol3 la3 si3 ré4 do4 si3 la3 sol3 mi3 voix 6 registre ténor vibrato 0.78 souffle 0.18 force 0.62 pan 0 dévie 0.14
+
+# ==============================================================================
+section « IV. Pont & Solo de larsen »
+# ==============================================================================
+de 1:56 à 2:31 clinamen 0.28→0.48
+de 1:56 à 2:31 lumière mémoire 0.945 intensité 1.02→1.12 briquets 0.2→0.38
+
+à 1:56 batterie motif "chhkhhshhkho" toutes 0.333t force 0.64
+à 2:00 batterie motif "khhkhhshhkho" toutes 0.333t répète 7 force 0.58
+à 2:28 batterie motif "khhkhhshhttt" toutes 0.333t force 0.68
+
+à 1:56 corde do2 sol2 do3 sature 0.8 durée 7.8s force 0.46 pan -0.45
+à 2:04 corde ré2 la2 ré3 sature 0.8 durée 7.8s force 0.48 pan 0.45
+à 2:12 corde mi2 si2 mi3 sature 0.82 durée 7.8s force 0.5 pan -0.45
+à 2:20 corde si1 fa#2 si2 sature 0.84 durée 11.2s force 0.48→0.6 larsen 0.75 pan 0.45
+
+# Solo chantant au-dessus de la rythmique
+à 1:58 corde motif mi4 sol4 la4 si4 _ si4 la4 sol4 toutes 0.666t sature 0.78 force 0.5 pan 0.2 dévie 0.2
+à 2:06 corde motif la4 si4 ré5 mi5 _ ré5 do5 si4 toutes 0.666t sature 0.8 force 0.52 pan -0.2 dévie 0.22
+à 2:14 corde mi4 si4 mi5 sature 0.85 larsen 0.85 durée 7.5s force 0.52 pan 0 dévie 0.22
+à 2:22 corde fa#4 si4 fa#5 sature 0.88 larsen 0.9 durée 8.8s force 0.56 pan 0 dévie 0.26
+
+de 1:56 à 2:31 orgue do3 mi3 sol3 si3 jeu roue trémolo 0.82 force 0.26→0.38 réverbe 0.45
+
+# Silence suspendu avant le demi-ton !
+à 2:31.5 batterie motif "c..." toutes 0.333t force 0.72
+à 2:32 pensée « Quatre-vingt mille atomes. Un demi-ton plus haut. » durée 4s
+à 2:33.33 batterie motif "ts" toutes 0.333t force 0.74
+
+# ==============================================================================
+section « V. Modulation (+1 demi-ton) & Les briquets »
+# ==============================================================================
+à 2:34 mode fa éolien
+à 2:34 clinamen 0.36
+de 2:34 à 3:18 lumière mémoire 0.95 intensité 1.12 briquets 0.15→1.0
+
+# Foule du Stade de France
+de 2:34 à 3:10 foule applaudit 0.25→0.82 force 0.46 réverbe 0.55
+de 3:08 à 3:44 foule applaudit 0.78→0.2 force 0.44→0.22 réverbe 0.6
+
+# Sommet dynamique absolu de la pièce
+à 2:34 batterie motif "chhkhhshhkho" toutes 0.333t force 0.76 dévie 0.05
+à 2:38 batterie motif "khhkhhshhkho" toutes 0.333t répète 3 force 0.72 dévie 0.05
+à 2:50 batterie motif "chhkhhshhkho" toutes 0.333t force 0.78 dévie 0.05
+à 2:54 batterie motif "khhkhhshhkho" toutes 0.333t répète 5 force 0.72 dévie 0.05
+à 3:14 batterie motif "chhkhhshhtsc" toutes 0.333t force 0.78 dévie 0.05
+
+à 2:34 corde fa2 do3 fa3 sature 0.86 durée 3.9s force 0.64 pan -0.35
+à 2:38 corde réb2 lab2 réb3 sature 0.86 durée 3.9s force 0.64 pan 0.35
+à 2:42 corde lab2 mib3 lab3 sature 0.86 durée 3.9s force 0.64 pan -0.35
+à 2:46 corde mib2 sib2 mib3 sature 0.86 durée 3.9s force 0.64 pan 0.35
+à 2:50 corde fa2 do3 fa3 sature 0.88 durée 3.9s force 0.66 pan -0.35
+à 2:54 corde réb2 lab2 réb3 sature 0.88 durée 3.9s force 0.66 pan 0.35
+à 2:58 corde lab2 mib3 lab3 sature 0.88 durée 3.9s force 0.66 pan -0.35
+à 3:02 corde mib2 sib2 mib3 sature 0.88 durée 3.9s force 0.66 pan 0.35
+à 3:06 corde fa2 do3 fa3 sature 0.88 larsen 0.6 durée 11.5s force 0.66→0.38 pan 0
+
+de 2:34 à 2:54 orgue fa3 lab3 do4 fa4 jeu roue trémolo 0.85 force 0.38 réverbe 0.45
+de 2:54 à 3:18 orgue lab3 do4 mib4 fa4 jeu roue trémolo 0.85 force 0.4→0.25 réverbe 0.5
+
+de 2:34.5 à 2:42.5 chœur « Dévie, dévie, viens brûler avec moi » sur do4 fa4 do4 fa4 fa4 mib4 réb4 do4 sib3 voix 6 registre ténor vibrato 0.76 souffle 0.16 force 0.66 pan -0.18 dévie 0.15
+& chœur « Dévie, dévie, viens brûler avec moi » sur fa4 lab4 fa4 lab4 lab4 sol4 fa4 mib4 réb4 voix 5 registre soprano vibrato 0.7 souffle 0.14 force 0.52 pan 0.22 dévie 0.15
+
+de 2:43 à 2:51.5 chœur « Que la matière chante, que le vide ait froid » sur lab3 sib3 do4 réb4 do4 sib3 lab3 sib3 do4 sib3 lab3 sol3 voix 6 registre ténor vibrato 0.76 souffle 0.16 force 0.66 pan -0.18 dévie 0.15
+& chœur « Que la matière chante, que le vide ait froid » sur do4 réb4 mib4 fa4 mib4 réb4 do4 réb4 mib4 réb4 do4 sib3 voix 5 registre soprano vibrato 0.7 souffle 0.14 force 0.52 pan 0.22 dévie 0.15
+
+de 2:52 à 3:00.5 chœur « Dévie, dévie, on n’est que des atomes » sur do4 fa4 do4 fa4 fa4 mib4 réb4 do4 sib3 lab3 voix 6 registre ténor vibrato 0.78 souffle 0.16 force 0.68 pan -0.18 dévie 0.18
+& chœur « Dévie, dévie, on n’est que des atomes » sur fa4 lab4 fa4 lab4 lab4 sol4 fa4 mib4 réb4 do4 voix 5 registre soprano vibrato 0.72 souffle 0.14 force 0.54 pan 0.22 dévie 0.18
+
+de 3:01.5 à 3:15 chœur « Mais ce soir le stade est un royaume » sur lab3 sib3 do4 mib4 réb4 do4 sib3 lab3 fa3 voix 6 registre ténor vibrato 0.8 souffle 0.16 force 0.7→0.35 pan 0 dévie 0.16
+& chœur « Mais ce soir le stade est un royaume » sur do4 réb4 mib4 sol4 fa4 mib4 réb4 do4 fa4 voix 5 registre soprano vibrato 0.75 souffle 0.14 force 0.54→0.28 pan 0 dévie 0.16
+
+# ==============================================================================
+section « VI. Coda — Les flammes »
+# ==============================================================================
+de 3:18 à 3:56 clinamen 0.25→0.1
+de 3:18 à 3:56 lumière briquets 1.0→0.52 mémoire 0.948 intensité 1.06→0.85
+
+à 3:20 corde motif fa2 do3 fa3 lab3 do4 fa4 do4 lab3 fa3 do3 lab2 do2 toutes 0.45s force 0.36 sature 0.05 pan -0.15
+à 3:26 corde motif réb2 lab2 réb3 fa3 lab3 réb4 lab3 fa3 réb3 lab2 fa2 lab2 toutes 0.48s force 0.34 sature 0.04 pan 0.15
+de 3:22 à 3:44 orgue fa2 do3 fa3 lab3 jeu céleste force 0.28→0.06 réverbe 0.68
+à 3:33 cloche fa4 do5 force 0.38 résonance 1.3 pan 0 dévie 0.25
+de 3:34 à 3:54 pluie densité 0.12→0.04 hauteur fa4 étendue 2 eau 0.12 force 0.18→0.06
+à 3:38 pensée « Tant qu’une flamme tremble, rien ne tombe droit. » durée 8s
+de 3:49 à 3:58 fondu 0.86→0

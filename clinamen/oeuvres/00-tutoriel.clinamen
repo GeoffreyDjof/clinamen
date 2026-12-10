@@ -1,0 +1,29 @@
+# Tutoriel — apprendre à écrire dans la langue .clinamen
+titre « Premier écart »
+sous-titre « Leçon de clinamen en quarante secondes »
+auteur « CLINAMEN »
+graine 42
+tempo 72
+durée 0:40
+espace cathédrale
+clinamen 0.15
+mode ré dorien
+
+section « Le vide »
+à 0:00 pensée « Ceci est une partition .clinamen. Chaque ligne est un geste dans le temps. »
+de 0:00 à 0:12 pluie densité 0.12→0.3 hauteur ré4 étendue 2 eau 0.2 force 0.35
+
+section « Premier écart »
+à 0:08 cloche ré5 force 0.7 dévie 0.4 résonance 1.2
++2s pensée « Un atome a dévié : une couleur est née. »
+à 0:12 verre fa4 la4 do5 force 0.55 dévie 0.25
+
+section « La voix et le souffle »
+de 0:16 à 0:28 orgue ré2 la2 ré3 jeu céleste force 0.35→0.55
+de 0:18 à 0:28 chœur « un rien suffit pour dévier » sur ré4 mi4 fa4 la4 sol4 fa4 mi4 ré4 voix 4 registre alto vibrato 0.4 force 0.65
+
+section « Retour au silence »
+à 0:29 corde ré3 la3 sature 0.25 durée 6s force 0.5
+de 0:30 à 0:40 pluie densité 0.25→0.04 hauteur la4 étendue 2 eau 0.15 force 0.3→0.05
+à 0:34 pensée « Changez un chiffre, une note, une graine — puis pressez Cmd+Entrée. »
+de 0:36 à 0:40 fondu 1→0

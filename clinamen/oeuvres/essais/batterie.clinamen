@@ -1,0 +1,10 @@
+titre « Essai — Batterie »
+graine 16
+tempo 92
+durée 0:14
+espace stade
+clinamen 0.05
+mode mi éolien
+
+à 0:00.5 batterie motif "k.h.s.h.k.k.s.o." toutes 0.5t répète 4 force 0.8
+à 0:10.5 batterie motif "c.h.t.s.k.t.s.c." toutes 0.5t répète 1 force 0.85

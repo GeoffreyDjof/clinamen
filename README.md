@@ -1,0 +1,103 @@
+# CLINAMEN — machine à dévier
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="clinamen/docs/schemas/banniere-clair.svg">
+  <img src="clinamen/docs/schemas/banniere.svg" alt="Le nom CLINAMEN et la phrase « Une partition est une loi, pas une liste. ». À droite, les 480 notes que la pluie du Livre I tire en une minute, chacune à sa hauteur et de la couleur que l’instrument lui donne : d’abord éparses, elles se rangent sur quelques degrés à mesure que la température baisse.">
+</picture>
+
+Une pièce qui ne finit jamais, et que tout le monde entend au même instant : l’heure universelle en écrit chaque minute. Un timbre tenu dans lequel une machine lit une mélodie, cachée à un demi-cent. Un réseau de neurones qu’on entend apprendre par cœur, puis comprendre. Une loi qui meurt d’avoir appris d’elle-même.
+
+Clinamen est une langue de partition, en français, et l’instrument qui la joue. Tout tient dans un fichier HTML. Rien n’y est enregistré : chaque son et chaque image sont calculés au moment où ils sonnent et s’affichent. Dans sa deuxième langue, celle des Livres, une partition n’écrit pas des notes mais des lois, des possibles et leurs poids, et l’instrument tire.
+
+**Écouter** : [en ligne](https://geoffreydjof.github.io/clinamen/), ou hors ligne, en ouvrant [`clinamen/dist/clinamen.html`](clinamen/dist/clinamen.html) d’un double-clic dans un navigateur récent (Chrome, Safari, Firefox, Edge). Rien à installer, aucune connexion. Des haut-parleurs ou un casque ; un premier geste sur l’écran (« Touchez pour dévier ») ouvre le son. `index.html`, à la racine, mène au même fichier.
+
+**Les mots** sont ceux de l’intelligence artificielle. La *température* n’est pas celle du climat : c’est le réglage qui dit si une machine joue toujours la note la plus probable (froide) ou si toutes se valent (chaude). Les autres mots, graine, entropie, attention, époque, sont expliqués un à un dans [le lexique](clinamen/docs/mecanismes.md#les-mots-viennent-de-lintelligence-artificielle-et-de-plus-loin).
+
+## Quatre lignes, huit tirages
+
+```clinamen
+langue 2
+graine 9
+possibles sort = ré5 ×2 | la4 | _
+à 0s cloche tire sort toutes 2s répète 8 dévie 0
+```
+
+La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. La graine fixe le hasard : une autre graine, une autre suite de la même loi.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="clinamen/docs/schemas/cloche-clair.svg">
+  <img src="clinamen/docs/schemas/cloche.svg" alt="La loi de la cloche en trois barres, et les huit tirages qu’en font les graines 9, 10 et 11 : trois suites différentes.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="clinamen/docs/schemas/instrument-clair.svg">
+  <img src="clinamen/docs/schemas/instrument.svg" alt="Dans un seul fichier, hors ligne : la partition, une loi en texte, devient par la graine (et, pour Le monde, par l’heure universelle) une liste d’événements tirés avant le son ; ils deviennent son et lumière, qui vont à la salle. La main du public revient dévier ce qui peut dévier, jamais ce que la partition écrit « dévie 0 ».">
+</picture>
+
+## Les pièces
+
+**Les Six Livres**, d’après le *De rerum natura* de Lucrèce, 21 min 52 s en tout.
+
+| | pièce | durée | ce qu’on entend |
+| --- | --- | ---: | --- |
+| I | Les atomes et le vide | 3:30 | un alphabet de cinquante-trois degrés par octave ; puis une pluie que le froid seul ordonne |
+| II | Le clinamen | 3:44 | une loi, deux mondes, un par oreille ; à 1:28, ils se séparent |
+| III | L’âme mortelle | 3:40 | un chant rappelé, capté, rappelé encore, jusqu’à ce que la mémoire se taise |
+| IV | Les simulacres | 3:36 | un timbre où une machine lit, à un demi-cent près, le chant du Livre III |
+| V | Naissance du langage et de la musique | 4:06 | un réseau de neurones à chaque âge de son apprentissage : il récite, puis il comprend, et fait seul le tour des cinquante-trois degrés |
+| VI | Les météores et la peste | 3:16 | un orage de treize possibles, puis une loi qui n’apprend plus que d’elle-même : il reste une note |
+
+**Hors des Livres**
+
+| pièce | durée | ce qu’on entend |
+| --- | ---: | --- |
+| Ce qu’un réseau attend | 3:40 | le dé de la langue tire dans ce qu’attend un modèle de langue publié, entraîné sur du texte et jamais sur des sons |
+| Le recuit | 3:10 | une mémoire chauffée mêle trois souvenirs ; refroidie, elle rend le mélange tout entier |
+| Décharges | 3:30 | cinq neurones qui se font taire les uns les autres trouvent un pouls qu’aucune ligne n’écrit |
+
+**Le monde**, sans fin. Une page par minute, la même pour tous au même instant, calculée depuis l’heure universelle. Le jour a six régions de quatre heures, une par Livre. Deux lignées vivent vingt-quatre heures chacune ; à 6 h et à 18 h UTC, l’aînée meurt, et un nom de trois notes naît.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="clinamen/docs/schemas/horloge-du-monde-clair.svg">
+  <img src="clinamen/docs/schemas/horloge-du-monde.svg" alt="Une horloge de vingt-quatre heures en six régions, une par Livre, avec les relèves à 6 h et 18 h UTC ; à côté, les lignées sur deux jours.">
+</picture>
+
+**Six œuvres de la première langue**, celle qui écrit des notes et non des lois, 20 min 59 s en tout.
+
+| pièce | durée | |
+| --- | ---: | --- |
+| De rerum natura | 3:58 | pluie, cathédrale et premier écart |
+| Variations pour une porte, un soupir et une IA | 3:04 | hommage à Pierre Henry : chambre sourde et sillons fermés |
+| Dévie (pour Johnny) | 3:58 | ballade en 12/8 pour guitares saturées, chœur et stade en feu |
+| Autoportrait en distribution de probabilités | 3:54 | température zéro, glossolalie et effondrement dans l’abîme |
+| La Treizième Marche | 2:37 | valse pour deux mains, un verre et un pas de trop |
+| Nombres d’or dans l’anti-cathédrale | 3:28 | pré-échos, chimères de Bark et double glotte en dérive de Phi |
+
+**Jouer.** Dans le *Jeu libre*, la main et les mots tapés jouent en direct ; le mode Aéronef se joue d’un doigt, du souffle (au micro), d’un seul bouton ou d’une manette, sans fausse note possible. Dans *Écrire*, on compose une partition et on l’écoute aussitôt.
+
+## Lire
+
+- [`clinamen/MANIFESTE.md`](clinamen/MANIFESTE.md) — le manifeste : ce que l’œuvre affirme, et ce qu’elle ignore.
+- [`clinamen/docs/mecanismes.md`](clinamen/docs/mecanismes.md) — la science, mécanisme par mécanisme : la température, l’attention, l’oubli, l’effondrement, la généralisation tardive, le tempérament à cinquante-trois degrés, la mélodie cachée dans un timbre.
+- [`clinamen/docs/dossier.md`](clinamen/docs/dossier.md) — pour les scènes : les pièces, trois formats, la fiche technique.
+- [`clinamen/LANGUE.md`](clinamen/LANGUE.md) — la grammaire de la langue `.clinamen`, première et deuxième langue.
+- [`clinamen/CONCEPTS-ET-DECISIONS.md`](clinamen/CONCEPTS-ET-DECISIONS.md) — le registre des concepts fondateurs et des décisions.
+
+## Construire et tester
+
+Avec Node.js et npm ; la fumée demande en plus Google Chrome.
+
+```sh
+cd clinamen
+npm ci           # dépendances de développement : esbuild, Playwright
+npm run build    # reconstruit dist/clinamen.html depuis src/ et oeuvres/
+npm test         # tests unitaires
+npm run fumee    # test de fumée dans Chrome, bureau et mobile (après le build)
+npm run schemas  # recalcule les schémas de la documentation
+```
+
+Les autres commandes et la carte des dossiers : [`clinamen/README.md`](clinamen/README.md).
+
+## Licence
+
+© 2026 GeoffreyDjof — tous droits réservés. L’écoute, le jeu et la composition à titre privé et personnel sont permis ; toute représentation publique, exploitation commerciale ou redistribution demande une autorisation écrite préalable. Texte intégral : [`LICENSE`](LICENSE).

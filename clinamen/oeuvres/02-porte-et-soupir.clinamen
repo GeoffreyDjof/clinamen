@@ -1,0 +1,115 @@
+# Œuvre II — Variations pour une porte, un soupir et une IA
+# Hommage à Pierre Henry (1963) et aux sillons fermés de Pierre Schaeffer.
+titre « Variations pour une porte, un soupir et une IA »
+sous-titre « Hommage à Pierre Henry — chambre sourde et sillons fermés »
+auteur « CLINAMEN »
+graine 1963
+tempo 80
+durée 3:04
+espace chambre
+clinamen 0.12
+mode ré dorien
+
+# ==============================================================================
+section « I. Sommeil »
+# ==============================================================================
+à 0:00 lumière noir-blanc 1.0 mémoire 0.935 intensité 0.96
+à 0:00 pensée « Une chambre sourde. Un gond de bois. Une respiration. » durée 6s
+
+de 0:01 à 0:06 soupir voyelle ou force 0.3→0.38 pan -0.18 réverbe 0.45
+de 0:05.5 à 0:10 porte tension 0.14→0.26 vitesse 0.48 filtre grave 580 force 0.34 pan 0.3 réverbe 0.25
+de 0:10.5 à 0:15.5 soupir voyelle e force 0.36 pan 0.15 réverbe 0.48
+de 0:14.5 à 0:18.5 porte tension 0.22→0.35 vitesse 0.62 filtre grave 750 force 0.4 pan -0.35 réverbe 0.28
+de 0:19 à 0:24.5 soupir voyelle a force 0.42 pan -0.1 réverbe 0.5
+à 0:23.5 verre ré4 force 0.24 résonance 0.9 pan 0.55 dévie 0.3 filtre grave 1800
+de 0:25 à 0:30 porte tension 0.18→0.48 vitesse 0.55 force 0.46 pan 0.22
+de 0:30.5 à 0:35.5 soupir voyelle ɔ force 0.46 pan -0.25
+
+# ==============================================================================
+section « II. Balancement »
+# ==============================================================================
+à 0:36 lumière noir-blanc 1.0 mémoire 0.94 intensité 1.02
+à 0:37 pensée « Ce que la porte grince, la chambre s’en souvient à l’envers. » durée 6s
+
+# Aller-retour pendulaire : porte droite / porte renversée + cloches étouffées
+de 0:36 à 0:40.5 porte tension 0.28→0.62 force 0.66 pan -0.58
+de 0:40.5 à 0:44.5 porte tension 0.58→0.24 renverse vitesse 0.72 force 0.62 pan 0.58
+à 0:42 cloche ré3 renverse vitesse 0.6 filtre grave 900 force 0.48 pan -0.2 dévie 0.25
+
+de 0:45 à 0:49 porte tension 0.35→0.74 force 0.7 pan 0.55
+& soupir voyelle è force 0.46 pan -0.4
+de 0:49.5 à 0:53.5 porte tension 0.7→0.3 renverse vitesse 0.85 force 0.66 pan -0.55
+à 0:51 verre la4 force 0.38 résonance 0.85 pan 0.45 dévie 0.55
+
+de 0:54 à 0:58 porte tension 0.45→0.82 vitesse 1.15 force 0.72 pan -0.42
+de 0:57.5 à 1:01.5 soupir voyelle i renverse filtre bande 1200 force 0.58 pan 0.45
+à 1:00 cloche fa3 renverse vitesse 0.75 filtre grave 1100 force 0.54 pan 0.15 dévie 0.4
+de 1:02 à 1:06.5 porte tension 0.75→0.35 vitesse 0.55→1.1 force 0.7 pan 0.38
+de 1:06.5 à 1:11 soupir voyelle ou renverse force 0.56 pan -0.35
+à 1:09 verre mi5 force 0.36 résonance 0.8 pan -0.5 dévie 0.6
+
+# ==============================================================================
+section « III. Sillons fermés »
+# ==============================================================================
+de 1:12 à 1:56 clinamen 0.22→0.52
+à 1:12 lumière noir-blanc 1.0 mémoire 0.92 intensité 1.08
+à 1:15 pensée « Un sillon fermé : le temps tourne sur lui-même jusqu’à devenir battement. » durée 6s
+
+# Couche 1 : ostinato grave de porte en sillon 0.375 s (croche pointée à 80 BPM)
+de 1:12 à 1:24 porte tension 0.52 sillon 0.375s ×32 vitesse 0.75 filtre grave 950 force 0.64 pan -0.45
+de 1:24 à 1:40 porte tension 0.62 sillon 0.375s ×42 vitesse 0.8→1.05 filtre bande 850 force 0.68 pan -0.45
+de 1:40 à 1:54 porte tension 0.78 sillon 0.25s ×56 vitesse 0.95 filtre bande 750 force 0.84 pan -0.35
+
+# Couche 2 : soupir découpé en contre-rythme ternaire (0.5 s)
+de 1:18 à 1:34 soupir voyelle a sillon 0.5s ×32 filtre bande 1150 force 0.56 pan 0.48
+de 1:34 à 1:52 soupir voyelle è sillon 0.333s ×54 filtre bande 1450 force 0.66 pan 0.45
+
+# Couche 3 : grincement aigu rapide (sillon 0.25 s) et cloches renversées en boucle
+de 1:26 à 1:38 porte tension 0.85 sillon 0.25s ×48 vitesse 1.45 filtre aigu 900 force 0.56 pan 0.62
+de 1:32 à 1:46 cloche ré3 renverse sillon 0.75s ×18 vitesse 0.7 filtre grave 1350 force 0.58 pan 0 dévie 0.35
+de 1:42 à 1:54 porte tension 0.92 sillon 0.1875s ×64 vitesse 1.2→1.7 filtre bande 1900 force 0.68 pan 0.55
+
+# Étincelles de verre arrachées par la mécanique des sillons
+à 1:24 verre ré5 force 0.42 résonance 0.75 pan 0.3 dévie 0.6
+à 1:30 verre sol5 force 0.44 résonance 0.75 pan -0.35 dévie 0.65
+à 1:36 verre la4 mi5 force 0.46 résonance 0.8 pan 0.25 dévie 0.7
+à 1:44 cloche do4 sol4 force 0.56 résonance 0.9 pan -0.2 dévie 0.65
+à 1:50 verre fa5 do6 force 0.48 résonance 0.85 pan 0.4 dévie 0.75
+à 1:54.5 cloche ré4 renverse vitesse 1.1 force 0.62 pan 0 dévie 0.4
+
+# ==============================================================================
+section « IV. Respiration »
+# ==============================================================================
+# Coupure nette des sillons : silence habité et dialogue chantant porte / soupir
+à 1:57 clinamen 0.18
+à 1:57 lumière noir-blanc 1.0 mémoire 0.95 intensité 0.98
+à 2:00 pensée « Entre le bois qui cède et le souffle qui retombe, qui parle ? » durée 6s
+
+de 1:58 à 2:03.5 soupir voyelle in force 0.62 pan -0.3 réverbe 0.55
+de 2:02 à 2:07 porte tension 0.72→0.92 vitesse 1.15→1.45 filtre bande 1500→900 force 0.62 pan 0.35 réverbe 0.45
+de 2:07.5 à 2:12.5 soupir voyelle ɔ force 0.64 pan 0.25 réverbe 0.55
+de 2:11.5 à 2:16 porte tension 0.88→0.45 vitesse 1.3→0.75 force 0.6 pan -0.4 réverbe 0.45
+à 2:15 verre la4 force 0.36 résonance 1.2 pan 0.5 dévie 0.35
+de 2:17 à 2:22.5 soupir voyelle eu renverse force 0.6 pan -0.2 réverbe 0.58
+de 2:21 à 2:26 porte tension 0.32→0.65 vitesse 0.65 force 0.56 pan 0.32 réverbe 0.48
+de 2:25.5 à 2:30 soupir voyelle a force 0.58 pan 0 réverbe 0.58
+
+# ==============================================================================
+section « V. Éveil »
+# ==============================================================================
+# La couleur entre lentement dans la chambre noire et blanche
+de 2:30 à 2:54 lumière noir-blanc 1.0→0.0 mémoire 0.955 intensité 0.98→1.08
+à 2:32 clinamen 0.28
+à 2:33 verre ré5 la5 force 0.48 résonance 1.35 pan -0.35 dévie 0.4
+à 2:36 cloche fa4 do5 force 0.52 résonance 1.3 pan 0.35 dévie 0.45
+de 2:35 à 2:40 porte tension 0.25→0.12 vitesse 0.55 filtre grave 700 force 0.42→0.15 pan -0.5
+
+# Un seul souffle vocal né du soupir — accord lumineux qui ouvre la couleur
+à 2:41 pensée « La porte s’ouvre. La couleur entre. » durée 7s
+de 2:38 à 2:55 chœur « â » sur ré4 voix 4 registre alto vibrato 0.38 souffle 0.3 force 0.32→0.72 réverbe 0.72 dévie 0.1
+de 2:41 à 2:55 chœur « â » sur la3 voix 3 registre ténor vibrato 0.32 souffle 0.28 force 0.24→0.58 réverbe 0.72 dévie 0.1
+de 2:44 à 2:55 chœur « â » sur fa4 voix 3 registre soprano vibrato 0.4 souffle 0.25 force 0.18→0.52 réverbe 0.75 dévie 0.12
+à 2:45 verre fa4 la5 do6 force 0.48 résonance 1.45 pan 0.35 dévie 0.45
+à 2:48 verre ré5 fa5 force 0.42 résonance 1.4 pan -0.4 dévie 0.35
+de 2:50 à 2:59 soupir voyelle a force 0.52→0.12 pan 0 réverbe 0.62
+de 2:56 à 3:04 fondu 1→0

@@ -1,0 +1,13 @@
+titre « Essai — Concret (porte, soupir, foule) »
+graine 17
+tempo 72
+durée 0:20
+espace chambre
+clinamen 0.1
+mode ré dorien
+
+de 0:00.5 à 0:04 porte tension 0.2→0.85 force 0.75
+de 0:04.5 à 0:08 porte tension 0.6 sillon 0.35s ×8 vitesse 0.8→1.3 force 0.7
+de 0:08.5 à 0:12 soupir voyelle a force 0.8
+de 0:12 à 0:15 soupir voyelle ou renverse filtre bande 900 force 0.75
+de 0:14.5 à 0:19.5 foule applaudit 0.2→0.9 force 0.7

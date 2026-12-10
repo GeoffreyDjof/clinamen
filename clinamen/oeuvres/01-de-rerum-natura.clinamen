@@ -1,0 +1,128 @@
+# Œuvre I — De rerum natura
+# Pour Lucrèce (De rerum natura, II, 293), la cathédrale et le premier écart.
+titre « De rerum natura »
+sous-titre « Pluie, cathédrale et premier écart »
+auteur « CLINAMEN »
+graine 1042
+tempo 66
+durée 3:58
+espace cathédrale
+clinamen 0.02
+mode ré dorien
+
+# ==============================================================================
+section « I. Le vide »
+# ==============================================================================
+à 0:00 lumière mémoire 0.95 noir-blanc 0 intensité 0.92
+à 0:00 clinamen 0.02
+de 0:00 à 0:38 pluie densité 0.05→0.14 hauteur ré4 étendue 2 eau 0.08 force 0.14→0.24 dévie 0
+à 0:04 pensée « Au commencement, les atomes tombaient, parallèles. Rien ne se touchait. » durée 7s
+à 0:22 pensée « Ni haut, ni bas, ni rencontre — seulement la chute droite dans l’infini. » durée 7s
+
+# ==============================================================================
+section « II. Le premier clinamen »
+# ==============================================================================
+à 0:38 clinamen 0.42
+à 0:38 cloche ré5 force 0.72 résonance 1.35 dévie 0.85 pan 0.05
+à 0:42 pensée « En un lieu, en un temps que nul ne peut fixer — un rien dévie. » durée 7s
+de 0:42 à 0:56 pluie densité 0.12→0.22 hauteur la4 étendue 2.2 eau 0.12 force 0.22→0.3
+à 0:47.5 verre la4 mi5 force 0.52 résonance 1.25 dévie 0.65 pan -0.35
+à 0:52 cloche fa4 ré5 force 0.56 résonance 1.2 dévie 0.55 pan 0.35
+
+# ==============================================================================
+section « III. Les rencontres »
+# ==============================================================================
+de 0:56 à 1:42 clinamen 0.14→0.52
+de 0:56 à 1:42 lumière mémoire 0.952 intensité 0.95→1.06
+de 0:56 à 1:42 pluie densité 0.18→0.32 hauteur ré5 étendue 2.5 eau 0.15 force 0.24→0.32
+
+# Pédale de cathédrale en jeu céleste (contenue pour laisser monter le choral puis le sommet)
+de 0:58 à 1:20 orgue ré2 la2 ré3 jeu céleste force 0.12→0.28 réverbe 0.72
+de 1:20 à 1:42 orgue do2 sol2 ré3 jeu céleste force 0.24→0.34 réverbe 0.72
+
+# Dialogue contrapuntique cloches, verres et cordes pincées
+à 1:01 verre ré5 la5 force 0.48 résonance 1.2 pan -0.55 dévie 0.35
+à 1:04.5 corde motif ré3 la3 fa4 la3 ré4 la3 toutes 0.75s force 0.45 sourdine 0.2 pan -0.3
+à 1:09 cloche sol4 ré5 force 0.54 résonance 1.15 pan 0.45 dévie 0.4
+à 1:14 verre fa4 do5 sol5 force 0.5 résonance 1.25 pan -0.4 dévie 0.45
+à 1:17 pensée « Un atome effleure l’autre ; aussitôt naissent le nombre, l’écho, la couleur. » durée 7s
+à 1:18 corde motif do3 sol3 mi4 sol3 do4 mi4 toutes 0.7s force 0.48 sourdine 0.15 pan 0.32
+à 1:24 cloche la4 mi5 force 0.58 résonance 1.2 pan -0.3 dévie 0.5
+à 1:28.5 verre sol4 ré5 la5 force 0.54 résonance 1.3 pan 0.5 dévie 0.55
+à 1:32 corde motif ré3 la3 fa4 do5 la4 fa4 toutes 0.65s force 0.52 pan -0.22
+à 1:37 cloche ré4 la4 fa5 force 0.6 résonance 1.25 pan 0.2 dévie 0.5
+
+# ==============================================================================
+section « IV. Choral de Lucrèce »
+# ==============================================================================
+de 1:42 à 2:40 clinamen 0.32→0.48
+de 1:42 à 2:40 lumière mémoire 0.955 intensité 1.04→1.14
+
+# Progression d'orgue en Ré dorien vers la modulation en La lydien (retenue pour détacher le sommet V)
+de 1:42 à 1:56 orgue ré2 la2 ré3 fa3 jeu principal force 0.36→0.46 réverbe 0.68
+de 1:56 à 2:08 orgue do2 sol2 do3 mi3 jeu principal force 0.4→0.48 réverbe 0.68
+de 2:08 à 2:16 orgue sib1 fa2 sib2 ré3 la3 jeu principal force 0.44→0.52 réverbe 0.68
+
+# Première entrée du chœur (alto puis basse en contrepoint)
+de 1:44 à 2:00 chœur « nec regione loci certa nec tempore certo » sur ré4 mi4 fa4 sol4 la4 sol4 fa4 mi4 ré4 fa4 mi4 ré4 do4 ré4 voix 4 registre alto vibrato 0.45 souffle 0.12 force 0.48 pan -0.2 dévie 0.18
+de 1:52 à 2:08 chœur « nec regione loci certa » sur ré3 do3 ré3 fa3 sol3 fa3 mi3 ré3 voix 3 registre basse vibrato 0.35 souffle 0.1 force 0.42 pan 0.25 dévie 0.12
+
+# Scintillements de verre entre les phrases du choral
+à 1:55 verre la4 mi5 force 0.42 résonance 1.2 pan 0.6 dévie 0.45
+à 2:06 cloche fa4 do5 force 0.48 résonance 1.15 pan -0.55 dévie 0.45
+
+# Modulation lumineuse : La lydien (émeraude, azur, or, violet) + éclat de verre sur le pivot
+à 2:16 mode la lydien
+à 2:16 verre la4 mi5 ré#6 force 0.52 résonance 1.45 pan 0 dévie 0.35
+à 2:16 pensée « Nec regione loci certa nec tempore certo. » durée 6s
+de 2:16 à 2:28 orgue la1 mi2 la2 do#3 mi3 jeu principal force 0.48→0.58 réverbe 0.7
+de 2:28 à 2:40 orgue si1 fa#2 si2 ré#3 fa#3 jeu pleinjeu force 0.44→0.62 réverbe 0.72
+
+# Canon choral à deux puis trois voix en La lydien
+de 2:17 à 2:33 chœur « nec regione loci certa nec tempore certo » sur la4 si4 do#5 ré#5 mi5 ré#5 do#5 si4 la4 do#5 si4 la4 sol#4 la4 voix 5 registre soprano vibrato 0.55 souffle 0.1 force 0.58 pan 0.22 dévie 0.22
+de 2:21 à 2:38 chœur « nec regione loci certa nec tempore certo » sur mi4 fa#4 sol#4 la4 si4 la4 sol#4 fa#4 mi4 la4 sol#4 fa#4 mi4 mi4 voix 4 registre alto vibrato 0.48 souffle 0.12 force 0.52 pan -0.28 dévie 0.22
+à 2:27 verre do#5 sol#5 ré#6 force 0.45 résonance 1.3 pan 0.55 dévie 0.55
+à 2:34 cloche mi4 si4 sol#5 force 0.52 résonance 1.25 pan -0.45 dévie 0.55
+
+# ==============================================================================
+section « V. Architecture des mondes »
+# ==============================================================================
+de 2:40 à 3:22 clinamen 0.45→0.68
+de 2:40 à 3:22 lumière mémoire 0.96 intensité 1.12→1.22
+de 2:40 à 3:22 pluie densité 0.3→0.45 hauteur la5 étendue 2.5 eau 0.2 force 0.26→0.34
+
+# Grand orgue pleinjeu en piliers de cathédrale (vrai sommet dynamique de la pièce)
+de 2:40 à 2:52 orgue la1 mi2 la2 do#3 mi3 la3 jeu pleinjeu force 0.68→0.78 réverbe 0.72
+de 2:52 à 3:04 orgue fa#1 do#2 fa#2 la2 do#3 fa#3 jeu pleinjeu force 0.72→0.82 réverbe 0.72
+de 3:04 à 3:14 orgue ré#2 la2 si2 ré#3 fa#3 si3 jeu pleinjeu force 0.76→0.86 réverbe 0.72
+de 3:14 à 3:24 orgue la1 mi2 la2 do#3 mi3 la3 jeu pleinjeu force 0.78→0.38 réverbe 0.75
+
+# Double chœur au sommet
+de 2:42 à 3:02 chœur « la matière s’éveille et les mondes s’allument » sur la4 si4 do#5 mi5 ré#5 do#5 si4 do#5 mi5 fa#5 sol#5 la5 sol#5 mi5 voix 6 registre soprano vibrato 0.6 souffle 0.1 force 0.7 pan -0.25 dévie 0.25
+& chœur « la matière s’éveille et les mondes s’allument » sur la3 si3 do#4 mi4 ré#4 do#4 si3 do#4 mi4 fa#4 mi4 do#4 si3 la3 voix 5 registre ténor vibrato 0.5 souffle 0.12 force 0.64 pan 0.25 dévie 0.22
+
+de 3:03 à 3:21 chœur « nec regione loci certa nec tempore certo » sur mi5 fa#5 sol#5 la5 sol#5 fa#5 mi5 ré#5 do#5 mi5 ré#5 do#5 si4 la4 voix 6 registre soprano vibrato 0.62 souffle 0.1 force 0.74→0.34 pan 0.18 dévie 0.3
+& chœur « nec regione loci certa » sur la2 mi3 la3 do#4 si3 la3 sol#3 la3 voix 4 registre basse vibrato 0.4 souffle 0.1 force 0.64→0.3 pan -0.18 dévie 0.2
+
+# Carillon de cloches, verres et cordes lumineuses
+à 2:44 cloche la4 mi5 la5 force 0.58 résonance 1.3 pan -0.6 dévie 0.6
+à 2:49 verre ré#5 la5 do#6 force 0.48 résonance 1.35 pan 0.62 dévie 0.65
+à 2:53 corde motif la3 mi4 do#5 mi4 si4 la4 toutes 0.55s force 0.46 sature 0.15 pan 0.35
+à 2:58 cloche fa#4 do#5 fa#5 force 0.6 résonance 1.25 pan 0.5 dévie 0.65
+à 3:04 verre si4 fa#5 ré#6 force 0.5 résonance 1.3 pan -0.58 dévie 0.7
+à 3:09 cloche mi4 si4 sol#5 force 0.62 résonance 1.3 pan 0.35 dévie 0.65
+à 3:14 cloche la4 mi5 la5 force 0.65 résonance 1.45 pan 0 dévie 0.55
+
+# ==============================================================================
+section « VI. Ce qui demeure »
+# ==============================================================================
+de 3:22 à 3:58 clinamen 0.68→0.58
+de 3:22 à 3:58 lumière mémoire 0.955→0.94 intensité 1.12→0.92
+
+# Extinction lente : flûte seule, dernier verre, puis la pluie — désormais colorée
+de 3:24 à 3:40 orgue la2 mi3 la3 jeu flûte force 0.36→0.04 réverbe 0.78
+à 3:28 verre mi5 la5 force 0.42 résonance 1.4 pan -0.4 dévie 0.55
+à 3:35 cloche ré5 force 0.48 résonance 1.5 pan 0.2 dévie 0.6
+de 3:24 à 3:56 pluie densité 0.4→0.12 hauteur la4 étendue 2.8 eau 0.14 force 0.36→0.14
+à 3:41 pensée « Il a suffi d’un écart. » durée 8s
+de 3:51 à 3:58 fondu 1→0

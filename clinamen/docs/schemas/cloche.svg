@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="326" viewBox="0 0 960 326" role="img" aria-labelledby="titre desc">
+<title id="titre">Une loi, trois graines</title>
+<desc id="desc">La loi donne au ré5 la moitié des chances, au la4 un quart, au silence un quart. Tirée huit fois, elle donne à la graine 9 : ré5, silence, la4, silence, ré5, ré5, la4, silence ; à la graine 10 et à la graine 11, deux autres suites de la même loi.</desc>
+<rect x="0" y="0" width="960" height="326" rx="16" fill="#050508"/>
+<text x="40" y="48" font-size="14" letter-spacing="1" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#e5c687">02</text>
+<text x="80" y="48" font-size="22" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">Une loi, trois graines</text>
+<text x="40" y="76" font-size="14" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#a8a192">possibles sort = ré5 ×2 | la4 | _ — la cloche tire huit fois, toutes les deux secondes</text>
+<g transform="scale(1.3333333)">
+<rect x="34" y="106" width="34" height="90" rx="4" fill="#e5c687"/>
+<text x="51" y="100" font-size="11" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">50 %</text>
+<text x="51" y="212" font-size="12" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">ré5</text>
+<rect x="84.7" y="151.7" width="32.6" height="43.6" fill="none" stroke-width="1.4" rx="4" stroke="#f39a86"/>
+<text x="101" y="145" font-size="11" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">25 %</text>
+<text x="101" y="212" font-size="12" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">la4</text>
+<rect x="134.6" y="151.6" width="32.8" height="43.8" fill="none" stroke-width="1.2" stroke-dasharray="3 3" rx="4" stroke="#a8a192"/>
+<text x="151" y="145" font-size="11" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">25 %</text>
+<text x="151" y="212" font-size="12" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">silence</text>
+<text x="34" y="84" font-size="12" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#a8a192">la loi</text>
+<text x="318" y="98" font-size="12" text-anchor="end" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">graine 9</text>
+<rect x="332" y="76" width="40" height="34" rx="6" fill="#e5c687"/>
+<text x="352" y="98" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#050508">ré</text>
+<line x1="391" y1="93" x2="405" y2="93" stroke-width="2" stroke-linecap="round" stroke="#a8a192"/>
+<rect x="424.7" y="76.7" width="38.6" height="32.6" fill="none" stroke-width="1.4" rx="6" stroke="#f39a86"/>
+<text x="444" y="98" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#f39a86">la</text>
+<line x1="483" y1="93" x2="497" y2="93" stroke-width="2" stroke-linecap="round" stroke="#a8a192"/>
+<rect x="516" y="76" width="40" height="34" rx="6" fill="#e5c687"/>
+<text x="536" y="98" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#050508">ré</text>
+<rect x="562" y="76" width="40" height="34" rx="6" fill="#e5c687"/>
+<text x="582" y="98" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#050508">ré</text>
+<rect x="608.7" y="76.7" width="38.6" height="32.6" fill="none" stroke-width="1.4" rx="6" stroke="#f39a86"/>
+<text x="628" y="98" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#f39a86">la</text>
+<line x1="667" y1="93" x2="681" y2="93" stroke-width="2" stroke-linecap="round" stroke="#a8a192"/>
+<text x="318" y="144" font-size="12" text-anchor="end" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#a8a192">graine 10</text>
+<rect x="332.7" y="122.7" width="38.6" height="32.6" fill="none" stroke-width="1.4" rx="6" stroke="#f39a86"/>
+<text x="352" y="144" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#f39a86">la</text>
+<rect x="378" y="122" width="40" height="34" rx="6" fill="#e5c687"/>
+<text x="398" y="144" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#050508">ré</text>
+<rect x="424" y="122" width="40" height="34" rx="6" fill="#e5c687"/>
+<text x="444" y="144" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#050508">ré</text>
+<rect x="470" y="122" width="40" height="34" rx="6" fill="#e5c687"/>
+<text x="490" y="144" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#050508">ré</text>
+<line x1="529" y1="139" x2="543" y2="139" stroke-width="2" stroke-linecap="round" stroke="#a8a192"/>
+<rect x="562.7" y="122.7" width="38.6" height="32.6" fill="none" stroke-width="1.4" rx="6" stroke="#f39a86"/>
+<text x="582" y="144" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#f39a86">la</text>
+<rect x="608.7" y="122.7" width="38.6" height="32.6" fill="none" stroke-width="1.4" rx="6" stroke="#f39a86"/>
+<text x="628" y="144" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#f39a86">la</text>
+<rect x="654" y="122" width="40" height="34" rx="6" fill="#e5c687"/>
+<text x="674" y="144" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#050508">ré</text>
+<text x="318" y="190" font-size="12" text-anchor="end" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#a8a192">graine 11</text>
+<rect x="332.7" y="168.7" width="38.6" height="32.6" fill="none" stroke-width="1.4" rx="6" stroke="#f39a86"/>
+<text x="352" y="190" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#f39a86">la</text>
+<rect x="378" y="168" width="40" height="34" rx="6" fill="#e5c687"/>
+<text x="398" y="190" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#050508">ré</text>
+<rect x="424" y="168" width="40" height="34" rx="6" fill="#e5c687"/>
+<text x="444" y="190" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#050508">ré</text>
+<line x1="483" y1="185" x2="497" y2="185" stroke-width="2" stroke-linecap="round" stroke="#a8a192"/>
+<line x1="529" y1="185" x2="543" y2="185" stroke-width="2" stroke-linecap="round" stroke="#a8a192"/>
+<rect x="562" y="168" width="40" height="34" rx="6" fill="#e5c687"/>
+<text x="582" y="190" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#050508">ré</text>
+<rect x="608" y="168" width="40" height="34" rx="6" fill="#e5c687"/>
+<text x="628" y="190" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#050508">ré</text>
+<rect x="654" y="168" width="40" height="34" rx="6" fill="#e5c687"/>
+<text x="674" y="190" font-size="14" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#050508">ré</text>
+<text x="352" y="228" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">0 s</text>
+<text x="398" y="228" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">2 s</text>
+<text x="444" y="228" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">4 s</text>
+<text x="490" y="228" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">6 s</text>
+<text x="536" y="228" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">8 s</text>
+<text x="582" y="228" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">10 s</text>
+<text x="628" y="228" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">12 s</text>
+<text x="674" y="228" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">14 s</text>
+<line x1="204" y1="140" x2="236" y2="140" stroke-width="1.5" stroke="#a8a192"/>
+<path d="M230 135 L238 140 L230 145" fill="none" stroke-width="1.5" stroke="#a8a192"/>
+<text x="220" y="130" font-size="11" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#a8a192">tirer</text>
+</g>
+</svg>

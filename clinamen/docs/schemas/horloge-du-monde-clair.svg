@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img" aria-labelledby="titre desc">
+<title id="titre">Le monde — l’heure universelle est une adresse</title>
+<desc id="desc">Une horloge de vingt-quatre heures en temps universel, partagée en six régions de quatre heures, une par Livre : I les atomes de 0 h à 4 h, II le clinamen de 4 h à 8 h, III la mémoire de 8 h à 12 h, IV les simulacres de 12 h à 16 h, V le langage de 16 h à 20 h, VI la peste de 20 h à 24 h. Deux relèves, à 6 h et à 18 h. À droite, sur deux jours, les lignées : chacune vit vingt-quatre heures, cadette puis aînée ; à chaque relève l’aînée meurt et une autre naît.</desc>
+<rect x="0" y="0" width="960" height="560" rx="16" fill="#f7f2e7"/>
+<text x="40" y="48" font-size="14" letter-spacing="1" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#7d5c12">13</text>
+<text x="80" y="48" font-size="22" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#1b1915">Le monde — l’heure universelle est une adresse</text>
+<text x="40" y="76" font-size="14" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">une page par minute, 1 440 pages par jour ; heures en temps universel (UTC)</text>
+<g transform="scale(1.3333333)">
+<path d="M180 214 L180 92 A122 122 0 0 1 285.7 153 Z" fill="#eae3d2"/>
+<text x="221" y="141" font-size="12.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#1b1915">I</text>
+<text x="221" y="156" font-size="11" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">les atomes</text>
+<text x="262" y="212" font-size="12.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#1b1915">II</text>
+<text x="262" y="227" font-size="11" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">le clinamen</text>
+<path d="M180 214 L285.7 275 A122 122 0 0 1 180 336 Z" fill="#eae3d2"/>
+<text x="221" y="283" font-size="12.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#1b1915">III</text>
+<text x="221" y="298" font-size="11" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">la mémoire</text>
+<text x="139" y="283" font-size="12.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#1b1915">IV</text>
+<text x="139" y="298" font-size="11" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">les simulacres</text>
+<path d="M180 214 L74.3 275 A122 122 0 0 1 74.3 153 Z" fill="#eae3d2"/>
+<text x="98" y="212" font-size="12.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#1b1915">V</text>
+<text x="98" y="227" font-size="11" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">le langage</text>
+<text x="139" y="141" font-size="12.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#1b1915">VI</text>
+<text x="139" y="156" font-size="11" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">la peste</text>
+<circle cx="180" cy="214" r="122" fill="none" stroke-width="1" stroke="#5f594c"/>
+<line x1="180" y1="100" x2="180" y2="92" stroke-width="1" stroke="#5f594c"/>
+<text x="180" y="82" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#5f594c">0 h</text>
+<line x1="210.5" y1="100" x2="211.6" y2="96.2" stroke-width="1" stroke="#5f594c"/>
+<line x1="239" y1="111.8" x2="241" y2="108.3" stroke-width="1" stroke="#5f594c"/>
+<line x1="263.4" y1="130.6" x2="266.3" y2="127.7" stroke-width="1" stroke="#5f594c"/>
+<text x="276.2" y="121.8" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#5f594c">3 h</text>
+<line x1="282.2" y1="155" x2="285.7" y2="153" stroke-width="1" stroke="#5f594c"/>
+<line x1="294" y1="183.5" x2="297.8" y2="182.4" stroke-width="1" stroke="#5f594c"/>
+<line x1="294" y1="214" x2="302" y2="214" stroke-width="1" stroke="#5f594c"/>
+<text x="326" y="218" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#5f594c">6 h</text>
+<line x1="294" y1="244.5" x2="297.8" y2="245.6" stroke-width="1" stroke="#5f594c"/>
+<line x1="282.2" y1="273" x2="285.7" y2="275" stroke-width="1" stroke="#5f594c"/>
+<line x1="263.4" y1="297.4" x2="266.3" y2="300.3" stroke-width="1" stroke="#5f594c"/>
+<text x="276.2" y="314.2" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#5f594c">9 h</text>
+<line x1="239" y1="316.2" x2="241" y2="319.7" stroke-width="1" stroke="#5f594c"/>
+<line x1="210.5" y1="328" x2="211.6" y2="331.8" stroke-width="1" stroke="#5f594c"/>
+<line x1="180" y1="328" x2="180" y2="336" stroke-width="1" stroke="#5f594c"/>
+<text x="180" y="354" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#5f594c">12 h</text>
+<line x1="149.5" y1="328" x2="148.4" y2="331.8" stroke-width="1" stroke="#5f594c"/>
+<line x1="121" y1="316.2" x2="119" y2="319.7" stroke-width="1" stroke="#5f594c"/>
+<line x1="96.6" y1="297.4" x2="93.7" y2="300.3" stroke-width="1" stroke="#5f594c"/>
+<text x="83.8" y="314.2" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#5f594c">15 h</text>
+<line x1="77.8" y1="273" x2="74.3" y2="275" stroke-width="1" stroke="#5f594c"/>
+<line x1="66" y1="244.5" x2="62.2" y2="245.6" stroke-width="1" stroke="#5f594c"/>
+<line x1="66" y1="214" x2="58" y2="214" stroke-width="1" stroke="#5f594c"/>
+<text x="34" y="218" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#5f594c">18 h</text>
+<line x1="66" y1="183.5" x2="62.2" y2="182.4" stroke-width="1" stroke="#5f594c"/>
+<line x1="77.8" y1="155" x2="74.3" y2="153" stroke-width="1" stroke="#5f594c"/>
+<line x1="96.6" y1="130.6" x2="93.7" y2="127.7" stroke-width="1" stroke="#5f594c"/>
+<text x="83.8" y="121.8" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#5f594c">21 h</text>
+<line x1="121" y1="111.8" x2="119" y2="108.3" stroke-width="1" stroke="#5f594c"/>
+<line x1="149.5" y1="100" x2="148.4" y2="96.2" stroke-width="1" stroke="#5f594c"/>
+<circle cx="302" cy="214" r="5.5" fill="#7d5c12"/>
+<text x="326" y="236" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#1b1915">relève</text>
+<circle cx="58" cy="214" r="5.5" fill="#7d5c12"/>
+<text x="34" y="236" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#1b1915">relève</text>
+<text x="180" y="218" font-size="11" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#5f594c">UTC</text>
+<text x="384" y="80" font-size="11.5" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">chaque lignée vit vingt-quatre heures :</text>
+<text x="384" y="96" font-size="11.5" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">cadette (estompée), puis aînée (pleine)</text>
+<line x1="423.5" y1="106" x2="423.5" y2="292" stroke-width="1" stroke-dasharray="6 4.5" stroke="#7d5c12"/>
+<text x="423.5" y="306" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#5f594c">6 h</text>
+<line x1="502.5" y1="106" x2="502.5" y2="292" stroke-width="1" stroke-dasharray="6 4.5" stroke="#7d5c12"/>
+<text x="502.5" y="306" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#5f594c">18 h</text>
+<line x1="581.5" y1="106" x2="581.5" y2="292" stroke-width="1" stroke-dasharray="6 4.5" stroke="#7d5c12"/>
+<text x="581.5" y="306" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#5f594c">6 h</text>
+<line x1="660.5" y1="106" x2="660.5" y2="292" stroke-width="1" stroke-dasharray="6 4.5" stroke="#7d5c12"/>
+<text x="660.5" y="306" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#5f594c">18 h</text>
+<rect x="384" y="112" width="39.5" height="16" fill="#7d5c12"/>
+<text x="378" y="124" font-size="10.5" text-anchor="end" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">matin</text>
+<line x1="419.5" y1="116" x2="427.5" y2="124" stroke-width="1.6" stroke="#1b1915"/>
+<line x1="419.5" y1="124" x2="427.5" y2="116" stroke-width="1.6" stroke="#1b1915"/>
+<rect x="384" y="142" width="39.5" height="16" fill-opacity="0.4" fill="#a8402b"/>
+<rect x="423.5" y="142" width="79" height="16" fill="#a8402b"/>
+<text x="378" y="154" font-size="10.5" text-anchor="end" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">soir</text>
+<line x1="498.5" y1="146" x2="506.5" y2="154" stroke-width="1.6" stroke="#1b1915"/>
+<line x1="498.5" y1="154" x2="506.5" y2="146" stroke-width="1.6" stroke="#1b1915"/>
+<rect x="423.5" y="172" width="79" height="16" fill-opacity="0.4" fill="#7d5c12"/>
+<rect x="502.5" y="172" width="79" height="16" fill="#7d5c12"/>
+<circle cx="423.5" cy="180" r="3.5" fill="#1b1915"/>
+<text x="378" y="184" font-size="10.5" text-anchor="end" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">matin</text>
+<line x1="577.5" y1="176" x2="585.5" y2="184" stroke-width="1.6" stroke="#1b1915"/>
+<line x1="577.5" y1="184" x2="585.5" y2="176" stroke-width="1.6" stroke="#1b1915"/>
+<rect x="502.5" y="202" width="79" height="16" fill-opacity="0.4" fill="#a8402b"/>
+<rect x="581.5" y="202" width="79" height="16" fill="#a8402b"/>
+<circle cx="502.5" cy="210" r="3.5" fill="#1b1915"/>
+<text x="378" y="214" font-size="10.5" text-anchor="end" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">soir</text>
+<line x1="656.5" y1="206" x2="664.5" y2="214" stroke-width="1.6" stroke="#1b1915"/>
+<line x1="656.5" y1="214" x2="664.5" y2="206" stroke-width="1.6" stroke="#1b1915"/>
+<rect x="581.5" y="232" width="79" height="16" fill-opacity="0.4" fill="#7d5c12"/>
+<rect x="660.5" y="232" width="39.5" height="16" fill="#7d5c12"/>
+<circle cx="581.5" cy="240" r="3.5" fill="#1b1915"/>
+<text x="378" y="244" font-size="10.5" text-anchor="end" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">matin</text>
+<rect x="660.5" y="262" width="39.5" height="16" fill-opacity="0.4" fill="#a8402b"/>
+<circle cx="660.5" cy="270" r="3.5" fill="#1b1915"/>
+<text x="378" y="274" font-size="10.5" text-anchor="end" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">soir</text>
+<line x1="384" y1="306" x2="384" y2="312" stroke-width="1" stroke="#5f594c"/>
+<text x="384" y="324" font-size="10.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">1er jour, 0 h</text>
+<line x1="542" y1="306" x2="542" y2="312" stroke-width="1" stroke="#5f594c"/>
+<text x="542" y="324" font-size="10.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">2e jour, 0 h</text>
+<rect x="384" y="340" width="14" height="10" fill-opacity="0.4" fill="#7d5c12"/>
+<rect x="398" y="340" width="14" height="10" fill="#7d5c12"/>
+<text x="418" y="349" font-size="11" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">née à 6 h : place du matin, une corde</text>
+<rect x="384" y="358" width="14" height="10" fill-opacity="0.4" fill="#a8402b"/>
+<rect x="398" y="358" width="14" height="10" fill="#a8402b"/>
+<text x="418" y="367" font-size="11" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">née à 18 h : place du soir, un verre</text>
+<circle cx="391" cy="381" r="3.5" fill="#1b1915"/>
+<text x="418" y="385" font-size="11" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">un nom de trois notes</text>
+<line x1="387" y1="395" x2="395" y2="403" stroke-width="1.6" stroke="#1b1915"/>
+<line x1="387" y1="403" x2="395" y2="395" stroke-width="1.6" stroke="#1b1915"/>
+<text x="418" y="403" font-size="11" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#5f594c">l’aînée meurt ; la place reste vide</text>
+</g>
+</svg>

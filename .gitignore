@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+.playwright-cli/
+.conversations/
+**/*.wav
+# Produits localement (écoutes, captures de la fumée, exports MP3, films) : hors git
+clinamen/ecoutes/
+clinamen/morceaux/
+clinamen/films/

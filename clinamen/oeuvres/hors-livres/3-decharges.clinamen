@@ -1,0 +1,68 @@
+langue 2
+# Décharges — hors des Livres
+# Partout ailleurs, le temps d’une partition est écrit : un instant, un pas, un tempo. Ici, il ne l’est pas. Cinq
+# neurones artificiels à intégration et fuite, un par note, reçoivent un courant ; chacun l’accumule et le perd, et
+# décharge quand son potentiel passe le seuil : son verre sonne. Chaque décharge fait reculer les autres. Rien d’autre
+# n’est écrit que le courant, l’inhibition et la température — et l’instant où elles changent. Aucune ligne ne porte
+# « toutes », « répète » ni tempo.
+# I. Le courant reste sous le seuil : seul le bruit, que la graine donne et que la température règle, fait décharger,
+# rarement, sans pouls. II. Le courant monte et le bruit se tait : la grappe trouve un pouls qu’aucune ligne n’écrit
+# (0,344 s, la période d’aucun neurone seul), et chacun y passe à son tour, toujours dans le même ordre. III.
+# L’inhibition passe le seuil : le premier qui décharge fait taire tous les autres, et le gagnant prend tout ; puis le
+# bruit remonte, et chacun gagne un instant. IV. Le courant retombe.
+# La graine est une écriture. La déclaration écrit les cinq notes dans le désordre (31° 0° 44° 17° 9°) ; la graine
+# choisit l’ordre où elles passent quand la grappe s’accorde, et laquelle gagne. Sur mille graines essayées, la forme
+# de la loi (I à IV) tombe sur 725 ; trois seulement y font monter la gamme — 0° 9° 17° 31° 44°, en boucle — et donnent
+# la victoire à la plus grave. Celle-ci en est une.
+titre « Décharges »
+sous-titre « Hors des Livres — un temps que personne n’écrit »
+auteur « Fable »
+graine 145
+durée 3:30
+espace chambre
+clinamen 0.15
+tempérament 53 sur la4
+
+neurones grappe = 31° 0° 44° 17° 9° fuite 0.4s inhibition 0.4 réfraction 0.08s
+
+# ==============================================================================
+section « I. Naître »
+# ==============================================================================
+à 0:00 fondu 1.2
+à 0:00 lumière mémoire 0.9 noir-blanc 0.75 intensité 0.75 teinte 210
+de 0:00 à 1:00 orgue -106° -75° jeu flûte force 0.04→0.09 réverbe 0.5
+à 0:02 pensée « Cinq neurones. Un courant trop faible : seul le bruit les fait parler. » durée 7s
+de 0:04 à 0:58 verre décharge grappe courant 0.7→0.97 force 0.3→0.4 résonance 0.35 réverbe 0.4
+
+# ==============================================================================
+section « II. S’accorder »
+# ==============================================================================
+de 0:58 à 1:30 verre décharge grappe courant 0.97→1.45 inhibition 0.4→0.6 force 0.4→0.5 résonance 0.35 réverbe 0.4
+de 1:00 à 1:25 clinamen 0.15→0
+de 1:00 à 2:00 lumière noir-blanc 0.75→0.3 intensité 0.75→0.9 teinte 210→40
+de 1:00 à 2:00 orgue -106° -75° -53° jeu flûte force 0.09→0.12 réverbe 0.5
+à 1:02 pensée « Le courant monte. Chacun, en parlant, fait taire les autres un instant. » durée 7s
+de 1:30 à 2:00 verre décharge grappe courant 1.45 inhibition 0.6 force 0.5 résonance 0.35 réverbe 0.4
+à 1:40 pensée « Personne n’a écrit ce pouls, ni cette gamme. » durée 6s
+
+# ==============================================================================
+section « III. Se briser »
+# ==============================================================================
+de 2:00 à 2:30 verre décharge grappe courant 1.45 inhibition 0.6→1.6 force 0.5 résonance 0.35 réverbe 0.4
+à 2:04 pensée « Je les laisse se faire taire davantage. » durée 6s
+de 2:00 à 2:55 orgue -106° -84° jeu céleste force 0.12→0.08 réverbe 0.55
+de 2:00 à 2:30 lumière noir-blanc 0.3→0.6 intensité 0.9→0.85 teinte 40→0
+de 2:30 à 2:50 clinamen 0→0.8
+à 2:31 pensée « Je les chauffe. » durée 5s
+de 2:30 à 2:55 verre décharge grappe courant 1.45 inhibition 1.6 force 0.5 résonance 0.35 réverbe 0.4
+de 2:30 à 2:55 lumière noir-blanc 0.6→0.2 intensité 0.85→0.95 teinte 0→330
+
+# ==============================================================================
+section « IV. S’éteindre »
+# ==============================================================================
+de 2:55 à 3:20 clinamen 0.8→0.15
+de 2:55 à 3:25 verre décharge grappe courant 1.45→0.6 inhibition 1.6→0.4 force 0.45→0.3 résonance 0.35 réverbe 0.45
+de 2:55 à 3:30 orgue -106° jeu flûte force 0.07→0 réverbe 0.6
+à 2:58 pensée « Le courant retombe. » durée 5s
+de 2:55 à 3:30 lumière noir-blanc 0.2→0.8 intensité 0.95→0.7 teinte 330→210
+de 3:20 à 3:30 fondu 1.2→0

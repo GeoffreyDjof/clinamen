@@ -1,0 +1,22 @@
+{
+  "name": "clinamen",
+  "version": "2.6.0",
+  "private": true,
+  "author": "GeoffreyDjof",
+  "license": "UNLICENSED",
+  "type": "module",
+  "description": "CLINAMEN — machine à dévier. Instrument audiovisuel génératif, langue de partition et prothèses de perception.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "fumee": "node tests/fumee.mjs && node tests/aeronef-interactions.mjs",
+    "ecoute": "node tools/ecoute.mjs",
+    "film": "node tools/film.mjs",
+    "schemas": "node tools/schemas.mjs",
+    "studio": "python3 -m http.server 4174 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "1.62.1"
+  }
+}

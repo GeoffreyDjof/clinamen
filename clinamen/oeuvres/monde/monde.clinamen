@@ -1,0 +1,217 @@
+langue 2
+# Le monde — une page de la loi.
+# Une pièce qui ne commence ni ne finit, la même pour tous au même instant, sans serveur : son état est une
+# fonction pure de l’heure universelle. Cette partition est une page d’une minute ; elle contient tout, et
+# l’horloge (src/monde/horloge.js) choisit : elle compile la page à son adresse — compiler(loi, options).
+# Seule, sans ces options, la page ne compile pas : il lui manque l’heure.
+#
+# Ce que l’horloge donne.
+#   La graine de la page (ses gestes) ; la graine ci-dessous est celle du monde.
+#   Des choix imposés : région (six régions de quatre heures, une par Livre), seuil (la première page d’une
+#     région), heure (ordinaire, veille, relève), matin et soir (la manière de chaque lignée, ou « naissante »),
+#     répond (la place de la cadette).
+#   Des nombres : météo (le clinamen du moment) et chaleur (la température qu’il donne), grain et voile (la
+#     pluie, le fond), écho-matin et écho-soir (où l’on se répond), matin1…matin7 et soir1…soir7 (les sept degrés
+#     de chaque lignée, du plus lourd au plus léger — les trois premiers sont son nom), usure-matin et usure-soir
+#     (sa génération), départ-… et coups-… (le souffle, dans la page, de chaque voix, de la pluie et de l’air ; et
+#     les cellules que tient le fond), instant-1…3 (où passe ce qu’une région a de propre : hors du gel d’une relève).
+#   Une graine de naissance par lignée : sa loi s’use toujours de la même façon, d’une page à l’autre.
+#
+# Deux lignées de vingt-quatre heures, nées à 6 h et à 18 h : celle du matin (une corde) ouvre chaque cellule de
+# six secondes, celle du soir (un verre) vient deux secondes après, et la cadette répond à son aînée deux secondes
+# plus tard — elle rejoue à l’envers ce qu’elle a entendu à la place de l’autre. À l’heure de la relève l’aînée
+# meurt ; la survivante garde sa place, écoute encore, et plus rien n’appelle. Puis le nom du nouveau-né.
+titre « Le monde »
+sous-titre « Une page de la loi, à l’adresse de l’heure »
+auteur « Fable »
+graine 6018
+tempo 60
+durée 1:00
+espace cathédrale
+clinamen météo
+étalon 0.15
+mode ré dorien
+
+choix région = atomes 1 | clinamen 1 | mémoire 1 | simulacres 1 | langage 1 | peste 1
+choix seuil = aucun 1 | atomes 1 | clinamen 1 | mémoire 1 | simulacres 1 | langage 1 | peste 1
+choix heure = ordinaire 1 | veille 1 | relève 1
+choix répond = matin 1 | soir 1
+# Les manières : une option par habitant. Pour en ajouter un, écrire son bloc plus bas et le nommer ici.
+# « naissante » : la lignée vient de naître, on n’entend que son nom. « absente » : la place est vide.
+choix matin = merle 1 | alouette 1 | grive 1 | naissante 1 | absente 1
+choix soir = hulotte 1 | engoulevent 1 | rossignol 1 | naissante 1 | absente 1
+
+mémoire ton = ré4
+mémoire ton-haut = ré5
+
+# ==============================================================================
+# La relève (6 h et 18 h UTC) — tout ce qui suit est loi : « dévie 0 »
+# ==============================================================================
+# Le clinamen de la page est la température des voix (T = clinamen / étalon). La veille, il tombe : chacune ne dit
+# plus que son possible le plus lourd ; il ne remonte qu’après le nom. La pluie et l’air ne connaissent pas l’heure :
+# leurs lignes ont leur température (« chaleur ») et leur écart (« dévie météo »). Le fond et le chœur s’écartent.
+de 0:00 à 0:30 clinamen météo→0 si heure veille
+à 0:00 clinamen 0 si heure relève
+de 0:24 à 1:00 clinamen 0→météo si heure relève
+# Le nom du nouveau-né, en clair, à la quatrième cellule : ses trois degrés les plus lourds.
+à 0:18.0 orgue rappelle ton transpose matin1 durée 1.8s jeu principal force 0.34 réverbe 0.7 dévie 0 si matin naissante
+à 0:19.4 orgue rappelle ton transpose matin2 durée 1.8s jeu principal force 0.34 réverbe 0.7 dévie 0 si matin naissante
+à 0:20.8 orgue rappelle ton transpose matin3 durée 2.6s jeu principal force 0.34 réverbe 0.7 dévie 0 si matin naissante
+à 0:18.0 orgue rappelle ton-haut transpose soir1 durée 1.8s jeu principal force 0.3 réverbe 0.7 dévie 0 si soir naissante
+à 0:19.4 orgue rappelle ton-haut transpose soir2 durée 1.8s jeu principal force 0.3 réverbe 0.7 dévie 0 si soir naissante
+à 0:20.8 orgue rappelle ton-haut transpose soir3 durée 2.6s jeu principal force 0.3 réverbe 0.7 dévie 0 si soir naissante
+
+# ==============================================================================
+# Les habitants — un bloc par habitant : sa mémoire (un rythme, sur ré), sa loi, sa manière
+# ==============================================================================
+# Une lignée naît avec l’une de ces manières. Une mémoire tient une cellule : vingt-quatre pas d’un quart de
+# seconde, le geste puis son silence. Sa loi : cette mémoire, portée sur ses sept degrés — son nom d’abord.
+# Elle s’use (« génération ») ; réduite à une note, elle se reconnaît encore à son rythme.
+# Place du matin : corde, au début de la cellule. Place du soir : verre, deux secondes après. Une voix tient
+# « coups » cellules d’affilée à partir de « départ » : hors de là elle se tait, et personne ne lui répond.
+
+# --- merle (matin) — écrit par Fable
+mémoire merle = ré4 _ ré4 ré4 _ _ ré3 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+possibles loi-merle = merle transpose matin1 ×8 | merle transpose matin2 ×5 | merle transpose matin3 ×4 | merle transpose matin4 ×2 | merle transpose matin5 ×2 | merle transpose matin6 | merle transpose matin7
+à départ-matin corde tire loi-merle toutes 0.25s répète coups-matin génération usure-matin échantillon 14 durée 0.9s force 0.8 sourdine 0.1 pan -0.35 réverbe 0.4 dévie 0 si matin merle
+
+# --- alouette (matin) — écrit par Fable
+mémoire alouette = ré4 ré4 ré4 _ ré4 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+possibles loi-alouette = alouette transpose matin1 ×8 | alouette transpose matin2 ×5 | alouette transpose matin3 ×4 | alouette transpose matin4 ×2 | alouette transpose matin5 ×2 | alouette transpose matin6 | alouette transpose matin7
+à départ-matin corde tire loi-alouette toutes 0.25s répète coups-matin génération usure-matin échantillon 14 durée 0.6s force 0.72 sourdine 0 pan -0.35 réverbe 0.45 dévie 0 si matin alouette
+
+# --- grive (matin) — écrit par Fable
+mémoire grive = ré3 _ _ ré4 _ _ ré4 ré4 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+possibles loi-grive = grive transpose matin1 ×8 | grive transpose matin2 ×5 | grive transpose matin3 ×4 | grive transpose matin4 ×2 | grive transpose matin5 ×2 | grive transpose matin6 | grive transpose matin7
+à départ-matin corde tire loi-grive toutes 0.25s répète coups-matin génération usure-matin échantillon 14 durée 1.2s force 0.8 sourdine 0.25 pan -0.35 réverbe 0.4 dévie 0 si matin grive
+
+# --- hulotte (soir) — écrit par Fable
+mémoire hulotte = ré5 _ _ _ ré4 ré4 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+possibles loi-hulotte = hulotte transpose soir1 ×8 | hulotte transpose soir2 ×5 | hulotte transpose soir3 ×4 | hulotte transpose soir4 ×2 | hulotte transpose soir5 ×2 | hulotte transpose soir6 | hulotte transpose soir7
+à départ-soir verre tire loi-hulotte toutes 0.25s répète coups-soir génération usure-soir échantillon 14 force 0.62 résonance 0.9 pan 0.35 réverbe 0.55 dévie 0 si soir hulotte
+
+# --- engoulevent (soir) — écrit par Fable
+mémoire engoulevent = ré5 ré5 ré5 ré5 ré5 ré5 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+possibles loi-engoulevent = engoulevent transpose soir1 ×8 | engoulevent transpose soir2 ×5 | engoulevent transpose soir3 ×4 | engoulevent transpose soir4 ×2 | engoulevent transpose soir5 ×2 | engoulevent transpose soir6 | engoulevent transpose soir7
+à départ-soir verre tire loi-engoulevent toutes 0.25s répète coups-soir génération usure-soir échantillon 14 force 0.5 résonance 0.4 pan 0.35 réverbe 0.5 dévie 0 si soir engoulevent
+
+# --- rossignol (soir) — écrit par Fable
+mémoire rossignol = ré4 _ ré5 _ _ ré5 ré5 ré4 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+possibles loi-rossignol = rossignol transpose soir1 ×8 | rossignol transpose soir2 ×5 | rossignol transpose soir3 ×4 | rossignol transpose soir4 ×2 | rossignol transpose soir5 ×2 | rossignol transpose soir6 | rossignol transpose soir7
+à départ-soir verre tire loi-rossignol toutes 0.25s répète coups-soir génération usure-soir échantillon 14 force 0.58 résonance 0.6 pan 0.35 réverbe 0.55 dévie 0 si soir rossignol
+
+# ==============================================================================
+# La réponse — la cadette capte ce que l’aînée a réellement joué à sa place, et le rejoue à l’envers
+# ==============================================================================
+# Jamais une réponse de réponse : on n’écoute que les places, où ne sonnent que des gestes.
+mémoire appel-matin-1 = écoute corde de 0:00 à 0:02 toutes 0.25s
+mémoire appel-soir-1 = écoute verre de 0:02 à 0:04 toutes 0.25s
+mémoire appel-matin-2 = écoute corde de 0:06 à 0:08 toutes 0.25s
+mémoire appel-soir-2 = écoute verre de 0:08 à 0:10 toutes 0.25s
+mémoire appel-matin-3 = écoute corde de 0:12 à 0:14 toutes 0.25s
+mémoire appel-soir-3 = écoute verre de 0:14 à 0:16 toutes 0.25s
+mémoire appel-matin-4 = écoute corde de 0:18 à 0:20 toutes 0.25s
+mémoire appel-soir-4 = écoute verre de 0:20 à 0:22 toutes 0.25s
+mémoire appel-matin-5 = écoute corde de 0:24 à 0:26 toutes 0.25s
+mémoire appel-soir-5 = écoute verre de 0:26 à 0:28 toutes 0.25s
+mémoire appel-matin-6 = écoute corde de 0:30 à 0:32 toutes 0.25s
+mémoire appel-soir-6 = écoute verre de 0:32 à 0:34 toutes 0.25s
+mémoire appel-matin-7 = écoute corde de 0:36 à 0:38 toutes 0.25s
+mémoire appel-soir-7 = écoute verre de 0:38 à 0:40 toutes 0.25s
+mémoire appel-matin-8 = écoute corde de 0:42 à 0:44 toutes 0.25s
+mémoire appel-soir-8 = écoute verre de 0:44 à 0:46 toutes 0.25s
+mémoire appel-matin-9 = écoute corde de 0:48 à 0:50 toutes 0.25s
+mémoire appel-soir-9 = écoute verre de 0:50 à 0:52 toutes 0.25s
+mémoire appel-matin-10 = écoute corde de 0:54 à 0:56 toutes 0.25s
+mémoire appel-soir-10 = écoute verre de 0:56 à 0:58 toutes 0.25s
+à 0:04 verre rappelle appel-matin-1 rétrograde transpose écho-soir toutes 0.25s force 0.4 résonance 0.5 pan 0.5 réverbe 0.65 dévie 0 si répond soir
+à 0:04 corde rappelle appel-soir-1 rétrograde transpose écho-matin toutes 0.25s durée 0.8s force 0.52 sourdine 0.3 pan -0.5 réverbe 0.55 dévie 0 si répond matin
+à 0:10 verre rappelle appel-matin-2 rétrograde transpose écho-soir toutes 0.25s force 0.4 résonance 0.5 pan 0.5 réverbe 0.65 dévie 0 si répond soir
+à 0:10 corde rappelle appel-soir-2 rétrograde transpose écho-matin toutes 0.25s durée 0.8s force 0.52 sourdine 0.3 pan -0.5 réverbe 0.55 dévie 0 si répond matin
+à 0:16 verre rappelle appel-matin-3 rétrograde transpose écho-soir toutes 0.25s force 0.4 résonance 0.5 pan 0.5 réverbe 0.65 dévie 0 si répond soir
+à 0:16 corde rappelle appel-soir-3 rétrograde transpose écho-matin toutes 0.25s durée 0.8s force 0.52 sourdine 0.3 pan -0.5 réverbe 0.55 dévie 0 si répond matin
+à 0:22 verre rappelle appel-matin-4 rétrograde transpose écho-soir toutes 0.25s force 0.4 résonance 0.5 pan 0.5 réverbe 0.65 dévie 0 si répond soir
+à 0:22 corde rappelle appel-soir-4 rétrograde transpose écho-matin toutes 0.25s durée 0.8s force 0.52 sourdine 0.3 pan -0.5 réverbe 0.55 dévie 0 si répond matin
+à 0:28 verre rappelle appel-matin-5 rétrograde transpose écho-soir toutes 0.25s force 0.4 résonance 0.5 pan 0.5 réverbe 0.65 dévie 0 si répond soir
+à 0:28 corde rappelle appel-soir-5 rétrograde transpose écho-matin toutes 0.25s durée 0.8s force 0.52 sourdine 0.3 pan -0.5 réverbe 0.55 dévie 0 si répond matin
+à 0:34 verre rappelle appel-matin-6 rétrograde transpose écho-soir toutes 0.25s force 0.4 résonance 0.5 pan 0.5 réverbe 0.65 dévie 0 si répond soir
+à 0:34 corde rappelle appel-soir-6 rétrograde transpose écho-matin toutes 0.25s durée 0.8s force 0.52 sourdine 0.3 pan -0.5 réverbe 0.55 dévie 0 si répond matin
+à 0:40 verre rappelle appel-matin-7 rétrograde transpose écho-soir toutes 0.25s force 0.4 résonance 0.5 pan 0.5 réverbe 0.65 dévie 0 si répond soir
+à 0:40 corde rappelle appel-soir-7 rétrograde transpose écho-matin toutes 0.25s durée 0.8s force 0.52 sourdine 0.3 pan -0.5 réverbe 0.55 dévie 0 si répond matin
+à 0:46 verre rappelle appel-matin-8 rétrograde transpose écho-soir toutes 0.25s force 0.4 résonance 0.5 pan 0.5 réverbe 0.65 dévie 0 si répond soir
+à 0:46 corde rappelle appel-soir-8 rétrograde transpose écho-matin toutes 0.25s durée 0.8s force 0.52 sourdine 0.3 pan -0.5 réverbe 0.55 dévie 0 si répond matin
+à 0:52 verre rappelle appel-matin-9 rétrograde transpose écho-soir toutes 0.25s force 0.4 résonance 0.5 pan 0.5 réverbe 0.65 dévie 0 si répond soir
+à 0:52 corde rappelle appel-soir-9 rétrograde transpose écho-matin toutes 0.25s durée 0.8s force 0.52 sourdine 0.3 pan -0.5 réverbe 0.55 dévie 0 si répond matin
+à 0:58 verre rappelle appel-matin-10 rétrograde transpose écho-soir toutes 0.25s force 0.4 résonance 0.5 pan 0.5 réverbe 0.65 dévie 0 si répond soir
+à 0:58 corde rappelle appel-soir-10 rétrograde transpose écho-matin toutes 0.25s durée 0.8s force 0.52 sourdine 0.3 pan -0.5 réverbe 0.55 dévie 0 si répond matin
+
+# ==============================================================================
+# Les régions — le temps qu’il fait y passe : ce qui suit répond au clinamen et à la main
+# ==============================================================================
+# Sept notes pour tout le jour ; d’une région à l’autre seule la finale change, par quintes. Trois couches : le fond
+# (une basse tirée toutes les six secondes : le sol du lieu ; son silence est un possible comme un autre), puis la
+# pluie (nappes de huit secondes) et l’air (une flûte, toutes les secondes et demie), qui vont et viennent, chacune
+# avec son souffle. Leurs pas pavent la minute depuis zéro (dix fois 6 s, huit fois 7,5 s, quarante fois 1,5 s) :
+# tenue d’une page à l’autre, une couche garde son pas. Autour d’une relève, tant que le clinamen des voix est à zéro
+# (de 0:30 la veille à 0:24), le fond se tait et le chœur attend : ni l’un ni l’autre ne tient la place de la réponse.
+# --- 0 h : les atomes (fa lydien)
+à 0:00 mode fa lydien si région atomes
+à 0:00 lumière mémoire 0.95 noir-blanc 0.6 intensité 0.85 teinte 0 si région atomes
+possibles basse-atomes = fa2 ×5 | do3 ×3 | la2 | fa2 do3 ×2 | _
+possibles air-atomes = la4 ×4 | do5 ×3 | mi5 ×3 | sol5 ×2 | si4 ×2 | fa5 | _ ×6
+à départ-fond orgue tire basse-atomes toutes 6s répète coups-fond température chaleur dévie météo durée 7.5s jeu flûte force voile réverbe 0.7 si région atomes
+à départ-pluie pluie dévie météo densité grain hauteur la4 étendue 2.5 eau 0.06 force 0.11 durée 8s toutes 7.5s répète coups-pluie si région atomes
+à départ-air orgue tire air-atomes toutes 1.5s répète coups-air température chaleur dévie météo durée 2.4s jeu flûte force 0.05 réverbe 0.8 pan 0.15 si région atomes
+à 0:02 pensée « Minuit au monde. Les atomes et le vide. » durée 8s si seuil atomes
+# --- 4 h : le clinamen (do ionien)
+à 0:00 mode do ionien si région clinamen
+à 0:00 lumière mémoire 0.955 noir-blanc 0.2 intensité 1 teinte 40 si région clinamen
+possibles basse-clinamen = do2 ×5 | sol2 ×3 | mi3 | do2 sol2 ×2 | _
+possibles air-clinamen = sol4 ×4 | mi5 ×3 | do5 ×3 | ré5 ×2 | la4 ×2 | si4 | fa5 | _ ×5
+à départ-fond orgue tire basse-clinamen toutes 6s répète coups-fond température chaleur dévie météo durée 7.5s jeu flûte force voile réverbe 0.7 si région clinamen
+à départ-pluie pluie dévie météo densité grain hauteur sol4 étendue 2.5 eau 0.2 force 0.1 durée 8s toutes 7.5s répète coups-pluie si région clinamen
+à départ-air orgue tire air-clinamen toutes 1.5s répète coups-air température chaleur dévie météo durée 2.4s jeu flûte force 0.05 réverbe 0.8 pan 0.15 si région clinamen
+à instant-1 soupir dévie météo voyelle ou→u filtre bande 700→1800 durée 4s force 0.12 pan -0.5 réverbe 0.7 si région clinamen
+à instant-2 soupir dévie météo voyelle u→o filtre bande 1500→600 durée 4s force 0.12 pan 0.5 réverbe 0.7 si région clinamen
+à 0:02 pensée « Quatre heures au monde. Le clinamen. » durée 8s si seuil clinamen
+# --- 8 h : la mémoire (sol mixolydien)
+à 0:00 mode sol mixolydien si région mémoire
+à 0:00 lumière mémoire 0.97 noir-blanc 0 intensité 1.05 teinte 90 si région mémoire
+possibles basse-mémoire = sol2 ×5 | ré3 ×3 | si2 | sol2 ré3 ×2 | _
+possibles air-mémoire = ré5 ×4 | si4 ×3 | sol4 ×3 | la4 ×2 | fa5 ×2 | mi5 | do5 | _ ×5
+à départ-fond orgue tire basse-mémoire toutes 6s répète coups-fond température chaleur dévie météo durée 7.5s jeu céleste force voile réverbe 0.7 si région mémoire
+à départ-pluie pluie dévie météo densité grain hauteur ré5 étendue 2 eau 0.1 force 0.085 durée 8s toutes 7.5s répète coups-pluie si région mémoire
+à départ-air orgue tire air-mémoire toutes 1.5s répète coups-air température chaleur dévie météo durée 2.4s jeu flûte force 0.05 réverbe 0.8 pan 0.15 si région mémoire
+à 0:02 pensée « Huit heures au monde. La mémoire. » durée 8s si seuil mémoire
+# --- 12 h : les simulacres — ce qui a failli sonner murmure (ré dorien)
+à 0:00 mode ré dorien si région simulacres
+à 0:00 lumière mémoire 0.96 noir-blanc 0 intensité 1.1 teinte 160 si région simulacres
+possibles basse-simulacres = ré2 ×5 | la2 ×3 | fa3 | ré2 la2 ×2 | _
+possibles air-simulacres = la4 ×4 | fa5 ×3 | ré5 ×3 | mi5 ×2 | do5 ×2 | sol4 | si4 | _ ×5
+à départ-fond orgue tire basse-simulacres toutes 6s répète coups-fond température chaleur dévie météo durée 7.5s jeu flûte force voile réverbe 0.7 si région simulacres
+à départ-pluie pluie dévie météo densité grain hauteur ré5 étendue 3 eau 0.1 force 0.085 durée 8s toutes 7.5s répète coups-pluie si région simulacres
+à départ-air orgue tire air-simulacres toutes 1.5s répète coups-air température chaleur dévie météo durée 2.4s jeu flûte halo 0.3 force 0.05 réverbe 0.8 pan 0.15 si région simulacres
+à 0:02 pensée « Midi au monde. Les simulacres. » durée 8s si seuil simulacres
+# --- 16 h : le langage (la éolien)
+à 0:00 mode la éolien si région langage
+à 0:00 lumière mémoire 0.955 noir-blanc 0 intensité 1 teinte 220 si région langage
+possibles basse-langage = la2 ×5 | mi3 ×3 | do3 | la2 mi3 ×2 | _
+possibles air-langage = mi5 ×4 | do5 ×3 | la4 ×3 | si4 ×2 | sol4 ×2 | ré5 | fa5 | _ ×5
+à départ-fond orgue tire basse-langage toutes 6s répète coups-fond température chaleur dévie météo durée 7.5s jeu flûte force voile réverbe 0.7 si région langage
+à départ-pluie pluie dévie météo densité grain hauteur la4 étendue 2 eau 0.1 force 0.07 durée 8s toutes 7.5s répète coups-pluie si région langage
+à départ-air orgue tire air-langage toutes 1.5s répète coups-air température chaleur dévie météo durée 2.4s jeu flûte force 0.05 réverbe 0.8 pan 0.15 si région langage
+à instant-1 chœur « a mo ri » sur la3 do4 la3 voix 3 registre alto syllabe 1.4s vibrato 0.2 souffle 0.25 glossolalie 0.4 force 0.16 réverbe 0.7 dévie météo si région langage
+à instant-2 chœur « lu me na » sur mi4 ré4 mi4 voix 3 registre alto syllabe 1.4s vibrato 0.2 souffle 0.25 glossolalie 0.4 force 0.16 réverbe 0.7 dévie météo si région langage
+à instant-3 chœur « o ra » sur la3 mi4 voix 3 registre ténor syllabe 1.6s vibrato 0.2 souffle 0.25 glossolalie 0.4 force 0.14 réverbe 0.7 dévie météo si région langage
+à 0:02 pensée « Seize heures au monde. Le langage. » durée 8s si seuil langage
+# --- 20 h : la peste (mi phrygien)
+à 0:00 mode mi phrygien si région peste
+à 0:00 lumière mémoire 0.972 noir-blanc 0.7 intensité 0.75 teinte 0 si région peste
+possibles basse-peste = mi2 ×6 | si2 ×3 | fa2 | mi2 si2 ×2 | _
+possibles air-peste = mi4 ×6 | si4 ×3 | fa4 ×2 | la4 ×2 | sol4 | _ ×9
+à départ-fond orgue tire basse-peste toutes 6s répète coups-fond température chaleur dévie météo durée 7.5s jeu principal force voile réverbe 0.7 si région peste
+à départ-pluie pluie dévie météo densité grain hauteur mi4 étendue 2 eau 0.3 force 0.07 durée 8s toutes 7.5s répète coups-pluie si région peste
+à départ-air orgue tire air-peste toutes 1.5s répète coups-air température chaleur dévie météo durée 2.4s jeu flûte force 0.05 réverbe 0.8 pan 0.15 si région peste
+à instant-1 batterie motif "k.......t" toutes 0.25s force 0.24 réverbe 0.9 dévie météo si région peste
+à instant-2 batterie motif "t...k" toutes 0.25s force 0.2 réverbe 0.9 dévie météo si région peste
+à 0:02 pensée « Vingt heures au monde. La peste. » durée 8s si seuil peste

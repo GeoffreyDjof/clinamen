@@ -1,0 +1,125 @@
+langue 2
+# Livre II — Le clinamen
+# D’après Lucrèce, De rerum natura, II, 216-293 : sans l’écart, les atomes tomberaient droit, et rien ne naîtrait.
+# Une seule loi. À température nulle elle n’a qu’une issue, la plus probable : le destin.
+# Puis la température monte, et la même loi donne deux mondes — un par oreille — identiques jusqu’au premier écart.
+titre « Le clinamen »
+sous-titre « Livre II — une loi, deux mondes, un par oreille »
+auteur « Fable »
+mondes 2
+graine 5876
+tempo 60
+durée 3:44
+espace cathédrale
+clinamen 0
+étalon 0.15
+mode la éolien
+
+# La loi : une chute droite, et tout ce qu’elle pourrait être d’autre.
+mémoire chute  = mi5 ré5 do5 si4 la4 _
+mémoire écart  = mi5 ré5 do5 fa#5 la4 _
+mémoire remous = la4 si4 do5 mi5 ré5 _
+mémoire seuil  = mi5 _ ré5 _ la4 _
+possibles phrase = chute ×9 | écart ×2 | remous ×1.5 | seuil | chute transpose -5
+possibles éclat  = la5 ×9 | mi6 ×3 | do6 ×2 | si5 | fa#6 | _ ×2
+possibles basse  = la2 ×5 | mi2 ×2 | fa2 ×2 | do3 | ré2
+choix parole = fatum 1 | clinamen 1
+
+# ==============================================================================
+section « I. Le destin »
+# ==============================================================================
+à 0:00 fondu 0.84
+à 0:00 lumière mémoire 0.94 noir-blanc 1 intensité 0.85
+de 0:00 à 0:46 pluie densité 0.05→0.12 hauteur la4 étendue 2 eau 0.06 force 0.12→0.2 dévie 0
+à 0:03 pensée « À température nulle, il n’y a qu’un monde : le plus probable. » durée 7s
+à 0:06 cloche la3 force 0.46 résonance 1.4 dévie 0
+
+# Douze fois la même chute : à température nulle, tirer n’est pas choisir.
+à 0:08 corde tire phrase toutes 0.5t répète 12 force 0.3→0.42 sourdine 0.3→0.2 réverbe 0.5
+à 0:09.5 verre tire éclat toutes 3t répète 12 force 0.2→0.28 résonance 0.9 réverbe 0.6
+de 0:08 à 0:17 orgue la2 mi3 la3 jeu flûte force 0.1→0.16 réverbe 0.6
+de 0:17 à 0:26 orgue fa2 do3 la3 jeu flûte force 0.16→0.18 réverbe 0.6
+de 0:26 à 0:35 orgue do3 sol3 mi4 jeu flûte force 0.18→0.2 réverbe 0.6
+de 0:35 à 0:46 orgue mi2 si2 mi3 sol3 jeu flûte force 0.2→0.22 réverbe 0.6
+à 0:24 pensée « Les atomes tombent, parallèles. Rien ne dévie : rien n’arrive. » durée 7s
+
+# ==============================================================================
+section « II. Les possibles murmurent »
+# ==============================================================================
+de 0:46 à 1:28 clinamen 0→0.075
+de 0:46 à 1:28 lumière noir-blanc 1→0.55 mémoire 0.94→0.955 intensité 0.85→1.0
+de 0:46 à 1:28 pluie densité 0.12→0.2 hauteur la4 étendue 2.4 eau 0.08→0.14 force 0.2→0.26
+
+# Le halo : autour de chaque phrase jouée, celles que la loi permettait aussi.
+à 0:46 corde tire phrase toutes 0.5t répète 14 halo 0.15→0.9 force 0.4→0.5 sourdine 0.2→0.08 réverbe 0.55
+à 0:47.5 verre tire éclat toutes 1.5t répète 27 halo 0.2→0.7 force 0.24→0.34 résonance 0.95 réverbe 0.6
+de 0:46 à 1:00 orgue la2 mi3 la3 do4 jeu céleste force 0.18→0.24 réverbe 0.65
+de 1:00 à 1:14 orgue fa2 do3 fa3 la3 jeu céleste force 0.24→0.28 réverbe 0.65
+de 1:14 à 1:28 orgue ré2 la2 fa3 la3 jeu céleste force 0.28→0.32 réverbe 0.65
+de 0:58 à 1:30 spectre fondamentale 55Hz partiels 20 étirement 1.0 pente 1.3 voyelle ou→o force 0.14→0.28 dévie 0 réverbe 0.5
+à 0:52 pensée « Autour de chaque note, toutes celles que j’aurais pu jouer. » durée 7s
+à 1:14 pensée « La température monte. Le plus probable n’est plus certain. » durée 7s
+
+# ==============================================================================
+section « III. L’écart »
+# ==============================================================================
+de 1:28 à 1:52 clinamen 0.075→0.2
+de 1:28 à 1:52 lumière noir-blanc 0.55→0 intensité 1.0→1.1 teinte 0→20
+à 1:28 cloche la4 mi5 force 0.6 résonance 1.3 dévie 0.5
+à 1:28 corde tire phrase toutes 0.5t répète 8 halo 0.9→0.3 force 0.5→0.58 sourdine 0.08→0 réverbe 0.55
+à 1:28.75 verre tire éclat toutes 0.75t répète 32 halo 0.5 force 0.34→0.44 résonance 0.9 réverbe 0.6
+de 1:28 à 1:52 orgue mi2 si2 mi3 sol#3 jeu principal force 0.3→0.42 réverbe 0.65
+de 1:30 à 1:52 spectre fondamentale 82.4Hz partiels 24 étirement 1.0 pente 1.2 voyelle o→é force 0.26→0.36 dévie 0 réverbe 0.5
+de 1:38 à 1:52 chœur « quod fati foedera rumpat » sur la3 do4 mi4 ré4 do4 si3 la3 la3 voix 4 registre alto vibrato 0.3 souffle 0.15 force 0.32→0.52 dévie 0 réverbe 0.7
+à 1:31 pensée « Un rien — et il y a deux mondes. » durée 7s
+
+# ==============================================================================
+section « IV. Deux mondes »
+# ==============================================================================
+à 1:52 espace chambre
+de 1:52 à 2:52 clinamen 0.2→0.45
+de 1:52 à 2:52 lumière mémoire 0.955→0.966 intensité 1.1→1.18 teinte 20→140
+de 1:52 à 2:52 pluie densité 0.2→0.46 hauteur la4 étendue 3 eau 0.15→0.35 force 0.2→0.28
+à 1:52 cloche la3 mi4 la4 force 0.62 résonance 1.2 dévie 0.4
+
+# La même ligne, tirée deux fois : ce que l’oreille gauche entend n’est plus ce qu’entend la droite.
+à 1:52 corde tire phrase toutes 0.5t répète 20 force 0.58→0.7 sature 0→0.25 réverbe 0.4
+à 1:52 corde tire basse toutes 3t répète 20 durée 2.4s force 0.46→0.56 sourdine 0.3 réverbe 0.35
+à 1:52.5 verre tire éclat toutes 0.5t répète 119 force 0.38→0.5 résonance 0.8 réverbe 0.5
+de 1:52 à 2:07 orgue la2 mi3 la3 do4 jeu principal force 0.38→0.44 réverbe 0.55
+de 2:07 à 2:22 orgue fa2 do3 fa3 la3 jeu principal force 0.44→0.48 réverbe 0.55
+de 2:22 à 2:37 orgue do2 sol2 mi3 sol3 jeu pleinjeu force 0.4→0.44 réverbe 0.55
+de 2:37 à 2:52 orgue mi2 si2 mi3 sol#3 jeu pleinjeu force 0.44→0.48 réverbe 0.55
+de 1:52 à 2:52 spectre fondamentale 55Hz partiels 32 étirement 1.0 pente 1.15→0.95 voyelle o→a force 0.3→0.42 dévie 0 réverbe 0.45
+
+# Chaque monde a son mot.
+de 2:10 à 2:34 chœur « fatum fatum fatum » sur la3 la3 mi4 mi4 ré4 do4 voix 4 registre ténor vibrato 0.35 souffle 0.12 force 0.5→0.6 dévie 0 si parole fatum
+de 2:10 à 2:34 chœur « clinamen clinamen » sur mi4 fa#4 la4 la4 do5 si4 voix 4 registre alto vibrato 0.5 souffle 0.18 force 0.5→0.6 dévie 0.3 si parole clinamen
+à 1:58 pensée « À gauche, un monde. À droite, un autre. La même loi. » durée 8s
+à 2:26 pensée « Aucun des deux n’est le vrai. » durée 7s
+
+# ==============================================================================
+section « V. Les mondes se frôlent »
+# ==============================================================================
+de 2:52 à 3:14 clinamen 0.45→0.02
+de 2:52 à 3:14 lumière mémoire 0.966→0.95 intensité 1.18→0.95 teinte 140→0 noir-blanc 0→0.4
+de 2:52 à 3:14 pluie densité 0.46→0.14 hauteur la4 étendue 2.4 eau 0.3→0.1 force 0.28→0.2
+à 2:52 corde tire phrase toutes 0.5t répète 7 force 0.6→0.4 sature 0.2→0 réverbe 0.5
+à 2:52.5 verre tire éclat toutes 1t répète 21 force 0.4→0.24 résonance 0.9 réverbe 0.55
+de 2:52 à 3:14 orgue la2 mi3 la3 do4 jeu céleste force 0.4→0.2 réverbe 0.6
+de 2:52 à 3:14 spectre fondamentale 55Hz partiels 24 étirement 1.0 pente 1.1→1.4 voyelle a→ou force 0.36→0.12 dévie 0 réverbe 0.5
+à 2:56 pensée « La température retombe. Les mondes se frôlent, puis se confondent. » durée 8s
+
+# ==============================================================================
+section « VI. Le destin referme »
+# ==============================================================================
+à 3:14 espace cathédrale
+à 3:14 clinamen 0
+de 3:14 à 3:40 lumière noir-blanc 0.4→1 intensité 0.95→0.7 mémoire 0.95→0.93
+à 3:14 corde tire phrase toutes 0.5t répète 5 force 0.38→0.2 sourdine 0.2→0.5 réverbe 0.6
+à 3:15.5 verre tire éclat toutes 3t répète 5 force 0.24→0.12 résonance 1.0 réverbe 0.65
+à 3:16 cloche la3 force 0.42 résonance 1.5 dévie 0
+de 3:14 à 3:36 orgue la2 mi3 la3 jeu flûte force 0.18→0.06 réverbe 0.65
+de 3:14 à 3:40 pluie densité 0.12→0.03 hauteur la4 étendue 2 eau 0.06 force 0.2→0.05 dévie 0
+à 3:20 pensée « Le destin n’était qu’un monde parmi les autres. » durée 9s
+de 3:36 à 3:44 fondu 0.84→0

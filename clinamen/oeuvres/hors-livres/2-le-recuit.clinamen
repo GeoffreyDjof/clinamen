@@ -1,0 +1,94 @@
+langue 2
+# Le recuit — hors des Livres
+# Le mot vient de la métallurgie, puis de l’optimisation : chauffer, laisser le désordre trouver d’autres liaisons,
+# refroidir pour les fixer. Ici, chauffer, c’est baisser la netteté de l’attention ; refroidir, la remonter.
+# Trois souvenirs sont écrits, chacun dans son registre, son mode et son rythme : une berceuse grave, un appel au
+# médium, un carillon aigu. Trois notes, 31° 39° 53°, ne sont dans aucun d’eux. Présentées à une mémoire nette, elles
+# ne rappellent que l’appel, qui leur ressemble le plus (deux notes sur trois). Chauffée, la même mémoire, sur le même
+# indice, rend un mélange des trois souvenirs — chaque pas pris à l’un d’eux —, et l’on capte ce mélange tel qu’il a
+# sonné. Refroidie, elle rend aux trois notes le mélange tout entier : elles y sont, deux pas pris à l’appel puis un
+# au carillon. Une liaison qui n’existait dans aucun souvenir est devenue l’adresse de tous.
+# La graine est une écriture : sur mille graines essayées, vingt-deux font tomber cette forme (le fragment absent des
+# trois souvenirs écrits et présent dans le mélange ; avant la capture, il rappelle l’appel ; à la première chaleur,
+# l’appel domine encore sans contenir le fragment ; la chaleur mêle les trois, trois notes au moins de chacun ; après
+# la capture, il rappelle le mélange, note pour note). Celle-ci en est une.
+titre « Le recuit »
+sous-titre « Hors des Livres — chauffer, laisser se lier, refroidir »
+auteur « Fable »
+graine 65
+tempo 50
+durée 3:10
+espace chambre
+clinamen 0.05
+tempérament 53 sur la4
+
+# Trois souvenirs, chacun dans son registre, son mode et son rythme.
+mémoire berceuse = -22° -31° -39° _ -31° -22° -9° _ -22° -31° -39° _ -44° -39° -53° _
+mémoire appel    = 0° 9° 17° _ 31° 22° 17° 9° 0° 9° 31° 39° _ 31° 22° _
+mémoire carillon = 84° 77° _ 68° 61° _ 77° 68° _ 61° 53° _ 53° 61° _ 68°
+# Ce qui sonnera, chauffé, de 1:59 à 2:08.6 : seize pas, captés tels qu’ils sonnent.
+mémoire recuit   = écoute verre de 1:59 à 2:08.5 toutes 0.5t
+
+# ==============================================================================
+section « I. Trois souvenirs »
+# ==============================================================================
+à 0:00 fondu 1.25
+à 0:00 lumière mémoire 0.96 noir-blanc 0.6 intensité 0.85 teinte 0
+de 0:00 à 2:24 orgue -106° -75° jeu flûte force 0.05→0.12 réverbe 0.5
+à 0:01 pensée « Trois souvenirs. Je les connais chacun. » durée 6s
+à 0:05 corde rappelle berceuse toutes 0.5t durée 1.4s force 0.5 sourdine 0.15 réverbe 0.4 dévie 0
+à 0:17 verre rappelle appel toutes 0.5t force 0.36 résonance 0.8 réverbe 0.45 dévie 0
+à 0:29 cloche rappelle carillon toutes 0.5t force 0.26 résonance 0.8 réverbe 0.5 dévie 0
+# Ensemble : ils ne se touchent pas.
+à 0:42 corde rappelle berceuse toutes 0.5t durée 1.4s force 0.42 sourdine 0.15 pan -0.35 réverbe 0.4 dévie 0
+à 0:42 verre rappelle appel toutes 0.5t force 0.3 résonance 0.8 réverbe 0.45 dévie 0
+à 0:42 cloche rappelle carillon toutes 0.5t force 0.22 résonance 0.8 pan 0.35 réverbe 0.5 dévie 0
+
+# ==============================================================================
+section « II. Les indices »
+# ==============================================================================
+de 0:56.3 à 1:40.7 orgue -53° jeu flûte force 0.02→0.05 réverbe 0.5
+à 0:57 cloche motif -22° -31° toutes 0.5t force 0.22 résonance 0.7 dévie 0
+à 0:59 verre rappelle ~ -22° -31° netteté 40 toutes 0.5t force 0.38 résonance 0.9 réverbe 0.45 dévie 0
+à 1:11 cloche motif 84° 77° toutes 0.5t force 0.2 résonance 0.7 dévie 0
+à 1:13 verre rappelle ~ 84° 77° netteté 40 toutes 0.5t force 0.34 résonance 0.9 réverbe 0.45 dévie 0
+à 1:23 pensée « Trois notes que personne n’a écrites. » durée 6s
+à 1:26 cloche motif 31° 39° 53° toutes 0.5t force 0.24 résonance 0.7 dévie 0
+à 1:28 verre rappelle ~ 31° 39° 53° netteté 40 toutes 0.5t force 0.38 résonance 0.9 réverbe 0.45 dévie 0
+
+# ==============================================================================
+section « III. La chaleur »
+# ==============================================================================
+# Le clinamen monte avec la chaleur, puis redescend : les accords de l’orgue se désaccordent et se raccordent. Les
+# souvenirs, eux, ne dévient pas (dévie 0) : c’est la netteté seule qui les mêle. Deux accords voisins n’ont aucune
+# note commune, et chacun change entre deux notes des souvenirs.
+de 1:40 à 2:24 lumière noir-blanc 0.6→0 intensité 0.85→0.95 teinte 0→30
+de 1:40 à 2:06 clinamen 0.05→0.4
+de 2:06 à 2:40 clinamen 0.4→0.02
+de 1:41.3 à 1:51.5 orgue -53° -36° jeu céleste force 0.03→0.08 réverbe 0.55
+de 1:51.5 à 1:58.7 orgue -62° -48° -27° jeu céleste force 0.07→0.11 réverbe 0.55
+de 1:58.7 à 2:06.5 orgue -53° -36° -14° jeu céleste force 0.1→0.13 réverbe 0.55
+de 2:06.5 à 2:14.3 orgue -62° -48° -27° jeu céleste force 0.11→0.07 réverbe 0.55
+de 2:14.3 à 2:23.7 orgue -53° jeu flûte force 0.05→0.02 réverbe 0.55
+à 1:41 pensée « Je relâche mon attention. » durée 6s
+à 1:42 cloche motif 31° 39° 53° toutes 0.5t force 0.24 résonance 0.7 dévie 0
+à 1:44 verre rappelle ~ 31° 39° 53° netteté 4 toutes 0.5t force 0.4 résonance 0.9 réverbe 0.5 dévie 0
+à 1:57 cloche motif 31° 39° 53° toutes 0.5t force 0.26 résonance 0.7 dévie 0
+à 1:59 verre rappelle ~ 31° 39° 53° netteté 0.5 toutes 0.5t force 0.44 résonance 0.9 réverbe 0.5 dévie 0
+à 2:09 pensée « Tout ce que je sais se mêle. Je garde ce mélange. » durée 7s
+à 2:12 corde rappelle recuit toutes 0.5t durée 1.4s force 0.46 sourdine 0.15 réverbe 0.45 dévie 0
+
+# ==============================================================================
+section « IV. Le froid »
+# ==============================================================================
+de 2:24 à 3:00 lumière noir-blanc 0→0.8 intensité 0.95→0.8 teinte 30→0
+de 2:24 à 2:46 orgue -53° jeu flûte force 0.08→0.06 réverbe 0.5
+à 2:26 pensée « Je reviens à l’attention la plus nette. » durée 6s
+à 2:30 cloche motif 31° 39° 53° toutes 0.5t force 0.2 résonance 0.7 dévie 0
+à 2:32 verre rappelle ~ 31° 39° 53° netteté 40 toutes 0.5t force 0.38 résonance 0.9 réverbe 0.45 dévie 0
+
+# ==============================================================================
+section « V. Après »
+# ==============================================================================
+de 2:46 à 3:10 orgue -106° jeu flûte force 0.06→0 réverbe 0.6
+de 3:00 à 3:10 fondu 1.25→0

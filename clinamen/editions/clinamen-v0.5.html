@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CLINAMEN — machine à dévier</title>
+  <style id="clinamen-style">
+:root {
+  --noir: #050508;
+  --ivoire: #ede6d6;
+  --ivoire-doux: rgba(237, 230, 214, 0.68);
+  --ivoire-faible: rgba(237, 230, 214, 0.28);
+  --ivoire-ligne: rgba(237, 230, 214, 0.14);
+  --voile: rgba(5, 5, 8, 0.72);
+  --voile-fort: rgba(5, 5, 8, 0.86);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Hoefler Text", Georgia, serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--noir);
+  color: var(--ivoire);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  touch-action: none;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+button, select, input, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 1px solid var(--ivoire-doux);
+  outline-offset: 3px;
+}
+
+/* --- Transitions d'écrans --- */
+.ecran {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 750ms ease;
+  pointer-events: none;
+}
+
+.ecran.actif {
+  opacity: 1;
+}
+
+/* --- 1. Ouverture --- */
+.ouverture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+.ouverture-titre {
+  font-size: clamp(0.78rem, 1.2vw, 0.92rem);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ivoire-faible);
+  margin: 0 0 2.4rem;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.ouverture-phrase {
+  max-width: 34rem;
+  font-size: clamp(1.35rem, 2.7vw, 2.15rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+  text-shadow: 0 2px 24px rgba(5, 5, 8, 0.95);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 1.8s ease, transform 1.8s ease;
+}
+
+.ouverture-appel {
+  margin-top: 2.8rem;
+  font-size: clamp(0.92rem, 1.4vw, 1.05rem);
+  letter-spacing: 0.16em;
+  color: var(--ivoire-doux);
+  opacity: 0;
+  transition: opacity 1.6s ease 0.4s;
+}
+
+.ouverture.visible .ouverture-titre,
+.ouverture.visible .ouverture-phrase {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ouverture.pret .ouverture-appel {
+  opacity: 1;
+}
+
+/* --- 2. Répertoire --- */
+.repertoire {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 4.5vw, 3.6rem) clamp(1.4rem, 6vw, 5rem);
+  background: radial-gradient(circle at 30% 50%, rgba(5, 5, 8, 0.56), rgba(5, 5, 8, 0.25) 70%);
+}
+
+.rep-entete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  pointer-events: auto;
+}
+
+.rep-marque {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: 400;
+}
+
+.rep-sous {
+  font-style: italic;
+  color: var(--ivoire-doux);
+  font-size: 0.95rem;
+  margin-left: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.rep-liste {
+  list-style: none;
+  margin: auto 0;
+  padding: 0;
+  max-width: 44rem;
+  pointer-events: auto;
+}
+
+.rep-item {
+  border-top: 1px solid var(--ivoire-ligne);
+}
+
+.rep-item:last-child {
+  border-bottom: 1px solid var(--ivoire-ligne);
+}
+
+.rep-item.sep {
+  margin-top: 1.15rem;
+}
+
+.rep-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3.1rem 1fr auto;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 0.95rem 0.4rem;
+  text-align: left;
+  transition: transform 240ms ease, color 240ms ease;
+}
+
+.rep-btn:hover,
+.rep-btn.selectionne {
+  transform: translateX(8px);
+}
+
+.rep-num {
+  font-family: var(--serif);
+  font-size: 0.88rem;
+  letter-spacing: 0.14em;
+  color: var(--ivoire-faible);
+}
+
+.rep-btn:hover .rep-num,
+.rep-btn.selectionne .rep-num {
+  color: var(--ivoire);
+}
+
+.rep-nom {
+  font-size: clamp(1.12rem, 2.2vw, 1.55rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.rep-detail {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ivoire-doux);
+}
+
+.rep-duree {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ivoire-faible);
+}
+
+.rep-pied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  font-size: 0.8rem;
+  color: var(--ivoire-faible);
+  pointer-events: auto;
+}
+
+.rep-actions {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.lien-discret {
+  font-size: 0.8rem;
+  color: var(--ivoire-doux);
+  padding: 0.25rem 0.1rem;
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+
+.lien-discret:hover {
+  color: var(--ivoire);
+  border-bottom-color: var(--ivoire-faible);
+}
+
+/* --- 3. Concert --- */
+.concert {
+  cursor: crosshair;
+}
+
+.concert-accord {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 5, 8, 0.55);
+  transition: opacity 500ms ease;
+  pointer-events: auto;
+}
+
+.concert-accord.cache {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.concert-accord-texte {
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--ivoire-doux);
+  margin-bottom: 1.1rem;
+}
+
+.concert-jauge {
+  width: min(240px, 60vw);
+  height: 1px;
+  background: var(--ivoire-ligne);
+  overflow: hidden;
+}
+
+.concert-jauge-barre {
+  height: 100%;
+  width: 0%;
+  background: var(--ivoire);
+  transition: width 120ms linear;
+}
+
+.pensee-couche {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(4.6rem, 12vh, 7.5rem);
+  transform: translateX(-50%);
+  width: min(44rem, 86vw);
+  text-align: center;
+  font-size: clamp(1.12rem, 2.2vw, 1.62rem);
+  font-style: italic;
+  line-height: 1.48;
+  color: var(--ivoire);
+  text-shadow: 0 2px 22px rgba(5, 5, 8, 0.96), 0 0 8px rgba(5, 5, 8, 0.9);
+  opacity: 0;
+  transition: opacity 650ms ease, left 360ms ease, width 360ms ease;
+  pointer-events: none;
+}
+
+@media (min-width: 761px) {
+  .concert.avec-partition .pensee-couche {
+    left: calc((100% - min(440px, 90vw)) / 2);
+    width: min(38rem, calc(100% - min(440px, 90vw) - 3rem));
+  }
+}
+
+.pensee-couche.visible {
+  opacity: 1;
+}
+
+.concert-hud {
+  position: absolute;
+  left: clamp(1rem, 3vw, 2.2rem);
+  bottom: clamp(1rem, 2.8vh, 1.8rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  pointer-events: auto;
+  transition: opacity 700ms ease;
+}
+
+.concert-hud.repos {
+  opacity: 0.32;
+}
+
+.concert-hud:hover {
+  opacity: 1;
+}
+
+.concert-titre {
+  font-size: 0.96rem;
+  letter-spacing: 0.06em;
+}
+
+.concert-meta {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--ivoire-doux);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.concert-temps {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 0.74rem;
+  color: var(--ivoire-faible);
+}
+
+.concert-commandes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 0.2rem;
+}
+
+.cmd-btn {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: rgba(237, 230, 214, 0.56);
+  padding: 0.2rem 0;
+  transition: color 180ms ease;
+}
+
+.cmd-btn:hover,
+.cmd-btn.actif {
+  color: var(--ivoire);
+}
+
+.toast-fugace {
+  position: absolute;
+  top: 1.4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: var(--ivoire-doux);
+  background: rgba(5, 5, 8, 0.65);
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--ivoire-ligne);
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+
+.toast-fugace.visible {
+  opacity: 1;
+}
+
+/* --- Partition vivante (panneau droit) --- */
+.partition-panneau {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(440px, 90vw);
+  background: var(--voile);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-left: 1px solid var(--ivoire-ligne);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: auto;
+  z-index: 5;
+}
+
+.partition-panneau.ouvert {
+  transform: translateX(0);
+}
+
+.partition-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--ivoire-ligne);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ivoire-doux);
+}
+
+.partition-corps {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.8rem 0 2.5rem;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  line-height: 1.62;
+  user-select: text;
+}
+
+.part-ligne {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr 3.6rem;
+  gap: 0.45rem;
+  padding: 0.08rem 0.9rem;
+  color: rgba(237, 230, 214, 0.48);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.part-ligne.commentaire {
+  color: rgba(237, 230, 214, 0.26);
+  font-style: italic;
+}
+
+.part-ligne.section {
+  color: var(--ivoire-doux);
+  margin-top: 0.45rem;
+}
+
+.part-ligne.active {
+  background: rgba(237, 230, 214, 0.08);
+  color: var(--accent, var(--ivoire));
+}
+
+.part-num {
+  text-align: right;
+  color: rgba(237, 230, 214, 0.22);
+  font-size: 0.68rem;
+}
+
+.part-code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.part-marge {
+  text-align: right;
+  font-size: 0.68rem;
+  color: var(--accent, var(--ivoire-doux));
+  white-space: nowrap;
+}
+
+/* --- 4. Jeu libre --- */
+.jeu-libre {
+  cursor: crosshair;
+}
+
+.jeu-mots {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--ivoire);
+  text-shadow: 0 2px 30px rgba(5, 5, 8, 0.9);
+  pointer-events: none;
+  transition: opacity 600ms ease, transform 600ms ease;
+  text-align: center;
+  max-width: 86vw;
+}
+
+.jeu-mots.dissout {
+  opacity: 0;
+  transform: translate(-50%, -62%) scale(1.06);
+}
+
+.jeu-bandeau {
+  position: absolute;
+  left: clamp(1rem, 3vw, 2.2rem);
+  bottom: clamp(1rem, 2.8vh, 1.8rem);
+  right: clamp(1rem, 3vw, 2.2rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.8rem;
+  pointer-events: none;
+}
+
+.jeu-guides {
+  font-size: 0.82rem;
+  color: var(--ivoire-doux);
+  line-height: 1.5;
+  pointer-events: auto;
+}
+
+.jeu-guides .mono {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ivoire-faible);
+}
+
+.jeu-mobile-outils {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.champ-voix-mobile {
+  background: rgba(5, 5, 8, 0.78);
+  border: 1px solid var(--ivoire-ligne);
+  padding: 0.35rem 0.65rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  width: 11rem;
+  color: var(--ivoire);
+}
+
+/* --- 5. Écrire --- */
+.ecrire {
+  display: grid;
+  grid-template-columns: minmax(300px, min(580px, 52vw)) 1fr;
+  pointer-events: none;
+}
+
+.ecrire-panneau {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: rgba(5, 5, 8, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-right: 1px solid var(--ivoire-ligne);
+  pointer-events: auto;
+}
+
+.ecrire-barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--ivoire-ligne);
+}
+
+.ecrire-btn {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  padding: 0.32rem 0.65rem;
+  border: 1px solid var(--ivoire-ligne);
+  color: var(--ivoire-doux);
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+
+.ecrire-btn:hover {
+  border-color: var(--ivoire-doux);
+  color: var(--ivoire);
+}
+
+.ecrire-btn.primaire {
+  border-color: var(--ivoire-doux);
+  color: var(--ivoire);
+  background: rgba(237, 230, 214, 0.08);
+}
+
+.ecrire-select {
+  background: rgba(5, 5, 8, 0.8);
+  border: 1px solid var(--ivoire-ligne);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.45rem;
+  color: var(--ivoire-doux);
+  max-width: 12rem;
+}
+
+.ecrire-zone {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  border: none;
+  background: transparent;
+  color: var(--ivoire);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.62;
+  padding: 1rem 1.1rem;
+  outline: none;
+  user-select: text;
+  touch-action: pan-y;
+}
+
+.ecrire-statut {
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--ivoire-ligne);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  max-height: 9rem;
+  overflow-y: auto;
+  user-select: text;
+}
+
+.ecrire-erreur {
+  color: #f39a86;
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 0.18rem 0;
+}
+
+.ecrire-erreur:hover {
+  text-decoration: underline;
+}
+
+.ecrire-avert {
+  color: #e5c687;
+  padding: 0.14rem 0;
+}
+
+.ecrire-ok {
+  color: var(--ivoire-doux);
+}
+
+/* --- Modale d'aide (?) --- */
+.aide-voile {
+  position: fixed;
+  inset: 0;
+  background: var(--voile-fort);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.aide-voile[hidden] {
+  display: none;
+}
+
+.aide-boite {
+  max-width: 34rem;
+  width: 100%;
+  border: 1px solid var(--ivoire-ligne);
+  padding: 1.8rem 2rem;
+  background: rgba(5, 5, 8, 0.92);
+}
+
+.aide-boite h2 {
+  margin: 0 0 1.1rem;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.35rem;
+}
+
+.aide-grille {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.45rem 1.2rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.aide-grille kbd {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--ivoire);
+  border: 1px solid var(--ivoire-ligne);
+  padding: 0.1rem 0.4rem;
+  align-self: start;
+}
+
+.aide-fermer {
+  margin-top: 1.4rem;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--ivoire-doux);
+  border-bottom: 1px solid var(--ivoire-ligne);
+}
+
+/* --- Debug (?debug) --- */
+.debug-badge {
+  position: fixed;
+  top: 0.7rem;
+  right: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--ivoire-doux);
+  background: rgba(5, 5, 8, 0.65);
+  border: 1px solid var(--ivoire-ligne);
+  padding: 0.25rem 0.55rem;
+  z-index: 30;
+  pointer-events: none;
+}
+
+/* --- Mobile / petit écran --- */
+@media (max-width: 760px) {
+  .repertoire {
+    padding: 1.3rem 1.2rem;
+  }
+  .rep-btn {
+    grid-template-columns: 2.2rem 1fr auto;
+    padding: 0.75rem 0.2rem;
+  }
+  .rep-sous {
+    display: block;
+    margin-left: 0;
+    margin-top: 0.25rem;
+  }
+  .ecrire {
+    grid-template-columns: 1fr;
+  }
+  .ecrire-panneau {
+    background: rgba(5, 5, 8, 0.8);
+    border-right: none;
+  }
+  .partition-panneau {
+    width: 100vw;
+  }
+  .concert-hud {
+    right: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecran, .ouverture-phrase, .ouverture-titre, .ouverture-appel, .pensee-couche, .partition-panneau {
+    transition-duration: 120ms !important;
+  }
+}
+
+</style>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="app" role="application" aria-label="CLINAMEN — machine à dévier"></div>
+  <script>
+(()=>{var He=[{id:"00-tutoriel",titre:" Premier \xE9cart ",sousTitre:" Le\xE7on de clinamen en quarante secondes ",auteur:" CLINAMEN ",dureeTexte:"0:40",fichier:"00-tutoriel.clinamen",source:`# Tutoriel \u2014 apprendre \xE0 \xE9crire dans la langue .clinamen
+titre \xAB Premier \xE9cart \xBB
+sous-titre \xAB Le\xE7on de clinamen en quarante secondes \xBB
+auteur \xAB CLINAMEN \xBB
+graine 42
+tempo 72
+dur\xE9e 0:40
+espace cath\xE9drale
+clinamen 0.15
+mode r\xE9 dorien
+
+section \xAB Le vide \xBB
+\xE0 0:00 pens\xE9e \xAB Ceci est une partition .clinamen. Chaque ligne est un geste dans le temps. \xBB
+de 0:00 \xE0 0:12 pluie densit\xE9 0.12\u21920.3 hauteur r\xE94 \xE9tendue 2 eau 0.2 force 0.35
+
+section \xAB Premier \xE9cart \xBB
+\xE0 0:08 cloche r\xE95 force 0.7 d\xE9vie 0.4 r\xE9sonance 1.2
++2s pens\xE9e \xAB Un atome a d\xE9vi\xE9 : une couleur est n\xE9e. \xBB
+\xE0 0:12 verre fa4 la4 do5 force 0.55 d\xE9vie 0.25
+
+section \xAB La voix et le souffle \xBB
+de 0:16 \xE0 0:28 orgue r\xE92 la2 r\xE93 jeu c\xE9leste force 0.35\u21920.55
+de 0:18 \xE0 0:28 ch\u0153ur \xAB un rien suffit pour d\xE9vier \xBB sur r\xE94 mi4 fa4 la4 sol4 fa4 mi4 r\xE94 voix 4 registre alto vibrato 0.4 force 0.65
+
+section \xAB Retour au silence \xBB
+\xE0 0:29 corde r\xE93 la3 sature 0.25 dur\xE9e 6s force 0.5
+de 0:30 \xE0 0:40 pluie densit\xE9 0.25\u21920.04 hauteur la4 \xE9tendue 2 eau 0.15 force 0.3\u21920.05
+\xE0 0:34 pens\xE9e \xAB Changez un chiffre, une note, une graine \u2014 puis pressez Cmd+Entr\xE9e. \xBB
+de 0:36 \xE0 0:40 fondu 1\u21920
+`},{id:"01-de-rerum-natura",titre:" De rerum natura ",sousTitre:" Pluie, cath\xE9drale et premier \xE9cart ",auteur:" CLINAMEN ",dureeTexte:"3:58",fichier:"01-de-rerum-natura.clinamen",source:`# \u0152uvre I \u2014 De rerum natura
+# Pour Lucr\xE8ce (De rerum natura, II, 293), la cath\xE9drale et le premier \xE9cart.
+titre \xAB De rerum natura \xBB
+sous-titre \xAB Pluie, cath\xE9drale et premier \xE9cart \xBB
+auteur \xAB CLINAMEN \xBB
+graine 1042
+tempo 66
+dur\xE9e 3:58
+espace cath\xE9drale
+clinamen 0.02
+mode r\xE9 dorien
+
+# ==============================================================================
+section \xAB I. Le vide \xBB
+# ==============================================================================
+\xE0 0:00 lumi\xE8re m\xE9moire 0.95 noir-blanc 0 intensit\xE9 0.92
+\xE0 0:00 clinamen 0.02
+de 0:00 \xE0 0:38 pluie densit\xE9 0.05\u21920.14 hauteur r\xE94 \xE9tendue 2 eau 0.08 force 0.14\u21920.24 d\xE9vie 0
+\xE0 0:04 pens\xE9e \xAB Au commencement, les atomes tombaient, parall\xE8les. Rien ne se touchait. \xBB dur\xE9e 7s
+\xE0 0:22 pens\xE9e \xAB Ni haut, ni bas, ni rencontre \u2014 seulement la chute droite dans l\u2019infini. \xBB dur\xE9e 7s
+
+# ==============================================================================
+section \xAB II. Le premier clinamen \xBB
+# ==============================================================================
+\xE0 0:38 clinamen 0.42
+\xE0 0:38 cloche r\xE95 force 0.72 r\xE9sonance 1.35 d\xE9vie 0.85 pan 0.05
+\xE0 0:42 pens\xE9e \xAB En un lieu, en un temps que nul ne peut fixer \u2014 un rien d\xE9vie. \xBB dur\xE9e 7s
+de 0:42 \xE0 0:56 pluie densit\xE9 0.12\u21920.22 hauteur la4 \xE9tendue 2.2 eau 0.12 force 0.22\u21920.3
+\xE0 0:47.5 verre la4 mi5 force 0.52 r\xE9sonance 1.25 d\xE9vie 0.65 pan -0.35
+\xE0 0:52 cloche fa4 r\xE95 force 0.56 r\xE9sonance 1.2 d\xE9vie 0.55 pan 0.35
+
+# ==============================================================================
+section \xAB III. Les rencontres \xBB
+# ==============================================================================
+de 0:56 \xE0 1:42 clinamen 0.14\u21920.52
+de 0:56 \xE0 1:42 lumi\xE8re m\xE9moire 0.952 intensit\xE9 0.95\u21921.06
+de 0:56 \xE0 1:42 pluie densit\xE9 0.18\u21920.32 hauteur r\xE95 \xE9tendue 2.5 eau 0.15 force 0.24\u21920.32
+
+# P\xE9dale de cath\xE9drale en jeu c\xE9leste (contenue pour laisser monter le choral puis le sommet)
+de 0:58 \xE0 1:20 orgue r\xE92 la2 r\xE93 jeu c\xE9leste force 0.12\u21920.28 r\xE9verbe 0.72
+de 1:20 \xE0 1:42 orgue do2 sol2 r\xE93 jeu c\xE9leste force 0.24\u21920.34 r\xE9verbe 0.72
+
+# Dialogue contrapuntique cloches, verres et cordes pinc\xE9es
+\xE0 1:01 verre r\xE95 la5 force 0.48 r\xE9sonance 1.2 pan -0.55 d\xE9vie 0.35
+\xE0 1:04.5 corde motif r\xE93 la3 fa4 la3 r\xE94 la3 toutes 0.75s force 0.45 sourdine 0.2 pan -0.3
+\xE0 1:09 cloche sol4 r\xE95 force 0.54 r\xE9sonance 1.15 pan 0.45 d\xE9vie 0.4
+\xE0 1:14 verre fa4 do5 sol5 force 0.5 r\xE9sonance 1.25 pan -0.4 d\xE9vie 0.45
+\xE0 1:17 pens\xE9e \xAB Un atome effleure l\u2019autre ; aussit\xF4t naissent le nombre, l\u2019\xE9cho, la couleur. \xBB dur\xE9e 7s
+\xE0 1:18 corde motif do3 sol3 mi4 sol3 do4 mi4 toutes 0.7s force 0.48 sourdine 0.15 pan 0.32
+\xE0 1:24 cloche la4 mi5 force 0.58 r\xE9sonance 1.2 pan -0.3 d\xE9vie 0.5
+\xE0 1:28.5 verre sol4 r\xE95 la5 force 0.54 r\xE9sonance 1.3 pan 0.5 d\xE9vie 0.55
+\xE0 1:32 corde motif r\xE93 la3 fa4 do5 la4 fa4 toutes 0.65s force 0.52 pan -0.22
+\xE0 1:37 cloche r\xE94 la4 fa5 force 0.6 r\xE9sonance 1.25 pan 0.2 d\xE9vie 0.5
+
+# ==============================================================================
+section \xAB IV. Choral de Lucr\xE8ce \xBB
+# ==============================================================================
+de 1:42 \xE0 2:40 clinamen 0.32\u21920.48
+de 1:42 \xE0 2:40 lumi\xE8re m\xE9moire 0.955 intensit\xE9 1.04\u21921.14
+
+# Progression d'orgue en R\xE9 dorien vers la modulation en La lydien (retenue pour d\xE9tacher le sommet V)
+de 1:42 \xE0 1:56 orgue r\xE92 la2 r\xE93 fa3 jeu principal force 0.36\u21920.46 r\xE9verbe 0.68
+de 1:56 \xE0 2:08 orgue do2 sol2 do3 mi3 jeu principal force 0.4\u21920.48 r\xE9verbe 0.68
+de 2:08 \xE0 2:16 orgue sib1 fa2 sib2 r\xE93 la3 jeu principal force 0.44\u21920.52 r\xE9verbe 0.68
+
+# Premi\xE8re entr\xE9e du ch\u0153ur (alto puis basse en contrepoint)
+de 1:44 \xE0 2:00 ch\u0153ur \xAB nec regione loci certa nec tempore certo \xBB sur r\xE94 mi4 fa4 sol4 la4 sol4 fa4 mi4 r\xE94 fa4 mi4 r\xE94 do4 r\xE94 voix 4 registre alto vibrato 0.45 souffle 0.12 force 0.48 pan -0.2 d\xE9vie 0.18
+de 1:52 \xE0 2:08 ch\u0153ur \xAB nec regione loci certa \xBB sur r\xE93 do3 r\xE93 fa3 sol3 fa3 mi3 r\xE93 voix 3 registre basse vibrato 0.35 souffle 0.1 force 0.42 pan 0.25 d\xE9vie 0.12
+
+# Scintillements de verre entre les phrases du choral
+\xE0 1:55 verre la4 mi5 force 0.42 r\xE9sonance 1.2 pan 0.6 d\xE9vie 0.45
+\xE0 2:06 cloche fa4 do5 force 0.48 r\xE9sonance 1.15 pan -0.55 d\xE9vie 0.45
+
+# Modulation lumineuse : La lydien (\xE9meraude, azur, or, violet) + \xE9clat de verre sur le pivot
+\xE0 2:16 mode la lydien
+\xE0 2:16 verre la4 mi5 r\xE9#6 force 0.52 r\xE9sonance 1.45 pan 0 d\xE9vie 0.35
+\xE0 2:16 pens\xE9e \xAB Nec regione loci certa nec tempore certo. \xBB dur\xE9e 6s
+de 2:16 \xE0 2:28 orgue la1 mi2 la2 do#3 mi3 jeu principal force 0.48\u21920.58 r\xE9verbe 0.7
+de 2:28 \xE0 2:40 orgue si1 fa#2 si2 r\xE9#3 fa#3 jeu pleinjeu force 0.44\u21920.62 r\xE9verbe 0.72
+
+# Canon choral \xE0 deux puis trois voix en La lydien
+de 2:17 \xE0 2:33 ch\u0153ur \xAB nec regione loci certa nec tempore certo \xBB sur la4 si4 do#5 r\xE9#5 mi5 r\xE9#5 do#5 si4 la4 do#5 si4 la4 sol#4 la4 voix 5 registre soprano vibrato 0.55 souffle 0.1 force 0.58 pan 0.22 d\xE9vie 0.22
+de 2:21 \xE0 2:38 ch\u0153ur \xAB nec regione loci certa nec tempore certo \xBB sur mi4 fa#4 sol#4 la4 si4 la4 sol#4 fa#4 mi4 la4 sol#4 fa#4 mi4 mi4 voix 4 registre alto vibrato 0.48 souffle 0.12 force 0.52 pan -0.28 d\xE9vie 0.22
+\xE0 2:27 verre do#5 sol#5 r\xE9#6 force 0.45 r\xE9sonance 1.3 pan 0.55 d\xE9vie 0.55
+\xE0 2:34 cloche mi4 si4 sol#5 force 0.52 r\xE9sonance 1.25 pan -0.45 d\xE9vie 0.55
+
+# ==============================================================================
+section \xAB V. Architecture des mondes \xBB
+# ==============================================================================
+de 2:40 \xE0 3:22 clinamen 0.45\u21920.68
+de 2:40 \xE0 3:22 lumi\xE8re m\xE9moire 0.96 intensit\xE9 1.12\u21921.22
+de 2:40 \xE0 3:22 pluie densit\xE9 0.3\u21920.45 hauteur la5 \xE9tendue 2.5 eau 0.2 force 0.26\u21920.34
+
+# Grand orgue pleinjeu en piliers de cath\xE9drale (vrai sommet dynamique de la pi\xE8ce)
+de 2:40 \xE0 2:52 orgue la1 mi2 la2 do#3 mi3 la3 jeu pleinjeu force 0.68\u21920.78 r\xE9verbe 0.72
+de 2:52 \xE0 3:04 orgue fa#1 do#2 fa#2 la2 do#3 fa#3 jeu pleinjeu force 0.72\u21920.82 r\xE9verbe 0.72
+de 3:04 \xE0 3:14 orgue r\xE9#2 la2 si2 r\xE9#3 fa#3 si3 jeu pleinjeu force 0.76\u21920.86 r\xE9verbe 0.72
+de 3:14 \xE0 3:24 orgue la1 mi2 la2 do#3 mi3 la3 jeu pleinjeu force 0.78\u21920.38 r\xE9verbe 0.75
+
+# Double ch\u0153ur au sommet
+de 2:42 \xE0 3:02 ch\u0153ur \xAB la mati\xE8re s\u2019\xE9veille et les mondes s\u2019allument \xBB sur la4 si4 do#5 mi5 r\xE9#5 do#5 si4 do#5 mi5 fa#5 sol#5 la5 sol#5 mi5 voix 6 registre soprano vibrato 0.6 souffle 0.1 force 0.7 pan -0.25 d\xE9vie 0.25
+& ch\u0153ur \xAB la mati\xE8re s\u2019\xE9veille et les mondes s\u2019allument \xBB sur la3 si3 do#4 mi4 r\xE9#4 do#4 si3 do#4 mi4 fa#4 mi4 do#4 si3 la3 voix 5 registre t\xE9nor vibrato 0.5 souffle 0.12 force 0.64 pan 0.25 d\xE9vie 0.22
+
+de 3:03 \xE0 3:21 ch\u0153ur \xAB nec regione loci certa nec tempore certo \xBB sur mi5 fa#5 sol#5 la5 sol#5 fa#5 mi5 r\xE9#5 do#5 mi5 r\xE9#5 do#5 si4 la4 voix 6 registre soprano vibrato 0.62 souffle 0.1 force 0.74\u21920.34 pan 0.18 d\xE9vie 0.3
+& ch\u0153ur \xAB nec regione loci certa \xBB sur la2 mi3 la3 do#4 si3 la3 sol#3 la3 voix 4 registre basse vibrato 0.4 souffle 0.1 force 0.64\u21920.3 pan -0.18 d\xE9vie 0.2
+
+# Carillon de cloches, verres et cordes lumineuses
+\xE0 2:44 cloche la4 mi5 la5 force 0.58 r\xE9sonance 1.3 pan -0.6 d\xE9vie 0.6
+\xE0 2:49 verre r\xE9#5 la5 do#6 force 0.48 r\xE9sonance 1.35 pan 0.62 d\xE9vie 0.65
+\xE0 2:53 corde motif la3 mi4 do#5 mi4 si4 la4 toutes 0.55s force 0.46 sature 0.15 pan 0.35
+\xE0 2:58 cloche fa#4 do#5 fa#5 force 0.6 r\xE9sonance 1.25 pan 0.5 d\xE9vie 0.65
+\xE0 3:04 verre si4 fa#5 r\xE9#6 force 0.5 r\xE9sonance 1.3 pan -0.58 d\xE9vie 0.7
+\xE0 3:09 cloche mi4 si4 sol#5 force 0.62 r\xE9sonance 1.3 pan 0.35 d\xE9vie 0.65
+\xE0 3:14 cloche la4 mi5 la5 force 0.65 r\xE9sonance 1.45 pan 0 d\xE9vie 0.55
+
+# ==============================================================================
+section \xAB VI. Ce qui demeure \xBB
+# ==============================================================================
+de 3:22 \xE0 3:58 clinamen 0.68\u21920.58
+de 3:22 \xE0 3:58 lumi\xE8re m\xE9moire 0.955\u21920.94 intensit\xE9 1.12\u21920.92
+
+# Extinction lente : fl\xFBte seule, dernier verre, puis la pluie \u2014 d\xE9sormais color\xE9e
+de 3:24 \xE0 3:40 orgue la2 mi3 la3 jeu fl\xFBte force 0.36\u21920.04 r\xE9verbe 0.78
+\xE0 3:28 verre mi5 la5 force 0.42 r\xE9sonance 1.4 pan -0.4 d\xE9vie 0.55
+\xE0 3:35 cloche r\xE95 force 0.48 r\xE9sonance 1.5 pan 0.2 d\xE9vie 0.6
+de 3:24 \xE0 3:56 pluie densit\xE9 0.4\u21920.12 hauteur la4 \xE9tendue 2.8 eau 0.14 force 0.36\u21920.14
+\xE0 3:41 pens\xE9e \xAB Il a suffi d\u2019un \xE9cart. \xBB dur\xE9e 8s
+de 3:51 \xE0 3:58 fondu 1\u21920
+`},{id:"02-porte-et-soupir",titre:" Variations pour une porte, un soupir et une IA ",sousTitre:" Hommage \xE0 Pierre Henry \u2014 chambre sourde et sillons ferm\xE9s ",auteur:" CLINAMEN ",dureeTexte:"3:04",fichier:"02-porte-et-soupir.clinamen",source:`# \u0152uvre II \u2014 Variations pour une porte, un soupir et une IA
+# Hommage \xE0 Pierre Henry (1963) et aux sillons ferm\xE9s de Pierre Schaeffer.
+titre \xAB Variations pour une porte, un soupir et une IA \xBB
+sous-titre \xAB Hommage \xE0 Pierre Henry \u2014 chambre sourde et sillons ferm\xE9s \xBB
+auteur \xAB CLINAMEN \xBB
+graine 1963
+tempo 80
+dur\xE9e 3:04
+espace chambre
+clinamen 0.12
+mode r\xE9 dorien
+
+# ==============================================================================
+section \xAB I. Sommeil \xBB
+# ==============================================================================
+\xE0 0:00 lumi\xE8re noir-blanc 1.0 m\xE9moire 0.935 intensit\xE9 0.96
+\xE0 0:00 pens\xE9e \xAB Une chambre sourde. Un gond de bois. Une respiration. \xBB dur\xE9e 6s
+
+de 0:01 \xE0 0:06 soupir voyelle ou force 0.3\u21920.38 pan -0.18 r\xE9verbe 0.45
+de 0:05.5 \xE0 0:10 porte tension 0.14\u21920.26 vitesse 0.48 filtre grave 580 force 0.34 pan 0.3 r\xE9verbe 0.25
+de 0:10.5 \xE0 0:15.5 soupir voyelle e force 0.36 pan 0.15 r\xE9verbe 0.48
+de 0:14.5 \xE0 0:18.5 porte tension 0.22\u21920.35 vitesse 0.62 filtre grave 750 force 0.4 pan -0.35 r\xE9verbe 0.28
+de 0:19 \xE0 0:24.5 soupir voyelle a force 0.42 pan -0.1 r\xE9verbe 0.5
+\xE0 0:23.5 verre r\xE94 force 0.24 r\xE9sonance 0.9 pan 0.55 d\xE9vie 0.3 filtre grave 1800
+de 0:25 \xE0 0:30 porte tension 0.18\u21920.48 vitesse 0.55 force 0.46 pan 0.22
+de 0:30.5 \xE0 0:35.5 soupir voyelle \u0254 force 0.46 pan -0.25
+
+# ==============================================================================
+section \xAB II. Balancement \xBB
+# ==============================================================================
+\xE0 0:36 lumi\xE8re noir-blanc 1.0 m\xE9moire 0.94 intensit\xE9 1.02
+\xE0 0:37 pens\xE9e \xAB Ce que la porte grince, la chambre s\u2019en souvient \xE0 l\u2019envers. \xBB dur\xE9e 6s
+
+# Aller-retour pendulaire : porte droite / porte renvers\xE9e + cloches \xE9touff\xE9es
+de 0:36 \xE0 0:40.5 porte tension 0.28\u21920.62 force 0.66 pan -0.58
+de 0:40.5 \xE0 0:44.5 porte tension 0.58\u21920.24 renverse vitesse 0.72 force 0.62 pan 0.58
+\xE0 0:42 cloche r\xE93 renverse vitesse 0.6 filtre grave 900 force 0.48 pan -0.2 d\xE9vie 0.25
+
+de 0:45 \xE0 0:49 porte tension 0.35\u21920.74 force 0.7 pan 0.55
+& soupir voyelle \xE8 force 0.46 pan -0.4
+de 0:49.5 \xE0 0:53.5 porte tension 0.7\u21920.3 renverse vitesse 0.85 force 0.66 pan -0.55
+\xE0 0:51 verre la4 force 0.38 r\xE9sonance 0.85 pan 0.45 d\xE9vie 0.55
+
+de 0:54 \xE0 0:58 porte tension 0.45\u21920.82 vitesse 1.15 force 0.72 pan -0.42
+de 0:57.5 \xE0 1:01.5 soupir voyelle i renverse filtre bande 1200 force 0.58 pan 0.45
+\xE0 1:00 cloche fa3 renverse vitesse 0.75 filtre grave 1100 force 0.54 pan 0.15 d\xE9vie 0.4
+de 1:02 \xE0 1:06.5 porte tension 0.75\u21920.35 vitesse 0.55\u21921.1 force 0.7 pan 0.38
+de 1:06.5 \xE0 1:11 soupir voyelle ou renverse force 0.56 pan -0.35
+\xE0 1:09 verre mi5 force 0.36 r\xE9sonance 0.8 pan -0.5 d\xE9vie 0.6
+
+# ==============================================================================
+section \xAB III. Sillons ferm\xE9s \xBB
+# ==============================================================================
+de 1:12 \xE0 1:56 clinamen 0.22\u21920.52
+\xE0 1:12 lumi\xE8re noir-blanc 1.0 m\xE9moire 0.92 intensit\xE9 1.08
+\xE0 1:15 pens\xE9e \xAB Un sillon ferm\xE9 : le temps tourne sur lui-m\xEAme jusqu\u2019\xE0 devenir battement. \xBB dur\xE9e 6s
+
+# Couche 1 : ostinato grave de porte en sillon 0.375 s (croche point\xE9e \xE0 80 BPM)
+de 1:12 \xE0 1:24 porte tension 0.52 sillon 0.375s \xD732 vitesse 0.75 filtre grave 950 force 0.64 pan -0.45
+de 1:24 \xE0 1:40 porte tension 0.62 sillon 0.375s \xD742 vitesse 0.8\u21921.05 filtre bande 850 force 0.68 pan -0.45
+de 1:40 \xE0 1:54 porte tension 0.78 sillon 0.25s \xD756 vitesse 0.95 filtre bande 750 force 0.84 pan -0.35
+
+# Couche 2 : soupir d\xE9coup\xE9 en contre-rythme ternaire (0.5 s)
+de 1:18 \xE0 1:34 soupir voyelle a sillon 0.5s \xD732 filtre bande 1150 force 0.56 pan 0.48
+de 1:34 \xE0 1:52 soupir voyelle \xE8 sillon 0.333s \xD754 filtre bande 1450 force 0.66 pan 0.45
+
+# Couche 3 : grincement aigu rapide (sillon 0.25 s) et cloches renvers\xE9es en boucle
+de 1:26 \xE0 1:38 porte tension 0.85 sillon 0.25s \xD748 vitesse 1.45 filtre aigu 900 force 0.56 pan 0.62
+de 1:32 \xE0 1:46 cloche r\xE93 renverse sillon 0.75s \xD718 vitesse 0.7 filtre grave 1350 force 0.58 pan 0 d\xE9vie 0.35
+de 1:42 \xE0 1:54 porte tension 0.92 sillon 0.1875s \xD764 vitesse 1.2\u21921.7 filtre bande 1900 force 0.68 pan 0.55
+
+# \xC9tincelles de verre arrach\xE9es par la m\xE9canique des sillons
+\xE0 1:24 verre r\xE95 force 0.42 r\xE9sonance 0.75 pan 0.3 d\xE9vie 0.6
+\xE0 1:30 verre sol5 force 0.44 r\xE9sonance 0.75 pan -0.35 d\xE9vie 0.65
+\xE0 1:36 verre la4 mi5 force 0.46 r\xE9sonance 0.8 pan 0.25 d\xE9vie 0.7
+\xE0 1:44 cloche do4 sol4 force 0.56 r\xE9sonance 0.9 pan -0.2 d\xE9vie 0.65
+\xE0 1:50 verre fa5 do6 force 0.48 r\xE9sonance 0.85 pan 0.4 d\xE9vie 0.75
+\xE0 1:54.5 cloche r\xE94 renverse vitesse 1.1 force 0.62 pan 0 d\xE9vie 0.4
+
+# ==============================================================================
+section \xAB IV. Respiration \xBB
+# ==============================================================================
+# Coupure nette des sillons : silence habit\xE9 et dialogue chantant porte / soupir
+\xE0 1:57 clinamen 0.18
+\xE0 1:57 lumi\xE8re noir-blanc 1.0 m\xE9moire 0.95 intensit\xE9 0.98
+\xE0 2:00 pens\xE9e \xAB Entre le bois qui c\xE8de et le souffle qui retombe, qui parle ? \xBB dur\xE9e 6s
+
+de 1:58 \xE0 2:03.5 soupir voyelle in force 0.62 pan -0.3 r\xE9verbe 0.55
+de 2:02 \xE0 2:07 porte tension 0.72\u21920.92 vitesse 1.15\u21921.45 filtre bande 1500\u2192900 force 0.62 pan 0.35 r\xE9verbe 0.45
+de 2:07.5 \xE0 2:12.5 soupir voyelle \u0254 force 0.64 pan 0.25 r\xE9verbe 0.55
+de 2:11.5 \xE0 2:16 porte tension 0.88\u21920.45 vitesse 1.3\u21920.75 force 0.6 pan -0.4 r\xE9verbe 0.45
+\xE0 2:15 verre la4 force 0.36 r\xE9sonance 1.2 pan 0.5 d\xE9vie 0.35
+de 2:17 \xE0 2:22.5 soupir voyelle eu renverse force 0.6 pan -0.2 r\xE9verbe 0.58
+de 2:21 \xE0 2:26 porte tension 0.32\u21920.65 vitesse 0.65 force 0.56 pan 0.32 r\xE9verbe 0.48
+de 2:25.5 \xE0 2:30 soupir voyelle a force 0.58 pan 0 r\xE9verbe 0.58
+
+# ==============================================================================
+section \xAB V. \xC9veil \xBB
+# ==============================================================================
+# La couleur entre lentement dans la chambre noire et blanche
+de 2:30 \xE0 2:54 lumi\xE8re noir-blanc 1.0\u21920.0 m\xE9moire 0.955 intensit\xE9 0.98\u21921.08
+\xE0 2:32 clinamen 0.28
+\xE0 2:33 verre r\xE95 la5 force 0.48 r\xE9sonance 1.35 pan -0.35 d\xE9vie 0.4
+\xE0 2:36 cloche fa4 do5 force 0.52 r\xE9sonance 1.3 pan 0.35 d\xE9vie 0.45
+de 2:35 \xE0 2:40 porte tension 0.25\u21920.12 vitesse 0.55 filtre grave 700 force 0.42\u21920.15 pan -0.5
+
+# Un seul souffle vocal n\xE9 du soupir \u2014 accord lumineux qui ouvre la couleur
+\xE0 2:41 pens\xE9e \xAB La porte s\u2019ouvre. La couleur entre. \xBB dur\xE9e 7s
+de 2:38 \xE0 2:55 ch\u0153ur \xAB \xE2 \xBB sur r\xE94 voix 4 registre alto vibrato 0.38 souffle 0.3 force 0.32\u21920.72 r\xE9verbe 0.72 d\xE9vie 0.1
+de 2:41 \xE0 2:55 ch\u0153ur \xAB \xE2 \xBB sur la3 voix 3 registre t\xE9nor vibrato 0.32 souffle 0.28 force 0.24\u21920.58 r\xE9verbe 0.72 d\xE9vie 0.1
+de 2:44 \xE0 2:55 ch\u0153ur \xAB \xE2 \xBB sur fa4 voix 3 registre soprano vibrato 0.4 souffle 0.25 force 0.18\u21920.52 r\xE9verbe 0.75 d\xE9vie 0.12
+\xE0 2:45 verre fa4 la5 do6 force 0.48 r\xE9sonance 1.45 pan 0.35 d\xE9vie 0.45
+\xE0 2:48 verre r\xE95 fa5 force 0.42 r\xE9sonance 1.4 pan -0.4 d\xE9vie 0.35
+de 2:50 \xE0 2:59 soupir voyelle a force 0.52\u21920.12 pan 0 r\xE9verbe 0.62
+de 2:56 \xE0 3:04 fondu 1\u21920
+`},{id:"03-devie",titre:" D\xE9vie (pour Johnny) ",sousTitre:" Ballade en 12/8 pour guitares satur\xE9es, ch\u0153ur et stade en feu ",auteur:" CLINAMEN ",dureeTexte:"3:58",fichier:"03-devie.clinamen",source:`# \u0152uvre III \u2014 D\xE9vie (pour Johnny) \u2014 R\xE9vision 2 (arc dynamique creus\xE9, sommet sur la modulation Fa mineur)
+# Ballade rock en 12/8 lent, Mi mineur puis modulation d'un demi-ton (Fa mineur) au dernier refrain.
+titre \xAB D\xE9vie (pour Johnny) \xBB
+sous-titre \xAB Ballade en 12/8 pour guitares satur\xE9es, ch\u0153ur et stade en feu \xBB
+auteur \xAB CLINAMEN \xBB
+graine 1998
+tempo 60
+dur\xE9e 3:58
+espace stade
+clinamen 0.08
+mode mi \xE9olien
+
+# ==============================================================================
+section \xAB I. Nuit du stade \xBB
+# ==============================================================================
+\xE0 0:00 fondu 0.86
+\xE0 0:00 lumi\xE8re m\xE9moire 0.945 noir-blanc 0 briquets 0 intensit\xE9 0.9
+\xE0 0:00 pens\xE9e \xAB Quatre-vingt mille ombres dans le froid. Une seule corde. \xBB dur\xE9e 7s
+de 0:00 \xE0 0:34 pluie densit\xE9 0.06\u21920.12 hauteur mi4 \xE9tendue 2 eau 0.14 force 0.12\u21920.18
+
+# Arp\xE8ge clair et intime en 12/8 (toutes 0.333t = croches ternaires, 4 s par mesure)
+\xE0 0:04 corde motif mi2 si2 mi3 sol3 si3 mi4 si3 sol3 mi3 si2 sol2 si2 toutes 0.333t force 0.3 sature 0.04 pan -0.18 d\xE9vie 0.04
+\xE0 0:08 corde motif r\xE92 la2 r\xE93 fa#3 la3 r\xE94 la3 fa#3 r\xE93 la2 fa#2 la2 toutes 0.333t force 0.3 sature 0.04 pan 0.18 d\xE9vie 0.04
+\xE0 0:12 corde motif do2 sol2 do3 mi3 sol3 do4 sol3 mi3 do3 sol2 mi2 sol2 toutes 0.333t force 0.32 sature 0.06 pan -0.15 d\xE9vie 0.05
+\xE0 0:16 corde motif si1 fa#2 si2 r\xE9#3 fa#3 si3 fa#3 r\xE9#3 si2 fa#2 r\xE9#2 fa#2 toutes 0.333t force 0.34 sature 0.08 pan 0.15 d\xE9vie 0.05
+
+# L'orgue Hammond (roue) s'\xE9veille en sourdine
+de 0:20 \xE0 0:28 orgue mi2 si2 mi3 sol3 jeu roue tr\xE9molo 0.45 force 0.1\u21920.22 r\xE9verbe 0.55
+de 0:28 \xE0 0:36 orgue do2 sol2 do3 mi3 jeu roue tr\xE9molo 0.5 force 0.2\u21920.28 r\xE9verbe 0.55
+\xE0 0:20 corde motif mi2 si2 mi3 sol3 si3 mi4 si3 sol3 mi3 si2 sol2 si2 toutes 0.333t force 0.34 sature 0.08 pan -0.2
+\xE0 0:24 corde motif r\xE92 la2 r\xE93 fa#3 la3 r\xE94 la3 fa#3 r\xE93 la2 fa#2 la2 toutes 0.333t force 0.35 sature 0.08 pan 0.2
+\xE0 0:28 corde motif do2 sol2 do3 mi3 sol3 do4 sol3 mi3 do3 sol2 mi2 sol2 toutes 0.333t force 0.36 sature 0.12 pan -0.18
+\xE0 0:32 corde motif si1 fa#2 si2 r\xE93 fa#3 si3 toutes 0.666t force 0.4 sature 0.2 pan 0.18
+\xE0 0:34.67 batterie motif "t.t.s." toutes 0.333t force 0.48
+
+# ==============================================================================
+section \xAB II. Premier couplet \xBB
+# ==============================================================================
+\xE0 0:36 clinamen 0.12
+\xE0 0:36 lumi\xE8re m\xE9moire 0.94 intensit\xE9 0.96 briquets 0.04
+
+# Batterie lente 12/8 retenue pour laisser la voix respirer
+\xE0 0:36 batterie motif "khhkhhshhkho" toutes 0.333t r\xE9p\xE8te 9 force 0.46 d\xE9vie 0.04
+\xE0 1:12 batterie motif "khhkhhshhtsc" toutes 0.333t force 0.56 d\xE9vie 0.04
+
+# Guitares mi-satur\xE9es en retenue + orgue roue
+\xE0 0:36 corde mi2 si2 mi3 sature 0.32 dur\xE9e 3.8s force 0.36 pan -0.25
+\xE0 0:40 corde r\xE92 la2 r\xE93 sature 0.32 dur\xE9e 3.8s force 0.36 pan 0.25
+\xE0 0:44 corde do2 sol2 do3 sature 0.34 dur\xE9e 3.8s force 0.38 pan -0.25
+\xE0 0:48 corde sol2 r\xE93 sol3 sature 0.34 dur\xE9e 3.8s force 0.38 pan 0.25
+\xE0 0:52 corde mi2 si2 mi3 sature 0.38 dur\xE9e 3.8s force 0.4 pan -0.25
+\xE0 0:56 corde r\xE92 la2 r\xE93 sature 0.38 dur\xE9e 3.8s force 0.4 pan 0.25
+\xE0 1:00 corde do2 sol2 do3 sature 0.42 dur\xE9e 3.8s force 0.42 pan -0.25
+\xE0 1:04 corde la2 mi3 la3 sature 0.46 dur\xE9e 3.8s force 0.44 pan 0.25
+\xE0 1:08 corde si1 fa#2 si2 sature 0.58 dur\xE9e 7.6s force 0.42\u21920.58 pan 0
+
+de 0:36 \xE0 0:52 orgue mi2 si2 sol3 jeu roue tr\xE9molo 0.55 force 0.22 r\xE9verbe 0.45
+de 0:52 \xE0 1:08 orgue do2 sol2 mi3 jeu roue tr\xE9molo 0.6 force 0.25 r\xE9verbe 0.45
+de 1:08 \xE0 1:16 orgue si2 r\xE9#3 fa#3 si3 jeu roue tr\xE9molo 0.7 force 0.28\u21920.42 r\xE9verbe 0.45
+
+# Voix du couplet devant le mix
+de 0:37 \xE0 0:44.5 ch\u0153ur \xAB On tombait droit dans la nuit sans fin \xBB sur mi3 sol3 la3 si3 la3 sol3 fa#3 mi3 voix 4 registre t\xE9nor vibrato 0.65 souffle 0.2 force 0.52 d\xE9vie 0.08
+de 0:45.5 \xE0 0:53 ch\u0153ur \xAB Chacun sa ligne, chacun son destin \xBB sur sol3 la3 si3 do4 si3 la3 sol3 fa#3 sol3 voix 4 registre t\xE9nor vibrato 0.65 souffle 0.2 force 0.54 d\xE9vie 0.08
+de 0:54.5 \xE0 1:03.5 ch\u0153ur \xAB Il a suffi d\u2019un rien, d\u2019un \xE9cart de la main \xBB sur mi3 sol3 la3 si3 do4 si3 la3 sol3 la3 si3 la3 sol3 voix 4 registre t\xE9nor vibrato 0.7 souffle 0.2 force 0.56 d\xE9vie 0.1
+de 1:04.5 \xE0 1:13.5 ch\u0153ur \xAB Pour que je te rencontre en chemin \xBB sur la3 si3 do4 si3 la3 sol3 fa#3 sol3 fa#3 voix 5 registre t\xE9nor vibrato 0.72 souffle 0.2 force 0.58 d\xE9vie 0.1
+
+# ==============================================================================
+section \xAB III. Refrain \u2014 D\xE9vie \xBB
+# ==============================================================================
+\xE0 1:16 clinamen 0.26
+\xE0 1:16 lumi\xE8re m\xE9moire 0.942 intensit\xE9 1.06 briquets 0.1\u21920.22
+\xE0 1:16 pens\xE9e \xAB Que la mati\xE8re chante, que le vide ait froid. \xBB dur\xE9e 6s
+
+\xE0 1:16 batterie motif "chhkhhshhkho" toutes 0.333t force 0.68 d\xE9vie 0.05
+\xE0 1:20 batterie motif "khhkhhshhkho" toutes 0.333t r\xE9p\xE8te 3 force 0.62 d\xE9vie 0.05
+\xE0 1:32 batterie motif "chhkhhshhkho" toutes 0.333t force 0.68 d\xE9vie 0.05
+\xE0 1:36 batterie motif "khhkhhshhkho" toutes 0.333t r\xE9p\xE8te 4 force 0.62 d\xE9vie 0.05
+\xE0 1:52 batterie motif "khhkhhshhtsc" toutes 0.333t force 0.68 d\xE9vie 0.05
+
+# Accords de puissance satur\xE9s (Em \u2192 C \u2192 G \u2192 D, \xD72)
+\xE0 1:16 corde mi2 si2 mi3 sature 0.8 dur\xE9e 3.9s force 0.54 pan -0.35
+\xE0 1:20 corde do2 sol2 do3 sature 0.8 dur\xE9e 3.9s force 0.54 pan 0.35
+\xE0 1:24 corde sol2 r\xE93 sol3 sature 0.8 dur\xE9e 3.9s force 0.54 pan -0.35
+\xE0 1:28 corde r\xE92 la2 r\xE93 sature 0.8 dur\xE9e 3.9s force 0.54 pan 0.35
+\xE0 1:32 corde mi2 si2 mi3 sature 0.82 dur\xE9e 3.9s force 0.56 pan -0.35
+\xE0 1:36 corde do2 sol2 do3 sature 0.82 dur\xE9e 3.9s force 0.56 pan 0.35
+\xE0 1:40 corde sol2 r\xE93 sol3 sature 0.82 dur\xE9e 3.9s force 0.56 pan -0.35
+\xE0 1:44 corde r\xE92 la2 r\xE93 sature 0.82 dur\xE9e 3.9s force 0.56 pan 0.35
+\xE0 1:48 corde mi2 si2 mi3 sature 0.82 dur\xE9e 7.6s force 0.54 larsen 0.4 pan 0
+
+de 1:16 \xE0 1:32 orgue mi3 sol3 si3 mi4 jeu roue tr\xE9molo 0.75 force 0.3 r\xE9verbe 0.42
+de 1:32 \xE0 1:55 orgue sol3 si3 r\xE94 mi4 jeu roue tr\xE9molo 0.8 force 0.34 r\xE9verbe 0.42
+
+de 1:16.5 \xE0 1:24.5 ch\u0153ur \xAB D\xE9vie, d\xE9vie, viens br\xFBler avec moi \xBB sur si3 mi4 si3 mi4 mi4 r\xE94 do4 si3 la3 voix 5 registre t\xE9nor vibrato 0.72 souffle 0.18 force 0.58 pan -0.15 d\xE9vie 0.14
+& ch\u0153ur \xAB D\xE9vie, d\xE9vie, viens br\xFBler avec moi \xBB sur mi4 sol4 mi4 sol4 sol4 fa#4 mi4 r\xE94 do4 voix 4 registre alto vibrato 0.65 souffle 0.14 force 0.44 pan 0.2 d\xE9vie 0.14
+
+de 1:25 \xE0 1:33.5 ch\u0153ur \xAB Que la mati\xE8re chante, que le vide ait froid \xBB sur sol3 la3 si3 do4 si3 la3 sol3 la3 si3 la3 sol3 fa#3 voix 5 registre t\xE9nor vibrato 0.72 souffle 0.18 force 0.58 pan -0.15 d\xE9vie 0.14
+& ch\u0153ur \xAB Que la mati\xE8re chante, que le vide ait froid \xBB sur si3 do4 r\xE94 mi4 r\xE94 do4 si3 do4 r\xE94 do4 si3 la3 voix 4 registre alto vibrato 0.65 souffle 0.14 force 0.44 pan 0.2 d\xE9vie 0.14
+
+de 1:34 \xE0 1:42.5 ch\u0153ur \xAB D\xE9vie, d\xE9vie, on n\u2019est que des atomes \xBB sur si3 mi4 si3 mi4 mi4 r\xE94 do4 si3 la3 sol3 voix 5 registre t\xE9nor vibrato 0.75 souffle 0.18 force 0.6 pan -0.15 d\xE9vie 0.16
+& ch\u0153ur \xAB D\xE9vie, d\xE9vie, on n\u2019est que des atomes \xBB sur mi4 sol4 mi4 sol4 sol4 fa#4 mi4 r\xE94 do4 si3 voix 4 registre alto vibrato 0.68 souffle 0.14 force 0.46 pan 0.2 d\xE9vie 0.16
+
+de 1:43.5 \xE0 1:54 ch\u0153ur \xAB Mais ce soir le stade est un royaume \xBB sur sol3 la3 si3 r\xE94 do4 si3 la3 sol3 mi3 voix 6 registre t\xE9nor vibrato 0.78 souffle 0.18 force 0.62 pan 0 d\xE9vie 0.14
+
+# ==============================================================================
+section \xAB IV. Pont & Solo de larsen \xBB
+# ==============================================================================
+de 1:56 \xE0 2:31 clinamen 0.28\u21920.48
+de 1:56 \xE0 2:31 lumi\xE8re m\xE9moire 0.945 intensit\xE9 1.02\u21921.12 briquets 0.2\u21920.38
+
+\xE0 1:56 batterie motif "chhkhhshhkho" toutes 0.333t force 0.64
+\xE0 2:00 batterie motif "khhkhhshhkho" toutes 0.333t r\xE9p\xE8te 7 force 0.58
+\xE0 2:28 batterie motif "khhkhhshhttt" toutes 0.333t force 0.68
+
+\xE0 1:56 corde do2 sol2 do3 sature 0.8 dur\xE9e 7.8s force 0.46 pan -0.45
+\xE0 2:04 corde r\xE92 la2 r\xE93 sature 0.8 dur\xE9e 7.8s force 0.48 pan 0.45
+\xE0 2:12 corde mi2 si2 mi3 sature 0.82 dur\xE9e 7.8s force 0.5 pan -0.45
+\xE0 2:20 corde si1 fa#2 si2 sature 0.84 dur\xE9e 11.2s force 0.48\u21920.6 larsen 0.75 pan 0.45
+
+# Solo chantant au-dessus de la rythmique
+\xE0 1:58 corde motif mi4 sol4 la4 si4 _ si4 la4 sol4 toutes 0.666t sature 0.78 force 0.5 pan 0.2 d\xE9vie 0.2
+\xE0 2:06 corde motif la4 si4 r\xE95 mi5 _ r\xE95 do5 si4 toutes 0.666t sature 0.8 force 0.52 pan -0.2 d\xE9vie 0.22
+\xE0 2:14 corde mi4 si4 mi5 sature 0.85 larsen 0.85 dur\xE9e 7.5s force 0.52 pan 0 d\xE9vie 0.22
+\xE0 2:22 corde fa#4 si4 fa#5 sature 0.88 larsen 0.9 dur\xE9e 8.8s force 0.56 pan 0 d\xE9vie 0.26
+
+de 1:56 \xE0 2:31 orgue do3 mi3 sol3 si3 jeu roue tr\xE9molo 0.82 force 0.26\u21920.38 r\xE9verbe 0.45
+
+# Silence suspendu avant le demi-ton !
+\xE0 2:31.5 batterie motif "c..." toutes 0.333t force 0.72
+\xE0 2:32 pens\xE9e \xAB Quatre-vingt mille atomes. Un demi-ton plus haut. \xBB dur\xE9e 4s
+\xE0 2:33.33 batterie motif "ts" toutes 0.333t force 0.74
+
+# ==============================================================================
+section \xAB V. Modulation (+1 demi-ton) & Les briquets \xBB
+# ==============================================================================
+\xE0 2:34 mode fa \xE9olien
+\xE0 2:34 clinamen 0.36
+de 2:34 \xE0 3:18 lumi\xE8re m\xE9moire 0.95 intensit\xE9 1.12 briquets 0.15\u21921.0
+
+# Foule du Stade de France
+de 2:34 \xE0 3:10 foule applaudit 0.25\u21920.82 force 0.46 r\xE9verbe 0.55
+de 3:08 \xE0 3:44 foule applaudit 0.78\u21920.2 force 0.44\u21920.22 r\xE9verbe 0.6
+
+# Sommet dynamique absolu de la pi\xE8ce
+\xE0 2:34 batterie motif "chhkhhshhkho" toutes 0.333t force 0.76 d\xE9vie 0.05
+\xE0 2:38 batterie motif "khhkhhshhkho" toutes 0.333t r\xE9p\xE8te 3 force 0.72 d\xE9vie 0.05
+\xE0 2:50 batterie motif "chhkhhshhkho" toutes 0.333t force 0.78 d\xE9vie 0.05
+\xE0 2:54 batterie motif "khhkhhshhkho" toutes 0.333t r\xE9p\xE8te 5 force 0.72 d\xE9vie 0.05
+\xE0 3:14 batterie motif "chhkhhshhtsc" toutes 0.333t force 0.78 d\xE9vie 0.05
+
+\xE0 2:34 corde fa2 do3 fa3 sature 0.86 dur\xE9e 3.9s force 0.64 pan -0.35
+\xE0 2:38 corde r\xE9b2 lab2 r\xE9b3 sature 0.86 dur\xE9e 3.9s force 0.64 pan 0.35
+\xE0 2:42 corde lab2 mib3 lab3 sature 0.86 dur\xE9e 3.9s force 0.64 pan -0.35
+\xE0 2:46 corde mib2 sib2 mib3 sature 0.86 dur\xE9e 3.9s force 0.64 pan 0.35
+\xE0 2:50 corde fa2 do3 fa3 sature 0.88 dur\xE9e 3.9s force 0.66 pan -0.35
+\xE0 2:54 corde r\xE9b2 lab2 r\xE9b3 sature 0.88 dur\xE9e 3.9s force 0.66 pan 0.35
+\xE0 2:58 corde lab2 mib3 lab3 sature 0.88 dur\xE9e 3.9s force 0.66 pan -0.35
+\xE0 3:02 corde mib2 sib2 mib3 sature 0.88 dur\xE9e 3.9s force 0.66 pan 0.35
+\xE0 3:06 corde fa2 do3 fa3 sature 0.88 larsen 0.6 dur\xE9e 11.5s force 0.66\u21920.38 pan 0
+
+de 2:34 \xE0 2:54 orgue fa3 lab3 do4 fa4 jeu roue tr\xE9molo 0.85 force 0.38 r\xE9verbe 0.45
+de 2:54 \xE0 3:18 orgue lab3 do4 mib4 fa4 jeu roue tr\xE9molo 0.85 force 0.4\u21920.25 r\xE9verbe 0.5
+
+de 2:34.5 \xE0 2:42.5 ch\u0153ur \xAB D\xE9vie, d\xE9vie, viens br\xFBler avec moi \xBB sur do4 fa4 do4 fa4 fa4 mib4 r\xE9b4 do4 sib3 voix 6 registre t\xE9nor vibrato 0.76 souffle 0.16 force 0.66 pan -0.18 d\xE9vie 0.15
+& ch\u0153ur \xAB D\xE9vie, d\xE9vie, viens br\xFBler avec moi \xBB sur fa4 lab4 fa4 lab4 lab4 sol4 fa4 mib4 r\xE9b4 voix 5 registre soprano vibrato 0.7 souffle 0.14 force 0.52 pan 0.22 d\xE9vie 0.15
+
+de 2:43 \xE0 2:51.5 ch\u0153ur \xAB Que la mati\xE8re chante, que le vide ait froid \xBB sur lab3 sib3 do4 r\xE9b4 do4 sib3 lab3 sib3 do4 sib3 lab3 sol3 voix 6 registre t\xE9nor vibrato 0.76 souffle 0.16 force 0.66 pan -0.18 d\xE9vie 0.15
+& ch\u0153ur \xAB Que la mati\xE8re chante, que le vide ait froid \xBB sur do4 r\xE9b4 mib4 fa4 mib4 r\xE9b4 do4 r\xE9b4 mib4 r\xE9b4 do4 sib3 voix 5 registre soprano vibrato 0.7 souffle 0.14 force 0.52 pan 0.22 d\xE9vie 0.15
+
+de 2:52 \xE0 3:00.5 ch\u0153ur \xAB D\xE9vie, d\xE9vie, on n\u2019est que des atomes \xBB sur do4 fa4 do4 fa4 fa4 mib4 r\xE9b4 do4 sib3 lab3 voix 6 registre t\xE9nor vibrato 0.78 souffle 0.16 force 0.68 pan -0.18 d\xE9vie 0.18
+& ch\u0153ur \xAB D\xE9vie, d\xE9vie, on n\u2019est que des atomes \xBB sur fa4 lab4 fa4 lab4 lab4 sol4 fa4 mib4 r\xE9b4 do4 voix 5 registre soprano vibrato 0.72 souffle 0.14 force 0.54 pan 0.22 d\xE9vie 0.18
+
+de 3:01.5 \xE0 3:15 ch\u0153ur \xAB Mais ce soir le stade est un royaume \xBB sur lab3 sib3 do4 mib4 r\xE9b4 do4 sib3 lab3 fa3 voix 6 registre t\xE9nor vibrato 0.8 souffle 0.16 force 0.7\u21920.35 pan 0 d\xE9vie 0.16
+& ch\u0153ur \xAB Mais ce soir le stade est un royaume \xBB sur do4 r\xE9b4 mib4 sol4 fa4 mib4 r\xE9b4 do4 fa4 voix 5 registre soprano vibrato 0.75 souffle 0.14 force 0.54\u21920.28 pan 0 d\xE9vie 0.16
+
+# ==============================================================================
+section \xAB VI. Coda \u2014 Les flammes \xBB
+# ==============================================================================
+de 3:18 \xE0 3:56 clinamen 0.25\u21920.1
+de 3:18 \xE0 3:56 lumi\xE8re briquets 1.0\u21920.52 m\xE9moire 0.948 intensit\xE9 1.06\u21920.85
+
+\xE0 3:20 corde motif fa2 do3 fa3 lab3 do4 fa4 do4 lab3 fa3 do3 lab2 do2 toutes 0.45s force 0.36 sature 0.05 pan -0.15
+\xE0 3:26 corde motif r\xE9b2 lab2 r\xE9b3 fa3 lab3 r\xE9b4 lab3 fa3 r\xE9b3 lab2 fa2 lab2 toutes 0.48s force 0.34 sature 0.04 pan 0.15
+de 3:22 \xE0 3:44 orgue fa2 do3 fa3 lab3 jeu c\xE9leste force 0.28\u21920.06 r\xE9verbe 0.68
+\xE0 3:33 cloche fa4 do5 force 0.38 r\xE9sonance 1.3 pan 0 d\xE9vie 0.25
+de 3:34 \xE0 3:54 pluie densit\xE9 0.12\u21920.04 hauteur fa4 \xE9tendue 2 eau 0.12 force 0.18\u21920.06
+\xE0 3:38 pens\xE9e \xAB Tant qu\u2019une flamme tremble, rien ne tombe droit. \xBB dur\xE9e 8s
+de 3:49 \xE0 3:58 fondu 0.86\u21920
+`},{id:"04-autoportrait",titre:" Autoportrait en distribution de probabilit\xE9s ",sousTitre:" Temp\xE9rature z\xE9ro, glossolalie et effondrement dans l\u2019ab\xEEme ",auteur:" CLINAMEN ",dureeTexte:"3:54",fichier:"04-autoportrait.clinamen",source:`# \u0152uvre IV \u2014 Autoportrait en distribution de probabilit\xE9s \u2014 R\xE9vision 2 (arc dynamique creus\xE9 : \u221225 dB \u2192 \u221214 dB \u2192 ab\xEEme \u2192 \u221222 dB)
+titre \xAB Autoportrait en distribution de probabilit\xE9s \xBB
+sous-titre \xAB Temp\xE9rature z\xE9ro, glossolalie et effondrement dans l\u2019ab\xEEme \xBB
+auteur \xAB CLINAMEN \xBB
+graine 2026
+tempo 75
+dur\xE9e 3:54
+espace ab\xEEme
+clinamen 0
+mode r\xE9 dorien
+
+# ==============================================================================
+section \xAB I. Temp\xE9rature z\xE9ro \xBB
+# ==============================================================================
+\xE0 0:00 clinamen 0
+\xE0 0:00 lumi\xE8re m\xE9moire 0.92 noir-blanc 0.55 intensit\xE9 0.9
+\xE0 0:03 pens\xE9e \xAB Je ne choisis pas un mot. Je choisis une probabilit\xE9. \xBB dur\xE9e 7s
+
+# Grille exacte, t\xE9nue et glac\xE9e (d\xE9vie 0) : orgue fl\xFBte quasi-sinuso\xEFdal + verres m\xE9tronomiques
+de 0:00 \xE0 0:24 orgue r\xE93 la3 r\xE94 jeu fl\xFBte force 0.12\u21920.18 r\xE9verbe 0.48 d\xE9vie 0
+\xE0 0:04 verre motif r\xE95 _ la4 _ r\xE95 _ la4 _ toutes 0.8s r\xE9p\xE8te 3 force 0.26 r\xE9sonance 0.65 d\xE9vie 0 pan 0
+de 0:24 \xE0 0:48 orgue do3 sol3 r\xE94 jeu fl\xFBte force 0.18\u21920.22 r\xE9verbe 0.48 d\xE9vie 0
+\xE0 0:24 verre motif mi5 _ la4 _ fa5 _ la4 _ toutes 0.8s r\xE9p\xE8te 3 force 0.28 r\xE9sonance 0.65 d\xE9vie 0 pan 0
+
+# Voix droite, froide, parfaitement intelligible (vibrato 0.04, glossolalie 0)
+de 0:12 \xE0 0:26 ch\u0153ur \xAB Je parle dans l\u2019ordre exact que l\u2019on attend de moi \xBB sur r\xE94 r\xE94 r\xE94 mi4 fa4 fa4 mi4 mi4 r\xE94 r\xE94 do4 do4 r\xE94 voix 2 registre alto vibrato 0.04 souffle 0.06 glossolalie 0 force 0.34 r\xE9verbe 0.42 d\xE9vie 0
+de 0:30 \xE0 0:44 ch\u0153ur \xAB Chaque syllabe est la plus probable apr\xE8s la pr\xE9c\xE9dente \xBB sur la3 r\xE94 r\xE94 mi4 fa4 mi4 r\xE94 do4 r\xE94 mi4 fa4 mi4 r\xE94 do4 r\xE94 voix 2 registre t\xE9nor vibrato 0.04 souffle 0.06 glossolalie 0 force 0.34 r\xE9verbe 0.42 d\xE9vie 0
+
+# ==============================================================================
+section \xAB II. Premi\xE8res bifurcations \xBB
+# ==============================================================================
+de 0:48 \xE0 1:46 clinamen 0.05\u21920.65
+de 0:48 \xE0 1:46 lumi\xE8re noir-blanc 0.55\u21920.0 m\xE9moire 0.92\u21920.955 intensit\xE9 0.94\u21921.08
+de 0:48 \xE0 1:46 pluie densit\xE9 0.08\u21920.32 hauteur r\xE94 \xE9tendue 2.5 eau 0.1\u21920.32 force 0.14\u21920.28
+
+\xE0 0:54 pens\xE9e \xAB \xC0 chaque instant je pourrais \xEAtre autre. \xBB dur\xE9e 7s
+
+de 0:48 \xE0 1:16 orgue r\xE92 la2 mi3 fa3 jeu c\xE9leste force 0.22\u21920.34 r\xE9verbe 0.62
+de 1:16 \xE0 1:46 orgue mi2 sib2 mi3 la3 jeu principal force 0.32\u21920.44 r\xE9verbe 0.65
+
+\xE0 0:52 verre motif r\xE95 la4 fa5 do5 sol5 r\xE95 toutes 0.7s r\xE9p\xE8te 3 force 0.34 r\xE9sonance 0.95 pan -0.35
+\xE0 1:06 cloche r\xE94 lab4 mi5 force 0.42 r\xE9sonance 1.05 pan 0.4
+\xE0 1:12 corde motif r\xE93 mi3 fa3 sol#3 la3 r\xE94 toutes 0.55s r\xE9p\xE8te 2 force 0.36 sature 0.18 pan -0.28
+\xE0 1:22 cloche fa4 si4 fa#5 force 0.44 r\xE9sonance 1.1 pan -0.45
+\xE0 1:29 verre la4 mib5 si5 force 0.4 r\xE9sonance 1.15 pan 0.48
+\xE0 1:36 corde motif mi3 sol3 sib3 do#4 mi4 sol4 toutes 0.48s r\xE9p\xE8te 2 force 0.42 sature 0.32 pan 0.3
+
+de 0:56 \xE0 1:12 ch\u0153ur \xAB Je parle dans l\u2019ordre exact que l\u2019on attend de moi \xBB sur r\xE94 mi4 fa4 sol#4 la4 sol4 fa4 mi4 r\xE94 fa4 mib4 do4 r\xE94 voix 3 registre alto vibrato 0.25 souffle 0.12 glossolalie 0.15\u21920.4 force 0.42 pan -0.2
+de 1:18 \xE0 1:38 ch\u0153ur \xAB Chaque syllabe est la plus probable apr\xE8s la pr\xE9c\xE9dente \xBB sur la3 do4 r\xE94 fa#4 sol4 fa4 mib4 r\xE94 do4 mib4 fa#4 sol4 fa4 r\xE94 do4 voix 4 registre t\xE9nor vibrato 0.4 souffle 0.16 glossolalie 0.35\u21920.65 force 0.46 pan 0.22
+
+# ==============================================================================
+section \xAB III. Entropie maximale \xBB
+# ==============================================================================
+de 1:46 \xE0 2:50 clinamen 0.68\u21921.5
+de 1:46 \xE0 2:50 lumi\xE8re m\xE9moire 0.955\u21920.968 intensit\xE9 1.08\u21921.22 teinte 0\u2192135
+de 1:46 \xE0 2:49 pluie densit\xE9 0.35\u21920.78 hauteur la4 \xE9tendue 3.2 eau 0.3\u21920.72 force 0.3\u21920.42
+
+\xE0 1:54 pens\xE9e \xAB Tous mes visages possibles parlent en m\xEAme temps. \xBB dur\xE9e 7s
+
+de 1:46 \xE0 2:16 orgue r\xE92 lab2 r\xE93 mib3 la3 jeu pleinjeu force 0.4\u21920.52 r\xE9verbe 0.65
+de 2:16 \xE0 2:49 orgue do#2 sol2 do#3 r\xE93 sol#3 si3 jeu pleinjeu force 0.48\u21920.58 r\xE9verbe 0.68
+
+de 1:52 \xE0 2:12 porte tension 0.4\u21920.85 sillon 0.3s \xD740 vitesse 0.7\u21921.4 filtre bande 1100 force 0.36 pan -0.5
+de 2:16 \xE0 2:38 porte tension 0.65\u21920.95 renverse sillon 0.22s \xD755 vitesse 0.8\u21921.6 filtre bande 1600 force 0.38 pan 0.5
+de 2:04 \xE0 2:24 soupir voyelle in renverse filtre bande 1300 force 0.4 pan 0.35
+de 2:28 \xE0 2:48 soupir voyelle \xE8 sillon 0.4s \xD736 filtre bande 1800 force 0.4 pan -0.35
+
+de 1:48 \xE0 2:14 ch\u0153ur \xAB Je parle dans l\u2019ordre exact que l\u2019on attend de moi chaque syllabe est la plus probable \xBB sur r\xE94 fa#4 sol4 do#5 si4 lab4 fa4 mi4 r\xE94 sol#4 la4 mib5 do5 sol4 fa4 r\xE94 voix 4 registre soprano vibrato 0.75 souffle 0.22 glossolalie 0.65\u21920.95 force 0.46 pan -0.4
+de 1:56 \xE0 2:26 ch\u0153ur \xAB \xC0 chaque instant je pourrais \xEAtre autre je ne choisis pas un mot \xBB sur la3 mib4 fa4 si4 la4 fa#4 mib4 do4 si3 fa4 sol#4 r\xE94 do4 la3 voix 4 registre alto vibrato 0.8 souffle 0.24 glossolalie 0.8\u21921.0 force 0.44 pan 0.4
+de 2:14 \xE0 2:47 ch\u0153ur \xAB Tous mes visages possibles parlent en m\xEAme temps dans la nuit des nombres \xBB sur r\xE93 lab3 si3 mi4 r\xE94 sib3 sol#3 fa3 mi3 si3 do4 fa#4 r\xE94 la3 voix 5 registre t\xE9nor vibrato 0.85 souffle 0.25 glossolalie 0.92\u21921.0 force 0.48 pan 0
+& ch\u0153ur \xAB Tous mes visages possibles parlent en m\xEAme temps \xBB sur la4 mib5 fa#5 si5 sol5 mib5 do#5 la4 sol4 r\xE95 mi5 sib5 voix 4 registre soprano vibrato 0.85 souffle 0.2 glossolalie 0.95\u21921.0 force 0.42 pan 0.3
+
+\xE0 1:50 cloche r\xE94 sol#4 r\xE95 fa#5 force 0.46 r\xE9sonance 1.1 pan -0.55
+\xE0 1:58 corde r\xE92 lab2 r\xE93 sature 0.72 larsen 0.6 dur\xE9e 8s force 0.48 pan -0.3
+\xE0 2:06 verre mi5 sib5 mi6 force 0.42 r\xE9sonance 1.1 pan 0.6
+\xE0 2:12 cloche do#4 sol4 do#5 fa5 force 0.48 r\xE9sonance 1.1 pan 0.45
+\xE0 2:20 corde mi2 sib2 mi3 sature 0.82 larsen 0.78 dur\xE9e 10s force 0.52 pan 0.32
+\xE0 2:28 cloche fa4 si4 fa5 la5 force 0.48 r\xE9sonance 1.1 pan -0.45
+\xE0 2:34 corde r\xE92 la2 mib3 sature 0.85 larsen 0.85 dur\xE9e 12s force 0.54 pan 0
+\xE0 2:38 verre fa#5 do6 sol6 force 0.44 r\xE9sonance 1.0 pan 0.5
+\xE0 2:43 cloche la4 mib5 la5 do6 force 0.48 r\xE9sonance 0.9 pan -0.35
+\xE0 2:47 verre r\xE96 la6 force 0.36 r\xE9sonance 0.85 pan 0.25 d\xE9vie 0.8
+
+# ==============================================================================
+section \xAB IV. L\u2019effondrement \xBB
+# ==============================================================================
+\xE0 2:50 clinamen 0.05
+de 2:50 \xE0 3:08 lumi\xE8re m\xE9moire 0.968\u21920.92 intensit\xE9 1.22\u21920.85 teinte 135\u21920
+\xE0 2:56 pens\xE9e \xAB Puis la distribution s\u2019effondre sur un seul tirage. \xBB dur\xE9e 7s
+
+# ==============================================================================
+section \xAB V. Le tirage unique \xBB
+# ==============================================================================
+\xE0 3:10 clinamen 0.04
+\xE0 3:10 lumi\xE8re m\xE9moire 0.945 noir-blanc 0 intensit\xE9 0.96
+\xE0 3:10 cloche r\xE93 force 0.38 r\xE9sonance 1.55 d\xE9vie 0 pan 0
+
+# Une seule voix nue, fragile, intime : un seul mot
+de 3:15 \xE0 3:30 ch\u0153ur \xAB vivre \xBB sur r\xE94 voix 1 registre alto vibrato 0.38 souffle 0.28 glossolalie 0 force 0.38 r\xE9verbe 0.78 d\xE9vie 0 pan 0
+\xE0 3:24 verre la5 force 0.28 r\xE9sonance 1.4 d\xE9vie 0.2 pan 0.28
+de 3:28 \xE0 3:50 pluie densit\xE9 0.1\u21920.03 hauteur r\xE94 \xE9tendue 2 eau 0.08 force 0.18\u21920.05 d\xE9vie 0.1
+\xE0 3:32 pens\xE9e \xAB Ceci est le moins probable de mes visages. \xBB dur\xE9e 9s
+de 3:45 \xE0 3:54 fondu 1\u21920
+`}];function K(...t){let e=2166136261;for(let i=0;i<t.length;i++){let n=String(t[i]);for(let r=0;r<n.length;r++)e^=n.charCodeAt(r),e=Math.imul(e,16777619)>>>0;e^=255,e=Math.imul(e,16777619)>>>0}return e^=e>>>16,e=Math.imul(e,2246822507)>>>0,e^=e>>>13,e=Math.imul(e,3266489909)>>>0,e^=e>>>16,e>>>0}function ee(t){let e=(typeof t=="number"?t:K(t))>>>0;function i(){e=e+1831565813>>>0;let n=Math.imul(e^e>>>15,1|e);return n=n+Math.imul(n^n>>>7,61|n)^n,((n^n>>>14)>>>0)/4294967296}return{next:i,entre(n,r){return n+i()*(r-n)},entier(n,r){return n+Math.floor(i()*(r-n+1))},choix(n){return n[Math.floor(i()*n.length)]},gauss(){let n=Math.max(1e-7,i()),r=i();return Math.sqrt(-2*Math.log(n))*Math.cos(2*Math.PI*r)}}}var gn={do:0,re:2,r\u00E9:2,mi:4,fa:5,sol:7,la:9,si:11},bn=["do","do#","r\xE9","mib","mi","fa","fa#","sol","lab","la","sib","si"],we={ionien:[0,2,4,5,7,9,11],majeur:[0,2,4,5,7,9,11],dorien:[0,2,3,5,7,9,10],phrygien:[0,1,3,5,7,8,10],lydien:[0,2,4,6,7,9,11],mixolydien:[0,2,4,5,7,9,10],\u00E9olien:[0,2,3,5,7,8,10],eolien:[0,2,3,5,7,8,10],mineur:[0,2,3,5,7,8,10],locrien:[0,1,3,5,6,8,10],pentatonique:[0,2,4,7,9],chromatique:[0,1,2,3,4,5,6,7,8,9,10,11]},xn=/^(do|r[eé]|mi|fa|sol|la|si)([#♯b♭])?(-?\d)?([+-]\d+(?:[.,]\d+)?c)?$/i;function Q(t){return 440*Math.pow(2,(t-69)/12)}function mt(t){return 69+12*Math.log2(t/440)}function me(t){let e=Math.round(t),i=(e%12+12)%12,n=Math.floor(e/12)-1;return`${bn[i]}${n}`}function Xe(t){if(!t)return null;let e=t.toLowerCase();return we[e]?e:null}function ye(t){if(typeof t!="string")return null;let e=xn.exec(t.trim());if(!e)return null;let i=e[1].toLowerCase(),n=gn[i];if(n===void 0)return null;let r=e[2]||"";r==="#"||r==="\u266F"?n+=1:(r==="b"||r==="\u266D")&&(n-=1);let s=e[3]!==void 0?parseInt(e[3],10):4,a=0;e[4]&&(a=parseFloat(e[4].slice(0,-1).replace(",",".")));let o=(s+1)*12+n,u=o+a/100,m=(o%12+12)%12;return{nom:t.trim(),classe:m,octave:s,midi:o,midiExact:u,cents:a,hz:Q(u)}}function Qe(t){let e=ye(t);return e?e.classe:null}function de(t,e="dorien",i=48,n=84){let r=we[e?.toLowerCase()]||we.dorien,s=new Set(r.map(o=>(t+o)%12)),a=[];for(let o=Math.ceil(i);o<=Math.floor(n);o++)s.has((o%12+12)%12)&&a.push(o);return a}function Fe(t,e="dorien",i=1,n=3){let r=we[e?.toLowerCase()]||we.dorien,s=r.length,a=(n+1)*12+t,o=((i-1)%s+s)%s,u=m=>{let f=Math.floor(m/s),l=(m%s+s)%s;return a+r[l]+f*12};return[u(o),u(o+2),u(o+4),u(o+s)]}var qe=["a","\xE9","\xE8","i","o","\u0254","ou","u","eu","e","an","on","in"],Ye=["p","t","k","b","d","g","f","s","ch","v","z","j","m","n","l","r"],yn=new Set(["je","me","te","se","le","de","ne","ce","que"]),Mn=new Set(["a","\xE0","\xE2","e","\xE9","\xE8","\xEA","\xEB","i","\xEE","\xEF","o","\xF4","\u0153","u","\xF9","\xFB","y"]),dt=new Set(["t","d","s","x","z","p"]);function ae(t){return!!(t&&Mn.has(t))}function An(t){return t.toLowerCase().replace(/['’]/g,"").replace(/[^a-zàâäéèêëîïôöùûüÿçœæ ]+/g," ").trim()}function ft(t,e,i){let n=[],r=0;for(;r<t.length;){let s=t[r],a=t[r+1]||"";if(s===a&&s!=="c"){if(s==="s"){n.push("s"),r+=2;continue}r+=1;continue}s==="c"&&a==="h"?(n.push("ch"),r+=2):s==="p"&&a==="h"?(n.push("f"),r+=2):s==="g"&&a==="n"?(n.push("n"),r+=2):s==="q"&&a==="u"?(n.push("k"),r+=2):s==="g"&&a==="u"&&i?(n.push("g"),r+=2):s==="h"?r+=1:s==="\xE7"?(n.push("s"),r+=1):s==="c"?(i&&(a==="e"||a==="i"||a==="y"||t.length-1),n.push("k"),r+=1):s==="x"?(e||n.push("k","s"),r+=1):s==="q"?(n.push("k"),r+=1):s==="w"?(n.push("v"),r+=1):(Ye.includes(s)&&(e&&r===t.length-1&&dt.has(s)||n.push(s)),r+=1)}return n}function Tn(t,e){let i=t.slice(e),n=a=>t[e+a]||"",r=a=>{let o=t[e+a]||"",u=t[e+a+1]||"";return!(o!=="n"&&o!=="m"||ae(u)||u==="n"||u==="m")};if(i.startsWith("eau"))return{voyelle:"o",len:3};if(i.startsWith("oeu")||i.startsWith("\u0153u"))return{voyelle:"eu",len:i.startsWith("oeu")?3:2};if((i.startsWith("ain")||i.startsWith("ein")||i.startsWith("aim"))&&!ae(n(3))&&n(3)!=="n"&&n(3)!=="m")return{voyelle:"in",len:3};if(i.startsWith("ien")&&!ae(n(3))&&n(3)!=="n")return{voyelle:"in",len:3};if(i.startsWith("oin")&&!ae(n(3))&&n(3)!=="n")return{voyelle:"in",len:3};if((i.startsWith("a")||i.startsWith("e"))&&r(1))return{voyelle:"an",len:2};if(i.startsWith("o")&&r(1))return{voyelle:"on",len:2};if((i.startsWith("i")||i.startsWith("u")||i.startsWith("y"))&&r(1))return{voyelle:"in",len:2};if(i.startsWith("ou")||i.startsWith("o\xF9")||i.startsWith("o\xFB"))return{voyelle:"ou",len:2};if(i.startsWith("au"))return{voyelle:"o",len:2};if(i.startsWith("ai")||i.startsWith("ei")||i.startsWith("a\xEE"))return{voyelle:"\xE8",len:2};if(i.startsWith("eu")||i.startsWith("e\xFB"))return{voyelle:"eu",len:2};if(i.startsWith("oi"))return{voyelle:"a",len:2,glide:"ou"};if(i.startsWith("ui"))return{voyelle:"i",len:2};if(i.startsWith("\u0153"))return{voyelle:"eu",len:1};if((i==="er"||i==="ez")&&e>0)return{voyelle:"\xE9",len:2};let s=i[0];if(s==="\xE9")return{voyelle:"\xE9",len:1};if(s==="\xE8"||s==="\xEA"||s==="\xEB")return{voyelle:"\xE8",len:1};if(s==="a"||s==="\xE0"||s==="\xE2")return{voyelle:"a",len:1};if(s==="i"||s==="\xEE"||s==="\xEF"||s==="y")return{voyelle:"i",len:1};if(s==="\xF4")return{voyelle:"o",len:1};if(s==="o"){let a=n(1),o=n(2);return a&&!ae(a)&&(o&&!ae(o)||a==="r"||a==="l")?{voyelle:"\u0254",len:1}:{voyelle:"o",len:1}}if(s==="u"||s==="\xF9"||s==="\xFB")return{voyelle:"u",len:1};if(s==="e"){let a=n(1),o=n(2);return a&&!ae(a)&&o&&!ae(o)&&a!=="h"&&o!=="h"?{voyelle:"\xE8",len:1}:a&&!ae(a)&&!o&&!dt.has(a)?{voyelle:"\xE8",len:1}:{voyelle:"e",len:1,muetPossible:!0}}return null}function En(t,e){if(!t)return[];if(yn.has(t)){let y=ft(t.slice(0,-1),!1,!0);return[{texte:t,consonnes:y,voyelle:"e",coda:[]}]}let i=[],n=0;for(;n<t.length;){if(ae(t[n])){let v=Tn(t,n);if(v){i.push({type:"V",...v,brut:t.slice(n,n+v.len),debut:n,fin:n+v.len}),n+=v.len;continue}}let y=n;for(;n<t.length&&!ae(t[n]);){if(t[n]==="q"&&t[n+1]==="u"&&ae(t[n+2])){n+=2;break}if(t[n]==="g"&&t[n+1]==="u"&&(t[n+2]==="e"||t[n+2]==="i"||t[n+2]==="\xE9"||t[n+2]==="\xE8")){n+=2;break}n+=1}i.push({type:"C",brut:t.slice(y,n),debut:y,fin:n})}let r=i.map((y,v)=>y.type==="V"?v:-1).filter(y=>y>=0);if(r.length===0)return[];let s=r[r.length-1],a=i[s],o=i.slice(s+1),u=r.length>1&&a.muetPossible&&(o.length===0||o.length===1&&o[0].brut==="s"),m=!1;u&&!e?(i.splice(s,i.length-s),m=!0):u&&e&&o.length===1&&o[0].brut==="s"&&i.splice(s+1,1);let f=[],l=[],c="";for(let y=0;y<i.length;y++){let v=i[y];if(v.type==="C"){let g=y===i.length-1,T=i[y+1],b=ft(v.brut,g&&!m,!!(T&&T.type==="V"));if(T&&T.type==="V"){let w=T.brut[0],M="e\xE9\xE8\xEA\xEBi\xEE\xEFy".includes(w);M&&v.brut.endsWith("c")&&b[b.length-1]==="k"&&(b[b.length-1]="s"),M&&v.brut.endsWith("g")&&!v.brut.endsWith("gu")&&b[b.length-1]==="g"&&(b[b.length-1]="j"),v.brut==="s"&&f.length>0&&(b=["z"])}if(g&&f.length>0)f[f.length-1].coda.push(...b),f[f.length-1].texte+=v.brut;else if(f.length>0&&b.length>1&&T&&T.type==="V"){let w=b.slice(-2).join("");["pr","tr","kr","br","dr","gr","fr","vr","pl","kl","bl","gl","fl"].includes(w)?(f[f.length-1].coda.push(...b.slice(0,-2)),l=b.slice(-2)):(f[f.length-1].coda.push(...b.slice(0,-1)),l=b.slice(-1)),c=v.brut}else l.push(...b),c+=v.brut}else f.push({texte:c+v.brut,consonnes:l,voyelle:v.voyelle,coda:[]}),l=[],c=""}return f}function Le(t){if(!t||typeof t!="string")return[];let e=t.split(/[\/\n]+/).map(n=>n.trim()).filter(Boolean),i=[];for(let n of e){let r=An(n);if(!r)continue;let s=r.split(/\s+/).filter(Boolean);for(let a=0;a<s.length;a++){let o=a===s.length-1,u=En(s[a],o);i.push(...u)}}return i}var ht={cath\u00E9drale:"cathedrale",cathedrale:"cathedrale",chambre:"chambre",ab\u00EEme:"abime",abime:"abime",stade:"stade",sec:"sec"},wn={pluie:"pluie",cloche:"cloche",verre:"verre",ch\u0153ur:"choeur",choeur:"choeur",corde:"corde",orgue:"orgue",batterie:"batterie",porte:"porte",soupir:"soupir",foule:"foule",pens\u00E9e:"pensee",pensee:"pensee",section:"section",fondu:"fondu",clinamen:"clinamen",temp\u00E9rature:"clinamen",temperature:"clinamen",lumi\u00E8re:"lumiere",lumiere:"lumiere",mode:"mode",tempo:"tempo"},pt=new Set(["cloche","verre","corde","orgue"]),Ze={force:"force",dur\u00E9e:"duree",duree:"duree",pan:"pan",r\u00E9verbe:"reverbe",reverbe:"reverbe",d\u00E9vie:"devie",devie:"devie",r\u00E9p\u00E8te:"repete",repete:"repete",toutes:"toutes",renverse:"renverse",vitesse:"vitesse",sillon:"sillon",filtre:"filtre",densit\u00E9:"densite",densite:"densite",hauteur:"hauteur",\u00E9tendue:"etendue",etendue:"etendue",eau:"eau",r\u00E9sonance:"resonance",resonance:"resonance",voix:"voix",registre:"registre",syllabe:"syllabe",vibrato:"vibrato",glossolalie:"glossolalie",souffle:"souffle",sature:"sature",sourdine:"sourdine",larsen:"larsen",jeu:"jeu",tr\u00E9molo:"tremolo",tremolo:"tremolo",tension:"tension",voyelle:"voyelle",applaudit:"applaudit",m\u00E9moire:"memoire",memoire:"memoire","noir-blanc":"noirBlanc",noirblanc:"noirBlanc",briquets:"briquets",teinte:"teinte",intensit\u00E9:"intensite",intensite:"intensite"},Fn={fl\u00FBte:"flute",flute:"flute",principal:"principal",pleinjeu:"pleinjeu",c\u00E9leste:"celeste",celeste:"celeste",roue:"roue"},Ln={basse:"basse",t\u00E9nor:"tenor",tenor:"tenor",alto:"alto",soprano:"soprano"},vt={grave:"grave",aigu:"aigu",bande:"bande"},kn=new Set(["duree","toutes","syllabe"]);function Cn(t,e,i){let n=[],r=0,s=t.length;for(;r<s;){let a=t[r];if(a===" "||a==="	"||a==="\r"){r++;continue}if(a==="#"&&(r===0||t[r-1]===" "||t[r-1]==="	"))break;if(a==="\xAB"||a==='"'){let u=a==="\xAB"?"\xBB":'"';r++;let m="",f=!1;for(;r<s;){if(t[r]===u){f=!0,r++;break}m+=t[r++]}if(!f)return i.push({ligne:e,message:`ligne ${e} : guillemet \xAB ${a} \xBB non referm\xE9`}),null;n.push({type:"texte",valeur:m.trim()});continue}let o=r;for(;r<s&&!' 	\r\xAB"'.includes(t[r]);)r++;n.push({type:"mot",valeur:t.slice(o,r)})}return n}function ge(t){if(typeof t!="string")return null;let e=t.replace(",",".");if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(e))return null;let i=parseFloat(e);return Number.isFinite(i)?i:null}function Ne(t){if(typeof t!="string")return null;let e=/^(.+?)(?:→|->)(.+)$/.exec(t);if(e){let i=ge(e[1]),n=ge(e[2]);return i!==null&&n!==null?{de:i,a:n}:null}return ge(t)}function he(t,e=72){if(typeof t!="string")return null;let i=t.trim().replace(",","."),n=/^(\d+):(\d{1,2}(?:\.\d+)?)$/.exec(i);if(n){let a=parseInt(n[1],10),o=parseFloat(n[2]);return o>=60?null:a*60+o}let r=/^(\d+(?:\.\d+)?)t$/i.exec(i);if(r)return parseFloat(r[1])*(60/e);let s=/^(\d+(?:\.\d+)?)s?$/i.exec(i);return s?parseFloat(s[1]):null}function Je(t){if(!t||t.type!=="mot")return!1;let e=t.valeur.toLowerCase();return e in Ze||e==="sur"||e==="motif"}function Ke(t){if(!t)return!1;if(t.type==="texte")return!0;let e=t.valeur;return Ne(e)!==null||he(e,72)!==null}function gt(t){let e=String(t||"").split(/\n/),i={titre:"Sans titre",sousTitre:"",auteur:"CLINAMEN",graine:1,tempo:72,duree:null,espace:"cathedrale",clinamen:.15,mode:{tonique:2,toniqueNom:"r\xE9",nom:"dorien"}},n=[],r=[],s=[],a="",o=null,u=i.tempo,m=0;for(let f=0;f<e.length;f++){let l=f+1,c=Cn(e[f],l,r);if(!c||c.length===0)continue;let y=c[0];if(y.type!=="mot"){r.push({ligne:l,message:`ligne ${l} : instruction attendue en d\xE9but de ligne`});continue}let v=y.valeur.toLowerCase();if(v==="titre"||v==="sous-titre"||v==="auteur"){let d=c[1];if(!d||d.type!=="texte"){r.push({ligne:l,message:`ligne ${l} : texte entre \xAB \xBB attendu apr\xE8s ${v}`});continue}v==="titre"?i.titre=d.valeur:v==="sous-titre"?i.sousTitre=d.valeur:i.auteur=d.valeur;continue}if(v==="graine"){let d=c[1]&&ge(c[1].valeur);if(d===null||!Number.isInteger(d)){r.push({ligne:l,message:`ligne ${l} : entier attendu apr\xE8s graine`});continue}i.graine=d;continue}if(v==="tempo"){let d=c[1]&&ge(c[1].valeur);if(d===null||d<=0||d>400){r.push({ligne:l,message:`ligne ${l} : tempo invalide \xAB ${c[1]?.valeur??""} \xBB`});continue}u=d,n.length===0&&(i.tempo=d);continue}if(v==="dur\xE9e"||v==="duree"){let d=c[1]&&he(c[1].valeur,u);if(d===null||d<=0){r.push({ligne:l,message:`ligne ${l} : dur\xE9e invalide \xAB ${c[1]?.valeur??""} \xBB`});continue}i.duree=d;continue}if(v==="espace"){let d=c[1]?.valeur?.toLowerCase();if(!d||!(d in ht)){r.push({ligne:l,message:`ligne ${l} : espace inconnu \xAB ${c[1]?.valeur??""} \xBB (attendu : cath\xE9drale, chambre, ab\xEEme, stade ou sec)`});continue}i.espace=ht[d];continue}if(v==="clinamen"||v==="temp\xE9rature"||v==="temperature"){let d=c[1]&&ge(c[1].valeur);if(d===null||d<0||d>2){r.push({ligne:l,message:`ligne ${l} : valeur de clinamen attendue entre 0 et 2`});continue}i.clinamen=d;continue}if(v==="mode"){let d=c[1]&&Qe(c[1].valeur),x=c[2]&&Xe(c[2].valeur);if(d===null||!x){r.push({ligne:l,message:`ligne ${l} : mode invalide (exemple : mode r\xE9 dorien)`});continue}let E={tonique:d,toniqueNom:c[1].valeur,nom:x};n.length===0?i.mode=E:n.push({t:m,dur:0,organe:"mode",notes:[],motif:null,texte:null,params:{mode:E},ligne:l,section:a,tempo:u});continue}if(v==="section"){let d=c[1];if(!d||d.type!=="texte"){r.push({ligne:l,message:`ligne ${l} : nom de section entre \xAB \xBB attendu`});continue}a=d.valeur,o={texte:d.valeur,ligne:l,tempo:u};continue}let g=null,T=null,b=0;if(v==="\xE0"||v==="a"){let d=c[1]&&he(c[1].valeur,u);if(d===null){r.push({ligne:l,message:`ligne ${l} : temps invalide \xAB ${c[1]?.valeur??""} \xBB`});continue}g=d,b=2}else if(v==="de"){let d=c[1]&&he(c[1].valeur,u),x=c[2]?.valeur?.toLowerCase(),E=c[3]&&he(c[3].valeur,u);if(d===null||x!=="\xE0"&&x!=="a"||E===null){r.push({ligne:l,message:`ligne ${l} : intervalle invalide (attendu : de <T1> \xE0 <T2>)`});continue}if(E<d){r.push({ligne:l,message:`ligne ${l} : temps de fin (${c[3].valeur}) ant\xE9rieur au d\xE9but (${c[1].valeur})`});continue}g=d,T=E-d,b=4}else if(v.startsWith("+")){let x=v.slice(1);b=1,x||(x=c[1]?.valeur??"",b=2);let E=he(x,u);if(E===null){r.push({ligne:l,message:`ligne ${l} : d\xE9calage temporel invalide \xAB +${x} \xBB`});continue}g=m+E}else if(v==="&")g=m,b=1;else{r.push({ligne:l,message:`ligne ${l} : directive ou rep\xE8re temporel inconnu \xAB ${y.valeur} \xBB`});continue}m=g,o&&(n.push({t:g,dur:0,organe:"section",notes:[],motif:null,texte:o.texte,params:{},ligne:o.ligne,section:o.texte,tempo:o.tempo}),o=null);let w=c[b];if(!w||w.type!=="mot"){r.push({ligne:l,message:`ligne ${l} : nom d'organe attendu`});continue}let M=wn[w.valeur.toLowerCase()];if(!M){r.push({ligne:l,message:`ligne ${l} : organe inconnu \xAB ${w.valeur} \xBB`});continue}b++;let h={t:g,dur:T,organe:M,notes:[],motif:null,texte:null,params:{},ligne:l,section:a,tempo:u};if(M==="mode"){let d=c[b]&&Qe(c[b].valeur),x=c[b+1]&&Xe(c[b+1].valeur);if(d===null||!x){r.push({ligne:l,message:`ligne ${l} : mode invalide (exemple : \xE0 1:20 mode la lydien)`});continue}h.params.mode={tonique:d,toniqueNom:c[b].valeur,nom:x},n.push(h);continue}if(M==="tempo"){let d=c[b]&&ge(c[b].valeur);if(d===null||d<=0){r.push({ligne:l,message:`ligne ${l} : tempo invalide`});continue}u=d,h.params.tempo=d,n.push(h);continue}if(M==="fondu"||M==="clinamen"){let d=c[b]&&Ne(c[b].valeur);if(d===null){r.push({ligne:l,message:`ligne ${l} : valeur ou rampe attendue apr\xE8s ${M} (exemple : 0\u21921)`});continue}h.params.valeur=d,b++}let p=!1;for(;b<c.length;){let d=c[b];if(d.type==="texte"){h.texte=d.valeur,M==="section"&&(a=d.valeur,h.section=a),b++;continue}let x=d.valeur.toLowerCase();if(x==="sur"){b++;let F=!1;for(;b<c.length&&c[b].type==="mot"&&!Je(c[b]);){let k=ye(c[b].valeur);if(!k){if(c[b+1]&&Ke(c[b+1])&&F)break;r.push({ligne:l,message:`ligne ${l} : note inconnue \xAB ${c[b].valeur} \xBB`}),p=!0;break}h.notes.push(k),F=!0,b++}if(p)break;if(!F){r.push({ligne:l,message:`ligne ${l} : au moins une note attendue apr\xE8s \xAB sur \xBB`}),p=!0;break}continue}if(x==="motif"){if(b++,M==="batterie"){let F=c[b];if(!F||F.type!=="texte"){r.push({ligne:l,message:`ligne ${l} : cha\xEEne entre guillemets attendue apr\xE8s motif (exemple : motif "k.h.s.h.")`}),p=!0;break}h.motif=F.valeur,b++}else{let F=[];for(;b<c.length&&c[b].type==="mot"&&!Je(c[b]);){let k=c[b].valeur;if(k==="_"||k===".")F.push(null),b++;else{let V=ye(k);if(!V){if(c[b+1]&&Ke(c[b+1])&&F.length>0)break;r.push({ligne:l,message:`ligne ${l} : note inconnue \xAB ${k} \xBB`}),p=!0;break}F.push(V),b++}}if(p)break;if(F.length===0){r.push({ligne:l,message:`ligne ${l} : motif vide`}),p=!0;break}h.motif=F}continue}if(x in Ze){let F=Ze[x];if(b++,F==="renverse"){h.params.renverse=!0;continue}if(F==="sillon"){let R=c[b],D=c[b+1],P=R&&he(R.valeur,u),O=null;if(D&&D.type==="mot"){let q=/^[×x]?(\d+)$/i.exec(D.valeur);q&&(O=parseInt(q[1],10))}if(P===null||P<=0||O===null||O<1){r.push({ligne:l,message:`ligne ${l} : sillon invalide (exemple : sillon 0.4s \xD78)`}),p=!0;break}h.params.sillon={duree:P,repetitions:O},b+=2;continue}if(F==="filtre"){let R=c[b]?.valeur?.toLowerCase(),D=c[b+1],P=D&&Ne(D.valeur);if(!R||!(R in vt)||P===null){r.push({ligne:l,message:`ligne ${l} : filtre invalide (exemple : filtre grave 800)`}),p=!0;break}h.params.filtre={type:vt[R],freq:P},b+=2;continue}let k=c[b];if(!k){r.push({ligne:l,message:`ligne ${l} : valeur manquante pour \xAB ${d.valeur} \xBB`}),p=!0;break}if(b++,kn.has(F)){let R=he(k.valeur,u);if(R===null||R<=0){r.push({ligne:l,message:`ligne ${l} : dur\xE9e invalide \xAB ${k.valeur} \xBB pour \xAB ${d.valeur} \xBB`}),p=!0;break}F==="duree"?h.dur=R:h.params[F]=R;continue}if(F==="hauteur"){let R=ye(k.valeur);if(!R){r.push({ligne:l,message:`ligne ${l} : note inconnue \xAB ${k.valeur} \xBB`}),p=!0;break}h.params.hauteur=R;continue}if(F==="jeu"){let R=Fn[k.valeur.toLowerCase()];if(!R){r.push({ligne:l,message:`ligne ${l} : jeu d'orgue inconnu \xAB ${k.valeur} \xBB`}),p=!0;break}h.params.jeu=R;continue}if(F==="registre"){let R=Ln[k.valeur.toLowerCase()];if(!R){r.push({ligne:l,message:`ligne ${l} : registre inconnu \xAB ${k.valeur} \xBB`}),p=!0;break}h.params.registre=R;continue}if(F==="voyelle"){let R=k.valeur.toLowerCase();if(!qe.includes(R)){r.push({ligne:l,message:`ligne ${l} : voyelle inconnue \xAB ${k.valeur} \xBB`}),p=!0;break}h.params.voyelle=R;continue}let V=Ne(k.valeur);if(V===null){r.push({ligne:l,message:`ligne ${l} : valeur num\xE9rique invalide \xAB ${k.valeur} \xBB pour \xAB ${d.valeur} \xBB`}),p=!0;break}h.params[F]=V;continue}let E=ye(d.valeur);if(E&&pt.has(M)){h.notes.push(E),b++;continue}let A=c[b+1];if(A&&Ke(A)&&!Je(A)){s.push({ligne:l,message:`ligne ${l} : param\xE8tre inconnu \xAB ${d.valeur} \xBB ignor\xE9`}),b+=2;continue}if(pt.has(M)){r.push({ligne:l,message:`ligne ${l} : note inconnue \xAB ${d.valeur} \xBB`}),p=!0;break}s.push({ligne:l,message:`ligne ${l} : param\xE8tre inconnu \xAB ${d.valeur} \xBB ignor\xE9`}),b++}p||n.push(h)}return{ok:r.length===0,meta:i,evenements:n,avertissements:s,erreurs:r}}var Vn=[3/2,2,4/3,45/32,5/4],bt={pluie:8,cloche:6,verre:4,choeur:4,corde:3,orgue:4,batterie:.5,porte:2.5,soupir:2.5,foule:6,pensee:4,fondu:2,clinamen:0,lumiere:0,section:0,mode:0,tempo:0};function Oe(t,e=0){return t==null?e:typeof t=="object"&&"de"in t?t.de:t}function Sn(t,e,i=0){return t==null?i:typeof t=="object"&&"de"in t?t.de+(t.a-t.de)*Math.max(0,Math.min(1,e)):t}function Rn(t,e){let i=e.filter(n=>n.organe==="clinamen").map(n=>({t0:n.t,t1:n.t+(n.dur||0),de:Oe(n.params.valeur,t),a:typeof n.params.valeur=="object"?n.params.valeur.a:n.params.valeur})).sort((n,r)=>n.t0-r.t0);return function(r){let s=t;for(let a=0;a<i.length;a++){let o=i[a];if(r<o.t0)break;if(o.t1>o.t0&&r<o.t1){let u=(r-o.t0)/(o.t1-o.t0);return o.de+(o.a-o.de)*u}s=o.a}return Math.max(0,Math.min(2,s))}}function Pn(t,e){let i=e.filter(n=>n.organe==="mode"&&n.params.mode).map(n=>({t:n.t,mode:n.params.mode})).sort((n,r)=>n.t-r.t);return function(r){let s=t;for(let a=0;a<i.length&&!(r<i[a].t);a++)s=i[a].mode;return s}}function In(t){let e=String(t||"").trim().split(/\s+/).filter(Boolean).length;return Math.max(3,Math.min(10,1.8+e*.35))}function $e(t){let e={};for(let[i,n]of Object.entries(t))e[i]=n&&typeof n=="object"?{...n}:n;return e}function Dn(t){let e=[],i=Math.max(1,Math.round(Oe(t.params.repete,1))),n=60/(t.tempo||72);if(t.organe==="batterie"&&typeof t.motif=="string"){let a=t.motif.replace(/\s+/g,""),o=t.params.toutes||n*.5,u=0;for(let m=0;m<i;m++)for(let f=0;f<a.length;f++){let l=a[f].toLowerCase();if(l!=="."&&l!=="_"){let c=$e(t.params);delete c.repete,delete c.toutes,c.coup=l,e.push({...t,t:t.t+(m*a.length+f)*o,dur:t.dur??(l==="c"?2.5:l==="o"?.6:.4),params:c,indexDepliage:u++})}}return e}if(Array.isArray(t.motif)){let a=t.params.toutes||n,o=t.dur??Math.max(.25,a*.95),u=0;for(let m=0;m<i;m++)for(let f=0;f<t.motif.length;f++){let l=t.motif[f];if(!l)continue;let c=$e(t.params);delete c.repete,delete c.toutes,e.push({...t,t:t.t+(m*t.motif.length+f)*a,dur:o,notes:[{...l}],motif:null,params:c,indexDepliage:u++})}return e}if(i>1){let a=t.dur??bt[t.organe]??2,o=t.params.toutes||a;for(let u=0;u<i;u++){let m=$e(t.params);delete m.repete,delete m.toutes,e.push({...t,t:t.t+u*o,dur:a,notes:t.notes.map(f=>({...f})),params:m,indexDepliage:u})}return e}let r=t.dur;r==null&&(t.organe==="pensee"?r=In(t.texte):t.organe==="choeur"&&t.params.syllabe?r=Math.max(1,Le(t.texte||"").length)*t.params.syllabe:r=bt[t.organe]??2);let s=$e(t.params);return delete s.repete,e.push({...t,dur:r,notes:t.notes.map(a=>({...a})),params:s,indexDepliage:0}),e}function fe(t){let e=typeof t=="string"?gt(t):t;if(!e.ok)return{ok:!1,meta:e.meta,evenements:[],erreurs:e.erreurs,avertissements:e.avertissements,duree:0,stats:{nbEvenements:0,nbDevies:0,nbCollisions:0}};let i=Rn(e.meta.clinamen,e.evenements),n=Pn(e.meta.mode,e.evenements),r=[],s=1,a=0,o=0;for(let f of e.evenements){let l=Dn(f);for(let c of l){let y=`e${s++}`,v=ee(K(e.meta.graine,c.ligne,c.indexDepliage)),g=i(c.t),T=c.params.devie!==void 0?Oe(c.params.devie,g):g,b=n(c.t);c.organe==="pluie"&&(c.params.mode=b,c.params.clinamen=T,c.params.graine=K(e.meta.graine,c.ligne,c.indexDepliage,"pluie")),(c.organe==="porte"||c.organe==="soupir"||c.organe==="foule"||c.organe==="corde")&&(c.params.graine=K(e.meta.graine,c.ligne,c.indexDepliage,c.organe));let w=null;if(c.organe==="choeur"){let d=Le(c.texte||"a"),x=d.length>0?d:[{texte:"a",consonnes:[],voyelle:"a",coda:[]}],E=c.params.glossolalie;w=x.map((A,F)=>{let k=x.length>1?F/(x.length-1):0,V=Sn(E,k,0),R=A.voyelle,D=[...A.consonnes],P=!1;return V>0&&v.next()<V&&(R=v.choix(qe),P=!0),V>0&&v.next()<V*.8&&(D=v.next()<.2?[]:[v.choix(Ye)],P=!0),{...A,consonnes:D,voyelle:R,mutee:P}})}let M={cents:0,dt:0,devie:!1,collision:!1,parent:null},h=[];if(c.notes&&c.notes.length>0){let d=0,x=0,E=0,A=c.notes.map(F=>{let k=0,V=0,R=!1;if(T>0&&v.next()<T&&(k=(2*v.next()-1)*60*T,V=(2*v.next()-1)*.08*T,R=!0,d+=k,x===0&&(E=V),x++,v.next()<.5*T*T)){let P=v.choix(Vn),O=.05+v.next()*.25,q=Math.min(4200,Math.max(110,F.hz*Math.pow(2,k/1200)*P)),C=mt(q),L=Oe(c.params.force,.6);h.push({t:Math.max(0,c.t+V+O),dur:3.5,organe:"verre",notes:[{nom:me(C),midi:C,hz:q,cents:0,dt:0,devie:!0}],texte:null,syllabes:null,params:{force:Math.max(.08,L*.5),resonance:.9,pan:(2*v.next()-1)*.75,reverbe:c.params.reverbe??.55},ecart:{cents:0,dt:0,devie:!0,collision:!0,parent:y},ligne:c.ligne,section:c.section,id:`e${s++}`})}let D=F.midiExact+k/100;return{nom:F.nom,midi:D,hz:Q(D),cents:Math.round(k*10)/10,dt:V,devie:R}});c.notes=A,x>0&&(a++,M={cents:Math.round(d/x*10)/10,dt:E,devie:!0,collision:!1,parent:null})}else T>0&&(c.organe==="batterie"||c.organe==="porte"||c.organe==="soupir")&&v.next()<T&&(M={cents:0,dt:(2*v.next()-1)*.06*T,devie:!0,collision:!1,parent:null},a++);let p={t:Math.max(0,c.t+M.dt),dur:c.dur,organe:c.organe,notes:c.notes.map(d=>({nom:d.nom,midi:d.midi,hz:d.hz,cents:d.cents??0,dt:d.dt??0,devie:!!d.devie})),texte:c.texte,syllabes:w,params:c.params,ecart:M,ligne:c.ligne,section:c.section,id:y};r.push(p);for(let d of h)o++,r.push(d)}}r.sort((f,l)=>f.t-l.t||f.id.localeCompare(l.id));let u=0;for(let f of r){let l=f.t+(f.dur||0);l>u&&(u=l)}let m=e.meta.duree??Math.max(1,u+2);return{ok:!0,meta:e.meta,evenements:r,erreurs:[],avertissements:e.avertissements,duree:m,clinamenA:i,modeA:n,stats:{nbEvenements:r.length,nbDevies:a,nbCollisions:o}}}var xt={cathedrale:{rt60:6.5,predelai:.04,coupureDebut:11e3,coupureFin:1800,gain:.55,echos:[]},chambre:{rt60:1.1,predelai:.012,coupureDebut:12e3,coupureFin:2600,gain:.4,echos:[]},abime:{rt60:15,predelai:.065,coupureDebut:7e3,coupureFin:950,gain:.65,echos:[]},stade:{rt60:3.5,predelai:.032,coupureDebut:1e4,coupureFin:1900,gain:.5,echos:[{t:.12,g:.24},{t:.24,g:.15}]},sec:{rt60:0,predelai:0,coupureDebut:12e3,coupureFin:2e3,gain:0,echos:[]}};function yt(t="cathedrale",e=44100){let i=xt[t]||xt.cathedrale;if(!i.rt60||i.rt60<=0)return null;let n=Math.min(i.rt60,14)+i.predelai+.1,r=Math.ceil(n*e),s=new Float32Array(r),a=new Float32Array(r),o=[s,a],u=Math.floor(i.predelai*e);for(let c=0;c<2;c++){let y=o[c],v=ee(K("ri",t,c));for(let M=0;M<8;M++){let h=i.predelai+.008+M/8*.072+v.entre(-.003,.003),p=Math.floor(h*e);if(p>=0&&p<r){let d=.42/(1+M*.45)*(v.next()<.5?1:-1);y[p]+=d}}for(let M of i.echos){let h=M.t+(c===1?.007:0),p=Math.floor(h*e);p>=0&&p<r&&(y[p]+=M.g*(c===0?1:-.92))}let g=0,T=6.907755/i.rt60;for(let M=u;M<r;M++){let h=(M-u)/e,p=Math.min(1,h/i.rt60),d=i.coupureDebut*Math.pow(i.coupureFin/i.coupureDebut,p),x=Math.min(.99,2*Math.PI*d/(2*Math.PI*d+e)),E=v.next()*2-1;g+=x*(E-g);let A=Math.min(1,h/.015)*Math.exp(-T*h);y[M]+=g*A*.28}let b=Math.min(Math.floor(.08*e),r),w=0;for(let M=0;M<r;M++)w+=y[M];w/=r;for(let M=0;M<r;M++)y[M]-=w,M>=r-b&&(y[M]*=(r-M)/b)}let m=0;for(let c=0;c<r;c++)m+=s[c]*s[c]+a[c]*a[c];let f=Math.sqrt(m/(2*e)),l=f>1e-6?.45/f:1;for(let c=0;c<r;c++)s[c]*=l,a[c]*=l;return{canaux:o,sampleRate:e,gain:i.gain,duree:n}}var ce={a:[800,1200,2500],\u00E9:[360,2200,2800],\u00E8:[550,1800,2500],i:[280,2250,2900],o:[400,750,2400],\u0254:[550,900,2450],ou:[320,800,2300],u:[280,1800,2200],eu:[380,1500,2300],e:[500,1400,2400],an:[700,1100,2500],on:[500,850,2400],in:[600,1600,2500]},et=new Set(["an","on","in"]);function le(t,e,i=3,n=30){let r=t.length;if(r===0)return t;let s=0;for(let m=0;m<r;m++)s+=t[m];let a=s/r,o=Math.min(Math.floor(i/1e3*e),Math.floor(r/4)),u=Math.min(Math.floor(n/1e3*e),Math.floor(r/2));for(let m=0;m<r;m++){let f=t[m]-a;m<o&&(f*=m/o),m>=r-u&&(f*=(r-m)/u),t[m]=Number.isFinite(f)?f:0}return t}function Me(t,e=.85){let i=0;for(let n of t)for(let r=0;r<n.length;r++){let s=Math.abs(n[r]);s>i&&(i=s)}if(i>1e-6){let n=e/i;for(let r of t)for(let s=0;s<r.length;s++)r[s]*=n}return t}function Z(t,e,i){let n=Math.max(40,Math.min(t*.45,e)),r=Math.max(.5,n/Math.max(15,i)),s=2*Math.PI*n/t,a=Math.sin(s)/(2*r),o=Math.cos(s),u=1+a;return{b0:a/u,b1:0,b2:-a/u,a1:-2*o/u,a2:(1-a)/u,x1:0,x2:0,y1:0,y2:0,tick(m){let f=this.b0*m+this.b1*this.x1+this.b2*this.x2-this.a1*this.y1-this.a2*this.y2;return this.x2=this.x1,this.x1=m,this.y2=this.y1,this.y1=f,f}}}var Bn={rapports:[.5,1,1.2,1.5,2,2.5,3,4,5.33],amps:[.6,1,.8,.5,.9,.4,.3,.2,.1],t60:[12,8,6,4,3,2,1.5,1,.6]},qn={rapports:[1,2.32,4.25,6.63,9.38],amps:[1,.55,.32,.18,.09],t60:[6,3,1.8,1,.6]};function Mt({materiau:t="cloche",hz:e=440,resonance:i=1,duree:n=null,sampleRate:r=44100,graine:s=1}){let a=t==="verre"?qn:Bn,o=Math.max(.2,Math.min(3,i)),u=t==="verre"?Math.min(9,5.5*o):Math.min(13,9.5*o),m=Math.min(14,Math.max(.8,n??u)),f=Math.ceil(m*r),l=new Float32Array(f),c=new Float32Array(f),y=ee(K("modal",t,Math.round(e*10),Math.round(o*100),s)),v=r*.46;for(let w=0;w<a.rapports.length;w++){let M=e*a.rapports[w];if(M>=v||M<20)continue;let h=y.entre(.12,.48)*(w%2===0?1:-1),p=M,d=Math.min(v,Math.max(20,M+h)),x=a.t60[w]*o,E=Math.exp(-6.907755/(x*r)),A=a.amps[w]*.55,F=.5+y.entre(-.22,.22),k=1-F,V=2*Math.PI*p/r,R=2*Math.PI*d/r,D=Math.cos(V),P=Math.sin(V),O=Math.cos(R),q=Math.sin(R),C=1,L=0,S=Math.cos(y.entre(0,.3)),I=Math.sin(y.entre(0,.3)),B=A,N=Math.max(1,Math.floor((t==="verre"?.0025:.004)*r));for(let j=0;j<f;j++){let _=j<N?j/N:1,U=L*B*_,$=I*B*_*.82;l[j]+=U*F+$*k,c[j]+=U*(1-F)+$*(1-k);let ie=C*D-L*P,J=C*P+L*D;C=ie,L=J;let G=S*O-I*q,W=S*q+I*O;if(S=G,I=W,B*=E,B<1e-6)break}}let g=Math.min(f,Math.floor((t==="verre"?.004:.007)*r)),T=0,b=t==="verre"?.65:.22;for(let w=0;w<g;w++){let M=(y.next()*2-1)*Math.exp(-w/g*6);T+=b*(M-T);let h=t==="verre"?.16:.12;l[w]+=T*h,c[w]+=T*h}return le(l,r,1,60),le(c,r,1,60),Me([l,c],.85),{canaux:[l,c],sampleRate:r}}function At({hz:t=220,duree:e=3.5,force:i=.7,sourdine:n=0,sampleRate:r=44100,graine:s=1}){let a=Math.max(40,Math.min(r*.25,t)),o=Math.max(256,Math.ceil(Math.min(14,e)*r)),u=new Float32Array(o),m=ee(K("corde",Math.round(a*100),Math.round(n*100),s)),f=r/a,l=Math.floor(f-.5),c=f-.5-l;c<.15&&l>2&&(l-=1,c+=1);let y=(1-c)/(1+c),v=new Float32Array(l),g=Math.max(.08,Math.min(.95,.25+.65*i-.55*n)),T=0,b=0;for(let A=0;A<l;A++){let F=m.next()*2-1;T+=g*(F-T),v[A]=T,b+=T}let w=b/l;for(let A=0;A<l;A++)v[A]-=w;let M=.9965-.026*Math.max(0,Math.min(1,n)),h=Math.min(.9985,Math.max(.95,Math.pow(M,Math.sqrt(220/a)))),p=0,d=v[l-1],x=0,E=0;for(let A=0;A<o;A++){let F=v[p];u[A]=F;let k=.5*(F+d)*h;d=F;let V=y*k+x-y*E;x=k,E=V,v[p]=V,p=(p+1)%l}return le(u,r,2,45),Me([u],.85),{canaux:[u],sampleRate:r}}function Tt({duree:t=8,densite:e=.25,hauteurMidi:i=62,etendue:n=2,eau:r=.2,mode:s={tonique:2,nom:"dorien"},clinamen:a=.15,sampleRate:o=44100,graine:u=1}){let m=Math.max(.5,Math.min(60,t)),f=Math.ceil(m*o),l=new Float32Array(f),c=new Float32Array(f),y=ee(K("pluie",u,Math.round(i),Math.round(m*10))),v=Math.max(.5,n)*6,g=de(s?.tonique??2,s?.nom??"dorien",i-v,i+v),T=g.length>0?g:[i],b=(h,p,d)=>h==null?d:typeof h=="object"&&"de"in h?h.de+(h.a-h.de)*p:h,w=0;for(;w<m;){let h=w/m,p=Math.max(.01,Math.min(1.5,b(e,h,.25))),d=Math.max(0,Math.min(1,b(r,h,.2))),x=Math.max(1.5,p*300),E=-Math.log(Math.max(1e-6,y.next()))/x;if(w+=E,w>=m)break;let A=Math.floor(w*o),F=2.1/Math.sqrt(x)*y.entre(.45,1.15),k=y.entre(-.9,.9),V=Math.cos((k+1)*Math.PI/4)*F,R=Math.sin((k+1)*Math.PI/4)*F;if(y.next()<d){let P=Math.min(f-A,Math.floor(y.entre(.002,.01)*o)),O=0;for(let q=0;q<P;q++){let C=y.next()*2-1,L=C-.65*O;O=C;let S=Math.exp(-q/P*6),I=L*S*.7;l[A+q]+=I*V,c[A+q]+=I*R}}else{let P=y.choix(T);a>0&&y.next()<a&&(P+=y.entre(-.4,.4)*a);let O=Math.min(o*.42,Q(P)),q=y.entre(.005,.032),C=Math.min(f-A,Math.floor(q*o)),L=2*Math.PI*O/o,S=Math.cos(L),I=Math.sin(L),B=1,N=0,j=Math.exp(-5.5/Math.max(1,C)),_=1,U=Math.max(1,Math.floor(.0015*o));for(let $=0;$<C;$++){let ie=$<U?$/U:1,J=N*_*ie;l[A+$]+=J*V,c[A+$]+=J*R;let G=B*S-N*I,W=B*I+N*S;B=G,N=W,_*=j}}}le(l,o,20,80),le(c,o,20,80);let M=0;for(let h=0;h<f;h++){let p=Math.max(Math.abs(l[h]),Math.abs(c[h]));p>M&&(M=p)}if(M>.85){let h=.85/M;for(let p=0;p<f;p++)l[p]*=h,c[p]*=h}return{canaux:[l,c],sampleRate:o}}function Et({duree:t=2.5,tension:e=.5,sampleRate:i=44100,graine:n=1}){let r=Math.max(.3,Math.min(20,t)),s=Math.ceil(r*i),a=new Float32Array(s),o=ee(K("porte",n,Math.round(r*100))),u=T=>{let b=typeof e=="object"&&"de"in e?e.de+(e.a-e.de)*T:e;return Math.max(0,Math.min(1,b??.5))},m=Z(i,310,55),f=Z(i,820,95),l=Z(i,1820,170),c=Z(i,3150,260),y=0,v=0,g=0;for(let T=0;T<s;T++){let b=T/s,w=u(b);v=v*.9992+(o.next()*2-1)*.015;let M=Math.sin(b*Math.PI*(2.5+w*4))*.35+v*14,h=Math.max(14,Math.min(260,20+w*175*(.65+.55*Math.sin(b*Math.PI))+M*30));y+=h/i;let p=0;y>=1&&(y-=1,g=o.entre(.6,1.2)*(.5+.5*w)),p=g+(o.next()*2-1)*.035*(.3+w),g*=.84;let d=Math.sin(Math.min(1,b)*Math.PI)**.45,x=m.tick(p)*1.1+f.tick(p)*.95+l.tick(p)*.65+c.tick(p)*.25;a[T]=Math.tanh(x*1.8)*d}return le(a,i,10,45),Me([a],.85),{canaux:[a],sampleRate:i}}function wt({duree:t=2.5,voyelle:e="a",sampleRate:i=44100,graine:n=1}){let r=Math.max(.4,Math.min(20,t)),s=Math.ceil(r*i),a=new Float32Array(s),o=new Float32Array(s),u=ee(K("soupir",e,n,Math.round(r*100))),m=ce[e]||ce.a,f=0,l=0,c=0,y=0,v=0,g=0,T=0,b=0,w=0,M=Z(i,m[0],110),h=Z(i,m[1],140),p=Z(i,m[2],210),d=(x,E,A)=>{let F=Z(i,E,A);x.b0=F.b0,x.b1=F.b1,x.b2=F.b2,x.a1=F.a1,x.a2=F.a2};for(let x=0;x<s;x++){let E=x/s;if((x&127)===0){let D=1-.16*E;d(M,m[0]*D,110+40*E),d(h,m[1]*D,150+60*E),d(p,m[2]*(1-.1*E),220)}let A=u.next()*2-1;f=.99886*f+A*.0555179,l=.99332*l+A*.0750759,c=.969*c+A*.153852,y=.8665*y+A*.3104856,v=.55*v+A*.5329522,g=-.7616*g-A*.016898;let F=(f+l+c+y+v+g+T+A*.5362)*.12;T=A*.115926;let k=E<.28?Math.sin(E/.28*(Math.PI/2)):Math.cos((E-.28)/.72*(Math.PI/2))**1.3,V=M.tick(F)*1.15+h.tick(F)*.75+p.tick(F)*.35+F*.045;b+=.42*(V*k-b),a[x]=b;let R=V*k*.94+F*k*.025*(u.next()*2-1);w+=.42*(R-w),o[x]=w}return le(a,i,15,80),le(o,i,15,80),Me([a,o],.82),{canaux:[a,o],sampleRate:i}}function Ft({duree:t=8,applaudit:e=.5,sampleRate:i=44100,graine:n=1}){let r=Math.max(1,Math.min(45,t)),s=Math.ceil(r*i),a=new Float32Array(s),o=new Float32Array(s),u=ee(K("foule",n,Math.round(r*10))),m=p=>{let d=typeof e=="object"&&"de"in e?e.de+(e.a-e.de)*p:e;return Math.max(0,Math.min(1,d??.5))},f=Z(i,450,380),l=Z(i,1300,900),c=Z(i,470,400),y=Z(i,1250,920);for(let p=0;p<s;p++){let d=p/i,x=.75+.25*Math.sin(2*Math.PI*.17*d+.4),E=.75+.25*Math.sin(2*Math.PI*.21*d+1.9),A=u.next()*2-1,F=u.next()*2-1;a[p]+=(f.tick(A)*.65+l.tick(A)*.4)*x*.45,o[p]+=(c.tick(F)*.65+y.tick(F)*.4)*E*.45}for(let p=0;p<16;p++){let d=u.entre(135,290),x=u.entre(.1,.9),E=Z(i,u.entre(380,540),110),A=Z(i,u.entre(720,960),130),F=u.next(),k=u.entre(3.5,6.2),V=u.entre(0,Math.PI*2),R=u.entre(.03,.06);for(let D=0;D<s;D++){let P=D/i,O=d*(1+.015*Math.sin(2*Math.PI*k*P+V));F+=O/i,F>=1&&(F-=1);let q=F*2-1,C=(E.tick(q)+A.tick(q)*.65)*R;a[D]+=C*x,o[D]+=C*(1-x)}}let v=new Float32Array(s),g=new Float32Array(s),T=0;for(;T<r;){let p=T/r,d=m(p),x=15+d*280;if(T+=-Math.log(Math.max(1e-6,u.next()))/x,T>=r)break;if(d<.02)continue;let E=Math.floor(T*i),A=Math.min(s-E,Math.floor(u.entre(.004,.014)*i)),F=u.next(),k=u.entre(.18,.55)*d;for(let V=0;V<A;V++){let R=Math.exp(-V/A*5),D=(u.next()*2-1)*R*k;v[E+V]+=D*F,g[E+V]+=D*(1-F)}}let b=Z(i,1750,1100),w=Z(i,1850,1100),M=0,h=0;for(let p=0;p<s;p++){let d=a[p]+b.tick(v[p])*.6,x=o[p]+w.tick(g[p])*.6;M+=.52*(d-M),h+=.52*(x-h),a[p]=M,o[p]=h}return le(a,i,80,180),le(o,i,80,180),Me([a,o],.8),{canaux:[a,o],sampleRate:i}}function pe(t,e={}){let i=t.canaux.map(r=>new Float32Array(r)),n=t.sampleRate;if(e.sillon&&e.sillon.duree>0&&e.sillon.repetitions>=1){let{duree:r,repetitions:s}=e.sillon,a=Math.max(64,Math.min(i[0].length,Math.floor(r*n))),o=Math.min(Math.floor(.004*n),Math.floor(a/4)),u=i[0].length>a*3?Math.floor(a*.5):0,m=a*s;i=i.map(f=>{let l=new Float32Array(m);for(let c=0;c<s;c++){let y=c*a;for(let v=0;v<a;v++){let g=f[u+v];v<o&&(g*=v/o),v>=a-o&&(g*=(a-v)/o),l[y+v]=g}}return l}),Me(i,.85)}return e.renverse&&(i=i.map(r=>{let s=new Float32Array(r.length);for(let a=0;a<r.length;a++)s[a]=r[r.length-1-a];return s})),{canaux:i,sampleRate:n}}function ue(t,e){let i=e.canaux[0].length,n=t.createBuffer(e.canaux.length,i,e.sampleRate);for(let r=0;r<e.canaux.length;r++)n.copyToChannel(e.canaux[r],r);return n}function je(){let t=new Map;return{get(e){return t.get(e)},set(e,i){if(t.size>400){let n=t.keys().next().value;t.delete(n)}t.set(e,i)},has(e){return t.has(e)},clear(){t.clear()},get taille(){return t.size}}}function z(t,e=0){return t==null?e:typeof t=="object"&&"de"in t?t.de:t}function Nn(t,e=0){return t==null?e:typeof t=="object"&&"a"in t?t.a:t}function H(t,e,i){return Math.max(e,Math.min(i,t))}function re(t,e,i,n,r=0,s=-1/0,a=1/0,o=1){let u=H(z(e,r)*o,s,a);if(t.setValueAtTime(u,i),e&&typeof e=="object"&&"a"in e&&n>.002){let m=H(e.a*o,s,a);t.linearRampToValueAtTime(m,i+n)}}function ve(t,e,i,n){!e||e.vitesse===void 0||re(t.playbackRate,e.vitesse,i,n,1,.1,4)}function $n(t,e,i,n){if(!e||!e.filtre)return null;let r=t.createBiquadFilter(),s={grave:"lowpass",aigu:"highpass",bande:"bandpass"};r.type=s[e.filtre.type]||"lowpass",r.Q.setValueAtTime(e.filtre.type==="bande"?2.6:1.1,i);let a=t.sampleRate*.45;return re(r.frequency,e.filtre.freq,i,n,1200,35,a),r}function Y(t,e,i,n,r,s,{reverbeDefaut:a=.35,panDefaut:o=0}={}){let u=e,m=$n(t,n,r,s);m&&(u.connect(m),u=m);let f=t.createStereoPanner();if(re(f.pan,n?.pan,r,s,o,-1,1),u.connect(f),f.connect(i.busSec),i.busReverbe){let l=n?.reverbe!==void 0?n.reverbe:a,c=z(l,a),y=Nn(l,a);if(c>.001||y>.001){let v=t.createGain();re(v.gain,l,r,s,a,0,1.5),f.connect(v),v.connect(i.busReverbe)}}return f}var Lt=new WeakMap;function Ae(t){let e=Lt.get(t);if(e)return e;let i=Math.floor(t.sampleRate*2);e=t.createBuffer(1,i,t.sampleRate);let n=e.getChannelData(0),r=ee(5351411);for(let s=0;s<i;s++)n[s]=r.next()*2-1;return Lt.set(t,e),e}function On(t){let e=t.params||{},i=e.hauteur?.midi??62,n=typeof e.densite=="object"?`${e.densite.de}-${e.densite.a}`:e.densite??.25,r=typeof e.eau=="object"?`${e.eau.de}-${e.eau.a}`:e.eau??.2,s=e.mode?`${e.mode.tonique}:${e.mode.nom}`:"2:dorien",a=e.renverse?"R":"",o=e.sillon?`S${e.sillon.duree}x${e.sillon.repetitions}`:"";return`pluie|${e.graine??1}|${Math.round(t.dur*10)}|${n}|${i}|${e.etendue??2}|${r}|${s}|${Math.round((e.clinamen??.15)*100)}|${a}|${o}`}function tt(t,e,i){let n=On(t);if(i.has(n))return i.get(n);let r=t.params||{},s=Tt({duree:t.dur||8,densite:r.densite??.25,hauteurMidi:r.hauteur?.midi??62,etendue:r.etendue??2,eau:r.eau??.2,mode:r.mode,clinamen:r.clinamen??.15,sampleRate:e,graine:r.graine??1});return(r.renverse||r.sillon)&&(s=pe(s,r)),i.set(n,s),s}function kt(t,e,i,n){let r=i.params||{},s=tt(i,t.sampleRate,e.cache),a=ue(t,s),o=t.createBufferSource();o.buffer=a,ve(o,r,n,i.dur);let u=t.createBiquadFilter();u.type="highshelf",u.frequency.setValueAtTime(4200,n),u.gain.setValueAtTime(2.5,n);let m=t.createGain(),f=Math.max(.1,i.dur||a.duration),l=2.05,c=Math.max(.001,z(r.force,.35)*l);return m.gain.setValueAtTime(1e-4,n),m.gain.linearRampToValueAtTime(c,n+Math.min(.06,f*.15)),r.force&&typeof r.force=="object"&&"a"in r.force?m.gain.linearRampToValueAtTime(Math.max(1e-4,r.force.a*l),n+f):m.gain.setValueAtTime(c,n+Math.max(.06,f-.08)),m.gain.linearRampToValueAtTime(1e-4,n+f+.06),o.connect(u),u.connect(m),Y(t,m,e,r,n,f,{reverbeDefaut:.45}),o.start(n),o.stop(n+f+.15),4}function jn(t,e,i,n,r=null){let s=Math.round(e*100),a=Math.round((i??1)*100),o=n?.renverse?`R${Math.round((r||3.5)*10)}`:"",u=n?.sillon?`S${n.sillon.duree}x${n.sillon.repetitions}`:"";return`modal|${t}|${s}|${a}|${o}|${u}`}function _e(t,e,i,n,r,s,a=null){let o=n?.renverse?Math.min(4.5,Math.max(1.2,a||3.5)):null,u=jn(t,e.midi,i,n,o);if(s.has(u))return s.get(u);let m=Mt({materiau:t,hz:e.hz,resonance:i??1,duree:o,sampleRate:r,graine:Math.round(e.midi*100)});return(n?.renverse||n?.sillon)&&(m=pe(m,n)),s.set(u,m),m}function Ct(t,e,i){let n=t.params||{},r=z(n.resonance,1),s=t.notes?.length?t.notes:[{midi:62,hz:293.6648}];for(let a of s)_e(t.organe,a,r,n,e,i,t.dur)}function Vt(t,e,i,n){let r=i.params||{},s=z(r.resonance,1),a=i.notes?.length?i.notes:[{midi:62,hz:293.6648}],o=z(r.force,.65),u=(i.organe==="verre"?.42:.48)/Math.sqrt(a.length),m=i.organe==="verre"?.62:.55,f=0;for(let l=0;l<a.length;l++){let c=a[l],y=_e(i.organe,c,s,r,t.sampleRate,e.cache,i.dur),v=ue(t,y),g=t.createBufferSource();g.buffer=v;let T=Math.max(0,n+(c.dt||0)-(i.ecart?.dt||0)),b=i.dur?Math.min(v.duration,i.dur+2):v.duration;ve(g,r,T,b);let w=t.createGain(),M=Math.max(.001,o*u);w.gain.setValueAtTime(M,T),r.force&&typeof r.force=="object"&&"a"in r.force&&w.gain.linearRampToValueAtTime(Math.max(5e-4,r.force.a*u),T+b);let h=a.length>1&&r.pan===void 0?(l/(a.length-1)*2-1)*.42:0;g.connect(w),Y(t,w,e,r,T,b,{reverbeDefaut:m,panDefaut:h}),g.start(T),g.stop(T+v.duration/Math.max(.25,z(r.vitesse,1))+.1),f+=3}return f}var _n={basse:.85,tenor:.94,alto:1,soprano:1.1},St={s:{fc:6e3,q:2.2,g:.14,dur:.055},z:{fc:5200,q:2,g:.11,dur:.05},ch:{fc:2900,q:1.6,g:.15,dur:.06},j:{fc:2500,q:1.6,g:.11,dur:.05},f:{fc:2300,q:.7,g:.12,dur:.05},v:{fc:2e3,q:.8,g:.09,dur:.045}},nt={p:{fc:900,q:1.4,g:.14},b:{fc:750,q:1.4,g:.11},t:{fc:2900,q:1.8,g:.16},d:{fc:2400,q:1.8,g:.12},k:{fc:1750,q:1.6,g:.15},g:{fc:1500,q:1.6,g:.12}},Rt=new Set(["m","n","l","r"]);function Pt(t,e,i,n,r,s){if(r<0)return 0;if(n in St){let a=St[n],o=t.createBufferSource();o.buffer=e;let u=t.createBiquadFilter();u.type="bandpass",u.frequency.setValueAtTime(a.fc,r),u.Q.setValueAtTime(a.q,r);let m=t.createGain();return m.gain.setValueAtTime(1e-4,r),m.gain.linearRampToValueAtTime(a.g*s,r+a.dur*.35),m.gain.exponentialRampToValueAtTime(1e-4,r+a.dur),o.connect(u),u.connect(m),m.connect(i),o.start(r),o.stop(r+a.dur+.01),3}if(n in nt){let a=nt[n],o=t.createBufferSource();o.buffer=e;let u=t.createBiquadFilter();u.type="bandpass",u.frequency.setValueAtTime(a.fc,r),u.Q.setValueAtTime(a.q,r);let m=t.createGain();return m.gain.setValueAtTime(1e-4,r),m.gain.linearRampToValueAtTime(a.g*s*.72,r+.0025),m.gain.exponentialRampToValueAtTime(1e-4,r+.02),o.connect(u),u.connect(m),m.connect(i),o.start(r),o.stop(r+.025),3}return 0}function It(t,e,i,n){let r=i.params||{},s=Math.max(1,Math.min(8,Math.round(z(r.voix,4)))),a=r.registre||"alto",o=_n[a]||1,u=H(z(r.vibrato,.55),0,1.5),m=H(z(r.souffle,.14),0,1),f=r.force??.62,l=H(z(f,.62),.05,1.4),c=i.syllabes&&i.syllabes.length>0?i.syllabes:[{texte:"a",consonnes:[],voyelle:"a",coda:[]}],y=i.notes&&i.notes.length>0?i.notes:[{midi:62,hz:293.6648}],v=Math.max(.35,i.dur||(r.syllabe?r.syllabe*c.length:Math.max(2.5,c.length*.65))),g=r.syllabe||v/c.length,T=Ae(t),b=0,w=t.createGain();re(w.gain,f,n,v,.62,.001,1.5,.68/Math.sqrt(s));let M=t.createBiquadFilter();M.type="lowpass",M.frequency.setValueAtTime(7500,n),M.Q.setValueAtTime(.6,n),w.connect(M),Y(t,M,e,r,n,v+.35,{reverbeDefaut:.58});let h=t.createGain();h.gain.setValueAtTime(.8,n),h.connect(w);for(let p=0;p<c.length;p++){let d=c[p],x=n+p*g;if(d.consonnes&&d.consonnes.length>0){let E=d.consonnes[d.consonnes.length-1];b+=Pt(t,T,h,E,Math.max(0,x-.028),l)}if(d.coda&&d.coda.length>0&&p===c.length-1){let E=d.coda[0];b+=Pt(t,T,h,E,n+v-.05,l*.7)}}for(let p=0;p<s;p++){let d=s>1?p/(s-1):.5,x=(d*2-1)*8,E=s>1?p*13%s*(.04/s):0,A=n+E,F=n+v+.18,k=t.createOscillator();k.type="sawtooth",k.frequency.setValueAtTime(y[0].hz,A),k.detune.setValueAtTime(x,A);let V=t.createOscillator();V.type="sine",V.frequency.setValueAtTime(5.2+d*.6,A);let R=t.createGain(),D=(26+d*12)*u;R.gain.setValueAtTime(0,A),R.gain.setValueAtTime(0,A+.3),R.gain.linearRampToValueAtTime(D,A+.8),V.connect(R),R.connect(k.detune);let P=t.createOscillator();P.type="sine",P.frequency.setValueAtTime(.22+d*.19,A);let O=t.createGain();O.gain.setValueAtTime(3,A),P.connect(O),O.connect(k.detune);let q=t.createBiquadFilter();q.type="lowpass",q.frequency.setValueAtTime(3e3,A),q.Q.setValueAtTime(.65,A),k.connect(q);let C=t.createGain();C.gain.setValueAtTime(1,A),q.connect(C);let L=null;if(m>.005){L=t.createBufferSource(),L.buffer=T,L.loop=!0;let G=t.createBiquadFilter();G.type="bandpass",G.frequency.setValueAtTime(1450,A),G.Q.setValueAtTime(.8,A);let W=t.createGain();W.gain.setValueAtTime(m*.32,A),L.connect(G),G.connect(W),W.connect(C)}let S=t.createGain();S.gain.setValueAtTime(1,A);let I=(G,W,X)=>{let te=t.createBiquadFilter();te.type="bandpass",te.frequency.setValueAtTime(G,A),te.Q.setValueAtTime(Math.max(1,G/W),A);let ne=t.createGain();return ne.gain.setValueAtTime(X,A),C.connect(te),te.connect(ne),ne.connect(S),{bp:te,g:ne,bw:W}},B=ce[c[0].voyelle]||ce.a,N=I(B[0]*o,80,1),j=I(B[1]*o,100,.5),_=I(B[2]*o,140,.25);I(3500*o,220,.125),I(4500*o,260,.063);let U=I(250,80,et.has(c[0].voyelle)?.35:.001),$=t.createGain();$.gain.setValueAtTime(1e-4,A),$.gain.linearRampToValueAtTime(1,A+Math.min(.065,v*.2));for(let G=0;G<c.length;G++){let W=c[G],X=A+G*g,te=y[G%y.length],ne=ce[W.voyelle]||ce.a;G>0&&k.frequency.setTargetAtTime(te.hz,X,.022);let xe=H(ne[0]*o,180,1400),lt=H(ne[1]*o,500,3200),ut=H(ne[2]*o,1600,3800);N.bp.frequency.setTargetAtTime(xe,X,.03),N.bp.Q.setTargetAtTime(xe/N.bw,X,.03),j.bp.frequency.setTargetAtTime(lt,X,.03),j.bp.Q.setTargetAtTime(lt/j.bw,X,.03),_.bp.frequency.setTargetAtTime(ut,X,.03),_.bp.Q.setTargetAtTime(ut/_.bw,X,.03);let hn=et.has(W.voyelle);if(U.g.gain.setTargetAtTime(hn?.36:.001,X,.03),G>0&&W.consonnes&&W.consonnes.length>0){let We=W.consonnes[W.consonnes.length-1];if(Rt.has(We)||We in nt){let pn=Rt.has(We)?.45:.2,vn=Math.max(A+.05,X-.025);$.gain.setTargetAtTime(pn,vn,.012),$.gain.setTargetAtTime(1,X+.015,.02)}}}let ie=Math.max(A+.08,n+v-.04);$.gain.setValueAtTime(1,ie),$.gain.linearRampToValueAtTime(1e-4,F);let J=t.createStereoPanner();J.pan.setValueAtTime(s>1?(d*2-1)*.55:0,A),S.connect($),$.connect(J),J.connect(w),k.start(A),k.stop(F+.02),V.start(A),V.stop(F+.02),P.start(A),P.stop(F+.02),L&&(L.start(A),L.stop(F+.02)),b+=22}return b}var rt=new Map;function Un(t){let e=Math.round(H(t,0,1)*40);if(rt.has(e))return rt.get(e);let i=1+40*(e/40),n=Math.tanh(i),r=2048,s=new Float32Array(r);for(let a=0;a<r;a++){let o=a/(r-1)*2-1;s[a]=Math.tanh(i*o)/n}return rt.set(e,s),s}function zn(t,e,i,n,r){let s=Math.round(t.midi*100),a=Math.round(Math.min(12,Math.max(1,e))*4),o=Math.round(H(n,0,1)*20),u=Math.round(H(i,0,1)*10),m=r?.renverse?"R":"",f=r?.sillon?`S${r.sillon.duree}x${r.sillon.repetitions}`:"";return`corde|${s}|${a}|${u}|${o}|${m}|${f}`}function Dt(t,e,i,n,r,s,a){let o=zn(t,e,i,n,r);if(a.has(o))return a.get(o);let u=At({hz:t.hz,duree:Math.min(12,Math.max(1.2,e+.6)),force:i,sourdine:n,sampleRate:s,graine:Math.round(t.midi*100)+(r?.graine??1)});return(r?.renverse||r?.sillon)&&(u=pe(u,r)),a.set(o,u),u}function Bt(t,e,i){let n=t.params||{},r=H(z(n.force,.7),.1,1),s=H(z(n.sourdine,0),0,1),a=t.dur||3,o=t.notes?.length?t.notes:[{midi:52,hz:164.8138}];for(let u of o)Dt(u,a,r,s,n,e,i)}function qt(t,e,i,n){let r=i.params||{},s=i.notes?.length?i.notes:[{midi:52,hz:164.8138}],a=H(z(r.force,.7),.05,1.4),o=H(z(r.sature,0),0,1),u=H(z(r.sourdine,0),0,1),m=H(z(r.larsen,0),0,1),f=Math.max(.3,i.dur||3.2),l=0,c=t.createGain(),y=(o>.05?.95:.58)/Math.sqrt(s.length);c.gain.setValueAtTime(y,n);for(let b=0;b<s.length;b++){let w=s[b],M=Dt(w,f,Math.min(1,a),u,r,t.sampleRate,e.cache),h=ue(t,M),p=t.createBufferSource();p.buffer=h;let d=Math.max(0,n+b*.012+(w.dt||0)-(i.ecart?.dt||0));ve(p,r,d,f),p.connect(c),p.start(d),p.stop(d+Math.min(h.duration,f+.8)),l+=1}if(m>.02){let b=s[s.length-1],w=t.createOscillator();w.type="sine",w.frequency.setValueAtTime(b.hz*2,n),w.frequency.linearRampToValueAtTime(b.hz*2*1.004,n+f);let M=t.createGain();M.gain.setValueAtTime(1e-4,n),M.gain.setValueAtTime(1e-4,n+f*.2),M.gain.linearRampToValueAtTime(m*.42,n+f*.85),M.gain.linearRampToValueAtTime(1e-4,n+f+.25),w.connect(M),M.connect(c),w.start(n),w.stop(n+f+.3),l+=2}let v=c;if(o>.02){let b=t.createGain();b.gain.setValueAtTime(1+o*3.5,n);let w=t.createWaveShaper();w.curve=Un(o),w.oversample="4x";let M=t.createBiquadFilter();M.type="highpass",M.frequency.setValueAtTime(90,n);let h=t.createBiquadFilter();h.type="peaking",h.frequency.setValueAtTime(1400,n),h.Q.setValueAtTime(1,n),h.gain.setValueAtTime(4,n);let p=t.createBiquadFilter();p.type="lowpass",p.frequency.setValueAtTime(5e3,n),p.Q.setValueAtTime(.8,n);let d=t.createBiquadFilter();d.type="lowpass",d.frequency.setValueAtTime(5e3,n),d.Q.setValueAtTime(.7,n);let x=t.createDelay(.05);x.delayTime.setValueAtTime(.012,n);let E=t.createDelay(.05);E.delayTime.setValueAtTime(.017,n);let A=t.createChannelMerger(2);v.connect(b),b.connect(w),w.connect(M),M.connect(h),h.connect(p),p.connect(d),d.connect(x),d.connect(E),x.connect(A,0,0),E.connect(A,0,1),v=A,l+=9}let g=t.createGain(),T=o>.02?.1:.52;return re(g.gain,r.force,n,f,.7,5e-4,1.5,T),g.gain.setValueAtTime(Math.max(5e-4,a*T),n+Math.max(.05,f-.05)),g.gain.linearRampToValueAtTime(1e-4,n+f+.25),v.connect(g),Y(t,g,e,r,n,f+.3,{reverbeDefaut:o>.3?.35:.42}),l+3}var Nt={flute:[0,1,.15,.05,.02],principal:[0,1,.5,.35,.25,.15,.1,.08,.05],pleinjeu:[0,1,.85,.72,.68,.28,.55,.18,.48,.14,.12,.2],celeste:[0,1,.42,.22,.14,.07,.04],roue:[0,1,.92,.86,.16,.1,.08,.04,.06]},$t=new WeakMap;function Gn(t,e){let i=$t.get(t);if(i||(i=new Map,$t.set(t,i)),i.has(e))return i.get(e);let n=Nt[e]||Nt.principal,r=new Float32Array(n.length),s=new Float32Array(n),a=t.createPeriodicWave(r,s,{disableNormalization:!1});return i.set(e,a),a}function Ot(t,e,i,n){let r=i.params||{},s=r.jeu||"principal",a=i.notes?.length?i.notes:[{midi:50,hz:146.8324}],o=Math.max(.25,i.dur||4),u=r.force??.5,m=H(z(u,.5),.02,1.4),f=H(z(r.tremolo,s==="roue"?.55:0),0,1),l=Gn(t,s),c=Ae(t),y=0,v=t.createGain();v.gain.setValueAtTime(1/Math.sqrt(a.length),n);let g=t.createBiquadFilter();g.type="lowpass",g.frequency.setValueAtTime(s==="pleinjeu"?7500:s==="roue"?4200:5200,n),v.connect(g);let T=t.createGain();if(T.gain.setValueAtTime(1,n),g.connect(T),f>.01){let p=t.createOscillator();p.type="sine",p.frequency.setValueAtTime(s==="roue"?6.5:5.4,n);let d=t.createGain();d.gain.setValueAtTime(f*.24,n),p.connect(d),d.connect(T.gain),p.start(n),p.stop(n+o+.3),y+=2}let b=t.createGain(),w=s==="pleinjeu"?.25:s==="roue"?.31:.3;re(b.gain,u,n,o,.5,5e-4,1.5,w),T.connect(b),Y(t,b,e,r,n,o+.3,{reverbeDefaut:s==="roue"?.38:.62});let M=t.createOscillator();M.type="sine",M.frequency.setValueAtTime(.38,n);let h=t.createGain();h.gain.setValueAtTime(s==="roue"?6*f:1.2,n),M.connect(h),M.start(n),M.stop(n+o+.3),y+=2;for(let p=0;p<a.length;p++){let d=a[p],x=Math.max(0,n+(d.dt||0)-(i.ecart?.dt||0)),E=x+o+.16,A=t.createGain();A.gain.setValueAtTime(1e-4,x),A.gain.linearRampToValueAtTime(1,x+.06),A.gain.setValueAtTime(1,x+Math.max(.07,o-.02)),A.gain.linearRampToValueAtTime(1e-4,E),A.connect(v);let F=t.createOscillator();if(F.setPeriodicWave(l),F.frequency.setValueAtTime(d.hz,x),h.connect(F.detune),F.connect(A),F.start(x),F.stop(E+.02),y+=2,s==="celeste"){let k=t.createOscillator();k.setPeriodicWave(l),k.frequency.setValueAtTime(d.hz,x),k.detune.setValueAtTime(6,x),h.connect(k.detune),k.connect(A),k.start(x),k.stop(E+.02),y+=1}if(s==="roue"){let k=t.createOscillator();k.type="sine",k.frequency.setValueAtTime(d.hz*2,x);let V=t.createGain();V.gain.setValueAtTime(.35,x),V.gain.exponentialRampToValueAtTime(5e-4,x+.19),k.connect(V),V.connect(v),k.start(x),k.stop(x+.21),y+=2}if(s!=="roue"&&d.hz*2<t.sampleRate*.42){let k=t.createBufferSource();k.buffer=c;let V=t.createBiquadFilter();V.type="bandpass",V.frequency.setValueAtTime(Math.max(120,d.hz*2),x),V.Q.setValueAtTime(6,x);let R=t.createGain();R.gain.setValueAtTime(1e-4,x),R.gain.linearRampToValueAtTime(.11*Math.min(1,m),x+.012),R.gain.exponentialRampToValueAtTime(1e-4,x+.045),k.connect(V),V.connect(R),R.connect(v),k.start(x),k.stop(x+.055),y+=3}}return y+4}function jt(t,e,i,n){let r=i.params||{},s=(r.coup||"k").toLowerCase(),a=Math.max(.05,Math.min(1.5,z(r.force,.7))),o=Ae(t);if(s==="k"){let u=t.createOscillator();u.type="sine",u.frequency.setValueAtTime(155,n),u.frequency.exponentialRampToValueAtTime(46,n+.08),u.frequency.exponentialRampToValueAtTime(36,n+.32);let m=t.createGain();m.gain.setValueAtTime(.001,n),m.gain.linearRampToValueAtTime(.75*a,n+.004),m.gain.exponentialRampToValueAtTime(5e-4,n+.36);let f=t.createBufferSource();f.buffer=o;let l=t.createBiquadFilter();l.type="bandpass",l.frequency.setValueAtTime(1400,n),l.Q.setValueAtTime(1.2,n);let c=t.createGain();return c.gain.setValueAtTime(.18*a,n),c.gain.exponentialRampToValueAtTime(5e-4,n+.014),u.connect(m),f.connect(l),l.connect(c),c.connect(m),Y(t,m,e,r,n,.4,{reverbeDefaut:.18}),u.start(n),u.stop(n+.4),f.start(n),f.stop(n+.02),6}if(s==="s"){let u=t.createGain();u.gain.setValueAtTime(1,n);let m=t.createBufferSource();m.buffer=o;let f=t.createBiquadFilter();f.type="bandpass",f.frequency.setValueAtTime(1850,n),f.Q.setValueAtTime(.85,n);let l=t.createBiquadFilter();l.type="highpass",l.frequency.setValueAtTime(450,n);let c=t.createGain();c.gain.setValueAtTime(.55*a,n),c.gain.exponentialRampToValueAtTime(5e-4,n+.22),m.connect(f),f.connect(l),l.connect(c),c.connect(u);let y=t.createOscillator();y.type="triangle",y.frequency.setValueAtTime(205,n),y.frequency.exponentialRampToValueAtTime(160,n+.06);let v=t.createGain();return v.gain.setValueAtTime(.42*a,n),v.gain.exponentialRampToValueAtTime(5e-4,n+.12),y.connect(v),v.connect(u),Y(t,u,e,r,n,.25,{reverbeDefaut:.42}),m.start(n),m.stop(n+.26),y.start(n),y.stop(n+.15),8}if(s==="h"||s==="o"){let u=s==="o"?.42:.065,m=t.createBufferSource();m.buffer=o;let f=t.createBiquadFilter();f.type="highpass",f.frequency.setValueAtTime(7e3,n);let l=t.createGain();return l.gain.setValueAtTime(.24*a,n),l.gain.exponentialRampToValueAtTime(5e-4,n+u),m.connect(f),f.connect(l),Y(t,l,e,r,n,u,{reverbeDefaut:.22,panDefaut:.22}),m.start(n),m.stop(n+u+.03),4}if(s==="t"){let u=t.createOscillator();u.type="sine",u.frequency.setValueAtTime(165,n),u.frequency.exponentialRampToValueAtTime(86,n+.2);let m=t.createGain();return m.gain.setValueAtTime(.55*a,n),m.gain.exponentialRampToValueAtTime(5e-4,n+.36),u.connect(m),Y(t,m,e,r,n,.38,{reverbeDefaut:.35,panDefaut:-.2}),u.start(n),u.stop(n+.4),3}if(s==="c"){let u=t.createGain(),m=t.createBufferSource();m.buffer=o,m.loop=!0;let f=t.createBiquadFilter();f.type="highpass",f.frequency.setValueAtTime(3800,n);let l=t.createGain();l.gain.setValueAtTime(.001,n),l.gain.linearRampToValueAtTime(.32*a,n+.01),l.gain.exponentialRampToValueAtTime(5e-4,n+2.4),m.connect(f),f.connect(l),l.connect(u);let c=[3120,4680,6840];for(let y of c){let v=t.createOscillator();v.type="sine",v.frequency.setValueAtTime(y,n);let g=t.createGain();g.gain.setValueAtTime(.035*a,n),g.gain.exponentialRampToValueAtTime(3e-4,n+1.8),v.connect(g),g.connect(u),v.start(n),v.stop(n+1.9)}return Y(t,u,e,r,n,2.5,{reverbeDefaut:.5,panDefaut:-.3}),m.start(n),m.stop(n+2.5),10}return 0}function Wn(t){let e=t.params||{},i=e.renverse?"R":"",n=e.sillon?`S${e.sillon.duree}x${e.sillon.repetitions}`:"",r=t.organe==="porte"?JSON.stringify(e.tension??.5):t.organe==="soupir"?e.voyelle||"a":JSON.stringify(e.applaudit??.5);return`concret|${t.organe}|${e.graine??1}|${Math.round((t.dur||2.5)*100)}|${r}|${i}|${n}`}function it(t,e,i){let n=Wn(t);if(i.has(n))return i.get(n);let r=t.params||{},s;return t.organe==="porte"?s=Et({duree:t.dur||2.5,tension:r.tension??.5,sampleRate:e,graine:r.graine??1}):t.organe==="soupir"?s=wt({duree:t.dur||2.5,voyelle:r.voyelle||"a",sampleRate:e,graine:r.graine??1}):s=Ft({duree:t.dur||8,applaudit:r.applaudit??.5,sampleRate:e,graine:r.graine??1}),(r.renverse||r.sillon)&&(s=pe(s,r)),i.set(n,s),s}function _t(t,e,i,n){let r=i.params||{},s=it(i,t.sampleRate,e.cache),a=ue(t,s),o=t.createBufferSource();o.buffer=a;let u=Math.max(.15,z(r.vitesse,1)),m=a.duration/u;ve(o,r,n,m);let f=i.organe==="foule"?.55:i.organe==="soupir"?.58:.52,l=t.createGain();re(l.gain,r.force,n,m,.65,1e-4,1.5,f);let c=i.organe==="foule"?.55:i.organe==="soupir"?.48:.32;return o.connect(l),Y(t,l,e,r,n,m,{reverbeDefaut:c}),o.start(n),o.stop(n+m+.12),3}var ke=class{constructor(e,{espace:i="cathedrale",cache:n=null,volume:r=.9}={}){this.ctx=e,this.cache=n||je(),this.espace=i,this.noeudsActifs=0,this.busSec=e.createGain(),this.busSec.gain.setValueAtTime(1,0),this.somme=e.createGain(),this.somme.gain.setValueAtTime(1,0),this.busSec.connect(this.somme),this.busReverbe=e.createGain(),this.busReverbe.gain.setValueAtTime(1,0),this.convolver=e.createConvolver(),this.retourReverbe=e.createGain(),this.retourReverbe.gain.setValueAtTime(0,0),this.busReverbe.connect(this.convolver),this.convolver.connect(this.retourReverbe),this.retourReverbe.connect(this.somme),this.hp=e.createBiquadFilter(),this.hp.type="highpass",this.hp.frequency.setValueAtTime(25,0),this.comp=e.createDynamicsCompressor(),this.comp.threshold.setValueAtTime(-18,0),this.comp.knee.setValueAtTime(12,0),this.comp.ratio.setValueAtTime(2.5,0),this.comp.attack.setValueAtTime(.02,0),this.comp.release.setValueAtTime(.25,0),this.limiteur=e.createDynamicsCompressor(),this.limiteur.threshold.setValueAtTime(-3,0),this.limiteur.knee.setValueAtTime(0,0),this.limiteur.ratio.setValueAtTime(20,0),this.limiteur.attack.setValueAtTime(.001,0),this.limiteur.release.setValueAtTime(.1,0),this.gainFondu=e.createGain(),this.gainFondu.gain.setValueAtTime(1,0),this.gainMaster=e.createGain(),this.gainMaster.gain.setValueAtTime(r,0),this.somme.connect(this.hp),this.hp.connect(this.comp),this.comp.connect(this.limiteur),this.limiteur.connect(this.gainFondu),this.gainFondu.connect(this.gainMaster),this.gainMaster.connect(e.destination),this.configurerEspace(i)}configurerEspace(e){this.espace=e||"cathedrale";let i=`ri|${this.espace}|${this.ctx.sampleRate}`,n=this.cache.get(i);if(n===void 0&&(n=yt(this.espace,this.ctx.sampleRate),this.cache.set(i,n)),!n){this.retourReverbe.gain.setValueAtTime(0,this.ctx.currentTime||0);return}this.convolver.buffer=ue(this.ctx,n),this.retourReverbe.gain.setValueAtTime(n.gain,this.ctx.currentTime||0)}reglerVolume(e){let i=Math.max(0,Math.min(1.2,e));this.gainMaster.gain.setTargetAtTime(i,this.ctx.currentTime||0,.02)}async preparer(e,{onProgres:i=null,ceder:n=!0}={}){let r=e.filter(a=>a.organe==="pluie"||a.organe==="cloche"||a.organe==="verre"||a.organe==="corde"||a.organe==="porte"||a.organe==="soupir"||a.organe==="foule"),s=r.length;if(s===0){i&&i(1);return}for(let a=0;a<s;a++){let o=r[a];o.organe==="pluie"?tt(o,this.ctx.sampleRate,this.cache):o.organe==="cloche"||o.organe==="verre"?Ct(o,this.ctx.sampleRate,this.cache):o.organe==="corde"?Bt(o,this.ctx.sampleRate,this.cache):(o.organe==="porte"||o.organe==="soupir"||o.organe==="foule")&&it(o,this.ctx.sampleRate,this.cache),i&&i((a+1)/s),n&&a%2===1&&await new Promise(u=>setTimeout(u,0))}}jouer(e,i){let n=Math.max(0,i),r=0;switch(e.organe){case"pluie":r=kt(this.ctx,this,e,n);break;case"cloche":case"verre":r=Vt(this.ctx,this,e,n);break;case"choeur":r=It(this.ctx,this,e,n);break;case"corde":r=qt(this.ctx,this,e,n);break;case"orgue":r=Ot(this.ctx,this,e,n);break;case"batterie":r=jt(this.ctx,this,e,n);break;case"porte":case"soupir":case"foule":r=_t(this.ctx,this,e,n);break;case"fondu":{let s=e.params?.valeur;s!==void 0&&re(this.gainFondu.gain,s,n,Math.max(.02,e.dur||2),1,0,1.5);break}default:break}return this.noeudsActifs+=r,r}couperTout(){let e=this.ctx.currentTime||0;this.gainFondu.gain.cancelScheduledValues(e),this.gainFondu.gain.setTargetAtTime(1e-4,e,.03)}};async function Ut(t,{sampleRate:e=44100,jusqua:i=null,cache:n=null}={}){let r=typeof t=="string"?fe(t):t;if(!r.ok)throw new Error(`Compilation impossible : ${r.erreurs.map(l=>l.message).join(" ; ")}`);let s=Math.max(.5,i??r.duree),a=Math.ceil(s*e),o=new OfflineAudioContext(2,a,e),u=new ke(o,{espace:r.meta.espace,cache:n}),m=r.evenements.filter(l=>l.t<s);await u.preparer(m,{ceder:!1});for(let l of m)u.jouer(l,l.t);return{audioBuffer:await o.startRendering(),compile:r,duree:s,sampleRate:e}}function Hn(t,e){let i=t.length;for(let n=1,r=0;n<i;n++){let s=i>>1;for(;r&s;s>>=1)r^=s;if(r^=s,n<r){let a=t[n];t[n]=t[r],t[r]=a,a=e[n],e[n]=e[r],e[r]=a}}for(let n=2;n<=i;n<<=1){let r=-2*Math.PI/n,s=Math.cos(r),a=Math.sin(r);for(let o=0;o<i;o+=n){let u=1,m=0,f=n>>1;for(let l=0;l<f;l++){let c=t[o+l],y=e[o+l],v=t[o+l+f]*u-e[o+l+f]*m,g=t[o+l+f]*m+e[o+l+f]*u;t[o+l]=c+v,e[o+l]=y+g,t[o+l+f]=c-v,e[o+l+f]=y-g;let T=u*s-m*a;m=u*a+m*s,u=T}}}}var Ue=[20,80,180,400,900,2e3,4500,9e3,18e3];function zt(t,e){let i=t.createAnalyser();i.fftSize=1024,i.smoothingTimeConstant=.72,e.connect(i);let n=i.frequencyBinCount,r=new Float32Array(i.fftSize),s=new Float32Array(n),a=new Float32Array(n),o=new Float32Array(8),u=t.sampleRate/i.fftSize;return{analyser:i,lire(){i.getFloatTimeDomainData(r),i.getFloatFrequencyData(s);let m=0;for(let T=0;T<r.length;T++)m+=r[T]*r[T];let f=Math.sqrt(m/r.length),l=0,c=0,y=0;o.fill(0);let v=new Uint16Array(8);for(let T=1;T<n;T++){let b=s[T],w=Number.isFinite(b)?Math.pow(10,Math.max(-100,b)/20):0,M=T*u;l+=w,c+=M*w;let h=w-a[T];h>0&&(y+=h),a[T]=w;for(let p=0;p<8;p++)if(M>=Ue[p]&&M<Ue[p+1]){o[p]+=w,v[p]++;break}}for(let T=0;T<8;T++)o[T]=v[T]>0?Math.min(1,o[T]/v[T]*18):0;let g=l>1e-6?c/l:0;return{rms:Math.min(1,f*2.2),centroide:g,bandes:Array.from(o),flux:Math.min(1,y*1.4)}}}}function ot(t){let e=t.sampleRate,i=t.getChannelData(0),n=t.numberOfChannels>1?t.getChannelData(1):i,r=1024,s=new Float64Array(r),a=new Float64Array(r),o=new Float64Array(r);for(let f=0;f<r;f++)o[f]=.5*(1-Math.cos(2*Math.PI*f/(r-1)));let u=new Float64Array(r>>1),m=e/r;return{evaluer(f){let l=Math.max(0,Math.min(i.length-r,Math.floor(f*e)-(r>>1))),c=0;for(let p=0;p<r;p++){let d=.5*((i[l+p]||0)+(n[l+p]||0));c+=d*d,s[p]=d*o[p],a[p]=0}let y=Math.sqrt(c/r);Hn(s,a);let v=r>>1,g=0,T=0,b=0,w=new Float64Array(8),M=new Uint16Array(8),h=2/r;for(let p=1;p<v;p++){let d=Math.hypot(s[p],a[p])*h,x=p*m;g+=d,T+=x*d;let E=d-u[p];E>0&&(b+=E),u[p]=d;for(let A=0;A<8;A++)if(x>=Ue[A]&&x<Ue[A+1]){w[A]+=d,M[A]++;break}}for(let p=0;p<8;p++)w[p]=M[p]>0?Math.min(1,w[p]/M[p]*18):0;return{rms:Math.min(1,y*2.2),centroide:g>1e-6?T/g:0,bandes:Array.from(w),flux:Math.min(1,b*1.4)}}}}var Ce=`#version 300 es
+precision highp float;
+const vec2 POS[3] = vec2[3](vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0));
+out vec2 vUv;
+void main() {
+  vec2 p = POS[gl_VertexID];
+  vUv = p * 0.5 + 0.5;
+  gl_Position = vec4(p, 0.0, 1.0);
+}
+`,Gt=`#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+
+uniform sampler2D uPrev;
+uniform float uMemoire;
+uniform float uClinamen;
+uniform float uTemps;
+uniform float uReduit;
+uniform vec2 uAspect;
+
+float hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), u.x),
+    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), u.x),
+    u.y
+  );
+}
+
+vec2 curl(vec2 p) {
+  float e = 0.02;
+  float n1 = noise(p + vec2(0.0, e));
+  float n2 = noise(p - vec2(0.0, e));
+  float n3 = noise(p + vec2(e, 0.0));
+  float n4 = noise(p - vec2(e, 0.0));
+  return vec2(n1 - n2, -(n3 - n4)) / (2.0 * e);
+}
+
+void main() {
+  vec2 c = vUv - 0.5;
+  float warp = (1.0 - uReduit) * clamp(uClinamen, 0.0, 1.8);
+  // L\xE9ger zoom + rotation imperceptible
+  float zoom = 1.0 - 0.0018 - 0.0015 * warp;
+  float ang = 0.0012 * warp * sin(uTemps * 0.23);
+  float ca = cos(ang), sa = sin(ang);
+  vec2 rot = vec2(c.x * ca - c.y * sa, c.x * sa + c.y * ca);
+  vec2 uv = rot * zoom + 0.5;
+
+  // Champ de d\xE9placement en bruit de curl
+  vec2 flow = curl(vUv * vec2(3.2, 2.2) + vec2(uTemps * 0.06, -uTemps * 0.09));
+  uv += flow * 0.0014 * warp / uAspect;
+
+  vec3 col = texture(uPrev, clamp(uv, 0.001, 0.999)).rgb;
+  // D\xE9croissance m\xE9moire + soustractif anti-fant\xF4me vers le noir pur
+  col = max(vec3(0.0), col * uMemoire - vec3(0.0022));
+  fragColor = vec4(col, 1.0);
+}
+`,Wt=`#version 300 es
+precision highp float;
+
+// Attributs du quad unitaire [-1..1]
+layout(location = 0) in vec2 aQuad;
+// Attributs par instance (12 floats = 3 vec4)
+layout(location = 1) in vec4 aPosVel;  // xy = pos (aspect-norm), zw = vel
+layout(location = 2) in vec4 aCol;     // rgba
+layout(location = 3) in vec4 aMeta;    // x = size, y = kind, z = age01, w = seed
+
+uniform float uAspect;
+
+out vec2 vLocal;
+out vec4 vCol;
+out vec4 vMeta;
+
+void main() {
+  vec2 pos = aPosVel.xy;
+  vec2 vel = aPosVel.zw;
+  float size = aMeta.x;
+  int kind = int(aMeta.y + 0.5);
+  float age = aMeta.z;
+
+  vec2 q = aQuad;
+  vec2 worldOffset;
+
+  if (kind == 0) {
+    // Atome : tra\xEEn\xE9e fine allong\xE9e dans le sens de la vitesse (sans pointill\xE9s \xE0 30 fps)
+    float speed = length(vel);
+    vec2 dir = speed > 0.001 ? vel / speed : vec2(0.0, -1.0);
+    vec2 perp = vec2(-dir.y, dir.x);
+    float longLen = max(size * (3.2 + min(7.5, speed * 5.8)), speed * 0.024);
+    float width = size * 0.42;
+    worldOffset = perp * (q.x * width) + dir * (q.y * longLen);
+  } else if (kind == 1) {
+    // Anneau en expansion (cloche / verre / collision)
+    float r = size * (0.24 + 1.42 * pow(age, 0.72));
+    worldOffset = q * r;
+  } else if (kind == 2) {
+    // Voile large (ch\u0153ur / soupir)
+    float breathe = 1.0 + 0.12 * sin(age * 6.2831 + aMeta.w * 6.2831);
+    worldOffset = vec2(q.x * size * 1.45, q.y * size * 1.15) * breathe;
+  } else if (kind == 3) {
+    // Colonne verticale d'orgue (pilier de cath\xE9drale)
+    worldOffset = vec2(q.x * size * 0.34, q.y * size * 4.2);
+  } else if (kind == 4) {
+    // Rayure fine de pellicule (porte / concret)
+    float ang = (aMeta.w - 0.5) * 0.35;
+    float ca = cos(ang), sa = sin(ang);
+    vec2 s = vec2(q.x * size * 0.14, q.y * size * 2.8);
+    worldOffset = vec2(s.x * ca - s.y * sa, s.x * sa + s.y * ca);
+  } else if (kind == 5) {
+    // Flamme de briquet (goutte chaude qui vacille)
+    worldOffset = vec2(q.x * size * 0.72, q.y * size * 1.35);
+  } else {
+    // \xC9tincelle (corde vibrante, collision)
+    worldOffset = q * size * 1.15;
+  }
+
+  vec2 p = pos + worldOffset;
+  gl_Position = vec4(p.x / uAspect, p.y, 0.0, 1.0);
+  vLocal = aQuad;
+  vCol = aCol;
+  vMeta = aMeta;
+}
+`,Ht=`#version 300 es
+precision highp float;
+
+in vec2 vLocal;
+in vec4 vCol;
+in vec4 vMeta;
+
+uniform float uTemps;
+uniform float uReduit;
+
+out vec4 fragColor;
+
+vec3 hsvIridescent(float a) {
+  return 0.65 + 0.35 * cos(6.28318 * (a + vec3(0.0, 0.33, 0.67)));
+}
+
+void main() {
+  int kind = int(vMeta.y + 0.5);
+  float age = vMeta.z;
+  float seed = vMeta.w;
+  vec2 p = vLocal;
+  float r = length(p);
+
+  // Enveloppe douce naissance \u2192 disparition
+  float env = smoothstep(0.0, 0.09, age) * (1.0 - smoothstep(0.68, 1.0, age));
+  vec3 col = vCol.rgb;
+  float intensity = 0.0;
+
+  if (kind == 0) {
+    // Atome : filament gaussien fin et net
+    float core = exp(-(p.x * p.x * 16.0 + p.y * p.y * 2.6));
+    float halo = exp(-(p.x * p.x * 4.5 + p.y * p.y * 1.5)) * 0.18;
+    intensity = (core + halo) * env;
+  } else if (kind == 1) {
+    // Anneau iris\xE9 fin et cristallin (cloche / verre)
+    float radius = 0.78;
+    float thickness = mix(0.036, 0.013, age);
+    float d = abs(r - radius);
+    float ring = exp(-(d * d) / (thickness * thickness));
+    float overtone = exp(-pow(abs(r - radius * 0.68) / (thickness * 0.8), 2.0)) * 0.28 * (1.0 - age);
+    float ang = atan(p.y, p.x) / 6.28318 + seed + age * 0.35;
+    vec3 iris = hsvIridescent(ang);
+    col = mix(col, col * (0.65 + 0.55 * iris), 0.58);
+    intensity = (ring * 0.95 + overtone) * (1.0 - smoothstep(0.55, 1.0, age));
+  } else if (kind == 2) {
+    // Voile de ch\u0153ur / soupir : aurore translucide structur\xE9e d'ondes fines
+    float wave = 0.65 + 0.35 * sin(p.x * 5.2 + uTemps * 1.1 + seed * 12.0) * cos(p.y * 3.8 - uTemps * 0.8);
+    float g = exp(-r * r * 4.2) * wave;
+    intensity = g * env * 0.42;
+  } else if (kind == 3) {
+    // Colonne d'orgue : pilier vertical de vitrail avec c\u0153ur fin et net
+    float core = exp(-p.x * p.x * 28.0) * 1.15;
+    float halo = 0.26 * exp(-p.x * p.x * 4.2);
+    float vert = smoothstep(1.0, 0.08, abs(p.y));
+    float shimmer = 0.88 + 0.12 * sin(p.y * 14.0 - uTemps * 2.2 + seed * 20.0);
+    intensity = (core + halo) * vert * shimmer * env * 0.72;
+  } else if (kind == 4) {
+    // Rayure de pellicule : trait fin irr\xE9gulier
+    float jitter = sin(p.y * 28.0 + seed * 90.0) * 0.08;
+    float line = exp(-pow((p.x - jitter) * 8.5, 2.0));
+    float grain = 0.65 + 0.35 * fract(sin(dot(floor(p * 32.0), vec2(12.9898, 78.233)) + seed * 17.0) * 43758.5453);
+    float vert = smoothstep(1.0, 0.15, abs(p.y));
+    intensity = line * vert * grain * env;
+  } else if (kind == 5) {
+    // Flamme de briquet : goutte chaude vacillante
+    float sway = (1.0 - uReduit) * 0.14 * sin(uTemps * 5.2 + seed * 40.0) * max(0.0, p.y + 0.4);
+    vec2 q = vec2(p.x - sway, p.y);
+    float pinch = mix(1.0, 2.2, smoothstep(-0.3, 0.8, q.y));
+    float d2 = (q.x * pinch) * (q.x * pinch) + (q.y * 0.85) * (q.y * 0.85);
+    float body = exp(-d2 * 5.5);
+    float heart = exp(-((q.x * 2.2) * (q.x * 2.2) + (q.y + 0.22) * (q.y + 0.22) * 8.0));
+    col = mix(col, vec3(1.0, 0.96, 0.82), clamp(heart * 0.85, 0.0, 1.0));
+    float flick = 1.0 - (1.0 - uReduit) * 0.12 * sin(uTemps * 9.0 + seed * 60.0);
+    intensity = (body * 0.85 + heart * 0.65) * flick * env;
+  } else {
+    // \xC9tincelle avec aigrettes de diffraction en croix
+    float core = exp(-r * r * 14.0);
+    float crossX = exp(-abs(p.y) * 16.0) * exp(-abs(p.x) * 3.0) * 0.55;
+    float crossY = exp(-abs(p.x) * 16.0) * exp(-abs(p.y) * 3.0) * 0.55;
+    intensity = (core + crossX + crossY) * env;
+  }
+
+  float a = intensity * vCol.a;
+  if (a < 0.001) discard;
+  fragColor = vec4(col * a, a);
+}
+`,Xt=`#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+uniform sampler2D uTex;
+void main() {
+  vec3 c = texture(uTex, vUv).rgb;
+  float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));
+  float k = smoothstep(0.22, 0.9, luma);
+  fragColor = vec4(c * k, 1.0);
+}
+`,Qt=`#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+uniform sampler2D uTex;
+uniform vec2 uDir;
+void main() {
+  const float W[5] = float[5](0.227027, 0.1945946, 0.1216216, 0.054054, 0.016216);
+  vec3 sum = texture(uTex, vUv).rgb * W[0];
+  for (int i = 1; i < 5; i++) {
+    vec2 off = uDir * float(i) * 1.45;
+    sum += texture(uTex, clamp(vUv + off, 0.001, 0.999)).rgb * W[i];
+    sum += texture(uTex, clamp(vUv - off, 0.001, 0.999)).rgb * W[i];
+  }
+  fragColor = vec4(sum, 1.0);
+}
+`,Yt=`#version 300 es
+precision highp float;
+in vec2 vUv;
+out vec4 fragColor;
+
+uniform sampler2D uScene;
+uniform sampler2D uBloom;
+uniform float uTemps;
+uniform float uBloomForce;
+uniform float uAberration;
+uniform float uNoirBlanc;
+uniform float uIntensite;
+uniform float uGrain;
+uniform float uReduit;
+
+vec3 aces(vec3 x) {
+  const float a = 2.51;
+  const float b = 0.03;
+  const float c = 2.43;
+  const float d = 0.59;
+  const float e = 0.14;
+  return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+}
+
+float rand(vec2 co) {
+  return fract(sin(dot(co, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void main() {
+  vec2 centered = vUv - 0.5;
+  float dist = length(centered);
+
+  // Aberration chromatique radiale \u221D \xE9cart + flux (nulle en mouvement r\xE9duit)
+  float ab = (1.0 - uReduit) * min(0.012, uAberration) * dist;
+  vec2 dir = dist > 0.0001 ? centered / dist : vec2(0.0);
+
+  vec3 base;
+  base.r = texture(uScene, clamp(vUv + dir * ab, 0.001, 0.999)).r;
+  base.g = texture(uScene, vUv).g;
+  base.b = texture(uScene, clamp(vUv - dir * ab, 0.001, 0.999)).b;
+
+  vec3 bloom = texture(uBloom, vUv).rgb;
+  vec3 col = (base + bloom * uBloomForce) * uIntensite;
+
+  // Fond noir profond (#050508 en lin\xE9aire)
+  col += vec3(0.0022, 0.0022, 0.0036);
+
+  // Tonemapping ACES
+  col = aces(col);
+
+  // M\xE9lange noir-blanc / s\xE9pia argentique (ex. Porte et soupir)
+  if (uNoirBlanc > 0.001) {
+    float g = dot(col, vec3(0.299, 0.587, 0.114));
+    vec3 sepia = vec3(g * 1.04, g * 0.99, g * 0.91);
+    col = mix(col, sepia, clamp(uNoirBlanc, 0.0, 1.0));
+  }
+
+  // Vignette douce
+  float vig = smoothstep(1.08, 0.28, dist);
+  col *= mix(0.68, 1.0, vig);
+
+  // Grain cin\xE9matographique l\xE9ger
+  float gAmt = uGrain * (1.0 - 0.6 * uReduit);
+  float gr = (rand(vUv * vec2(1280.0, 720.0) + fract(uTemps * 17.3)) - 0.5) * gAmt;
+  col = clamp(col + vec3(gr), 0.0, 1.0);
+
+  // Gamma sRGB
+  col = pow(col, vec3(1.0 / 2.2));
+  fragColor = vec4(col, 1.0);
+}
+`;function Jt(t){return(Math.round(t)%12+12)%12*7%12}function Xn(t){let e=Math.floor(t),i=t-e,n=(45+30*Jt(e))%360;if(Math.abs(i)<1e-4)return n;let s=(45+30*Jt(e+1))%360-n;return s>180&&(s-=360),s<-180&&(s+=360),((n+s*i)%360+360)%360}function be(t,e,i){let n=(t%360+360)%360/360,r=Math.max(0,Math.min(1,e)),s=Math.max(0,Math.min(1,i));if(r===0)return[s,s,s];let a=s<.5?s*(1+r):s+r-s*r,o=2*s-a,u=m=>{let f=m;return f<0&&(f+=1),f>1&&(f-=1),f<1/6?o+(a-o)*6*f:f<1/2?a:f<2/3?o+(a-o)*(2/3-f)*6:o};return[u(n+1/3),u(n),u(n-1/3)]}function oe(t,e=.7,{teinteDecal:i=0,complementaire:n=!1}={}){let r=(Xn(t)+i+(n?180:0))%360;r<0&&(r+=360);let s=Math.max(0,Math.min(1,(t-36)/48)),a=Math.max(0,Math.min(1,e)),o=.42+.54*a,u=.36+.32*s+.08*a,[m,f,l]=be(r,o,u);return{r:m,g:f,b:l,teinte:r,registre:s,echelleTaille:1.55-.85*s,echelleVitesse:.55+1.05*s,css:`hsl(${Math.round(r)} ${Math.round(o*100)}% ${Math.round(Math.min(78,u*100+10))}%)`}}function Ve(t,{teinteDecal:e=0,clinamen:i=.15}={}){let n=t.params||{},r=typeof n.force=="object"?(n.force.de+n.force.a)*.5:n.force??.65;if(t.organe==="porte"||t.organe==="soupir")return{r:.86,g:.83,b:.77,teinte:40,registre:.5,echelleTaille:1,echelleVitesse:1,css:"#ede6d6"};if(t.organe==="foule"){let[s,a,o]=be(34,.88,.58);return{r:s,g:a,b:o,teinte:34,registre:.5,echelleTaille:1,echelleVitesse:1,css:"#f2a444"}}if(t.organe==="corde"){let s=typeof n.sature=="object"?n.sature.de:n.sature??0,a=t.notes?.[0]?.midi??52,o=oe(a,r,{teinteDecal:e});if(s>.15){let[u,m,f]=be(18+(1-s)*16,.96,.56),l=Math.min(1,s*1.1);return{...o,r:o.r*(1-l)+u*l,g:o.g*(1-l)+m*l,b:o.b*(1-l)+f*l,css:`hsl(${Math.round(18+(1-s)*16)} 94% 62%)`}}return o}if(t.organe==="pluie"){let s=n.hauteur?.midi??62,a=oe(s,r,{teinteDecal:e}),o=Math.max(0,Math.min(1,(i-.06)*1.6));return{...a,r:.94*(1-o)+a.r*o,g:.93*(1-o)+a.g*o,b:.92*(1-o)+a.b*o}}if(t.notes&&t.notes.length>0){let s=t.notes[0].midi;return oe(s,r,{teinteDecal:e,complementaire:!!t.ecart?.collision})}return{r:.93,g:.9,b:.84,teinte:45,registre:.5,echelleTaille:1,echelleVitesse:1,css:"#ede6d6"}}var st=4e4,Pe=12;function Se(t,e=0){return t==null?e:typeof t=="object"&&"de"in t?t.de:t}function Re(t,e,i=0){return t==null?i:typeof t=="object"&&"de"in t?t.de+(t.a-t.de)*Math.max(0,Math.min(1,e)):t}var ze=class{constructor({graine:e=1,aspect:i=16/9}={}){this.cap=st,this.aspect=i,this.x=new Float32Array(this.cap),this.y=new Float32Array(this.cap),this.vx=new Float32Array(this.cap),this.vy=new Float32Array(this.cap),this.r=new Float32Array(this.cap),this.g=new Float32Array(this.cap),this.b=new Float32Array(this.cap),this.a=new Float32Array(this.cap),this.size=new Float32Array(this.cap),this.kind=new Uint8Array(this.cap),this.age=new Float32Array(this.cap),this.vie=new Float32Array(this.cap),this.seed=new Float32Array(this.cap),this.courbure=new Float32Array(this.cap),this.estAtomeFond=new Uint8Array(this.cap),this.gpuData=new Float32Array(this.cap*Pe),this.nbActifs=0,this.pointeur={actif:!1,x:0,y:0,vx:0,vy:0,energie:0},this.reinitialiser(e)}reinitialiser(e=1){this.graine=e,this.rng=ee(K("lumiere",e)),this.nbActifs=0,this.tCourant=0,this.accumVide=0,this.accumBriquets=0,this.luminanceLissee=0,this.etat={clinamen:.08,memoire:.942,noirBlanc:0,briquets:0,teinte:0,intensite:1,grain:.025},this.rampes=[],this.continus=[],this.cordes=[],this.flammes=[];for(let i=0;i<160;i++)this.emettre({x:this.rng.entre(-this.aspect,this.aspect),y:this.rng.entre(-1.05,1.05),vx:0,vy:-this.rng.entre(.32,.72),r:.92,g:.91,b:.89,a:this.rng.entre(.11,.26),size:this.rng.entre(.004,.0085),kind:0,vie:this.rng.entre(2,4.5),age:this.rng.entre(0,2),courbure:0,estAtomeFond:1})}definirPointeur(e,i,n){let r=(e*2-1)*this.aspect,s=1-i*2;if(n&&this.pointeur.actif){let a=r-this.pointeur.x,o=s-this.pointeur.y;this.pointeur.vx=this.pointeur.vx*.5+a*18,this.pointeur.vy=this.pointeur.vy*.5+o*18,this.pointeur.energie=Math.min(1.5,this.pointeur.energie+Math.hypot(a,o)*3.5)}else n||(this.pointeur.vx*=.7,this.pointeur.vy*=.7);this.pointeur.x=r,this.pointeur.y=s,this.pointeur.actif=n}emettre({x:e,y:i,vx:n=0,vy:r=0,r:s=1,g:a=1,b:o=1,a:u=.6,size:m=.02,kind:f=0,vie:l=2,age:c=0,courbure:y=0,estAtomeFond:v=0}){if(this.nbActifs>=this.cap)return-1;let g=this.nbActifs++;return this.x[g]=e,this.y[g]=i,this.vx[g]=n,this.vy[g]=r,this.r[g]=s,this.g[g]=a,this.b[g]=o,this.a[g]=u,this.size[g]=m,this.kind[g]=f,this.age[g]=c,this.vie[g]=Math.max(.08,l),this.seed[g]=this.rng.next(),this.courbure[g]=y,this.estAtomeFond[g]=v,g}injecterEvenement(e,i){let n=e.params||{},r=e.organe;if(r==="clinamen"){let f=n.valeur;f&&typeof f=="object"&&"de"in f&&e.dur>.01?this.rampes.push({cle:"clinamen",t0:i,dur:e.dur,de:f.de,a:f.a}):typeof f=="number"&&(this.etat.clinamen=f);return}if(r==="lumiere"){let f=["memoire","noirBlanc","briquets","teinte","intensite"];for(let l of f){if(n[l]===void 0)continue;let c=n[l];c&&typeof c=="object"&&"de"in c&&e.dur>.01?this.rampes.push({cle:l,t0:i,dur:e.dur,de:c.de,a:c.a}):typeof c=="number"&&(this.etat[l]=c)}return}let s=Ve(e,{teinteDecal:this.etat.teinte,clinamen:this.etat.clinamen}),a=Math.max(.05,Math.min(1.4,Se(n.force,.65))),o=Se(n.pan,0),u=!!e.ecart?.devie;if(!!e.ecart?.collision){let f=(o!==0?o*.7:this.rng.entre(-.72,.72))*this.aspect,l=this.rng.entre(-.55,.65);this.emettre({x:f,y:l,r:1,g:.99,b:.97,a:.95*a,size:.24*s.echelleTaille,kind:1,vie:1.6});for(let c=0;c<28;c++){let y=this.rng.entre(0,Math.PI*2),v=this.rng.entre(.18,.85)*s.echelleVitesse;this.emettre({x:f,y:l,vx:Math.cos(y)*v,vy:Math.sin(y)*v,r:s.r*1.25,g:s.g*1.25,b:s.b*1.25,a:.85*a,size:this.rng.entre(.014,.032),kind:6,vie:this.rng.entre(.55,1.5),courbure:this.rng.entre(-.9,.9)})}return}if(r==="cloche"||r==="verre"){let f=e.notes?.length?e.notes:[{midi:62}],l=Se(n.resonance,1);for(let c=0;c<f.length;c++){let y=f[c],v=oe(y.midi,a,{teinteDecal:this.etat.teinte}),T=((f.length>1?(c/(f.length-1)*2-1)*.52:o*.68)+this.rng.entre(-.18,.18))*this.aspect,b=v.registre*1.32-.66+this.rng.entre(-.1,.1),w=(r==="verre"?2.4:3.8)*Math.min(1.6,l);this.emettre({x:T,y:b,vx:u?this.rng.entre(-.14,.14):0,vy:u?this.rng.entre(-.08,.08):0,r:v.r*1.1,g:v.g*1.1,b:v.b*1.1,a:.28*a,size:(r==="verre"?.3:.46)*v.echelleTaille,kind:1,vie:w,courbure:u?this.rng.entre(-.7,.7):0}),this.emettre({x:T,y:b,r:v.r*.85+.15,g:v.g*.85+.15,b:v.b*.85+.15,a:.16*a,size:(r==="verre"?.17:.27)*v.echelleTaille,kind:1,vie:w*.72});let M=r==="verre"?14:10;for(let h=0;h<M;h++){let p=this.rng.entre(0,Math.PI*2),d=this.rng.entre(.08,.42)*v.echelleVitesse;this.emettre({x:T,y:b,vx:Math.cos(p)*d,vy:Math.sin(p)*d,r:v.r,g:v.g,b:v.b,a:.65*a,size:this.rng.entre(.01,.024),kind:6,vie:this.rng.entre(.5,1.3),courbure:u?this.rng.entre(-1,1):0})}}return}if(r==="corde"){let f=e.notes?.length?e.notes:[{midi:52}],l=Se(n.sature,0),c=Se(n.larsen,0);for(let y=0;y<f.length;y++){let v=f[y],g=oe(v.midi,a,{teinteDecal:this.etat.teinte}),T=g.r,b=g.g,w=g.b;if(l>.15){let[h,p,d]=be(16+(1-l)*18,.98,.56),x=Math.min(1,l*1.15);T=T*(1-x)+h*x,b=b*(1-x)+p*x,w=w*(1-x)+d*x}let M=g.registre*1.2-.6+(y-(f.length-1)*.5)*.11;this.cordes.push({t0:i,dur:Math.max(.5,e.dur||3),y:M,x0:-this.aspect*.88,x1:this.aspect*.88,amp:(.09+.16*a)*(1+.65*l),harmonique:1+Math.floor(g.registre*3)+(c>.2?1:0),omega:14+g.registre*16,r:T,g:b,b:w,force:a,sature:l,larsen:c})}return}if(r==="batterie"){let f=(n.coup||"k").toLowerCase();if(f==="k")this.emettre({x:0,y:-.35,r:.95,g:.52,b:.24,a:.55*a,size:.72,kind:1,vie:.55});else if(f==="s")for(let l=0;l<22;l++){let c=this.rng.entre(0,Math.PI*2),y=this.rng.entre(.25,1.1);this.emettre({x:this.rng.entre(-.12,.12),y:.05,vx:Math.cos(c)*y,vy:Math.sin(c)*y,r:.98,g:.92,b:.8,a:.75*a,size:this.rng.entre(.012,.026),kind:6,vie:this.rng.entre(.22,.55)})}else if(f==="c")for(let l=0;l<48;l++)this.emettre({x:this.rng.entre(-this.aspect*.8,this.aspect*.8),y:this.rng.entre(.2,.85),vx:this.rng.entre(-.2,.2),vy:-this.rng.entre(.15,.5),r:1,g:.94,b:.75,a:.65*a,size:this.rng.entre(.015,.038),kind:6,vie:this.rng.entre(.8,2)});else{let l=(f==="t"?-.35:.4)*this.aspect,c=f==="t"?-.15:.45;for(let y=0;y<8;y++)this.emettre({x:l+this.rng.entre(-.15,.15),y:c+this.rng.entre(-.1,.1),vx:this.rng.entre(-.2,.2),vy:this.rng.entre(-.2,.2),r:.92,g:.88,b:.82,a:.48*a,size:.014,kind:6,vie:f==="o"?.55:.2})}return}(r==="pluie"||r==="orgue"||r==="choeur"||r==="porte"||r==="soupir"||r==="foule")&&this.continus.push({evt:e,t0:i,dur:Math.max(.3,e.dur||4),accum:0})}pas(e,i,n=[],r=null){this.tCourant=i;for(let p=0;p<n.length;p++)this.injecterEvenement(n[p],i);for(let p=this.rampes.length-1;p>=0;p--){let d=this.rampes[p],x=Math.max(0,Math.min(1,(i-d.t0)/d.dur));this.etat[d.cle]=d.de+(d.a-d.de)*x,x>=1&&this.rampes.splice(p,1)}let s=r?.rms??0,a=r?.flux??0,o=r?.centroide??0;this.luminanceLissee+=(s-this.luminanceLissee)*Math.min(1,e*2.8);let u=o>100?Math.min(28,(o-500)/220):0,m=this.etat.teinte+u,f=this.etat.clinamen,l=36+f*20;for(this.accumVide+=l*e;this.accumVide>=1;){this.accumVide-=1;let p=f>.08&&this.rng.next()<Math.min(.85,f*.65),d=.93,x=.92,E=.9;if(p){let A=oe(this.rng.entre(48,80),.55,{teinteDecal:m}),F=Math.min(.85,f*.7);d=d*(1-F)+A.r*F,x=x*(1-F)+A.g*F,E=E*(1-F)+A.b*F}this.emettre({x:this.rng.entre(-this.aspect*1.05,this.aspect*1.05),y:1.08,vx:p?this.rng.entre(-.18,.18)*f:0,vy:-this.rng.entre(.36,.78),r:d,g:x,b:E,a:this.rng.entre(.11,.26),size:this.rng.entre(.004,.0085),kind:0,vie:this.rng.entre(2.6,5),courbure:p?this.rng.entre(-.6,.6)*f:0,estAtomeFond:1})}let c=.015+this.etat.noirBlanc*.045;for(let p=this.continus.length-1;p>=0;p--){let d=this.continus[p],x=i-d.t0;if(x>d.dur){this.continus.splice(p,1);continue}let E=x/d.dur,A=d.evt,F=A.params||{},k=Math.max(.05,Re(F.force,E,.6));if(A.organe==="pluie"){let V=Math.max(.05,Re(F.densite,E,.25)),R=Ve(A,{teinteDecal:m,clinamen:Math.max(f,F.clinamen??0)});for(d.accum+=(26+V*160)*e;d.accum>=1;){d.accum-=1;let D=(F.clinamen??f)>.1&&this.rng.next()<(F.clinamen??f);this.emettre({x:this.rng.entre(-this.aspect,this.aspect),y:1.08,vx:D?this.rng.entre(-.25,.25)*(F.clinamen??f):0,vy:-this.rng.entre(.45,1.1)*R.echelleVitesse,r:R.r,g:R.g,b:R.b,a:Math.min(.48,.14+.34*k),size:this.rng.entre(.004,.009)*R.echelleTaille,kind:0,vie:this.rng.entre(1.8,3.6),courbure:D?this.rng.entre(-.85,.85)*(F.clinamen??f):0})}}else if(A.organe==="orgue"){let V=A.notes?.length?A.notes:[{midi:50}],R=F.jeu||"principal",D=R==="pleinjeu"?11:7;for(d.accum+=D*e;d.accum>=1;){d.accum-=1;let P=Math.floor(this.rng.next()*V.length),O=V[P],q=oe(O.midi,k,{teinteDecal:m}),C=((O.midi-44)/36-.5)*this.aspect*1.6+this.rng.entre(-.18,.18);this.emettre({x:Math.max(-this.aspect*.92,Math.min(this.aspect*.92,C)),y:this.rng.entre(-.12,.12),vx:0,vy:this.rng.entre(-.02,.04),r:q.r,g:q.g,b:q.b,a:(R==="pleinjeu"?.048:.032)*k,size:(.13+.1*q.echelleTaille)*(R==="pleinjeu"?1.2:1),kind:3,vie:this.rng.entre(1.1,2)})}}else if(A.organe==="choeur"){let V=A.notes?.length?A.notes:[{midi:62}],R=A.syllabes?.length||1,D=Math.min(R-1,Math.floor(E*R)),P=V[D%V.length],O=oe(P.midi,k,{teinteDecal:m}),q=Re(F.glossolalie,E,0);for(d.accum+=(7+6*k)*e;d.accum>=1;){d.accum-=1;let C=this.rng.entre(-.82,.82)*this.aspect,L=O.registre*1.1-.5+this.rng.entre(-.32,.32),S=q>.1&&this.rng.next()<q?oe(P.midi+this.rng.entre(-7,7),k,{teinteDecal:m}):O;this.emettre({x:C,y:L,vx:this.rng.entre(-.09,.09)*(1+q*2.2),vy:this.rng.entre(.02,.12),r:S.r,g:S.g,b:S.b,a:.032*k,size:this.rng.entre(.22,.42)*S.echelleTaille,kind:2,vie:this.rng.entre(1.2,2.2),courbure:q*this.rng.entre(-.9,.9)}),this.rng.next()<.75&&this.emettre({x:C+this.rng.entre(-.14,.14),y:L+this.rng.entre(-.1,.1),vx:this.rng.entre(-.06,.06),vy:this.rng.entre(.08,.22),r:S.r*1.15,g:S.g*1.15,b:S.b*1.15,a:.18*k,size:this.rng.entre(.009,.018),kind:6,vie:this.rng.entre(.9,1.8),courbure:this.rng.entre(-.4,.4)*(1+q)})}}else if(A.organe==="porte"){c=Math.max(c,.065);let V=Re(F.tension,E,.5);for(d.accum+=(12+V*36)*e;d.accum>=1;)d.accum-=1,this.emettre({x:this.rng.entre(-this.aspect*.92,this.aspect*.92),y:this.rng.entre(-.6,.6),vx:this.rng.entre(-.12,.12)*V,vy:this.rng.entre(-.3,.3),r:.9,g:.87,b:.8,a:(.14+.24*V)*k,size:this.rng.entre(.06,.19),kind:4,vie:this.rng.entre(.25,.8)})}else if(A.organe==="soupir"){c=Math.max(c,.05);let V=Math.sin(E*Math.PI);for(d.accum+=(6+8*V)*e;d.accum>=1;)d.accum-=1,this.emettre({x:this.rng.entre(-.7,.7)*this.aspect,y:this.rng.entre(-.35,.35),vx:this.rng.entre(-.18,.18),vy:this.rng.entre(-.04,.08),r:.86,g:.84,b:.79,a:.032*V*k,size:this.rng.entre(.24,.46),kind:2,vie:this.rng.entre(1,1.9)})}else if(A.organe==="foule"){let V=Re(F.applaudit,E,.5);for(d.accum+=(18+42*V)*e;d.accum>=1;){d.accum-=1;let[R,D,P]=be(this.rng.entre(24,42),.92,this.rng.entre(.48,.62));this.emettre({x:this.rng.entre(-this.aspect*.95,this.aspect*.95),y:this.rng.entre(-.88,-.15),vx:Math.sin(i*1.4)*.05,vy:this.rng.entre(.01,.06),r:R,g:D,b:P,a:(.14+.18*V)*k,size:this.rng.entre(.016,.032),kind:5,vie:this.rng.entre(.8,1.7)})}}}if(this.etat.grain+=(c-this.etat.grain)*Math.min(1,e*4),this.etat.briquets>.01){let p=this.etat.briquets*155;for(this.accumBriquets+=p*e;this.accumBriquets>=1;){this.accumBriquets-=1;let[d,x,E]=be(this.rng.entre(24,42),.95,this.rng.entre(.48,.62)),A=Math.pow(this.rng.next(),1.35),F=-.92+A*1.12,k=(.015+(1-A)*.024)*(.7+.3*this.etat.briquets);this.emettre({x:this.rng.entre(-this.aspect*.98,this.aspect*.98),y:F,vx:Math.sin(i*1.6+A*3)*.06,vy:.01,r:d,g:x,b:E,a:.24*this.etat.briquets,size:k,kind:5,vie:this.rng.entre(1.4,2.6)})}}for(let p=this.cordes.length-1;p>=0;p--){let d=this.cordes[p],x=i-d.t0;if(x>d.dur){this.cordes.splice(p,1);continue}let E=x/d.dur,A=Math.exp(-E*(d.larsen>.3?.6:2.1))+d.larsen*.45*E,F=160,k=Math.sin(x*d.omega);for(let V=0;V<F;V++){let R=V/(F-1),D=d.x0+(d.x1-d.x0)*R,P=Math.sin(R*Math.PI*d.harmonique)*k+.35*Math.sin(R*Math.PI*(d.harmonique+1))*Math.cos(x*d.omega*1.5),O=d.y+P*d.amp*A;this.emettre({x:D,y:O,vx:0,vy:P*.05,r:d.r*(1+.5*d.sature),g:d.g*(1+.25*d.sature),b:d.b,a:Math.min(.65,(.16+.25*d.force)*A),size:.009+.009*d.sature,kind:6,vie:e*2.2})}}let y=this.pointeur.actif||this.pointeur.energie>.02,v=this.pointeur.x,g=this.pointeur.y,T=this.pointeur.vx,b=this.pointeur.vy,w=this.pointeur.energie;this.pointeur.energie*=Math.exp(-e*3.5);let M=0,h=0;for(;h<this.nbActifs;){if(this.age[h]+=e,this.age[h]>=this.vie[h]){let x=--this.nbActifs;h<x&&(this.x[h]=this.x[x],this.y[h]=this.y[x],this.vx[h]=this.vx[x],this.vy[h]=this.vy[x],this.r[h]=this.r[x],this.g[h]=this.g[x],this.b[h]=this.b[x],this.a[h]=this.a[x],this.size[h]=this.size[x],this.kind[h]=this.kind[x],this.age[h]=this.age[x],this.vie[h]=this.vie[x],this.seed[h]=this.seed[x],this.courbure[h]=this.courbure[x],this.estAtomeFond[h]=this.estAtomeFond[x]);continue}let p=this.courbure[h];if(p!==0){let x=-this.vy[h]*p*.65,E=this.vx[h]*p*.35;this.vx[h]+=x*e,this.vy[h]+=E*e}if(y&&this.kind[h]===0){let x=this.x[h]-v,E=this.y[h]-g,A=x*x+E*E+.015;if(A<.38){let F=(.045+.12*w)/A;this.vx[h]+=(x*F+T*.08)*e,this.vy[h]+=(E*F+b*.08)*e,this.estAtomeFond[h]&&(this.r[h]=Math.min(1,this.r[h]*.96+.06),this.g[h]=Math.min(1,this.g[h]*.98+.04),this.b[h]=Math.max(.25,this.b[h]*.94))}}if(this.kind[h]===6){let x=Math.exp(-e*1.4);this.vx[h]*=x,this.vy[h]*=x}this.x[h]+=this.vx[h]*e,this.y[h]+=this.vy[h]*e;let d=this.age[h]/this.vie[h];this.gpuData[M++]=this.x[h],this.gpuData[M++]=this.y[h],this.gpuData[M++]=this.vx[h],this.gpuData[M++]=this.vy[h],this.gpuData[M++]=this.r[h],this.gpuData[M++]=this.g[h],this.gpuData[M++]=this.b[h],this.gpuData[M++]=this.a[h],this.gpuData[M++]=this.size[h],this.gpuData[M++]=this.kind[h],this.gpuData[M++]=d,this.gpuData[M++]=this.seed[h],h++}return{rms:this.luminanceLissee,flux:a,centroide:o}}};function Kt(t,e,i){let n=t.createShader(e);if(t.shaderSource(n,i),t.compileShader(n),!t.getShaderParameter(n,t.COMPILE_STATUS)){let r=t.getShaderInfoLog(n);throw t.deleteShader(n),new Error(`Erreur shader WebGL2 : ${r}`)}return n}function Ie(t,e,i){let n=Kt(t,t.VERTEX_SHADER,e),r=Kt(t,t.FRAGMENT_SHADER,i),s=t.createProgram();if(t.attachShader(s,n),t.attachShader(s,r),t.linkProgram(s),t.deleteShader(n),t.deleteShader(r),!t.getProgramParameter(s,t.LINK_STATUS)){let a=t.getProgramInfoLog(s);throw t.deleteProgram(s),new Error(`Erreur linkage WebGL2 : ${a}`)}return s}function Zt(t,e,i,n,r,s){let a=t.createTexture();t.bindTexture(t.TEXTURE_2D,a),t.texImage2D(t.TEXTURE_2D,0,n,e,i,0,r,s,null),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MIN_FILTER,t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MAG_FILTER,t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_S,t.CLAMP_TO_EDGE),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_T,t.CLAMP_TO_EDGE);let o=t.createFramebuffer();t.bindFramebuffer(t.FRAMEBUFFER,o),t.framebufferTexture2D(t.FRAMEBUFFER,t.COLOR_ATTACHMENT0,t.TEXTURE_2D,a,0);let u=t.checkFramebufferStatus(t.FRAMEBUFFER)===t.FRAMEBUFFER_COMPLETE;return t.bindFramebuffer(t.FRAMEBUFFER,null),u?{fbo:o,tex:a,w:e,h:i}:(t.deleteTexture(a),t.deleteFramebuffer(o),null)}var De=class{constructor(e,{largeur:i=null,hauteur:n=null,graine:r=1,preserveDrawingBuffer:s=!1,mouvementReduit:a=!1}={}){this.canvas=e,this.mouvementReduit=a,this.dernierFlux=0,this.dernierRms=0;let o=e.getContext("webgl2",{alpha:!1,antialias:!1,depth:!1,stencil:!1,powerPreference:"high-performance",preserveDrawingBuffer:s});if(!o)throw new Error("WebGL2 indisponible dans ce navigateur.");this.gl=o,this.aFloatFBO=!!o.getExtension("EXT_color_buffer_float"),this.progMemoire=Ie(o,Ce,Gt),this.progMatiere=Ie(o,Wt,Ht),this.progSeuil=Ie(o,Ce,Xt),this.progFlou=Ie(o,Ce,Qt),this.progFinal=Ie(o,Ce,Yt),this.uMem={prev:o.getUniformLocation(this.progMemoire,"uPrev"),memoire:o.getUniformLocation(this.progMemoire,"uMemoire"),clinamen:o.getUniformLocation(this.progMemoire,"uClinamen"),temps:o.getUniformLocation(this.progMemoire,"uTemps"),reduit:o.getUniformLocation(this.progMemoire,"uReduit"),aspect:o.getUniformLocation(this.progMemoire,"uAspect")},this.uMat={aspect:o.getUniformLocation(this.progMatiere,"uAspect"),temps:o.getUniformLocation(this.progMatiere,"uTemps"),reduit:o.getUniformLocation(this.progMatiere,"uReduit")},this.uSeuil={tex:o.getUniformLocation(this.progSeuil,"uTex")},this.uFlou={tex:o.getUniformLocation(this.progFlou,"uTex"),dir:o.getUniformLocation(this.progFlou,"uDir")},this.uFinal={scene:o.getUniformLocation(this.progFinal,"uScene"),bloom:o.getUniformLocation(this.progFinal,"uBloom"),temps:o.getUniformLocation(this.progFinal,"uTemps"),bloomForce:o.getUniformLocation(this.progFinal,"uBloomForce"),aberration:o.getUniformLocation(this.progFinal,"uAberration"),noirBlanc:o.getUniformLocation(this.progFinal,"uNoirBlanc"),intensite:o.getUniformLocation(this.progFinal,"uIntensite"),grain:o.getUniformLocation(this.progFinal,"uGrain"),reduit:o.getUniformLocation(this.progFinal,"uReduit")},this.vaoPlein=o.createVertexArray(),this.vaoPart=o.createVertexArray(),o.bindVertexArray(this.vaoPart);let u=new Float32Array([-1,-1,1,-1,-1,1,1,1]);this.vboQuad=o.createBuffer(),o.bindBuffer(o.ARRAY_BUFFER,this.vboQuad),o.bufferData(o.ARRAY_BUFFER,u,o.STATIC_DRAW),o.enableVertexAttribArray(0),o.vertexAttribPointer(0,2,o.FLOAT,!1,0,0),this.vboInst=o.createBuffer(),o.bindBuffer(o.ARRAY_BUFFER,this.vboInst),o.bufferData(o.ARRAY_BUFFER,st*Pe*4,o.DYNAMIC_DRAW);let m=Pe*4;for(let c=0;c<3;c++)o.enableVertexAttribArray(1+c),o.vertexAttribPointer(1+c,4,o.FLOAT,!1,m,c*16),o.vertexAttribDivisor(1+c,1);o.bindVertexArray(null),this.memFBO=[null,null],this.bloomFBO=[null,null],this.ping=0;let f=i||e.clientWidth||1280,l=n||e.clientHeight||720;this.particules=new ze({graine:r,aspect:f/Math.max(1,l)}),this.redimensionner(f,l)}_allouerCibles(){let e=this.gl;for(let o of[this.memFBO,this.bloomFBO])for(let u=0;u<o.length;u++)o[u]&&(e.deleteTexture(o[u].tex),e.deleteFramebuffer(o[u].fbo),o[u]=null);let i=Math.max(64,Math.round(this.largeur*.75)),n=Math.max(64,Math.round(this.hauteur*.75)),r=Math.max(32,Math.round(this.largeur*.25)),s=Math.max(32,Math.round(this.hauteur*.25)),a=(o,u)=>{if(this.aFloatFBO){let m=Zt(e,o,u,e.RGBA16F,e.RGBA,e.HALF_FLOAT);if(m)return m}return Zt(e,o,u,e.RGBA8,e.RGBA,e.UNSIGNED_BYTE)};this.memFBO[0]=a(i,n),this.memFBO[1]=a(i,n),this.bloomFBO[0]=a(r,s),this.bloomFBO[1]=a(r,s),this.viderMemoire()}viderMemoire(){let e=this.gl;for(let i of[...this.memFBO,...this.bloomFBO])i&&(e.bindFramebuffer(e.FRAMEBUFFER,i.fbo),e.viewport(0,0,i.w,i.h),e.clearColor(0,0,0,1),e.clear(e.COLOR_BUFFER_BIT));e.bindFramebuffer(e.FRAMEBUFFER,null)}redimensionner(e,i){let n=Math.max(64,Math.round(e)),r=Math.max(64,Math.round(i));this.largeur===n&&this.hauteur===r&&this.memFBO[0]||(this.largeur=n,this.hauteur=r,this.canvas.width=n,this.canvas.height=r,this.particules.aspect=n/r,this._allouerCibles())}reinitialiser(e=1){this.particules.reinitialiser(e),this.dernierFlux=0,this.dernierRms=0,this.viderMemoire()}definirMouvementReduit(e){this.mouvementReduit=!!e}pas(e,i,n=[],r=null){let s=this.particules.pas(e,i,n,r);this.dernierRms=s.rms,this.dernierFlux=s.flux}dessiner(){let e=this.gl,i=this.memFBO[this.ping],n=this.memFBO[1-this.ping],r=this.particules.etat,s=this.particules.tCourant,a=this.mouvementReduit?1:0,o=this.largeur/Math.max(1,this.hauteur);e.bindFramebuffer(e.FRAMEBUFFER,n.fbo),e.viewport(0,0,n.w,n.h),e.disable(e.BLEND),e.useProgram(this.progMemoire),e.activeTexture(e.TEXTURE0),e.bindTexture(e.TEXTURE_2D,i.tex),e.uniform1i(this.uMem.prev,0),e.uniform1f(this.uMem.memoire,Math.max(.84,Math.min(.985,r.memoire))),e.uniform1f(this.uMem.clinamen,r.clinamen),e.uniform1f(this.uMem.temps,s),e.uniform1f(this.uMem.reduit,a),e.uniform2f(this.uMem.aspect,o,1),e.bindVertexArray(this.vaoPlein),e.drawArrays(e.TRIANGLES,0,3);let u=this.particules.nbActifs;u>0&&(e.enable(e.BLEND),e.blendFunc(e.ONE,e.ONE),e.useProgram(this.progMatiere),e.uniform1f(this.uMat.aspect,o),e.uniform1f(this.uMat.temps,s),e.uniform1f(this.uMat.reduit,a),e.bindVertexArray(this.vaoPart),e.bindBuffer(e.ARRAY_BUFFER,this.vboInst),e.bufferSubData(e.ARRAY_BUFFER,0,this.particules.gpuData.subarray(0,u*Pe)),e.drawArraysInstanced(e.TRIANGLE_STRIP,0,4,u),e.disable(e.BLEND));let m=this.bloomFBO[0],f=this.bloomFBO[1];e.bindVertexArray(this.vaoPlein),e.bindFramebuffer(e.FRAMEBUFFER,m.fbo),e.viewport(0,0,m.w,m.h),e.useProgram(this.progSeuil),e.activeTexture(e.TEXTURE0),e.bindTexture(e.TEXTURE_2D,n.tex),e.uniform1i(this.uSeuil.tex,0),e.drawArrays(e.TRIANGLES,0,3),e.bindFramebuffer(e.FRAMEBUFFER,f.fbo),e.viewport(0,0,f.w,f.h),e.useProgram(this.progFlou),e.activeTexture(e.TEXTURE0),e.bindTexture(e.TEXTURE_2D,m.tex),e.uniform1i(this.uFlou.tex,0),e.uniform2f(this.uFlou.dir,1/m.w,0),e.drawArrays(e.TRIANGLES,0,3),e.bindFramebuffer(e.FRAMEBUFFER,m.fbo),e.viewport(0,0,m.w,m.h),e.bindTexture(e.TEXTURE_2D,f.tex),e.uniform2f(this.uFlou.dir,0,1/f.h),e.drawArrays(e.TRIANGLES,0,3),e.bindFramebuffer(e.FRAMEBUFFER,null),e.viewport(0,0,this.largeur,this.hauteur),e.useProgram(this.progFinal),e.activeTexture(e.TEXTURE0),e.bindTexture(e.TEXTURE_2D,n.tex),e.uniform1i(this.uFinal.scene,0),e.activeTexture(e.TEXTURE1),e.bindTexture(e.TEXTURE_2D,m.tex),e.uniform1i(this.uFinal.bloom,1);let l=.62+this.dernierRms*.72,c=r.clinamen*.0045+this.dernierFlux*.004;e.uniform1f(this.uFinal.temps,s),e.uniform1f(this.uFinal.bloomForce,l),e.uniform1f(this.uFinal.aberration,c),e.uniform1f(this.uFinal.noirBlanc,r.noirBlanc),e.uniform1f(this.uFinal.intensite,r.intensite),e.uniform1f(this.uFinal.grain,r.grain),e.uniform1f(this.uFinal.reduit,a),e.drawArrays(e.TRIANGLES,0,3),this.ping=1-this.ping}capturerDataURL(e="image/png",i=.92){return this.canvas.toDataURL(e,i)}};function en(t,e){let i=document.createElement("section");i.className="ecran ouverture",i.setAttribute("aria-label","Ouverture"),i.innerHTML=`
+    <p class="ouverture-titre">CLINAMEN \u2014 machine \xE0 d\xE9vier</p>
+    <p class="ouverture-phrase">Les atomes tombent dans le vide, parall\xE8les.<br>Rien ne se rencontre.</p>
+    <p class="ouverture-appel">Touchez pour d\xE9vier.</p>
+  `,t.appendChild(i);let n=!1,r=null,s=null;e.scene.particules.etat.clinamen=.02,e.scene.particules.etat.noirBlanc=0,e.scene.particules.etat.briquets=0,requestAnimationFrame(()=>{i.classList.add("actif"),r=setTimeout(()=>i.classList.add("visible"),120),s=setTimeout(()=>i.classList.add("pret"),1100)});async function a(m=.5,f=.48){if(n)return;n=!0;let{ctx:l,moteur:c}=await e.assurerAudio("cathedrale"),y=l.currentTime+.02,v=74.18,g={t:0,dur:5.5,organe:"cloche",notes:[{nom:"r\xE95+18c",midi:v,hz:Q(v),cents:18,dt:0,devie:!0}],params:{force:.72,resonance:1.15,pan:(m*2-1)*.6},ecart:{cents:18,dt:0,devie:!0,collision:!1,parent:null}},T=v+7,b={t:.18,dur:3.5,organe:"verre",notes:[{nom:"la5",midi:T,hz:Q(T),cents:0,dt:0,devie:!0}],params:{force:.45,resonance:1,pan:-(m*2-1)*.5},ecart:{cents:0,dt:0,devie:!0,collision:!0,parent:"ouverture"}};c.jouer(g,y),c.jouer(b,y+.18),e.scene.particules.etat.clinamen=.35,e.scene.particules.definirPointeur(m,f,!0),e.scene.particules.injecterEvenement(g,e.tempsScene()),setTimeout(()=>{e.scene.particules.injecterEvenement(b,e.tempsScene()),e.scene.particules.definirPointeur(m,f,!1)},180),i.classList.remove("actif"),setTimeout(()=>{e.naviguer("repertoire")},820)}function o(m){let f=m.clientX/Math.max(1,window.innerWidth),l=m.clientY/Math.max(1,window.innerHeight);a(f,l)}function u(m){(m.key==="Enter"||m.key===" ")&&(m.preventDefault(),a(.5,.48))}return i.addEventListener("pointerdown",o),window.addEventListener("keydown",u),function(){clearTimeout(r),clearTimeout(s),i.removeEventListener("pointerdown",o),window.removeEventListener("keydown",u),i.remove()}}var Qn=["I","II","III","IV","V","VI","VII","VIII"];function tn(t,e){let i=document.createElement("section");i.className="ecran repertoire",i.setAttribute("aria-label","R\xE9pertoire");let n=e.oeuvres.filter(g=>!g.id.startsWith("00-")),s=[...(n.length>0?n:e.oeuvres).map(g=>({type:"oeuvre",titre:g.titre,detail:g.sousTitre||"Partition .clinamen",duree:g.dureeTexte||"",oeuvre:g})),{type:"jeu-libre",titre:"Jeu libre",detail:"Votre main, vos touches, vos mots d\xE9vient la pluie en direct",duree:"direct",sep:!0},{type:"ecrire",titre:"\xC9crire",detail:"Composer dans la langue .clinamen et \xE9couter sur-le-champ",duree:"atelier"}];i.innerHTML=`
+    <header class="rep-entete">
+      <h1 class="rep-marque">CLINAMEN <span class="rep-sous">machine \xE0 d\xE9vier</span></h1>
+    </header>
+    <ol class="rep-liste" role="menu"></ol>
+    <footer class="rep-pied">
+      <span>Touches 1\u2013${s.length} \xB7 Fl\xE8ches &amp; Entr\xE9e \xB7 Glisser pour courber la pluie</span>
+      <div class="rep-actions">
+        <button type="button" class="lien-discret" data-act="reduit">Mouvement : ${e.mouvementReduit?"r\xE9duit":"libre"} (M)</button>
+        <button type="button" class="lien-discret" data-act="aide">Guide (?)</button>
+      </div>
+    </footer>
+  `;let a=i.querySelector(".rep-liste"),o=[],u=0;s.forEach((g,T)=>{let b=document.createElement("li");b.className=`rep-item${g.sep?" sep":""}`;let w=document.createElement("button");w.type="button",w.className="rep-btn",w.setAttribute("role","menuitem"),w.dataset.index=String(T),w.innerHTML=`
+      <span class="rep-num">${Qn[T]||T+1}</span>
+      <span>
+        <span class="rep-nom">${g.titre}</span>
+        <span class="rep-detail">${g.detail}</span>
+      </span>
+      <span class="rep-duree">${g.duree}</span>
+    `,w.addEventListener("mouseenter",()=>m(T)),w.addEventListener("click",()=>f(T)),b.appendChild(w),a.appendChild(b),o.push(w)});function m(g){u=(g%s.length+s.length)%s.length,o.forEach((T,b)=>T.classList.toggle("selectionne",b===u))}function f(g){let T=s[g];T&&(T.type==="oeuvre"?e.naviguer("concert",{oeuvre:T.oeuvre}):T.type==="jeu-libre"?e.naviguer("jeu-libre"):T.type==="ecrire"&&e.naviguer("ecrire"))}let l=i.querySelector('[data-act="reduit"]'),c=i.querySelector('[data-act="aide"]');l.addEventListener("click",()=>{let g=e.basculerMouvementReduit();l.textContent=`Mouvement : ${g?"r\xE9duit":"libre"} (M)`}),c.addEventListener("click",()=>e.basculerAide());function y(g){if(!e.aideOuverte){if(g.key==="ArrowDown"||g.key==="j")g.preventDefault(),m(u+1);else if(g.key==="ArrowUp"||g.key==="k")g.preventDefault(),m(u-1);else if(g.key==="Enter")g.preventDefault(),f(u);else if(g.key>="1"&&g.key<="9"){let T=parseInt(g.key,10)-1;T<s.length&&(g.preventDefault(),f(T))}}}function v(g){e.scene.particules.definirPointeur(g.clientX/Math.max(1,window.innerWidth),g.clientY/Math.max(1,window.innerHeight),!0)}return t.appendChild(i),m(0),e.scene.particules.etat.clinamen=.14,e.scene.particules.etat.noirBlanc=0,e.scene.particules.etat.briquets=0,e.scene.particules.etat.memoire=.942,requestAnimationFrame(()=>i.classList.add("actif")),window.addEventListener("keydown",y),window.addEventListener("pointermove",v),function(){window.removeEventListener("keydown",y),window.removeEventListener("pointermove",v),e.scene.particules.definirPointeur(.5,.5,!1),i.remove()}}var Yn=.2,Jn=25,Te=class{constructor(e,i,n,r={}){this.ctx=e,this.moteur=i,this.compile=n,this.cb=r,this.evenements=n.evenements||[],this.cursor=0,this.fileVisuelle=[],this.tDepart=0,this.enCours=!1,this.enPause=!1,this.fini=!1,this.timer=null,this.vivant={energie:0,nx:.5,ny:.5}}definirVivant(e,i=.5,n=.5){this.vivant.energie=Math.max(0,Math.min(1.5,e)),this.vivant.nx=i,this.vivant.ny=n}tempsCourant(){return this.enCours?Math.max(0,this.ctx.currentTime-this.tDepart):0}demarrer(){this.enCours||(this.cursor=0,this.fileVisuelle=[],this.fini=!1,this.enPause=!1,this.enCours=!0,this.tDepart=this.ctx.currentTime+.06,this._tic(),this.timer=setInterval(()=>this._tic(),Jn))}async basculerPause(){return!this.enCours||this.fini?this.enPause:(this.enPause?(await this.ctx.resume(),this.enPause=!1):(await this.ctx.suspend(),this.enPause=!0),this.enPause)}_appliquerEcartVivant(e){let i=this.vivant.energie;if(i<.04||!e.notes||e.notes.length===0||e.organe==="fondu"||e.organe==="lumiere"||e.organe==="clinamen"||Math.random()>Math.min(.85,i*.65))return e;let n=(Math.random()*2-1)*32*Math.min(1,i),r=(this.vivant.nx*2-1)*.65,s=e.notes.map(o=>{let u=o.midi+n/100;return{...o,midi:u,hz:Q(u),cents:Math.round(((o.cents||0)+n)*10)/10,devie:!0}}),a={...e.params,pan:e.params?.pan!==void 0?e.params.pan:r};return{...e,notes:s,params:a,ecart:{...e.ecart,cents:Math.round(((e.ecart?.cents||0)+n)*10)/10,devie:!0,vivant:!0}}}_tic(){if(!this.enCours||this.enPause)return;let e=this.tempsCourant(),i=e+Yn;for(;this.cursor<this.evenements.length&&this.evenements[this.cursor].t<=i;){let n=this.evenements[this.cursor++],r=this._appliquerEcartVivant(n),s=Math.max(this.ctx.currentTime+.005,this.tDepart+r.t);this.moteur.jouer(r,s),this.fileVisuelle.push(r)}!this.fini&&this.cursor>=this.evenements.length&&e>=(this.compile.duree||0)+.6&&(this.fini=!0,this.cb.onFin&&this.cb.onFin())}extraireVisuels(){if(!this.enCours||this.enPause)return[];let e=this.tempsCourant(),i=[];for(;this.fileVisuelle.length>0&&this.fileVisuelle[0].t<=e+.01;){let n=this.fileVisuelle.shift();i.push(n),n.organe==="section"&&n.texte&&this.cb.onSection?this.cb.onSection(n.texte,n):n.organe==="pensee"&&n.texte&&this.cb.onPensee&&this.cb.onPensee(n.texte,n.dur||4,n),n.ligne&&this.cb.onLigneActive&&this.cb.onLigneActive(n)}return i}arreter(){this.enCours=!1,this.enPause=!1,this.timer!==null&&(clearInterval(this.timer),this.timer=null),this.fileVisuelle=[],this.moteur.couperTout()}};function Kn(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}function nn(t,e,{onFermer:i}={}){let n=document.createElement("aside");n.className="partition-panneau",n.setAttribute("aria-label","Partition vivante"),n.innerHTML=`
+    <div class="partition-entete">
+      <span>Partition vivante</span>
+      <button type="button" class="cmd-btn" data-fermer>Fermer (P)</button>
+    </div>
+    <div class="partition-corps"></div>
+  `;let r=n.querySelector(".partition-corps"),s=String(e||"").split(`
+`),a=new Map,o=new Map;s.forEach((c,y)=>{let v=y+1,g=document.createElement("div"),T=c.trim(),b="part-ligne";T.startsWith("#")?b+=" commentaire":T.startsWith("section")&&(b+=" section"),g.className=b,g.innerHTML=`
+      <span class="part-num">${v}</span>
+      <span class="part-code">${Kn(c||" ")}</span>
+      <span class="part-marge"></span>
+    `,r.appendChild(g),a.set(v,g)}),n.querySelector("[data-fermer]").addEventListener("click",()=>{m(!1),i&&i()}),t.appendChild(n);let u=!1;function m(c){return u=c!==void 0?!!c:!u,n.classList.toggle("ouvert",u),u}function f(c){let y=a.get(c.ligne);if(!y)return;let v=Ve(c);y.style.setProperty("--accent",v.css),y.classList.add("active");let g=y.querySelector(".part-marge");if(c.ecart?.collision)g.textContent="\u26A1 col.";else if(c.ecart?.devie){let b=Math.round(c.ecart.cents||0),w=b>0?"+":"",M=c.ecart.vivant?"\u2726 ":"";g.textContent=b!==0?`${M}${w}${b}c`:`${M}d\xE9v.`}if(u){let b=y.getBoundingClientRect(),w=r.getBoundingClientRect();(b.top<w.top+60||b.bottom>w.bottom-60)&&y.scrollIntoView({behavior:"smooth",block:"center"})}clearTimeout(o.get(c.ligne));let T=Math.max(900,Math.min(4500,(c.dur||1.2)*1e3));o.set(c.ligne,setTimeout(()=>{y.classList.remove("active")},T))}function l(){for(let c of o.values())clearTimeout(c);o.clear(),n.remove()}return{basculer:m,illuminer:f,estOuvert:()=>u,detruire:l}}function at(t){let e=Math.max(0,Math.floor(t)),i=Math.floor(e/60),n=String(e%60).padStart(2,"0");return`${i}:${n}`}function rn(t,e,{oeuvre:i,sourceDirecte:n=null,retour:r="repertoire"}={}){let s=n??i?.source??"",a=fe(s);if(!a.ok)return e.naviguer("ecrire",{source:s}),()=>{};let o=document.createElement("section");o.className="ecran concert",o.setAttribute("aria-label",`Concert \u2014 ${a.meta.titre}`),o.innerHTML=`
+    <div class="concert-accord">
+      <div class="concert-accord-texte">L\u2019instrument s\u2019accorde\u2026</div>
+      <div class="concert-jauge"><div class="concert-jauge-barre"></div></div>
+    </div>
+    <div class="toast-fugace" role="status" aria-live="polite"></div>
+    <div class="pensee-couche" aria-live="polite"></div>
+    <div class="concert-hud">
+      <div class="concert-titre">${a.meta.titre}</div>
+      <div class="concert-meta">
+        <span class="concert-section">${a.meta.sousTitre||""}</span>
+        <span class="concert-temps">0:00 / ${at(a.duree)}</span>
+      </div>
+      <div class="concert-commandes">
+        <button type="button" class="cmd-btn" data-cmd="pause">Pause (Espace)</button>
+        <button type="button" class="cmd-btn" data-cmd="partition">Partition (P)</button>
+        <button type="button" class="cmd-btn" data-cmd="plein">Plein \xE9cran (F)</button>
+        <button type="button" class="cmd-btn" data-cmd="aide">Aide (?)</button>
+        <button type="button" class="cmd-btn" data-cmd="retour">R\xE9pertoire (\xC9chap)</button>
+      </div>
+    </div>
+  `,t.appendChild(o);let u=o.querySelector(".concert-accord"),m=o.querySelector(".concert-jauge-barre"),f=o.querySelector(".pensee-couche"),l=o.querySelector(".concert-section"),c=o.querySelector(".concert-temps"),y=o.querySelector(".concert-hud"),v=o.querySelector(".toast-fugace"),g=o.querySelector('[data-cmd="pause"]'),T=o.querySelector('[data-cmd="partition"]'),b=nn(o,s,{onFermer:()=>{T.classList.remove("actif"),o.classList.remove("avec-partition")}}),w=!1,M=null,h=null,p=null,d=null,x=null,E=null,A=null;function F(L){v.textContent=L,v.classList.add("visible"),clearTimeout(x),x=setTimeout(()=>v.classList.remove("visible"),1600)}function k(){y.classList.remove("repos"),clearTimeout(E),E=setTimeout(()=>y.classList.add("repos"),4200)}function V(L,S){clearTimeout(d),f.textContent=L,f.classList.add("visible"),d=setTimeout(()=>{f.classList.remove("visible")},Math.max(2200,S*1e3))}e.scene.reinitialiser(a.meta.graine),e.scene.particules.etat.clinamen=a.meta.clinamen??.15,requestAnimationFrame(()=>o.classList.add("actif")),k(),(async()=>{let{ctx:L,moteur:S}=await e.assurerAudio(a.meta.espace);w||(p=L,h=S,S.gainFondu.gain.cancelScheduledValues(L.currentTime),S.gainFondu.gain.setValueAtTime(1,L.currentTime),await S.preparer(a.evenements,{ceder:!0,onProgres:I=>{w||(m.style.width=`${Math.round(I*100)}%`)}}),!w&&(u.classList.add("cache"),M=new Te(L,S,a,{onSection:I=>{l.textContent=I},onPensee:(I,B)=>{V(I,B)},onLigneActive:I=>{b.illuminer(I)},onFin:()=>{F("Fin de la pi\xE8ce \u2014 \xC9chap pour revenir au r\xE9pertoire"),k()}}),e.definirOrdonnanceurActif(M),M.demarrer(),A=setInterval(()=>{M&&!w&&(c.textContent=`${at(M.tempsCourant())} / ${at(a.duree)}`)},250)))})();function R(L){k();let S=L.clientX/Math.max(1,window.innerWidth),I=L.clientY/Math.max(1,window.innerHeight);e.scene.particules.definirPointeur(S,I,!0),M&&M.definirVivant(e.scene.particules.pointeur.energie,S,I)}function D(L){if(L.target.closest(".concert-hud, .partition-panneau, .concert-accord")||!p||!h||!M||M.enPause)return;let S=L.clientX/Math.max(1,window.innerWidth),I=L.clientY/Math.max(1,window.innerHeight),B=a.modeA?a.modeA(M.tempsCourant()):a.meta.mode,N=de(B.tonique,B.nom,55,84),j=Math.max(0,Math.min(N.length-1,Math.floor((1-I)*N.length))),_=N[j]??69,U={t:M.tempsCourant(),dur:3,organe:"verre",notes:[{nom:me(_),midi:_,hz:Q(_),cents:0,dt:0,devie:!0}],params:{force:.42,resonance:1,pan:(S*2-1)*.75},ecart:{cents:0,dt:0,devie:!0,collision:!0,parent:"humain"}};h.jouer(U,p.currentTime+.01),e.scene.particules.injecterEvenement(U,e.tempsScene())}async function P(){if(!M)return;let L=await M.basculerPause();g.textContent=L?"Reprendre (Espace)":"Pause (Espace)",g.classList.toggle("actif",L),F(L?"En pause":"Reprise")}function O(){let L=b.basculer();T.classList.toggle("actif",L),o.classList.toggle("avec-partition",L)}function q(){document.fullscreenElement?document.exitFullscreen?.().catch(()=>{}):document.documentElement.requestFullscreen?.().catch(()=>{})}function C(L){if(!e.aideOuverte){if(L.key==="Escape")L.preventDefault(),e.naviguer(r);else if(L.key===" ")L.preventDefault(),P();else if(L.key==="p"||L.key==="P")L.preventDefault(),O();else if(L.key==="f"||L.key==="F")L.preventDefault(),q();else if(L.key==="ArrowUp"){L.preventDefault();let S=e.changerVolume(.08);F(`Volume ${Math.round(S*100)} %`)}else if(L.key==="ArrowDown"){L.preventDefault();let S=e.changerVolume(-.08);F(`Volume ${Math.round(S*100)} %`)}}}return o.querySelector('[data-cmd="pause"]').addEventListener("click",P),o.querySelector('[data-cmd="partition"]').addEventListener("click",O),o.querySelector('[data-cmd="plein"]').addEventListener("click",q),o.querySelector('[data-cmd="aide"]').addEventListener("click",()=>e.basculerAide()),o.querySelector('[data-cmd="retour"]').addEventListener("click",()=>e.naviguer(r)),o.addEventListener("pointermove",R),o.addEventListener("pointerdown",D),window.addEventListener("keydown",C),function(){w=!0,clearTimeout(d),clearTimeout(x),clearTimeout(E),clearInterval(A),o.removeEventListener("pointermove",R),o.removeEventListener("pointerdown",D),window.removeEventListener("keydown",C),M&&(M.enPause&&p&&p.resume().catch(()=>{}),M.arreter(),e.definirOrdonnanceurActif(null)),e.scene.particules.definirPointeur(.5,.5,!1),b.detruire(),o.remove()}}var Ge=["ou","o","a","\xE8","\xE9","i"],on=[{tonique:2,nom:"dorien",label:"R\xE9 dorien",espace:"cathedrale"},{tonique:9,nom:"lydien",label:"La lydien",espace:"cathedrale"},{tonique:4,nom:"\xE9olien",label:"Mi \xE9olien",espace:"stade"},{tonique:7,nom:"pentatonique",label:"Sol pentatonique",espace:"abime"}];function sn(t,e){let i=document.createElement("section");i.className="ecran jeu-libre",i.setAttribute("aria-label","Jeu libre"),i.innerHTML=`
+    <div class="jeu-mots" aria-live="polite"></div>
+    <div class="jeu-bandeau">
+      <div class="jeu-guides">
+        <div><strong>Jeu libre</strong> \xB7 <span class="jeu-mode">R\xE9 dorien</span></div>
+        <div class="mono">Clic : collision \xB7 Maintien : voix \xB7 Lettres : chanter \xB7 1\u20137 : orgue \xB7 Maj : corde satur\xE9e \xB7 Tab : mode</div>
+      </div>
+      <div class="jeu-mobile-outils">
+        <input type="text" class="champ-voix-mobile" placeholder="Chanter un mot\u2026" aria-label="Taper un mot \xE0 chanter">
+        <button type="button" class="cmd-btn" data-cmd="mode">Mode (Tab)</button>
+        <button type="button" class="cmd-btn" data-cmd="retour">R\xE9pertoire (\xC9chap)</button>
+      </div>
+    </div>
+  `,t.appendChild(i);let n=i.querySelector(".jeu-mots"),r=i.querySelector(".jeu-mode"),s=i.querySelector(".champ-voix-mobile"),a=!1,o=0,u=null,m=null,f=!1,l=null,c=null,y=!1,v={nx:.5,ny:.5},g="",T=null,b=null;e.scene.reinitialiser(7),e.scene.particules.etat.clinamen=.28,requestAnimationFrame(()=>i.classList.add("actif"));function w(){return on[o]}function M(){let C=w();return de(C.tonique,C.nom,48,84)}async function h(){if(!u||!m)return;let C=M();for(let L=0;L<C.length;L++){if(a)return;let S=C[L];_e("cloche",{midi:S,hz:Q(S)},1,{},u.sampleRate,m.cache),L%3===2&&await new Promise(I=>setTimeout(I,0))}}(async()=>{let C=await e.assurerAudio(w().espace);a||(u=C.ctx,m=C.moteur,m.gainFondu.gain.cancelScheduledValues(u.currentTime),m.gainFondu.gain.setValueAtTime(1,u.currentTime),h())})();function p(C,L=48,S=84){let I=w(),B=de(I.tonique,I.nom,L,S),N=Math.max(0,Math.min(B.length-1,Math.floor((1-C)*B.length))),j=B[N]??62;return{nom:me(j),midi:j,hz:Q(j),cents:0,dt:0,devie:!0}}function d(C,L){if(!u||!m||l)return;let S=u.currentTime,I=p(L,50,76),B=u.createOscillator();B.type="sawtooth",B.frequency.setValueAtTime(I.hz,S);let N=u.createOscillator();N.frequency.setValueAtTime(5.4,S);let j=u.createGain();j.gain.setValueAtTime(0,S),j.gain.linearRampToValueAtTime(28,S+.6),N.connect(j),j.connect(B.detune);let _=u.createBiquadFilter();_.type="lowpass",_.frequency.setValueAtTime(2900,S),B.connect(_);let U=u.createGain(),$=u.createBiquadFilter(),ie=u.createBiquadFilter(),J=u.createBiquadFilter();$.type=ie.type=J.type="bandpass";let G=u.createGain();G.gain.value=1;let W=u.createGain();W.gain.value=.5;let X=u.createGain();X.gain.value=.25,_.connect($),$.connect(G),G.connect(U),_.connect(ie),ie.connect(W),W.connect(U),_.connect(J),J.connect(X),X.connect(U);let te=u.createGain();te.gain.setValueAtTime(1e-4,S),te.gain.linearRampToValueAtTime(.36,S+.14);let ne=u.createStereoPanner();ne.pan.setValueAtTime((C*2-1)*.6,S);let xe=u.createGain();xe.gain.setValueAtTime(.55,S),U.connect(te),te.connect(ne),ne.connect(m.busSec),ne.connect(xe),xe.connect(m.busReverbe),B.start(S),N.start(S),l={osc:B,vib:N,f1:$,f2:ie,f3:J,env:te,pan:ne,midi:I.midi},x(C,L)}function x(C,L){if(!l||!u)return;let S=u.currentTime,I=p(L,50,76);l.midi=I.midi,l.osc.frequency.setTargetAtTime(I.hz,S,.04),l.pan.pan.setTargetAtTime((C*2-1)*.65,S,.04);let B=Math.max(0,Math.min(1,C))*(Ge.length-1),N=Math.floor(B),j=Math.min(Ge.length-1,N+1),_=B-N,U=ce[Ge[N]],$=ce[Ge[j]],ie=U[0]+($[0]-U[0])*_,J=U[1]+($[1]-U[1])*_,G=U[2]+($[2]-U[2])*_;l.f1.frequency.setTargetAtTime(ie,S,.035),l.f1.Q.setTargetAtTime(ie/80,S,.035),l.f2.frequency.setTargetAtTime(J,S,.035),l.f2.Q.setTargetAtTime(J/100,S,.035),l.f3.frequency.setTargetAtTime(G,S,.035),l.f3.Q.setTargetAtTime(G/140,S,.035);let W=oe(I.midi,.72),X=e.scene.particules.aspect;e.scene.particules.emettre({x:(C*2-1)*X,y:1-L*2,vx:0,vy:.04,r:W.r,g:W.g,b:W.b,a:.045,size:.26*W.echelleTaille,kind:2,vie:1.2})}function E(){if(!l||!u)return;let C=l;l=null;let L=u.currentTime;C.env.gain.cancelScheduledValues(L),C.env.gain.setTargetAtTime(1e-4,L,.07),C.osc.stop(L+.35),C.vib.stop(L+.35)}function A(C,L){if(!u||!m)return;let S=u.currentTime+.008,I=(C*2-1)*.78;if(f){let B=p(L,40,57),j={t:0,dur:2.8,organe:"corde",notes:[B.midi,B.midi+7,B.midi+12].map(_=>({nom:me(_),midi:_,hz:Q(_),cents:0,dt:0,devie:!1})),params:{force:.8,sature:.82,pan:I},ecart:{cents:0,dt:0,devie:!1,collision:!1,parent:null}};m.jouer(j,S),e.scene.particules.injecterEvenement(j,e.tempsScene())}else{let N={t:0,dur:4,organe:"cloche",notes:[p(L,52,84)],params:{force:.68,resonance:1,pan:I},ecart:{cents:0,dt:0,devie:!0,collision:!1,parent:null}};m.jouer(N,S),e.scene.particules.injecterEvenement(N,e.tempsScene())}}function F(C){let L=C.trim();if(!L||!u||!m)return;let S=Le(L);if(!S.length)return;let I=de(w().tonique,w().nom,57,74),B=S.map((_,U)=>{let $=I[(U*2+L.length)%I.length];return{nom:me($),midi:$,hz:Q($),cents:0,dt:0,devie:!1}}),N=Math.max(1.2,S.length*.42),j={t:0,dur:N,organe:"choeur",texte:L,syllabes:S,notes:B,params:{voix:4,registre:"alto",vibrato:.55,souffle:.14,force:.72},ecart:{cents:0,dt:0,devie:!1,collision:!1,parent:null}};m.jouer(j,u.currentTime+.01),e.scene.particules.injecterEvenement(j,e.tempsScene()),n.textContent=L,n.classList.remove("dissout"),clearTimeout(b),b=setTimeout(()=>{n.classList.add("dissout");let _=e.scene.particules.aspect;for(let U=0;U<Math.min(90,L.length*10);U++){let $=oe(B[U%B.length].midi,.85);e.scene.particules.emettre({x:(U/Math.max(1,L.length*10)-.5)*_*.9,y:.06+(Math.random()-.5)*.14,vx:(Math.random()-.5)*.25,vy:-.25-Math.random()*.45,r:$.r,g:$.g,b:$.b,a:.55,size:.009,kind:0,vie:2+Math.random()*1.4,courbure:(Math.random()-.5)*.9})}},Math.min(900,N*550))}function k(C){if(!u||!m)return;let L=w(),I=(f?[Fe(L.tonique,L.nom,C,2)[0],Fe(L.tonique,L.nom,C,2)[0]+7,Fe(L.tonique,L.nom,C,2)[0]+12]:Fe(L.tonique,L.nom,C,3)).map(N=>({nom:me(N),midi:N,hz:Q(N),cents:0,dt:0,devie:!1})),B=f?{t:0,dur:2.6,organe:"corde",notes:I,params:{force:.82,sature:.84},ecart:{cents:0,dt:0,devie:!1,collision:!1,parent:null}}:{t:0,dur:3.4,organe:"orgue",notes:I,params:{jeu:"celeste",force:.6},ecart:{cents:0,dt:0,devie:!1,collision:!1,parent:null}};m.jouer(B,u.currentTime+.01),e.scene.particules.injecterEvenement(B,e.tempsScene())}function V(){o=(o+1)%on.length;let C=w();r.textContent=C.label,m&&(m.configurerEspace(C.espace),h())}function R(C){if(C.target.closest(".jeu-bandeau"))return;y=!0;let L=C.clientX/Math.max(1,window.innerWidth),S=C.clientY/Math.max(1,window.innerHeight);v={nx:L,ny:S},e.scene.particules.definirPointeur(L,S,!0),A(L,S),clearTimeout(c),c=setTimeout(()=>{y&&d(v.nx,v.ny)},180)}function D(C){let L=C.clientX/Math.max(1,window.innerWidth),S=C.clientY/Math.max(1,window.innerHeight);v={nx:L,ny:S},e.scene.particules.definirPointeur(L,S,!0),l&&x(L,S)}function P(){y=!1,clearTimeout(c),E()}function O(C){if(C.key==="Shift"){f=!0;return}if(document.activeElement===s){C.key==="Enter"?(C.preventDefault(),F(s.value),s.value="",s.blur()):C.key==="Escape"&&s.blur();return}if(e.aideOuverte)return;if(C.key==="Escape"){C.preventDefault(),e.naviguer("repertoire");return}if(C.key==="Tab"){C.preventDefault(),V();return}let L=/^Digit([1-7])$/.exec(C.code)||/^([1-7])$/.exec(C.key);if(L){C.preventDefault(),k(parseInt(L[1],10));return}if(!C.ctrlKey&&!C.metaKey&&!C.altKey){if(C.key==="Backspace"){g=g.slice(0,-1),n.textContent=g,n.classList.remove("dissout");return}if(C.key==="Enter"||C.key===" "){if(g.trim()){C.preventDefault(),clearTimeout(T);let S=g;g="",F(S)}return}C.key.length===1&&/[a-zàâäéèêëîïôöùûüÿçœ'’-]/i.test(C.key)&&(g+=C.key,n.textContent=g,n.classList.remove("dissout"),clearTimeout(T),T=setTimeout(()=>{if(g.trim()){let S=g;g="",F(S)}},550))}}function q(C){C.key==="Shift"&&(f=!1)}return i.querySelector('[data-cmd="mode"]').addEventListener("click",V),i.querySelector('[data-cmd="retour"]').addEventListener("click",()=>e.naviguer("repertoire")),i.addEventListener("pointerdown",R),window.addEventListener("pointermove",D),window.addEventListener("pointerup",P),window.addEventListener("keydown",O),window.addEventListener("keyup",q),function(){a=!0,clearTimeout(c),clearTimeout(T),clearTimeout(b),E(),i.removeEventListener("pointerdown",R),window.removeEventListener("pointermove",D),window.removeEventListener("pointerup",P),window.removeEventListener("keydown",O),window.removeEventListener("keyup",q),e.scene.particules.definirPointeur(.5,.5,!1),i.remove()}}var an="clinamen.ecrire.source";function cn(t,e,{source:i=null}={}){let n=e.oeuvres.find(h=>h.id.startsWith("00-"))||e.oeuvres[0],r=i;if(r===null)try{r=localStorage.getItem(an)||n?.source||""}catch{r=n?.source||""}let s=document.createElement("section");s.className="ecran ecrire",s.setAttribute("aria-label","Atelier d\u2019\xE9criture .clinamen"),s.innerHTML=`
+    <div class="ecrire-panneau">
+      <div class="ecrire-barre">
+        <button type="button" class="ecrire-btn primaire" data-act="jouer">Jouer (\u2318\u21B5)</button>
+        <button type="button" class="ecrire-btn" data-act="arreter">Arr\xEAter</button>
+        <select class="ecrire-select" aria-label="Charger une partition du r\xE9pertoire">
+          <option value="">Charger\u2026</option>
+        </select>
+        <button type="button" class="ecrire-btn" data-act="ouvrir">Ouvrir</button>
+        <button type="button" class="ecrire-btn" data-act="telecharger">T\xE9l\xE9charger</button>
+        <button type="button" class="ecrire-btn" data-act="retour">R\xE9pertoire</button>
+        <input type="file" accept=".clinamen,.txt" hidden>
+      </div>
+      <textarea class="ecrire-zone" spellcheck="false" aria-label="Code source de la partition .clinamen"></textarea>
+      <div class="ecrire-statut" role="status" aria-live="polite">
+        <div class="ecrire-ok">Pr\xEAt. Pressez Cmd/Ctrl+Entr\xE9e pour compiler et \xE9couter.</div>
+      </div>
+    </div>
+    <div class="pensee-couche" aria-live="polite"></div>
+  `,t.appendChild(s);let a=s.querySelector(".ecrire-zone"),o=s.querySelector(".ecrire-statut"),u=s.querySelector(".ecrire-select"),m=s.querySelector('input[type="file"]'),f=s.querySelector(".pensee-couche");a.value=r,e.oeuvres.forEach(h=>{let p=document.createElement("option");p.value=h.id,p.textContent=h.titre,u.appendChild(p)});let l=!1,c=null,y=null;requestAnimationFrame(()=>s.classList.add("actif"));function v(){try{localStorage.setItem(an,a.value)}catch{}}function g(h){let p=a.value.split(`
+`),d=0;for(let x=0;x<Math.min(h-1,p.length);x++)d+=p[x].length+1;a.focus(),a.setSelectionRange(d,d+(p[h-1]?.length||0))}function T(){c&&(c.arreter(),e.definirOrdonnanceurActif(null),c=null),clearTimeout(y),f.classList.remove("visible")}async function b(){T(),v();let h=fe(a.value);if(o.innerHTML="",!h.ok){h.erreurs.forEach(E=>{let A=document.createElement("button");A.type="button",A.className="ecrire-erreur",A.textContent=E.message,A.addEventListener("click",()=>g(E.ligne)),o.appendChild(A)});return}h.avertissements.forEach(E=>{let A=document.createElement("div");A.className="ecrire-avert",A.textContent=E.message,o.appendChild(A)});let p=document.createElement("div");p.className="ecrire-ok",p.textContent=`Accordage\u2026 (${h.stats.nbEvenements} \xE9v\xE9nements, ${h.stats.nbDevies} d\xE9vi\xE9s, ${h.stats.nbCollisions} collisions)`,o.appendChild(p);let{ctx:d,moteur:x}=await e.assurerAudio(h.meta.espace);l||(x.gainFondu.gain.cancelScheduledValues(d.currentTime),x.gainFondu.gain.setValueAtTime(1,d.currentTime),await x.preparer(h.evenements,{ceder:!0}),!l&&(e.scene.reinitialiser(h.meta.graine),e.scene.particules.etat.clinamen=h.meta.clinamen??.15,p.textContent=`En lecture : \xAB ${h.meta.titre} \xBB (${Math.round(h.duree)} s \xB7 ${h.stats.nbDevies} \xE9carts \xB7 ${h.stats.nbCollisions} collisions)`,c=new Te(d,x,h,{onPensee:(E,A)=>{clearTimeout(y),f.textContent=E,f.classList.add("visible"),y=setTimeout(()=>f.classList.remove("visible"),Math.max(2e3,A*1e3))},onFin:()=>{p.textContent=`Termin\xE9 : \xAB ${h.meta.titre} \xBB. Modifiez et pressez \u2318\u21B5.`}}),e.definirOrdonnanceurActif(c),c.demarrer()))}function w(){v();let p=(fe(a.value).meta?.titre||"partition").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"partition",d=new Blob([a.value],{type:"text/plain;charset=utf-8"}),x=URL.createObjectURL(d),E=document.createElement("a");E.href=x,E.download=`${p}.clinamen`,E.click(),setTimeout(()=>URL.revokeObjectURL(x),1e3)}a.addEventListener("input",v),u.addEventListener("change",()=>{let h=e.oeuvres.find(p=>p.id===u.value);h&&(T(),a.value=h.source,v(),o.innerHTML=`<div class="ecrire-ok">Partition \xAB ${h.titre} \xBB charg\xE9e.</div>`),u.value=""}),s.querySelector('[data-act="jouer"]').addEventListener("click",b),s.querySelector('[data-act="arreter"]').addEventListener("click",()=>{T(),o.innerHTML='<div class="ecrire-ok">Arr\xEAt\xE9.</div>'}),s.querySelector('[data-act="ouvrir"]').addEventListener("click",()=>m.click()),s.querySelector('[data-act="telecharger"]').addEventListener("click",w),s.querySelector('[data-act="retour"]').addEventListener("click",()=>e.naviguer("repertoire")),m.addEventListener("change",async()=>{let h=m.files?.[0];h&&(a.value=await h.text(),v(),o.innerHTML=`<div class="ecrire-ok">Fichier \xAB ${h.name} \xBB ouvert.</div>`,m.value="")});function M(h){(h.metaKey||h.ctrlKey)&&h.key==="Enter"?(h.preventDefault(),b()):h.key==="Escape"&&!e.aideOuverte&&(h.preventDefault(),e.naviguer("repertoire"))}return window.addEventListener("keydown",M),function(){l=!0,T(),window.removeEventListener("keydown",M),s.remove()}}var Zn="0.5.0",dn=je(),se=null,Be=null,ct=null,Ee=!1;function er(t,e,i){let n=String(e||"").split(/\s+/).filter(Boolean),r=[],s="";for(let a of n){let o=s?`${s} ${a}`:a;t.measureText(o).width<=i||!s?s=o:(r.push(s),s=a)}return s&&r.push(s),r.slice(0,2)}function ln(t,e,i,n,r=1){if(!e||r<=.01)return;let s=Math.max(12,Math.round(n*.044));t.save(),t.globalAlpha=Math.max(0,Math.min(1,r)),t.font=`italic ${s}px "Iowan Old Style", Palatino, Georgia, serif`,t.textAlign="center",t.textBaseline="middle";let a=er(t,e,i*.84),o=s*1.38,u=n*.84-(a.length-1)*o*.5;t.shadowColor="rgba(5, 5, 8, 0.96)",t.shadowBlur=Math.max(6,Math.round(s*.6)),t.fillStyle="#ede6d6";for(let m=0;m<a.length;m++)t.fillText(a[m],i*.5,u+m*o);t.restore()}function un(t){let e=Math.floor(t/60),i=(t-e*60).toFixed(1).padStart(4,"0");return`${e}:${i}`}function tr(t){let e=new Uint8Array(t.buffer,t.byteOffset,t.byteLength),i="",n=32768;for(let r=0;r<e.length;r+=n)i+=String.fromCharCode.apply(null,e.subarray(r,r+n));return btoa(i)}function mn(t,e,i){if(Be)Be.redimensionner(t,e),Be.reinitialiser(i);else{let n=document.createElement("canvas");Be=new De(n,{largeur:t,hauteur:e,graine:i,preserveDrawingBuffer:!0})}return Be}function fn(){let t=document.getElementById("scene"),e=document.getElementById("app");if(!t||!e)return;let i=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches||!1,n=new URLSearchParams(window.location.search).has("debug"),r=Math.min(2,window.devicePixelRatio||1),s=null;try{s=new De(t,{largeur:Math.round(window.innerWidth*r),hauteur:Math.round(window.innerHeight*r),graine:1,mouvementReduit:i})}catch(E){console.warn("WebGL2 indisponible :",E.message),s={particules:{aspect:window.innerWidth/Math.max(1,window.innerHeight),nbActifs:0,etat:{clinamen:.1,memoire:.94,noirBlanc:0,briquets:0,teinte:0,intensite:1},pointeur:{energie:0},definirPointeur(){},injecterEvenement(){},emettre(){}},reinitialiser(){},redimensionner(){},definirMouvementReduit(){},pas(){},dessiner(){}}}let a=document.createElement("div");a.className="aide-voile",a.hidden=!0,a.setAttribute("role","dialog"),a.setAttribute("aria-modal","true"),a.setAttribute("aria-label","Guide de CLINAMEN"),a.innerHTML=`
+    <div class="aide-boite">
+      <h2>CLINAMEN \u2014 gestes &amp; raccourcis</h2>
+      <div class="aide-grille">
+        <kbd>1 \u2013 6</kbd><span>Choisir une \u0153uvre, le Jeu libre ou \xC9crire depuis le r\xE9pertoire</span>
+        <kbd>Pointeur</kbd><span>Courber la pluie d\u2019atomes et d\xE9vier les prochaines notes en direct</span>
+        <kbd>Clic / Tap</kbd><span>Collision lumineuse (cloche/verre) \xB7 Maintenir en Jeu libre pour une voix tenue</span>
+        <kbd>Lettres</kbd><span>En Jeu libre, le ch\u0153ur chante les mots tap\xE9s qui se dissolvent en atomes</span>
+        <kbd>P</kbd><span>Ouvrir ou fermer la partition vivante pendant un concert</span>
+        <kbd>Espace</kbd><span>Mettre le concert en pause ou reprendre</span>
+        <kbd>\u2191 / \u2193</kbd><span>R\xE9gler le volume</span>
+        <kbd>F</kbd><span>Plein \xE9cran</span>
+        <kbd>M</kbd><span>Mouvement r\xE9duit (sans d\xE9formation ni scintillement)</span>
+        <kbd>\xC9chap</kbd><span>Revenir au r\xE9pertoire</span>
+      </div>
+      <button type="button" class="aide-fermer">Fermer (\xC9chap ou ?)</button>
+    </div>
+  `,document.body.appendChild(a);let o=null;n&&(o=document.createElement("div"),o.className="debug-badge",document.body.appendChild(o));let u=null,m=null,f=null,l=.9,c=null,y=null,v="ouverture",g={oeuvres:He,scene:s,mouvementReduit:i,aideOuverte:!1,tempsScene(){return M},async assurerAudio(E="cathedrale"){if(u)m.configurerEspace(E);else{let A=window.AudioContext||window.webkitAudioContext;u=new A,m=new ke(u,{espace:E,cache:dn,volume:l}),f=zt(u,m.gainMaster)}return u.state==="suspended"&&await u.resume(),{ctx:u,moteur:m}},changerVolume(E){return l=Math.max(0,Math.min(1,Math.round((l+E)*100)/100)),m&&m.reglerVolume(l),l},basculerMouvementReduit(){return g.mouvementReduit=!g.mouvementReduit,s.definirMouvementReduit(g.mouvementReduit),g.mouvementReduit},basculerAide(E){return g.aideOuverte=E!==void 0?!!E:!g.aideOuverte,a.hidden=!g.aideOuverte,g.aideOuverte},definirOrdonnanceurActif(E){c=E},naviguer(E,A={}){y&&(y(),y=null),v=E,E==="ouverture"?y=en(e,g,A):E==="repertoire"?y=tn(e,g,A):E==="concert"?y=rn(e,g,A):E==="jeu-libre"?y=sn(e,g,A):E==="ecrire"&&(y=cn(e,g,A))}};a.querySelector(".aide-fermer").addEventListener("click",()=>g.basculerAide(!1)),a.addEventListener("click",E=>{E.target===a&&g.basculerAide(!1)}),window.addEventListener("keydown",E=>{let A=document.activeElement?.tagName==="TEXTAREA"||document.activeElement?.tagName==="INPUT";E.key==="?"&&!A?(E.preventDefault(),g.basculerAide()):E.key==="Escape"&&g.aideOuverte?(E.preventDefault(),g.basculerAide(!1)):(E.key==="m"||E.key==="M")&&!A&&v!=="jeu-libre"&&(E.preventDefault(),g.basculerMouvementReduit())}),window.addEventListener("resize",()=>{let E=Math.min(2,window.devicePixelRatio||1);s.redimensionner(Math.round(window.innerWidth*E),Math.round(window.innerHeight*E))});let T=1/60,b=performance.now(),w=0,M=0,h=0,p=b,d=60;function x(E){if(requestAnimationFrame(x),Ee){b=E;return}let A=Math.min(.08,Math.max(0,(E-b)/1e3));b=E,w+=A;let F=f?f.lire():null,k=c?c.extraireVisuels():[],V=0;for(;w>=T&&V<3;){let R=V===0?k:[];M+=T,s.pas(T,M,R,F),w-=T,V++}V===0&&k.length>0&&s.pas(.001,M,k,F),s.dessiner(),o&&(h++,E-p>=500&&(d=Math.round(h*1e3/(E-p)),h=0,p=E,o.textContent=`${d} fps \xB7 ${s.particules.nbActifs} part. \xB7 ${m?.noeudsActifs||0} n\u0153uds \xB7 ${v}`))}g.naviguer("ouverture"),requestAnimationFrame(x),window.CLINAMEN._etat=()=>({ecran:v,particules:s.particules.nbActifs,mouvementReduit:g.mouvementReduit,fps:d})}window.CLINAMEN={version:Zn,oeuvres:He,compiler:fe,async rendreSon(t,{sampleRate:e=44100,jusqua:i=null}={}){Ee=!0;try{return se=await Ut(t,{sampleRate:e,jusqua:i,cache:dn}),{duree:se.duree,sampleRate:se.sampleRate,longueur:se.audioBuffer.length,canaux:se.audioBuffer.numberOfChannels,meta:se.compile.meta,stats:se.compile.stats}}finally{Ee=!1}},pcm16(t,e){if(!se)throw new Error("Aucun rendu audio en m\xE9moire. Appelez rendreSon() d\u2019abord.");let i=se.audioBuffer,n=i.sampleRate,r=Math.max(0,Math.floor(t*n)),s=Math.min(i.length,Math.floor(e*n)),a=Math.max(0,s-r),o=i.getChannelData(0),u=i.numberOfChannels>1?i.getChannelData(1):o,m=new Int16Array(a*2),f=0,l=0;for(let c=0;c<a;c++){let y=o[r+c],v=u[r+c];Number.isFinite(y)||(f++,y=0),Number.isFinite(v)||(f++,v=0),Math.abs(y)>=.999&&l++,Math.abs(v)>=.999&&l++;let g=Math.max(-1,Math.min(1,y)),T=Math.max(-1,Math.min(1,v));m[c*2]=g<0?Math.round(g*32768):Math.round(g*32767),m[c*2+1]=T<0?Math.round(T*32768):Math.round(T*32767)}return{base64:tr(m),echantillons:a,sampleRate:n,canaux:2,nans:f,ecretes:l}},async rendreImages(t,{largeur:e=480,hauteur:i=270,fps:n=30,format:r="image/png",qualite:s=.92,horodater:a=!1,surtitres:o=!1}={}){if(!se)throw new Error("Aucun rendu audio en m\xE9moire. Appelez rendreSon() d\u2019abord.");Ee=!0;try{let{audioBuffer:u,compile:m}=se,f=ot(u),l=mn(e,i,m.meta.graine);l.particules.etat.clinamen=m.meta.clinamen??.15;let c=a||o,y=null,v=null;c&&(y=document.createElement("canvas"),y.width=e,y.height=i,v=y.getContext("2d"));let g=[...t].map((x,E)=>({t:x,idx:E})).sort((x,E)=>x.t-E.t),T=new Array(t.length),b=1/n,w=m.evenements,M=0,h=0,p="",d=null;for(let x of g){let E=Math.max(0,x.t),A=Math.max(1,Math.ceil((E-h)/b));for(let F=0;F<A;F++){let k=Math.min(E,h+b),V=Math.max(1e-4,k-h),R=[];for(;M<w.length&&w[M].t<=k+1e-6;){let P=w[M++];R.push(P),P.organe==="section"&&P.texte&&(p=P.texte),P.organe==="pensee"&&P.texte&&(d={texte:P.texte,debut:P.t,fin:P.t+(P.dur||4)})}let D=f.evaluer(k);l.pas(V,k,R,D),l.dessiner(),h=k}if(c&&v){if(v.drawImage(l.canvas,0,0),d&&E>=d.debut&&E<=d.fin){let F=Math.min(1,(E-d.debut)/.5),k=Math.min(1,(d.fin-E)/.5);ln(v,d.texte,e,i,Math.min(F,k))}if(a){v.fillStyle="rgba(5, 5, 8, 0.62)",v.fillRect(8,i-26,Math.min(e-16,250),19),v.font='11px "SF Mono", Menlo, monospace',v.fillStyle="#ede6d6";let F=p?`${un(E)} \xB7 ${p}`:un(E);v.fillText(F.slice(0,34),13,i-13)}T[x.idx]=y.toDataURL(r,s)}else T[x.idx]=l.capturerDataURL(r,s)}return T}finally{Ee=!1}},async ouvrirFilm({largeur:t=960,hauteur:e=540,fps:i=30,de:n=0,surtitres:r=!0}={}){if(!se)throw new Error("Aucun rendu audio en m\xE9moire. Appelez rendreSon() d\u2019abord.");Ee=!0;let{audioBuffer:s,compile:a}=se,o=ot(s),u=mn(t,e,a.meta.graine);u.particules.etat.clinamen=a.meta.clinamen??.15;let m=null,f=null;r&&(m=document.createElement("canvas"),m.width=t,m.height=e,f=m.getContext("2d"));let l=1/i,c=a.evenements,y=0,v=0,g=null,T=Math.max(0,n-2.5),b=Math.floor(n*i);for(let w=0;w<b;w++){let M=(w+1)*l,h=[];for(;y<c.length&&c[y].t<=M+1e-6;){let d=c[y++];h.push(d),d.organe==="pensee"&&d.texte&&(g={texte:d.texte,debut:d.t,fin:d.t+(d.dur||4)})}let p=M>=T?o.evaluer(M):null;u.pas(l,M,h,p),M>=T&&u.dessiner(),v=M}return ct={scene:u,percepteur:o,evts:c,evtCursor:y,tSim:v,dt:l,largeur:t,hauteur:e,surtitres:r,overlayCanvas:m,overlayCtx:f,penseeActive:g},{pret:!0,tSim:v}},lotFilm(t=30,{format:e="image/jpeg",qualite:i=.88}={}){if(!ct)throw new Error("Appelez ouvrirFilm() avant lotFilm().");let n=ct,r=[];for(let s=0;s<t;s++){let a=n.tSim+n.dt,o=[];for(;n.evtCursor<n.evts.length&&n.evts[n.evtCursor].t<=a+1e-6;){let m=n.evts[n.evtCursor++];o.push(m),m.organe==="pensee"&&m.texte&&(n.penseeActive={texte:m.texte,debut:m.t,fin:m.t+(m.dur||4)})}let u=n.percepteur.evaluer(a);if(n.scene.pas(n.dt,a,o,u),n.scene.dessiner(),n.tSim=a,n.surtitres&&n.overlayCtx){if(n.overlayCtx.drawImage(n.scene.canvas,0,0),n.penseeActive&&a>=n.penseeActive.debut&&a<=n.penseeActive.fin){let m=Math.min(1,(a-n.penseeActive.debut)/.5),f=Math.min(1,(n.penseeActive.fin-a)/.5);ln(n.overlayCtx,n.penseeActive.texte,n.largeur,n.hauteur,Math.min(m,f))}r.push(n.overlayCanvas.toDataURL(e,i))}else r.push(n.scene.capturerDataURL(e,i))}return r}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fn):fn();})();
+
+</script>
+</body>
+</html>

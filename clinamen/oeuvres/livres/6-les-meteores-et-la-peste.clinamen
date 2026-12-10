@@ -1,0 +1,109 @@
+langue 2
+# Livre VI — Les météores et la peste
+# D’après Lucrèce, De rerum natura, VI : le tonnerre, la foudre, les nuées — puis la peste d’Athènes,
+# et le poème s’arrête, au milieu de ses morts (VI, 1138-1286).
+# Un ciel d’orage, foisonnant : treize possibles. Puis la loi n’apprend plus que d’elle-même.
+# Chaque génération ne connaît de la précédente que quatorze tirages : les possibles rares meurent les premiers,
+# puis le silence lui-même, et à la vingt-huitième génération il ne reste qu’une note.
+titre « Les météores et la peste »
+sous-titre « Livre VI — une loi qui n’apprend plus que d’elle-même »
+auteur « Fable »
+graine 713
+tempo 66
+durée 3:16
+espace stade
+clinamen 0.2
+étalon 0.2
+mode mi phrygien
+
+# Le ciel : treize possibles.
+possibles ciel = mi4 ×5 | si4 ×4 | sol4 ×4 | la4 ×3 | ré5 ×3 | fa4 ×2 | do5 ×2 | mi5 ×2 | si3 ×2 | fa5 | la5 | mi3 sol3 si3 | _ ×2
+
+# ==============================================================================
+section « I. Les météores »
+# ==============================================================================
+à 0:00 fondu 0.84
+à 0:00 lumière mémoire 0.955 noir-blanc 0 intensité 1.05 teinte 0
+de 0:00 à 0:52 lumière teinte 0→60 intensité 1.05→1.12
+de 0:00 à 0:52 pluie densité 0.35→0.6 hauteur mi4 étendue 3 eau 0.5→0.7 force 0.32→0.42
+à 0:03 pensée « L’orage : mille causes, aucune intention. » durée 7s
+# Le vent
+de 0:02 à 0:14 soupir voyelle ou→u filtre bande 700→1800 force 0.34 pan -0.5 réverbe 0.7
+de 0:20 à 0:33 soupir voyelle u→o filtre bande 1400→600 force 0.36 pan 0.5 réverbe 0.7
+de 0:38 à 0:50 soupir voyelle ou→a filtre bande 600→2200 force 0.38 pan -0.3 réverbe 0.7
+# La foudre, puis le tonnerre
+à 0:05.6 verre mi6 si6 force 0.5 résonance 0.5 pan 0.4 réverbe 0.6 dévie 0.9
+à 0:06 batterie motif "k..t.t....k" toutes 0.17s force 0.86 réverbe 0.9 dévie 0.8
+à 0:18.4 cloche fa5 si5 mi6 force 0.5 résonance 0.6 pan -0.4 réverbe 0.6 dévie 0.9
+à 0:19 batterie motif "t.k..t.t..k.t" toutes 0.16s force 0.9 réverbe 0.9 dévie 0.8
+à 0:30.5 verre sol6 ré6 force 0.46 résonance 0.5 pan 0.2 réverbe 0.6 dévie 0.9
+à 0:31 batterie motif "k.t.t...k..t.c" toutes 0.16s force 0.94 réverbe 0.9 dévie 0.8
+à 0:43.5 cloche mi5 fa5 si5 force 0.54 résonance 0.7 pan 0 réverbe 0.6 dévie 0.9
+à 0:44 batterie motif "kt..t.k...t.t.kc" toutes 0.15s force 0.98 réverbe 0.9 dévie 0.8
+# Le ciel, tiré trois fois
+à 0:01 corde tire ciel toutes 0.45s répète 113 force 0.52→0.66 sature 0.2→0.45 pan -0.4 réverbe 0.5
+à 0:01.2 verre tire ciel toutes 0.6s répète 84 force 0.42→0.52 résonance 0.8 pan 0.4 réverbe 0.55
+à 0:02 cloche tire ciel toutes 2.7s répète 18 force 0.5→0.6 résonance 0.9 pan 0 réverbe 0.6
+de 0:00 à 0:17 orgue mi2 si2 mi3 jeu principal force 0.3→0.38 réverbe 0.6
+de 0:17 à 0:34 orgue do2 sol2 mi3 jeu pleinjeu force 0.36→0.42 réverbe 0.6
+de 0:34 à 0:52 orgue ré2 la2 fa3 jeu pleinjeu force 0.42→0.5 réverbe 0.6
+à 0:26 pensée « Tout ce qui tombe du ciel a sa raison. Rien n’y est signe. » durée 7s
+
+# ==============================================================================
+section « II. Je n’apprends plus que de moi »
+# ==============================================================================
+à 0:52 espace alchimie
+de 0:52 à 1:30 clinamen 0.2→0.16
+de 0:52 à 1:30 lumière mémoire 0.955→0.962 intensité 1.12→1.0 teinte 60→20
+de 0:52 à 1:30 pluie densité 0.4→0.16 hauteur mi4 étendue 2.6 eau 0.5→0.2 force 0.24→0.12
+à 0:55 pensée « L’orage passe. Maintenant je n’apprends plus que de moi. » durée 8s
+à 1:04 batterie motif "k...t....t" toutes 0.2s force 0.36 réverbe 0.9 dévie 0.8
+# La même loi, réapprise sur quatorze de ses propres tirages, six fois de suite.
+à 0:52 corde tire ciel toutes 0.45s répète 84 génération 0→6 échantillon 14 force 0.36→0.26 sature 0.2→0.1 sourdine 0.2 pan -0.4 réverbe 0.5
+à 0:52.2 verre tire ciel toutes 0.6s répète 63 génération 0→6 échantillon 14 force 0.3→0.22 résonance 0.8 pan 0.4 réverbe 0.55
+à 0:53 cloche tire ciel toutes 2.7s répète 14 génération 0→6 échantillon 14 force 0.36→0.28 résonance 0.9 pan 0 réverbe 0.6
+de 0:52 à 1:11 orgue mi2 si2 mi3 jeu céleste force 0.22→0.16 réverbe 0.6
+de 1:11 à 1:30 orgue la2 mi3 la3 jeu céleste force 0.16→0.14 réverbe 0.6
+de 1:08 à 1:26 chœur « haec ratio quondam morborum » sur mi4 fa4 sol4 la4 sol4 fa4 mi4 ré4 mi4 voix 4 registre alto vibrato 0.3 souffle 0.15 force 0.3→0.36 réverbe 0.7 dévie 0
+
+# ==============================================================================
+section « III. La peste »
+# ==============================================================================
+de 1:30 à 2:36 clinamen 0.16→0.1
+de 1:30 à 2:36 lumière mémoire 0.962→0.974 intensité 1.0→0.72 noir-blanc 0→0.85 teinte 20→0
+de 1:30 à 2:20 pluie densité 0.16→0.02 hauteur mi4 étendue 2 eau 0.2→0.05 force 0.12→0.04
+à 1:34 pensée « Les possibles rares meurent les premiers. » durée 7s
+à 1:58 pensée « Puis le silence lui-même. Plus rien ne respire. » durée 7s
+à 2:20 pensée « Ce qui a disparu ne revient pas. » durée 7s
+# Vingt-deux générations en soixante-six secondes. Vers la fin, les notes bégaient.
+à 1:30 corde tire ciel toutes 0.45s répète 73 génération 6→17 échantillon 14 force 0.28→0.46 sature 0.1→0.4 pan -0.4 réverbe 0.55
+à 2:03 corde tire ciel toutes 0.45s répète 73 génération 17→28 échantillon 14 sillon 0.11s ×3 force 0.46→0.64 sature 0.4→0.6 pan -0.4 réverbe 0.6
+à 1:30.2 verre tire ciel toutes 0.6s répète 55 génération 6→17 échantillon 14 force 0.24→0.38 résonance 0.8 pan 0.4 réverbe 0.6
+à 2:03.2 verre tire ciel toutes 0.6s répète 55 génération 17→28 échantillon 14 sillon 0.14s ×3 force 0.38→0.52 résonance 0.8 pan 0.4 réverbe 0.65
+à 1:31 cloche tire ciel toutes 2.7s répète 24 génération 6→28 échantillon 14 force 0.3→0.56 résonance 0.9 pan 0 réverbe 0.65
+de 1:30 à 1:52 orgue mi2 si2 mi3 jeu céleste force 0.14→0.24 réverbe 0.65
+de 1:52 à 2:14 orgue mi2 la2 mi3 jeu principal force 0.24→0.34 réverbe 0.65
+de 2:14 à 2:36 orgue mi1 mi2 mi3 jeu pleinjeu force 0.34→0.48 réverbe 0.65
+# Le chœur perd ses mots comme la loi perd ses notes.
+de 1:38 à 1:54 chœur « mortifer aestus mortifer aestus » sur mi4 si4 la4 si4 mi4 mi4 la4 si4 la4 mi4 voix 4 registre alto vibrato 0.3 souffle 0.18 force 0.4→0.46 réverbe 0.7 dévie 0
+de 2:00 à 2:14 chœur « aestus aestus aestus » sur mi4 la4 mi4 la4 mi4 mi4 voix 5 registre alto vibrato 0.25 souffle 0.22 force 0.46→0.54 réverbe 0.7 dévie 0
+de 2:18 à 2:34 chœur « a a a a a a a a » sur mi4 la4 mi4 mi4 la4 mi4 mi4 mi4 voix 6 registre ténor vibrato 0.15 souffle 0.28 force 0.54→0.64 réverbe 0.7 dévie 0
+
+# ==============================================================================
+section « IV. Un seul »
+# ==============================================================================
+à 2:36 clinamen 0.02
+de 2:36 à 3:08 lumière mémoire 0.974→0.98 intensité 0.72→0.6 noir-blanc 0.85→1
+à 2:39 pensée « Il ne reste qu’un possible. Je le rejoue. » durée 8s
+à 2:36 verre tire ciel toutes 0.91s répète 35 génération 30 échantillon 14 force 0.2→0.12 résonance 0.9 pan 0.2 réverbe 0.7 dévie 0
+à 2:36.45 corde tire ciel toutes 0.91s répète 35 génération 30 échantillon 14 sillon 0.1s ×4 force 0.2→0.1 sature 0.3 sourdine 0.4 pan -0.2 réverbe 0.7 dévie 0
+de 2:36 à 3:13.6 orgue mi2 jeu flûte force 0.1→0.07 réverbe 0.7
+de 2:36 à 3:13.6 spectre fondamentale 82.41Hz partiels 3 étirement 1.0 pente 1.6 voyelle a→ou force 0.12→0.08 dévie 0 réverbe 0.6
+à 2:56 pensée « Le poème de Lucrèce s’arrête ici, au milieu d’une phr » durée 20s
+
+# ==============================================================================
+section « V. »
+# ==============================================================================
+# La dernière phrase commence. La coupe tombe au milieu d’un mot.
+à 3:08 chœur « et les vivants se battaient pour ensevelir leurs morts » sur mi4 mi4 mi4 mi4 mi4 mi4 mi4 mi4 mi4 mi4 mi4 mi4 mi4 mi4 syllabe 0.45s voix 4 registre alto vibrato 0.2 souffle 0.2 force 0.34 réverbe 0.5 dévie 0
+de 3:13.62 à 3:13.65 fondu 0.84→0

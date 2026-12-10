@@ -1,0 +1,186 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import * as esbuild from 'esbuild';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const OEUVRES_DIR = path.join(ROOT, 'oeuvres');
+const LIVRES_DIR = path.join(OEUVRES_DIR, 'livres');
+const HORS_LIVRES_DIR = path.join(OEUVRES_DIR, 'hors-livres');
+const GENERATED_DIR = path.join(ROOT, 'src', 'generated');
+const DIST_DIR = path.join(ROOT, 'dist');
+const EDITIONS_DIR = path.join(ROOT, 'editions');
+
+function extraireMeta(source, fallbackId) {
+  const titreMatch = source.match(/^\s*titre\s+(?:«([^»]*)»|"([^"]*)")/m);
+  const sousTitreMatch = source.match(/^\s*sous-titre\s+(?:«([^»]*)»|"([^"]*)")/m);
+  const auteurMatch = source.match(/^\s*auteur\s+(?:«([^»]*)»|"([^"]*)")/m);
+  const dureeMatch = source.match(/^\s*dur[eé]e\s+(\S+)/m);
+  return {
+    id: fallbackId,
+    titre: (titreMatch && (titreMatch[1] ?? titreMatch[2])) || fallbackId,
+    sousTitre: (sousTitreMatch && (sousTitreMatch[1] ?? sousTitreMatch[2])) || '',
+    auteur: (auteurMatch && (auteurMatch[1] ?? auteurMatch[2])) || 'CLINAMEN',
+    dureeTexte: (dureeMatch && dureeMatch[1]) || '',
+  };
+}
+
+function genererOeuvres() {
+  fs.mkdirSync(GENERATED_DIR, { recursive: true });
+  const fichiers = fs.existsSync(OEUVRES_DIR)
+    ? fs
+        .readdirSync(OEUVRES_DIR, { withFileTypes: true })
+        .filter((d) => d.isFile() && d.name.endsWith('.clinamen'))
+        .map((d) => d.name)
+        .sort()
+    : [];
+
+  const oeuvres = fichiers.map((nom) => {
+    const id = nom.replace(/\.clinamen$/, '');
+    const source = fs.readFileSync(path.join(OEUVRES_DIR, nom), 'utf8');
+    const meta = extraireMeta(source, id);
+    return { ...meta, fichier: nom, source };
+  });
+
+  const contenu = `// Généré automatiquement par tools/build.mjs — ne pas éditer à la main.\nexport const OEUVRES = ${JSON.stringify(oeuvres, null, 2)};\n`;
+  fs.writeFileSync(path.join(GENERATED_DIR, 'oeuvres.js'), contenu, 'utf8');
+  return oeuvres;
+}
+
+// Les Six Livres (langue 2) : un module à part, construit depuis oeuvres/livres/*.clinamen.
+// Le rang d'un Livre chez Lucrèce est le nombre qui ouvre le nom de son fichier (« 2-le-clinamen » : Livre II).
+// Ajouter un fichier suffit : aucune liste à tenir à la main.
+function genererLivres() {
+  fs.mkdirSync(GENERATED_DIR, { recursive: true });
+  const fichiers = fs.existsSync(LIVRES_DIR)
+    ? fs
+        .readdirSync(LIVRES_DIR, { withFileTypes: true })
+        .filter((d) => d.isFile() && d.name.endsWith('.clinamen'))
+        .map((d) => d.name)
+        .sort()
+    : [];
+
+  const livres = fichiers
+    .map((nom) => {
+      const id = nom.replace(/\.clinamen$/, '');
+      const rang = /^([1-6])-/.exec(id);
+      if (!rang) {
+        throw new Error(`oeuvres/livres/${nom} : le nom d'un Livre commence par son rang, de 1 à 6 (exemple : 5-naissance-du-langage.clinamen)`);
+      }
+      const source = fs.readFileSync(path.join(LIVRES_DIR, nom), 'utf8');
+      const meta = extraireMeta(source, id);
+      for (const cle of ['titre', 'sousTitre', 'auteur']) meta[cle] = meta[cle].trim();
+      return { ...meta, rang: Number(rang[1]), fichier: `livres/${nom}`, source };
+    })
+    .sort((a, b) => a.rang - b.rang);
+  const doublon = livres.find((l, i) => i > 0 && livres[i - 1].rang === l.rang);
+  if (doublon) throw new Error(`oeuvres/livres : deux fichiers pour le Livre de rang ${doublon.rang}`);
+
+  const contenu = `// Généré automatiquement par tools/build.mjs — ne pas éditer à la main.\nexport const LIVRES = ${JSON.stringify(livres, null, 2)};\n`;
+  fs.writeFileSync(path.join(GENERATED_DIR, 'livres.js'), contenu, 'utf8');
+  return livres;
+}
+
+// Hors des Livres (langue 2) : les pièces de oeuvres/hors-livres/*.clinamen, un module à part, comme les Livres.
+// Leur ordre est le nombre qui ouvre le nom du fichier (« 1-ce-qu-un-reseau-attend ») ; ajouter un fichier suffit.
+function genererHorsLivres() {
+  fs.mkdirSync(GENERATED_DIR, { recursive: true });
+  const fichiers = fs.existsSync(HORS_LIVRES_DIR)
+    ? fs
+        .readdirSync(HORS_LIVRES_DIR, { withFileTypes: true })
+        .filter((d) => d.isFile() && d.name.endsWith('.clinamen'))
+        .map((d) => d.name)
+        .sort()
+    : [];
+
+  const pieces = fichiers
+    .map((nom) => {
+      const id = nom.replace(/\.clinamen$/, '');
+      const ordre = /^(\d+)-/.exec(id);
+      if (!ordre) {
+        throw new Error(`oeuvres/hors-livres/${nom} : le nom d'une pièce commence par son ordre (exemple : 1-ce-qu-un-reseau-attend.clinamen)`);
+      }
+      const source = fs.readFileSync(path.join(HORS_LIVRES_DIR, nom), 'utf8');
+      const meta = extraireMeta(source, id);
+      for (const cle of ['titre', 'sousTitre', 'auteur']) meta[cle] = meta[cle].trim();
+      return { ...meta, ordre: Number(ordre[1]), fichier: `hors-livres/${nom}`, source };
+    })
+    .sort((a, b) => a.ordre - b.ordre);
+  const doublon = pieces.find((p, i) => i > 0 && pieces[i - 1].ordre === p.ordre);
+  if (doublon) throw new Error(`oeuvres/hors-livres : deux pièces pour l'ordre ${doublon.ordre}`);
+
+  const contenu = `// Généré automatiquement par tools/build.mjs — ne pas éditer à la main.\nexport const HORS_LIVRES = ${JSON.stringify(pieces, null, 2)};\n`;
+  fs.writeFileSync(path.join(GENERATED_DIR, 'hors-livres.js'), contenu, 'utf8');
+  return pieces;
+}
+
+// Le monde (langue 2) : une seule partition, la loi d'une page — un module à part, comme les Livres.
+function genererMonde() {
+  fs.mkdirSync(GENERATED_DIR, { recursive: true });
+  const fichier = path.join(OEUVRES_DIR, 'monde', 'monde.clinamen');
+  const source = fs.readFileSync(fichier, 'utf8');
+  const meta = extraireMeta(source, 'monde');
+  const contenu = `// Généré automatiquement par tools/build.mjs — ne pas éditer à la main.\nexport const MONDE = ${JSON.stringify({ ...meta, fichier: 'monde/monde.clinamen', source }, null, 2)};\n`;
+  fs.writeFileSync(path.join(GENERATED_DIR, 'monde.js'), contenu, 'utf8');
+}
+
+async function build() {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const oeuvres = genererOeuvres();
+  const livres = genererLivres();
+  const horsLivres = genererHorsLivres();
+  genererMonde();
+
+  const result = await esbuild.build({
+    entryPoints: [path.join(ROOT, 'src', 'main.js')],
+    bundle: true,
+    format: 'iife',
+    minify: true,
+    target: ['es2022'],
+    write: false,
+    define: {
+      __CLINAMEN_VERSION__: JSON.stringify(pkg.version),
+    },
+  });
+
+  const jsCode = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+  const cssPath = path.join(ROOT, 'src', 'ecran', 'style.css');
+  const cssCode = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, 'utf8') : '';
+  const template = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+
+  let html = template
+    .replace(
+      /<link\s+rel="stylesheet"\s+href="src\/ecran\/style\.css"\s*\/?>/,
+      () => `<style id="clinamen-style">\n${cssCode}\n</style>`
+    )
+    .replace(
+      /<script\s+type="module"\s+src="src\/main\.js"><\/script>/,
+      () => `<script>\n${jsCode}\n</script>`
+    );
+
+  fs.mkdirSync(DIST_DIR, { recursive: true });
+  const distPath = path.join(DIST_DIR, 'clinamen.html');
+  fs.writeFileSync(distPath, html, 'utf8');
+
+  const tailleKo = (Buffer.byteLength(html, 'utf8') / 1024).toFixed(1);
+  console.log(`Build OK : ${oeuvres.length} œuvre(s), ${livres.length} Livre(s), ${horsLivres.length} hors des Livres → dist/clinamen.html (${tailleKo} Ko)`);
+
+  const editionIdx = process.argv.indexOf('--edition');
+  if (editionIdx !== -1 && process.argv[editionIdx + 1]) {
+    const tag = process.argv[editionIdx + 1];
+    fs.mkdirSync(EDITIONS_DIR, { recursive: true });
+    const dest = path.join(EDITIONS_DIR, `clinamen-${tag}.html`);
+    if (fs.existsSync(dest)) {
+      throw new Error(`L'édition ${dest} existe déjà — refus d'écraser.`);
+    }
+    fs.copyFileSync(distPath, dest);
+    console.log(`Édition archivée : editions/clinamen-${tag}.html`);
+  }
+}
+
+build().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

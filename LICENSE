@@ -1,0 +1,152 @@
+CLINAMEN — machine à dévier
+LICENCE D’UTILISATION PRIVÉE ET RÉSERVE STRICTE DE TOUS DROITS
+STRICT PRIVATE-USE LICENSE & ALL RIGHTS RESERVED
+
+Copyright © 2026 GeoffreyDjof.
+Tous droits réservés / All rights reserved.
+
+================================================================================
+VERSION FRANÇAISE (FAISANT FOI)
+================================================================================
+
+1. PÉRIMÈTRE PROTÉGÉ
+
+La présente licence s’applique à l’ensemble des éléments contenus dans le dépôt
+https://github.com/GeoffreyDjof/clinamen (ci-après « l’Œuvre et l’Instrument »),
+comprenant notamment, sans que cette liste soit limitative :
+- le code source, les synthétiseurs et traitements DSP Web Audio, les shaders et
+  moteurs de particules WebGL2, l’ordonnanceur, les interfaces, les scripts et
+  outils de rendu (`clinamen/src/`, `clinamen/dist/`, `clinamen/editions/`,
+  `clinamen/tools/`, `index.html`) ;
+- la langue de partition `.clinamen`, sa grammaire, son parseur et son
+  compilateur ;
+- l’ensemble des œuvres musicales, sonores et audiovisuelles originales, leurs
+  partitions `.clinamen`, enregistrements `.mp3`, films `.mp4`, spectrogrammes,
+  planches-contact, textes, manifestes et carnets (`clinamen/oeuvres/`,
+  `MANIFESTE.md`, `LANGUE.md`, `README.md`) ;
+- la dénomination, la signature et l’identité artistique « CLINAMEN — machine à
+  dévier ».
+
+2. TITULARITÉ ET DROIT MORAL
+
+Tous les droits de propriété intellectuelle — patrimoniaux et moraux, incluant
+le droit de paternité et le droit au respect de l’intégrité de l’Œuvre et de
+l’Instrument conformément aux articles L.111-1 et L.121-1 du Code de la
+propriété intellectuelle français — sont exclusivement réservés à GeoffreyDjof
+(ci-après « le Titulaire »).
+
+La mise à disposition publique du code source sur GitHub ne constitue en aucun
+cas une licence libre (open source), ni une renonciation aux droits d’auteur,
+ni une cession de droits patrimoniaux.
+
+3. AUTORISATION LIMITÉE D’USAGE STRICTEMENT PERSONNEL ET PRIVÉ
+
+Sous réserve du respect intégral des présentes conditions, le Titulaire accorde
+à toute personne physique une autorisation personnelle, non exclusive,
+incessible, gratuite et révocable de :
+- consulter et lire le code source et la documentation à des fins de découverte
+  ou d’étude personnelle ;
+- ouvrir, exécuter et écouter l’Instrument et les œuvres intégrées (en ligne ou
+  localement sur son appareil personnel) dans un cadre strictement privé et
+  gratuit, limité au cercle de famille (article L.122-5 du Code de la propriété
+  intellectuelle) ;
+- jouer en mode « Jeu libre » et composer des partitions `.clinamen` pour son
+  seul usage domestique et personnel.
+
+4. USAGES STRICTEMENT INTERDITS SANS AUTORISATION ÉCRITE PRÉALABLE
+
+Sauf contrat ou autorisation écrite expresse et préalable signée par le Titulaire,
+sont strictement interdits :
+
+4.1. Représentation publique, scénique et événementielle
+Toute exécution, représentation, interprétation ou diffusion publique — à titre
+gratuit ou payant — incluant notamment :
+- tout concert, concert d’agents IA, performance algorithmique, live coding,
+  spectacle vivant ou festival ;
+- toute exposition en musée, galerie, centre d’art ou lieu public, ainsi que
+  toute installation sonore, visuelle ou interactive ;
+- toute projection publique, radiodiffusion, télédiffusion, mise en ligne sur
+  une scène virtuelle ou diffusion en streaming public (en direct ou différé)
+  de l’Instrument, de ses rendus visuels ou de ses œuvres.
+
+4.2. Exploitation commerciale ou promotionnelle
+Toute utilisation directe ou indirecte à des fins commerciales, lucratives ou
+promotionnelles : vente, billetterie, location, prestation, parrainage,
+publicité, monétisation de contenus, intégration dans un produit, service en
+ligne (SaaS), jeu vidéo, film, documentaire, spectacle, jeton numérique (NFT)
+ou support physique/numérique tiers.
+
+4.3. Redistribution, republication et œuvres dérivées
+Toute copie, redistribution, republication, mise à disposition publique ou
+création d’œuvres ou logiciels dérivés (modifiés ou non, sous le nom « CLINAMEN »
+ou sous tout autre nom), à l’exception stricte des seules fonctionnalités
+techniques minimales imposées par les Conditions d’Utilisation de GitHub sur la
+plateforme GitHub.com (consultation et fork technique sur GitHub), lesquelles
+n’emportent aucune licence d’exploitation, de modification publique, de
+redistribution externe ni de représentation publique.
+
+4.4. Moissonnage et entraînement commercial de modèles d’IA
+Toute extraction automatisée, indexation commerciale ou utilisation du code
+source, des partitions `.clinamen`, des rendus audio `.mp3` ou vidéo `.mp4`
+pour l’entraînement, le réglage fin (fine-tuning) ou l’alimentation commerciale
+de modèles d’intelligence artificielle ou de jeux de données tiers.
+
+5. PARTITIONS PERSONNELLES COMPOSÉES À TITRE PRIVÉ
+
+Une personne physique qui compose à titre strictement privé un texte original
+en langue `.clinamen` conserve ses droits sur ses propres paroles et idées
+musicales originales. Toutefois, cette composition personnelle ne confère aucun
+droit d’exécuter publiquement, de projeter, de distribuer ou d’exploiter
+commercialement le moteur sonore, le moteur visuel, les timbres synthétisés ou
+la dénomination « CLINAMEN » sans licence écrite préalable du Titulaire.
+
+6. ABSENCE DE GARANTIE, RÉSILIATION, DROIT APPLICABLE ET JURIDICTION
+
+L’Œuvre et l’Instrument sont fournis « en l’état », sans garantie d’aucune
+sorte, expresse ou implicite. En aucun cas le Titulaire ne pourra être tenu
+responsable de tout dommage résultant de leur utilisation.
+
+Tout manquement aux présentes conditions entraîne la résiliation immédiate et
+de plein droit de l’autorisation limitée d’usage privé prévue à l’article 3,
+sans préjudice des recours civils et pénaux ouverts au Titulaire.
+
+La présente licence est régie par le droit français. Tout litige relatif à sa
+validité, son interprétation ou son exécution relève de la compétence exclusive
+des tribunaux compétents de Paris (France).
+
+7. DEMANDES D’AUTORISATION (CONCERTS, EXPOSITIONS, LICENCES)
+
+Pour toute demande de concert (notamment concert d’agents), d’exposition, de
+diffusion publique, de collaboration artistique ou de licence commerciale,
+veuillez contacter le Titulaire via :
+https://github.com/GeoffreyDjof/clinamen
+
+================================================================================
+ENGLISH SUMMARY & NOTICE (FOR INFORMATION — FRENCH TEXT PREVAILS)
+================================================================================
+
+Copyright © 2026 GeoffreyDjof. All Rights Reserved.
+
+This repository is publicly viewable for personal discovery only. It is NOT
+open-source software.
+
+PERMITTED (strictly private, personal, non-commercial use only):
+- Viewing the source code and documentation;
+- Opening and listening to CLINAMEN and its embedded works privately at home;
+- Playing in "Jeu libre" and composing private personal `.clinamen` scores.
+
+STRICTLY PROHIBITED without prior written permission from GeoffreyDjof:
+- Any public performance, concert (including AI-agent concerts, live coding, or
+  audiovisual performances), festival, museum/gallery exhibition, installation,
+  public screening, broadcast, or public streaming (free or paid);
+- Any commercial, monetized, or promotional use;
+- Any redistribution, public hosting, rebranding, or derivative software/works
+  (beyond the minimal viewing/forking rights required by GitHub’s Terms of
+  Service on GitHub.com, which grant no external exploitation or performance
+  rights);
+- Any automated scraping or commercial AI model training/dataset ingestion.
+
+Provided "AS IS" without warranty of any kind. Governed by French law;
+exclusive jurisdiction of the competent courts of Paris, France.
+For licensing, concert, exhibition, or collaboration inquiries:
+https://github.com/GeoffreyDjof/clinamen

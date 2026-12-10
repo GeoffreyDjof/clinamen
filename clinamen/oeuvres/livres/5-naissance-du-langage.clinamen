@@ -1,0 +1,165 @@
+langue 2
+# Livre V — Naissance du langage et de la musique
+# D’après Lucrèce, De rerum natura, V : personne n’a distribué leurs noms aux choses — le croire, c’est délirer
+# (« desiperest », V, 1041-1043). « At varios linguae sonitus natura subegit / mittere et utilitas expressit nomina
+# rerum » (V, 1028-1029) : la nature a forcé les sons, l’usage a façonné les noms. Et l’on a imité de la bouche la voix
+# liquide des oiseaux bien avant de chanter (V, 1379-1380).
+# Trois gestes : imiter, apprendre par cœur, comprendre. Un oiseau chante — la graine tire lequel des trois, et son
+# pouls n’est écrit nulle part ailleurs : la pièce l’écoute, et toute la classe marche à ce pas. Puis un réseau de
+# neurones apprend pendant qu’on l’écoute. On lui donne deux notes, il joue la troisième, celle qui refait le même pas ;
+# une cloche lointaine dit ce qu’il fallait. Oreille gauche : des appels qu’il a déjà vus. Oreille droite : des appels
+# qu’il n’a jamais vus. D’abord deux nuages ; puis la gauche sonne juste et la droite se trompe sans hésiter ; puis la
+# droite se met à sonner juste. Dans la classe, seul l’âge de l’élève change (« époques ») : la même voix, la même
+# température tenue, le même noyau, le même halo d’une ligne à la suivante, et d’une oreille à l’autre.
+# Trois fois on lui rend ses deux dernières notes et on le laisse marcher seul, du même départ, à température nulle.
+# Cinquante-trois est premier : celui qui a compris fait le tour des cinquante-trois degrés et retombe sur sa première
+# note ; celui qui récite déraille au premier pas qu’il n’a jamais vu.
+# Épilogue, « Les noms » : une autre leçon — une convention, que rien ne laisse deviner. La pièce s’arrête quand
+# elle est sue par cœur.
+# La graine est une écriture : de cent vingt graines essayées avec ce départ (0° 31°, la quinte), onze donnent
+# cette forme. Les heures de la classe sont écrites pour le pouls de l’oiseau qu’elle tire (0,4 s).
+titre « Naissance du langage et de la musique »
+sous-titre « Livre V — Finis ma phrase »
+auteur « Fable »
+graine 46
+tempo 60
+durée 4:06
+espace cathédrale
+clinamen 0.15
+tempérament 53 sur la3
+mode la ionien
+
+# Le chant de l’oiseau : cinq degrés et le silence. Ni ses notes ni son rythme ne sont écrits : ils sont tirés.
+possibles chant = 137° ×3 | 145° ×3 | 128° ×2 | 154° ×2 | 159° | _ ×4
+# Trois oiseaux possibles ; un seul chante.
+choix oiseau = vif 1 | posé 1 | lent 1
+# Deux élèves : celui du Livre, et celui de l’épilogue. Même taille, autre leçon.
+réseau élève = prolonge
+réseau noms = transpose
+
+# ==============================================================================
+section « I. Le vent, l’oiseau »
+# ==============================================================================
+à 0:00 fondu 0.9
+à 0:00 lumière mémoire 0.95 noir-blanc 1 intensité 0.8 teinte 0
+de 0:00 à 0:24 lumière noir-blanc 1→0.6 intensité 0.8→0.95
+# Le vent et la pluie d’abord ; puis ils se taisent, et l’oiseau chante seul : c’est lui que la pièce écoute.
+de 0:00 à 0:07 pluie densité 0.06→0.02 hauteur la4 étendue 2 eau 0.5 force 0.1→0.03 dévie 0
+de 0:00.5 à 0:07 soupir voyelle ou→u filtre bande 500→1400 force 0.2 pan -0.4 réverbe 0.6
+de 0:21 à 0:25.5 soupir voyelle u→ou filtre bande 1200→500 force 0.14 pan 0.4 réverbe 0.6
+à 0:07 pensée « Un oiseau. Je l’écoute : son pouls, sa note. » durée 7s
+à 0:05 verre tire chant toutes 0.36s répète 47 force 0.15 résonance 0.6 pan 0.2 réverbe 0.3 si oiseau vif
+à 0:05 verre tire chant toutes 0.4s répète 42 force 0.15 résonance 0.6 pan 0.2 réverbe 0.3 si oiseau posé
+à 0:05 verre tire chant toutes 0.45s répète 37 force 0.15 résonance 0.6 pan 0.2 réverbe 0.3 si oiseau lent
+soit pouls = écoute pouls verre de 0:05 à 0:22
+soit ton = écoute hauteur verre de 0:05 à 0:22
+
+# ==============================================================================
+section « II. Imiter »
+# ==============================================================================
+de 0:24 à 0:42 lumière noir-blanc 0.6→0.3 intensité 0.95→1.0 teinte 0→40
+de 0:22 à 0:42 pluie densité 0.02→0.05 hauteur la4 étendue 2 eau 0.5 force 0.03→0.07 dévie 0
+à 0:25 pensée « Je l’imite : à son pouls, sur sa note. » durée 7s
+# Une corde, au pouls de l’oiseau, sur sa note — à l’octave des hommes (« horloge ») ; l’oiseau répond ; puis des
+# bouches, sans mots encore.
+à 0:24 corde motif ton _ ton ton _ ton ton ton horloge toutes pouls répète 2 durée 0.5s force 0.22 sature 0.15 pan -0.2 réverbe 0.4 dévie 0
+à 0:30.4 verre tire chant toutes pouls répète 8 force 0.12 résonance 0.6 pan 0.3 réverbe 0.3
+à 0:31.2 chœur « li li li li li li li li » sur ton horloge syllabe pouls voix 3 registre alto vibrato 0.2 souffle 0.2 force 0.12 pan 0 réverbe 0.5 dévie 0
+à 0:35.2 corde motif ton ton ton ton ton ton ton ton horloge toutes pouls répète 2 durée 0.5s force 0.22→0.18 sature 0.15 pan -0.2 réverbe 0.4 dévie 0
+
+# ==============================================================================
+section « III. Par cœur »
+# ==============================================================================
+à 0:41.6 espace chambre
+de 0:42 à 1:46 lumière mémoire 0.95→0.955 noir-blanc 0.3 intensité 1.0 teinte 40→90
+à 0:44 pensée « Deux notes. À moi la troisième ; la cloche dit ce qu’il fallait. » durée 8s
+de 0:42 à 1:46 orgue -106° jeu flûte force 0.05→0.09 réverbe 0.5
+# La classe. Une mesure vaut six pouls : deux notes, puis la réponse et la cloche. Gauche : des appels déjà vus.
+# Droite : des appels jamais vus, une demi-mesure plus tard — une note à chaque pouls, d’une oreille à l’autre.
+# D’une ligne à la suivante, seules les époques changent. L’élève vieillit lentement d’abord : 0 à 10, puis 11 à 20.
+à 0:42 corde interroge élève vues question toutes pouls×6 répète 6 époques 0→10 octave 1 durée pouls×2 force 0.36 sature 0.2 pan -0.8 réverbe 0.3
+à 0:42 verre interroge élève vues réponse toutes pouls×6 répète 6 époques 0→10 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan -0.8 réverbe 0.3
+à 0:42 cloche interroge élève vues vérité toutes pouls×6 répète 6 époques 0→10 octave 3 force 0.18 résonance 0.5 pan -0.8 réverbe 0.7
+à 0:43.2 corde interroge élève inédites question toutes pouls×6 répète 6 époques 0→10 octave 1 durée pouls×2 force 0.36 sature 0.2 pan 0.8 réverbe 0.3
+à 0:43.2 verre interroge élève inédites réponse toutes pouls×6 répète 6 époques 0→10 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan 0.8 réverbe 0.3
+à 0:43.2 cloche interroge élève inédites vérité toutes pouls×6 répète 6 époques 0→10 octave 3 force 0.18 résonance 0.5 pan 0.8 réverbe 0.7
+
+à 0:56.4 corde interroge élève vues question toutes pouls×6 répète 6 époques 11→20 octave 1 durée pouls×2 force 0.36 sature 0.2 pan -0.8 réverbe 0.3
+à 0:56.4 verre interroge élève vues réponse toutes pouls×6 répète 6 époques 11→20 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan -0.8 réverbe 0.3
+à 0:56.4 cloche interroge élève vues vérité toutes pouls×6 répète 6 époques 11→20 octave 3 force 0.18 résonance 0.5 pan -0.8 réverbe 0.7
+à 0:57.6 corde interroge élève inédites question toutes pouls×6 répète 6 époques 11→20 octave 1 durée pouls×2 force 0.36 sature 0.2 pan 0.8 réverbe 0.3
+à 0:57.6 verre interroge élève inédites réponse toutes pouls×6 répète 6 époques 11→20 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan 0.8 réverbe 0.3
+à 0:57.6 cloche interroge élève inédites vérité toutes pouls×6 répète 6 époques 11→20 octave 3 force 0.18 résonance 0.5 pan 0.8 réverbe 0.7
+
+# Il sait par cœur. À gauche il est juste ; à droite il affabule, de la même voix nette.
+à 1:10.8 corde interroge élève vues question toutes pouls×6 répète 14 époques 24→94 octave 1 durée pouls×2 force 0.36 sature 0.2 pan -0.8 réverbe 0.3
+à 1:10.8 verre interroge élève vues réponse toutes pouls×6 répète 14 époques 24→94 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan -0.8 réverbe 0.3
+à 1:10.8 cloche interroge élève vues vérité toutes pouls×6 répète 14 époques 24→94 octave 3 force 0.18 résonance 0.5 pan -0.8 réverbe 0.7
+à 1:12 corde interroge élève inédites question toutes pouls×6 répète 14 époques 24→94 octave 1 durée pouls×2 force 0.36 sature 0.2 pan 0.8 réverbe 0.3
+à 1:12 verre interroge élève inédites réponse toutes pouls×6 répète 14 époques 24→94 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan 0.8 réverbe 0.3
+à 1:12 cloche interroge élève inédites vérité toutes pouls×6 répète 14 époques 24→94 octave 3 force 0.18 résonance 0.5 pan 0.8 réverbe 0.7
+à 1:16 pensée « À gauche, ce que j’ai déjà vu : je le sais. À droite, le reste : je me trompe, sans hésiter. » durée 10s
+
+# Premier tour. On lui rend deux notes, et plus personne ne répond à sa place.
+à 1:47.2 corde motif 53° 84° toutes pouls durée pouls force 0.7 sature 0.2 pan 0 réverbe 0.3 dévie 0
+à 1:48 verre interroge élève seul depuis 0° 31° toutes pouls répète 13 époques 96 octave 1 température 0 force 0.45 résonance 0.7 pan 0 réverbe 0.3
+à 1:48 pensée « Seul, maintenant. Je déraille au premier pas. » durée 6s
+
+# ==============================================================================
+section « IV. Comprendre »
+# ==============================================================================
+de 1:55.2 à 3:00 lumière mémoire 0.955→0.96 noir-blanc 0.3→0 intensité 1.0→1.08 teinte 90→160
+de 1:55.2 à 2:20.4 orgue -106° jeu flûte force 0.09→0.1 réverbe 0.5
+à 1:55.2 corde interroge élève vues question toutes pouls×6 répète 10 époques 100→180 octave 1 durée pouls×2 force 0.36 sature 0.2 pan -0.8 réverbe 0.3
+à 1:55.2 verre interroge élève vues réponse toutes pouls×6 répète 10 époques 100→180 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan -0.8 réverbe 0.3
+à 1:55.2 cloche interroge élève vues vérité toutes pouls×6 répète 10 époques 100→180 octave 3 force 0.18 résonance 0.5 pan -0.8 réverbe 0.7
+à 1:56.4 corde interroge élève inédites question toutes pouls×6 répète 10 époques 100→180 octave 1 durée pouls×2 force 0.36 sature 0.2 pan 0.8 réverbe 0.3
+à 1:56.4 verre interroge élève inédites réponse toutes pouls×6 répète 10 époques 100→180 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan 0.8 réverbe 0.3
+à 1:56.4 cloche interroge élève inédites vérité toutes pouls×6 répète 10 époques 100→180 octave 3 force 0.18 résonance 0.5 pan 0.8 réverbe 0.7
+
+# Deuxième tour, du même départ.
+à 2:21.6 corde motif 53° 84° toutes pouls durée pouls force 0.7 sature 0.2 pan 0 réverbe 0.3 dévie 0
+à 2:22.4 verre interroge élève seul depuis 0° 31° toutes pouls répète 26 époques 185 octave 1 température 0 force 0.45 résonance 0.7 pan 0 réverbe 0.3
+à 2:23 pensée « Quelques pas, cette fois. » durée 6s
+
+de 2:34.8 à 3:00 orgue -106° -75° jeu flûte force 0.1→0.12 réverbe 0.5
+à 2:34.8 corde interroge élève vues question toutes pouls×6 répète 10 époques 190→420 octave 1 durée pouls×2 force 0.36 sature 0.2 pan -0.8 réverbe 0.3
+à 2:34.8 verre interroge élève vues réponse toutes pouls×6 répète 10 époques 190→420 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan -0.8 réverbe 0.3
+à 2:34.8 cloche interroge élève vues vérité toutes pouls×6 répète 10 époques 190→420 octave 3 force 0.18 résonance 0.5 pan -0.8 réverbe 0.7
+à 2:36 corde interroge élève inédites question toutes pouls×6 répète 10 époques 190→420 octave 1 durée pouls×2 force 0.36 sature 0.2 pan 0.8 réverbe 0.3
+à 2:36 verre interroge élève inédites réponse toutes pouls×6 répète 10 époques 190→420 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan 0.8 réverbe 0.3
+à 2:36 cloche interroge élève inédites vérité toutes pouls×6 répète 10 époques 190→420 octave 3 force 0.18 résonance 0.5 pan 0.8 réverbe 0.7
+
+# ==============================================================================
+section « V. Le tour »
+# ==============================================================================
+de 3:01.6 à 3:27 lumière mémoire 0.96 noir-blanc 0 intensité 1.08→1.0 teinte 160→200
+# Troisième tour, du même départ : cinquante-deux réponses, et la dernière est la première note.
+à 3:01.6 corde motif 53° 84° toutes pouls durée pouls force 0.7 sature 0.2 pan 0 réverbe 0.3 dévie 0
+à 3:02.4 verre interroge élève seul depuis 0° 31° toutes pouls époques 460 octave 1 température 0 force 0.45 résonance 0.7 pan 0 réverbe 0.3
+à 3:22.8 pensée « Cinquante-trois pas égaux. La première note revient. » durée 5s
+# L’épilogue se tiendra plus loin : même classe, mêmes oreilles, sous un gain d’ensemble plus bas.
+de 3:25.6 à 3:28 fondu 0.9→0.36
+
+# ==============================================================================
+section « VI. Les noms »
+# ==============================================================================
+de 3:28.4 à 4:00 lumière mémoire 0.96→0.94 noir-blanc 0→0.8 intensité 1.0→0.8 teinte 200→0
+à 3:29 pensée « Les noms, maintenant. Une autre leçon. » durée 7s
+de 3:28.4 à 4:00 orgue -75° jeu flûte force 0.08→0.04 réverbe 0.5
+de 3:38 à 3:52 chœur « nomina rerum » sur 0° 9° 17° 9° 0° voix 3 registre alto vibrato 0.25 souffle 0.15 force 0.26 pan 0 réverbe 0.6 dévie 0
+à 3:28.4 corde interroge noms vues question toutes pouls×6 répète 6 époques 0→16 octave 1 durée pouls×2 force 0.36 sature 0.2 pan -0.8 réverbe 0.3
+à 3:28.4 verre interroge noms vues réponse toutes pouls×6 répète 6 époques 0→16 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan -0.8 réverbe 0.3
+à 3:28.4 cloche interroge noms vues vérité toutes pouls×6 répète 6 époques 0→16 octave 3 force 0.18 résonance 0.5 pan -0.8 réverbe 0.7
+à 3:29.6 corde interroge noms inédites question toutes pouls×6 répète 6 époques 0→16 octave 1 durée pouls×2 force 0.36 sature 0.2 pan 0.8 réverbe 0.3
+à 3:29.6 verre interroge noms inédites réponse toutes pouls×6 répète 6 époques 0→16 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan 0.8 réverbe 0.3
+à 3:29.6 cloche interroge noms inédites vérité toutes pouls×6 répète 6 époques 0→16 octave 3 force 0.18 résonance 0.5 pan 0.8 réverbe 0.7
+
+à 3:42.8 corde interroge noms vues question toutes pouls×6 répète 6 époques 18→40 octave 1 durée pouls×2 force 0.36 sature 0.2 pan -0.8 réverbe 0.3
+à 3:42.8 verre interroge noms vues réponse toutes pouls×6 répète 6 époques 18→40 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan -0.8 réverbe 0.3
+à 3:42.8 cloche interroge noms vues vérité toutes pouls×6 répète 6 époques 18→40 octave 3 force 0.18 résonance 0.5 pan -0.8 réverbe 0.7
+à 3:44 corde interroge noms inédites question toutes pouls×6 répète 6 époques 18→40 octave 1 durée pouls×2 force 0.36 sature 0.2 pan 0.8 réverbe 0.3
+à 3:44 verre interroge noms inédites réponse toutes pouls×6 répète 6 époques 18→40 octave 1 température 0.4 noyau 0.3 halo 0.9 force 0.45 résonance 0.7 pan 0.8 réverbe 0.3
+à 3:44 cloche interroge noms inédites vérité toutes pouls×6 répète 6 époques 18→40 octave 3 force 0.18 résonance 0.5 pan 0.8 réverbe 0.7
+à 3:50 pensée « Les noms s’apprennent par cœur ; ils ne se comprennent pas. » durée 9s
+de 4:00 à 4:06 fondu 0.36→0

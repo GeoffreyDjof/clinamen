@@ -1,0 +1,117 @@
+titre « La Treizième Marche »
+sous-titre « Valse pour deux mains, un verre et un pas de trop »
+auteur « Codex »
+graine 1312
+tempo 120
+durée 2:37
+espace chambre
+mode la éolien
+clinamen 0.06
+
+section « Les mains courantes »
+à 0:00 fondu 0.84
+à 0:00 lumière mémoire 0.94 intensité 0.69 noir-blanc 0.38
+# Une main monte trois notes et saute à la quatrième. L'autre répond d'en bas.
+à 0:00 corde motif la4 _ do5 si4 _ mi5 toutes 0.25s durée 0.69s force 0.75 sourdine 0.10 pan -0.32 dévie 0
+à 0:02.5 corde motif mi4 _ si3 do4 _ la3 toutes 0.25s durée 0.58s force 0.55 sourdine 0.21 pan 0.4 dévie 0
+à 0:05.5 verre mi5 force 0.32 résonance 0.48 pan 0.52 dévie 0
+à 0:06 corde motif la3 _ do4 si3 _ mi4 toutes 0.25s durée 0.62s force 0.67 sourdine 0.14 pan -0.18 dévie 0
+à 0:09 verre motif sol4 _ mi4 _ ré4 do4 toutes 0.25s force 0.29 résonance 0.52 pan 0.29 dévie 0
+de 0:09.5 à 0:11.92 orgue mi3 si3 jeu flûte force 0.04→0.17 réverbe 0.32
+
+section « Douze marches »
+# Quatre mesures de trois temps. La basse marque le parquet sous les deux mains.
+à 0:12 corde motif la2 _ _ mi3 _ _ fa2 _ _ mi2 _ _ toutes 1t répète 2 durée 0.63s force 0.75 sourdine 0.27 dévie 0
+à 0:12 corde motif _ mi4 do4 _ fa4 ré4 _ do4 la3 _ si3 sol#3 toutes 1t répète 2 durée 0.34s force 0.46 sourdine 0.32 pan 0.2 dévie 0
+à 0:12 corde motif la4 _ do5 si4 _ mi5 toutes 0.25s durée 0.54s force 0.67 pan -0.2 dévie 0
+à 0:15 verre motif do5 _ la4 _ sol4 _ mi4 toutes 0.25s résonance 0.48 force 0.32 pan 0.38 dévie 0
+à 0:18 corde motif do5 _ mi5 ré5 _ sol5 toutes 0.25s durée 0.56s force 0.62 pan -0.2 dévie 0
+à 0:21 verre motif fa5 _ mi5 _ ré5 _ si4 toutes 0.25s résonance 0.54 force 0.33 pan 0.34 dévie 0
+à 0:24 corde motif fa2 _ _ do3 _ _ ré3 _ _ mi2 _ _ toutes 1t répète 2 durée 0.62s force 0.77 sourdine 0.25 dévie 0
+à 0:24 batterie motif "k.h.h.k...h." toutes 0.5t répète 4 force 0.28 dévie 0
+à 0:24 corde motif _ la3 mi4 _ sol3 mi4 _ la3 fa4 _ sol#3 ré4 toutes 1t répète 2 durée 0.33s force 0.5 sourdine 0.36 pan 0.2 dévie 0
+de 0:24 à 0:29.9 orgue fa3 do4 mi4 jeu céleste force 0.12→0.24 réverbe 0.42
+à 0:25.5 corde motif la4 _ do5 si4 _ mi5 toutes 0.25s durée 0.55s force 0.66 pan -0.2 dévie 0
+à 0:28.5 verre motif la5 _ sol5 _ mi5 toutes 0.25s résonance 0.54 force 0.29 pan 0.4 dévie 0.4
+de 0:30 à 0:35.8 orgue mi3 si3 ré4 jeu flûte force 0.15→0.28
+à 0:31.5 corde motif la4 _ do5 si4 _ mi5 ré5 _ do5 _ si4 _ toutes 0.25s durée 0.5s force 0.7 pan -0.24 dévie 0
+à 0:35 verre si4 renverse durée 0.85s force 0.32 résonance 0.58 pan 0.55 dévie 0
+
+section « Le verre boîte »
+# À 120, douze temps font six secondes. Le verre prend la demi-seconde suivante.
+de 0:36 à 1:02 lumière mémoire 0.965 intensité 0.85→1.10 noir-blanc 0
+à 0:36 corde motif la2 _ _ mi3 _ _ fa2 _ _ mi2 _ _ _ toutes 1t répète 4 durée 0.61s force 0.8 sourdine 0.29 dévie 0
+à 0:36 batterie motif "k.h.h.k.h.h.k.h.h.k.h.t..." toutes 0.5t répète 4 force 0.38 dévie 0
+à 0:36 corde motif la4 _ do5 si4 _ mi5 toutes 0.25s durée 0.63s force 0.7 pan -0.28 dévie 0
+à 0:38.25 verre motif mi5 _ ré5 _ la4 toutes 0.25s résonance 0.54 force 0.38 pan 0.36
+à 0:42 verre mi5 force 0.66 résonance 0.65 pan 0.55 dévie 0
+à 0:42.5 corde motif do5 _ mi5 ré5 _ sol5 toutes 0.25s durée 0.61s force 0.69 pan -0.22 dévie 0
+de 0:44 à 0:48.2 orgue fa3 do4 mi4 la4 jeu céleste force 0.13→0.25
+à 0:48.5 verre ré5 force 0.69 résonance 0.65 pan 0.29 dévie 0
+à 0:49 corde motif ré5 _ fa5 mi5 _ la5 toutes 0.25s durée 0.58s force 0.65 pan -0.13 dévie 0
+à 0:51.25 verre motif la5 _ sol5 _ mi5 toutes 0.25s force 0.37 résonance 0.55 pan 0.32 dévie 0.5
+à 0:55 verre do5 force 0.7 résonance 0.67 pan 0.05 dévie 0
+à 0:55.5 corde motif si4 _ ré5 do5 _ fa5 mi5 _ ré5 _ si4 sol#4 toutes 0.25s durée 0.59s force 0.72 pan -0.2 dévie 0
+de 0:58.5 à 1:01.4 orgue mi3 si3 ré4 sol#4 jeu principal force 0.15→0.28
+à 1:01.5 verre si4 force 0.67 résonance 0.62 pan -0.28 dévie 0
+
+section « Le palier »
+# Quatre vers, comme deux personnes qui se parlent à travers la rampe.
+de 1:02 à 1:26 lumière mémoire 0.975 intensité 0.67 noir-blanc 0.2
+de 1:02 à 1:07.85 orgue fa3 do4 mi4 jeu céleste force 0.22→0.29 pan -0.15
+de 1:02.5 à 1:06.8 chœur « Ton pas danse dans le bois » sur la4 do5 si4 mi5 ré5 do5 la4 voix 2 registre alto souffle 0.13 vibrato 0.33 force 0.48 pan -0.37 dévie 0
+à 1:07 verre la4 force 0.33 résonance 0.6 pan 0.48
+de 1:08 à 1:13.9 orgue ré3 la3 do4 mi4 jeu flûte force 0.24 pan 0.12
+de 1:08.5 à 1:12.8 chœur « Le mien dort sous la rampe » sur mi4 sol4 fa4 la4 sol4 mi4 ré4 voix 2 registre ténor souffle 0.16 vibrato 0.31 force 0.51 pan 0.32 dévie 0
+à 1:13 verre mi5 force 0.36 résonance 0.6 pan -0.45
+de 1:14 à 1:19.8 orgue do3 sol3 si3 jeu céleste force 0.24→0.32
+de 1:14.5 à 1:18.9 chœur « Qui de nous deux a tourné » sur sol4 la4 do5 si4 ré5 mi5 ré5 voix 3 registre alto souffle 0.12 vibrato 0.45 force 0.51 pan -0.24 dévie 0
+de 1:20 à 1:25.8 orgue mi3 si3 ré4 jeu principal force 0.25→0.33
+de 1:20.5 à 1:25 chœur « La clef dans le bois du bal » sur si3 ré4 fa4 mi4 ré4 si3 mi4 voix 2 registre ténor souffle 0.14 vibrato 0.48 force 0.52 pan 0.27 dévie 0
+à 1:24.5 verre motif si4 _ ré5 _ sol#5 toutes 0.25s force 0.42 résonance 0.51 pan 0.08 dévie 0
+
+section « Les pieds ont compris »
+# Le temps surnuméraire est maintenant confié à la basse, au centre du mix.
+de 1:26 à 1:51 lumière mémoire 0.955 intensité 1.15→1.4 noir-blanc 0
+à 1:26 corde motif la2 _ _ mi3 _ _ fa2 _ _ mi2 _ _ mi3 toutes 1t répète 4 durée 0.58s force 0.87 sourdine 0.19 dévie 0
+à 1:26 batterie motif "k.h.s.hk..s.k.h.s.hk..h.k." toutes 0.5t répète 3 force 0.52 dévie 0
+à 1:26 corde motif la4 _ do5 si4 _ mi5 toutes 0.25s durée 0.66s force 0.77 pan -0.3 dévie 0
+à 1:26.75 verre motif mi4 _ sol4 fa4 _ si4 toutes 0.25s force 0.41 résonance 0.6 pan 0.36 dévie 0
+de 1:26 à 1:32.3 orgue la2 mi3 si3 do4 jeu roue force 0.21→0.32 trémolo 0.33
+à 1:32.5 corde motif do5 _ mi5 ré5 _ sol5 toutes 0.25s durée 0.63s force 0.78 pan -0.3 dévie 0
+à 1:33.25 verre motif sol4 _ si4 la4 _ ré5 toutes 0.25s force 0.42 résonance 0.6 pan 0.36 dévie 0
+de 1:32.5 à 1:38.9 orgue fa2 do3 mi3 la3 jeu roue force 0.32 trémolo 0.36
+à 1:39 corde motif ré5 _ fa5 mi5 _ la5 sol5 _ mi5 _ do5 _ toutes 0.25s durée 0.58s force 0.72 pan -0.28 dévie 0
+à 1:39.75 verre motif la4 _ do5 si4 _ mi5 ré5 _ si4 _ sol4 toutes 0.25s force 0.4 résonance 0.64 pan 0.38 dévie 0
+de 1:39 à 1:45.3 orgue ré3 la3 do4 fa4 jeu principal force 0.28→0.36
+à 1:45.5 batterie motif "k.h.s.hk..s.k.h.s.kt..t.k." toutes 0.5t force 0.56 dévie 0
+à 1:45.5 corde motif mi5 _ sol#5 fa5 _ si5 la5 _ sol#5 _ fa5 mi5 toutes 0.25s durée 0.61s force 0.77 pan -0.22 dévie 0
+à 1:47.75 verre motif si5 _ la5 _ sol#5 _ fa5 mi5 ré5 _ si4 _ toutes 0.25s résonance 0.52 force 0.48 pan 0.4 dévie 0.64
+de 1:45.5 à 1:51.45 orgue mi3 si3 ré4 fa4 jeu principal force 0.33→0.38
+à 1:49.5 verre mi5 renverse durée 1.8s résonance 0.88 force 0.52 pan 0.28 dévie 0
+# La rampe s'arrête. Les résonances ont quatre secondes avant la reprise.
+à 1:52 lumière mémoire 0.92 intensité 0.42 noir-blanc 0.55
+
+section « Redescendre »
+de 1:56 à 2:20 lumière mémoire 0.96 intensité 0.86→0.69 noir-blanc 0
+à 1:56 corde motif la2 _ _ mi3 _ _ fa2 _ _ mi2 _ _ toutes 1t répète 2 durée 0.57s force 0.68 sourdine 0.34 dévie 0
+à 1:56 verre motif mi5 _ si4 do5 _ la4 toutes 0.25s force 0.58 résonance 0.69 pan 0.28 dévie 0
+à 1:59 corde motif mi4 _ si3 do4 _ la3 toutes 0.25s durée 0.58s force 0.57 pan -0.4 dévie 0
+à 2:02 verre motif sol5 _ ré5 mi5 _ do5 toutes 0.25s force 0.53 résonance 0.64 pan 0.25 dévie 0
+de 2:02 à 2:07.9 orgue fa3 do4 mi4 jeu céleste force 0.23→0.16
+à 2:05 corde motif sol4 _ ré4 mi4 _ do4 toutes 0.25s durée 0.61s force 0.56 pan -0.29 dévie 0
+à 2:08 corde motif ré3 _ _ la3 _ _ mi3 _ _ si2 _ _ toutes 1t durée 0.55s force 0.61 sourdine 0.34 dévie 0
+à 2:08 verre motif la5 _ mi5 fa5 _ ré5 toutes 0.25s force 0.51 résonance 0.61 pan 0.22 dévie 0
+de 2:10 à 2:14 chœur « Dans le bois » sur la4 sol4 mi4 voix 2 registre alto force 0.31→0.21 vibrato 0.26 pan -0.3 dévie 0
+de 2:14 à 2:19.8 orgue mi3 si3 ré4 jeu flûte force 0.21→0.12
+à 2:15 corde motif mi5 _ si4 do5 _ la4 toutes 0.5s durée 0.84s force 0.61 pan -0.14 dévie 0
+
+section « Une marche dans la poche »
+de 2:20 à 2:33 lumière mémoire 0.977 intensité 0.68→0.43 noir-blanc 0.18
+à 2:20 corde motif la3 _ do4 si3 _ mi4 toutes 0.5s durée 0.85s force 0.53 pan -0.28 dévie 0
+à 2:23 verre mi5 force 0.31 résonance 0.72 pan 0.37 dévie 0
+à 2:26 corde la2 mi3 si3 durée 2.4s force 0.54 sourdine 0.16 pan 0 dévie 0
+à 2:29 verre do5 force 0.27 résonance 0.59 pan -0.15 dévie 0
+à 2:32 corde la4 durée 1.2s force 0.55 sourdine 0.1 pan 0 dévie 0
+à 2:32.5 verre la5 force 0.38 résonance 0.88 pan 0.2 dévie 0
+de 2:33 à 2:37 fondu 0.84→0

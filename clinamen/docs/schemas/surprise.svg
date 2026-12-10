@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="334" viewBox="0 0 960 334" role="img" aria-labelledby="titre desc">
+<title id="titre">La surprise d’une note, en bits</title>
+<desc id="desc">Seize notes d’une corde. La surprise du premier do vaut 3,6 bits ; à mesure que l’alternance do-ré se répète, elle tombe presque à zéro ; le sol de la treizième note la fait remonter à 13,9 bits.</desc>
+<rect x="0" y="0" width="960" height="334" rx="16" fill="#050508"/>
+<text x="40" y="48" font-size="14" letter-spacing="1" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#e5c687">04</text>
+<text x="80" y="48" font-size="22" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">La surprise d’une note, en bits</text>
+<text x="40" y="76" font-size="14" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#a8a192">une corde joue do ré do ré… ; à la treizième note, un sol</text>
+<g transform="scale(1.3333333)">
+<line x1="60" y1="222" x2="690" y2="222" stroke-width="1" stroke="#56524a"/>
+<text x="52" y="226" font-size="10.5" text-anchor="end" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">0</text>
+<line x1="60" y1="200.6" x2="690" y2="200.6" stroke-width="1" stroke="#56524a"/>
+<text x="52" y="204.6" font-size="10.5" text-anchor="end" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">2</text>
+<line x1="60" y1="179.1" x2="690" y2="179.1" stroke-width="1" stroke="#56524a"/>
+<text x="52" y="183.1" font-size="10.5" text-anchor="end" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">4</text>
+<line x1="60" y1="157.7" x2="690" y2="157.7" stroke-width="1" stroke="#56524a"/>
+<text x="52" y="161.7" font-size="10.5" text-anchor="end" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">6</text>
+<line x1="60" y1="136.3" x2="690" y2="136.3" stroke-width="1" stroke="#56524a"/>
+<text x="52" y="140.3" font-size="10.5" text-anchor="end" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">8</text>
+<line x1="60" y1="114.9" x2="690" y2="114.9" stroke-width="1" stroke="#56524a"/>
+<text x="52" y="118.9" font-size="10.5" text-anchor="end" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">10</text>
+<line x1="60" y1="93.4" x2="690" y2="93.4" stroke-width="1" stroke="#56524a"/>
+<text x="52" y="97.4" font-size="10.5" text-anchor="end" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">12</text>
+<line x1="60" y1="72" x2="690" y2="72" stroke-width="1" stroke="#56524a"/>
+<text x="52" y="76" font-size="10.5" text-anchor="end" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">14</text>
+<text x="52" y="66" font-size="11" text-anchor="end" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-style="italic" fill="#a8a192">bits</text>
+<rect x="72" y="183.6" width="24" height="38.4" rx="2" fill="#f39a86"/>
+<text x="84" y="178.6" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">3,6</text>
+<text x="84" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">do</text>
+<rect x="110.5" y="172.9" width="24" height="49.1" rx="2" fill="#f39a86"/>
+<text x="122.5" y="167.9" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">4,6</text>
+<text x="122.5" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">ré</text>
+<rect x="149" y="203" width="24" height="19" rx="2" fill="#f39a86"/>
+<text x="161" y="198" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">1,8</text>
+<text x="161" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">do</text>
+<rect x="187.5" y="214.5" width="24" height="7.5" rx="2" fill="#f39a86"/>
+<text x="199.5" y="209.5" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">0,7</text>
+<text x="199.5" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">ré</text>
+<rect x="226" y="219.3" width="24" height="2.7" rx="2" fill="#f39a86"/>
+<text x="238" y="214.3" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">0,3</text>
+<text x="238" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">do</text>
+<rect x="264.5" y="221" width="24" height="1" rx="2" fill="#f39a86"/>
+<text x="276.5" y="216" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">0,1</text>
+<text x="276.5" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">ré</text>
+<rect x="303" y="221" width="24" height="1" rx="2" fill="#f39a86"/>
+<text x="315" y="216" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">0,0</text>
+<text x="315" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">do</text>
+<rect x="341.5" y="221" width="24" height="1" rx="2" fill="#f39a86"/>
+<text x="353.5" y="216" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">0,0</text>
+<text x="353.5" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">ré</text>
+<rect x="380" y="221" width="24" height="1" rx="2" fill="#f39a86"/>
+<text x="392" y="216" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">0,0</text>
+<text x="392" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">do</text>
+<rect x="418.5" y="221" width="24" height="1" rx="2" fill="#f39a86"/>
+<text x="430.5" y="216" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">0,0</text>
+<text x="430.5" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">ré</text>
+<rect x="457" y="221" width="24" height="1" rx="2" fill="#f39a86"/>
+<text x="469" y="216" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">0,0</text>
+<text x="469" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">do</text>
+<rect x="495.5" y="221" width="24" height="1" rx="2" fill="#f39a86"/>
+<text x="507.5" y="216" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">0,0</text>
+<text x="507.5" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">ré</text>
+<rect x="534" y="73.2" width="24" height="148.8" rx="2" fill="#e5c687"/>
+<text x="546" y="68.2" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">13,9</text>
+<text x="546" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">sol</text>
+<rect x="572.5" y="207.5" width="24" height="14.5" rx="2" fill="#f39a86"/>
+<text x="584.5" y="202.5" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">1,4</text>
+<text x="584.5" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">ré</text>
+<rect x="611" y="216.9" width="24" height="5.1" rx="2" fill="#f39a86"/>
+<text x="623" y="211.9" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">0,5</text>
+<text x="623" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">do</text>
+<rect x="649.5" y="221" width="24" height="1" rx="2" fill="#f39a86"/>
+<text x="661.5" y="216" font-size="10.5" text-anchor="middle" font-family="'SF Mono',SFMono-Regular,Menlo,Consolas,monospace" fill="#a8a192">0,0</text>
+<text x="661.5" y="238" font-size="11.5" text-anchor="middle" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" fill="#ede6d6">ré</text>
+</g>
+</svg>

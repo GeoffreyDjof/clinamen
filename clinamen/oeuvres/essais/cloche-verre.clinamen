@@ -1,0 +1,12 @@
+titre « Essai — Cloche et verre »
+graine 12
+tempo 72
+durée 0:18
+espace cathédrale
+clinamen 0.3
+mode ré dorien
+
+à 0:00.5 cloche ré4 force 0.75 résonance 1.1 dévie 0
+à 0:04 cloche fa4 la4 ré5 force 0.7 résonance 1.0 dévie 0.5
+à 0:08 verre la4 do5 mi5 force 0.7 résonance 1.2 dévie 0.6
+à 0:12 cloche ré4 renverse vitesse 0.75 force 0.65 dévie 0

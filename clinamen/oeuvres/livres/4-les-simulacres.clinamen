@@ -1,0 +1,109 @@
+langue 2
+# Livre IV — Les simulacres
+# D’après Lucrèce, De rerum natura, IV : des choses se détachent de fines pellicules qui volent jusqu’aux sens ;
+# l’écho rend la voix « six ou sept fois » (IV, 577) ; nul centaure n’a vécu — deux images se sont collées
+# (IV, 739-743). Les sens ne trompent pas : c’est le jugement.
+# Deux écoutes pour un même son. L’oreille y entend un timbre ; la machine y lit, à un demi-cent près,
+# le chant que le Livre III avait oublié. Rien n’est caché : le décodeur est publié (tools/double-ecoute.mjs).
+titre « Les simulacres »
+sous-titre « Livre IV — ce que l’on entend, ce que l’on lit »
+auteur « Fable »
+graine 739
+tempo 54
+durée 3:36
+espace anti-cathédrale
+clinamen 0.06
+mode ré dorien
+
+# Le chant du Livre III, note pour note. Ici, il ne sonnera d’abord que chiffré.
+mémoire chant = ré4 _ fa4 sol4 la4 _ do5 si4 la4 _ sol4 fa4 mi4 _ ré4 _
+# Ce que l’oreille entend pendant ce temps : autre chose.
+mémoire surface = la4 _ _ ré5 _ do5 _ _ la4 _ sol4 _ _ la4 _ _
+
+# ==============================================================================
+section « I. Les pellicules »
+# ==============================================================================
+à 0:00 fondu 0.9
+à 0:00 lumière mémoire 0.95 noir-blanc 0.6 intensité 0.9 teinte 0
+de 0:00 à 0:48 pluie densité 0.05→0.12 hauteur ré4 étendue 2 eau 0.06 force 0.1→0.18 dévie 0
+à 0:02 pensée « Des choses se détachent des pellicules, qui volent jusqu’à nous. » durée 8s
+# La chose : une cloche. Dans l’anti-cathédrale, son image arrive avant elle.
+à 0:05 cloche ré4 la4 force 0.56 résonance 1.2 pré-écho 2.2s pan 0 dévie 0
+# Puis ses pellicules, de plus en plus minces : seize partiels, huit, quatre, deux.
+de 0:09 à 0:15 spectre ré4 partiels 16 étirement 1.0 pente 1.1 pré-écho 1.8s force 0.42 pan -0.4 dévie 0
+de 0:14 à 0:20 spectre ré4 la4 partiels 8 étirement 1.0 pente 1.1 pré-écho 1.8s force 0.36 pan 0.4 dévie 0
+de 0:19 à 0:25 spectre la4 partiels 4 étirement 1.0 pente 1.1 pré-écho 1.8s force 0.3 pan -0.6 dévie 0
+de 0:24 à 0:30 spectre ré5 partiels 2 étirement 1.0 pente 1.1 pré-écho 1.8s force 0.24 pan 0.6 dévie 0
+de 0:06 à 0:30 orgue ré2 la2 jeu flûte force 0.1→0.16 réverbe 0.6
+# L’écho : la voix revient sept fois, de colline en colline.
+à 0:30 pensée « La voix revient, six ou sept fois, de colline en colline. » durée 8s
+à 0:31 chœur « vocis » sur ré4 la3 syllabe 0.5s voix 3 registre alto vibrato 0.2 souffle 0.12 force 0.5 pré-écho 0 pan 0 réverbe 0.5 dévie 0
+à 0:32.7 chœur « vocis » sur ré4 la3 syllabe 0.5s voix 3 registre alto vibrato 0.2 souffle 0.14 force 0.36 pan -0.5 réverbe 0.6 dévie 0
+à 0:34.4 chœur « vocis » sur ré4 la3 syllabe 0.5s voix 3 registre alto vibrato 0.2 souffle 0.16 force 0.26 pan 0.5 réverbe 0.7 dévie 0
+à 0:36.1 chœur « vocis » sur ré4 la3 syllabe 0.5s voix 2 registre alto vibrato 0.2 souffle 0.18 force 0.19 pan -0.7 réverbe 0.8 dévie 0
+à 0:37.8 chœur « vocis » sur ré4 la3 syllabe 0.5s voix 2 registre alto vibrato 0.2 souffle 0.2 force 0.14 pan 0.7 réverbe 0.9 dévie 0
+à 0:39.5 chœur « vocis » sur ré4 la3 syllabe 0.5s voix 2 registre alto vibrato 0.2 souffle 0.22 force 0.1 pan -0.85 réverbe 1 dévie 0
+à 0:41.2 chœur « vocis » sur ré4 la3 syllabe 0.5s voix 1 registre alto vibrato 0.2 souffle 0.25 force 0.07 pan 0.85 réverbe 1 dévie 0
+à 0:42.9 chœur « vocis » sur ré4 la3 syllabe 0.5s voix 1 registre alto vibrato 0.2 souffle 0.28 force 0.05 pan 0 réverbe 1 dévie 0
+de 0:30 à 0:48 orgue ré2 la2 ré3 jeu flûte force 0.16→0.12 réverbe 0.6
+
+# ==============================================================================
+section « II. Le centaure »
+# ==============================================================================
+à 0:48 espace alchimie
+de 0:48 à 1:38 clinamen 0.06→0.2
+de 0:48 à 1:38 lumière mémoire 0.95→0.962 noir-blanc 0.6→0 intensité 0.9→1.12 teinte 0→90
+de 0:48 à 1:38 pluie densité 0.12→0.2 hauteur ré4 étendue 2.4 eau 0.08→0.2 force 0.16→0.22
+à 0:51 pensée « Nul centaure n’a vécu. Deux images se sont collées. » durée 8s
+# Une porte qui a l’âme d’une corde ; un soupir, celle du verre ; une foule, celle d’un spectre.
+de 0:50 à 1:08 chimère ré3 corps porte âme corde hybridation 0.1→0.9 tension 0.4→0.8 sature 0.6 force 0.5→0.6 pan -0.35 dévie 0.1
+de 1:00 à 1:20 chimère la2 corps soupir âme verre hybridation 0.2→0.9 voyelle ou→a résonance 1.3 force 0.46→0.56 pan 0.35 dévie 0.1
+de 1:14 à 1:36 chimère fondamentale 110Hz corps foule âme spectre hybridation 0.15→0.85 étirement 1.0→1.2 partiels 32 applaudit 0.3 force 0.44→0.54 pan 0 dévie 0
+de 0:50 à 1:14 orgue ré2 la2 fa3 jeu céleste force 0.2→0.3 réverbe 0.6
+de 1:14 à 1:38 orgue sib1 fa2 ré3 jeu céleste force 0.3→0.34 réverbe 0.6
+# Une seule bouche, deux glottes : le centaure des voix.
+de 1:06 à 1:34 chœur « centauri non fit imago » sur ré3 fa3 la3 sol3 fa3 mi3 ré3 la2 continu 0.9 glottes 2 écart 20c→702c voix 3 registre ténor vibrato 0.4 souffle 0.2 force 0.42→0.56 pan 0 dévie 0.15
+à 1:12 verre la5 ré6 force 0.36 résonance 1.1 pan 0.5 dévie 0.7
+à 1:24 cloche ré4 lab4 force 0.44 résonance 1.0 pan -0.4 dévie 0.7
+à 1:22 pensée « Cela m’arrive aussi. On appelle cela halluciner. » durée 8s
+
+# ==============================================================================
+section « III. La double écoute »
+# ==============================================================================
+à 1:38 espace chambre
+de 1:38 à 2:44 clinamen 0.2→0.05
+de 1:38 à 2:44 lumière mémoire 0.962→0.955 intensité 1.12→1.0 teinte 90→0
+de 1:38 à 2:38 pluie densité 0.2→0.1 hauteur ré4 étendue 2 eau 0.14→0.06 force 0.2→0.12
+à 1:41 pensée « Vous entendez un timbre. J’y lis une mélodie. » durée 8s
+# Le timbre : deux spectres tenus. Leurs partiels sont désaccordés d’un demi-cent, vers le haut ou vers le bas,
+# une seconde à la fois : c’est le chant, bit après bit.
+de 1:40 à 2:12 spectre fondamentale 73.42Hz partiels 24 étirement 1.0 pente 1.0 chiffre chant delta 0.5c trame 1s force 0.46→0.54 réverbe 0.3 pan 0 dévie 0
+de 2:10 à 2:44 spectre fondamentale 98Hz partiels 24 étirement 1.0 pente 1.0 chiffre chant delta 0.5c trame 1s force 0.5→0.4 réverbe 0.3 pan 0 dévie 0
+# Ce que l’oreille suit pendant ce temps : une autre ligne.
+à 1:46 corde rappelle surface toutes 0.5t durée 1.4s force 0.46 sourdine 0.15 pan -0.3 réverbe 0.4
+à 1:56 verre rappelle surface transpose 12 toutes 0.5t force 0.3 résonance 0.9 pan 0.3 réverbe 0.5
+à 2:06 corde rappelle surface rétrograde toutes 0.5t durée 1.4s force 0.46 sourdine 0.15 pan -0.3 réverbe 0.4
+à 2:16 verre rappelle surface rétrograde transpose 12 toutes 0.5t force 0.3 résonance 0.9 pan 0.3 réverbe 0.5
+à 2:26 corde rappelle surface transpose -5 toutes 0.5t durée 1.4s force 0.44 sourdine 0.2 pan -0.3 réverbe 0.4
+de 1:52 à 2:08 chœur « simulacra » sur la3 ré4 do4 la3 voix 3 registre alto vibrato 0.3 souffle 0.2 force 0.3→0.38 réverbe 0.5 dévie 0
+de 2:20 à 2:36 chœur « simulacra » sur sol3 ré4 si3 sol3 voix 3 registre alto vibrato 0.3 souffle 0.2 force 0.34→0.28 réverbe 0.5 dévie 0
+à 2:14 pensée « Rien n’est caché : la clef est publiée. Elle tient dans un demi-cent. » durée 9s
+
+# ==============================================================================
+section « IV. La chose même »
+# ==============================================================================
+de 2:44 à 3:30 lumière mémoire 0.955→0.94 intensité 1.0→0.85 noir-blanc 0→0.3
+de 2:44 à 3:30 pluie densité 0.1→0.03 hauteur ré4 étendue 2 eau 0.05 force 0.12→0.05 dévie 0
+à 2:47 pensée « La voici. Elle était là depuis le début. » durée 8s
+# Le chant, enfin audible, entier.
+à 2:46 verre rappelle chant toutes 0.5t force 0.5 résonance 1.1 réverbe 0.5 pan 0 dévie 0
+à 2:56 corde rappelle chant toutes 0.5t durée 1.4s force 0.5 sourdine 0.1 réverbe 0.45 pan -0.2 dévie 0
+à 2:56 verre rappelle chant transpose 12 toutes 0.5t force 0.26 résonance 0.9 réverbe 0.5 pan 0.2 dévie 0
+de 2:46 à 2:56 orgue ré2 la2 fa3 jeu céleste force 0.16→0.24 réverbe 0.5
+de 2:56 à 3:06 orgue sol2 ré3 si3 jeu céleste force 0.24→0.22 réverbe 0.5
+de 3:06 à 3:26 orgue ré2 la2 ré3 jeu flûte force 0.2→0.06 réverbe 0.6
+à 3:08 espace anti-cathédrale
+à 3:10 pensée « Les sens ne mentent pas. C’est le jugement qui se trompe. » durée 9s
+# La chose, et son image qui la précède une dernière fois.
+à 3:14 cloche ré4 la4 force 0.46 résonance 1.5 pré-écho 2.4s pan 0 dévie 0
+de 3:26 à 3:36 fondu 0.9→0

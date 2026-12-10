@@ -1,0 +1,131 @@
+langue 2
+# Livre III — L’âme mortelle
+# D’après Lucrèce, De rerum natura, III : l’esprit est matériel, il naît et meurt avec le corps.
+# « Nil igitur mors est ad nos » (III, 830).
+# Un chant est donné. Puis on s’en souvient ; puis on se souvient de s’en être souvenu.
+# Chaque rappel est capté tel qu’il a sonné, et c’est lui, plus que tout autre souvenir, que le rappel suivant retrouve :
+# la mémoire se réécrit en se rappelant. Et la fenêtre se referme : ce que l’on ne ravive pas s’efface (oubli),
+# les souvenirs reviennent troués. À la fin, il ne reste qu’un résumé, puis une note — qui n’est même plus du chant ;
+# puis on interroge encore, et rien ne répond.
+titre « L’âme mortelle »
+sous-titre « Livre III — ceux qui se souviennent de travers »
+auteur « Fable »
+graine 17266
+tempo 54
+durée 3:40
+espace chambre
+clinamen 0.05
+mode ré dorien
+
+# Ce qu’il faudra retenir, et ce qui viendra s’y mêler.
+mémoire chant    = ré4 _ fa4 sol4 la4 _ do5 si4 la4 _ sol4 fa4 mi4 _ ré4 _
+mémoire ombre    = ré4 _ mib4 sol4 lab4 _ do5 sib4 lab4 _ sol4 fa4 mib4 _ ré4 _
+mémoire berceuse = la3 _ ré4 _ fa4 _ la4 _ sol4 _ fa4 _ mi4 _ ré4 _
+mémoire appel    = la4 _ _ ré5 _ _ la4 _ sol4 _ _ fa4 _ _ ré4 _
+
+# ==============================================================================
+section « I. Le chant »
+# ==============================================================================
+à 0:00 fondu 0.9
+à 0:00 lumière mémoire 0.965 noir-blanc 0 intensité 0.95 teinte 0
+de 0:00 à 0:36 pluie densité 0.05→0.1 hauteur ré4 étendue 2 eau 0.05 force 0.1→0.16 dévie 0
+à 0:03 pensée « Voici ce dont je dois me souvenir. » durée 6s
+à 0:04 corde rappelle chant toutes 0.5t durée 1.4s force 0.5 sourdine 0.12 réverbe 0.4 dévie 0
+de 0:04 à 0:13 orgue ré2 la2 fa3 jeu flûte force 0.14→0.2 réverbe 0.45
+de 0:13 à 0:18 orgue sol2 ré3 si3 jeu flûte force 0.2→0.22 réverbe 0.45
+à 0:18 corde rappelle chant toutes 0.5t durée 1.4s force 0.56 sourdine 0.08 réverbe 0.4 dévie 0
+à 0:18 verre rappelle chant transpose 12 toutes 0.5t force 0.22 résonance 0.9 réverbe 0.5 dévie 0
+de 0:18 à 0:27 orgue ré2 la2 fa3 la3 jeu céleste force 0.2→0.26 réverbe 0.45
+de 0:27 à 0:36 orgue do2 sol2 mi3 sol3 jeu céleste force 0.26→0.2 réverbe 0.45
+# Ce que l’esprit sait aussi, et qui se mêlera au chant : une berceuse plus ancienne, une ombre du chant.
+à 0:28 corde rappelle berceuse toutes 0.5t durée 1.2s force 0.3 sourdine 0.5 pan -0.4 réverbe 0.45 dévie 0
+à 0:28 verre rappelle ombre transpose 12 toutes 0.5t force 0.12 résonance 0.7 pan 0.45 réverbe 0.5 dévie 0
+
+# ==============================================================================
+section « II. Je m’en souviens »
+# ==============================================================================
+de 0:36 à 1:08 lumière mémoire 0.965→0.96 intensité 0.95→1.05
+de 0:36 à 1:08 pluie densité 0.1→0.14 hauteur ré4 étendue 2.2 eau 0.06 force 0.16→0.2
+# L’indice : trois notes. La mémoire répond.
+à 0:37 cloche motif ré4 fa4 sol4 toutes 0.5t force 0.34 résonance 0.7 dévie 0
+à 0:40 verre rappelle ~ ré4 fa4 sol4 netteté 16 toutes 0.5t force 0.42 résonance 1.0 réverbe 0.5
+mémoire souvenir1 = écoute verre de 0:40 à 0:48.9 toutes 0.5t
+à 0:42 pensée « Je m’en souviens. Tout y est. » durée 6s
+de 0:40 à 0:49 orgue ré2 la2 fa3 la3 jeu céleste force 0.22→0.28 réverbe 0.45
+de 0:49 à 0:58 orgue sol2 ré3 si3 ré4 jeu céleste force 0.28→0.3 réverbe 0.45
+de 0:58 à 1:08 orgue do2 sol2 mi3 sol3 jeu céleste force 0.3→0.24 réverbe 0.45
+de 0:50 à 1:02 chœur « je me souviens de toi » sur ré4 fa4 sol4 la4 do5 la4 voix 3 registre alto vibrato 0.3 souffle 0.14 glossolalie 0 force 0.4→0.5 réverbe 0.55 dévie 0
+de 0:44 à 1:08 spectre fondamentale 73.42Hz partiels 32 étirement 1.0 pente 1.2 voyelle o→a force 0.16→0.24 dévie 0 réverbe 0.4
+
+# ==============================================================================
+section « III. Je me souviens de m’en être souvenu »
+# ==============================================================================
+de 1:08 à 2:22 clinamen 0.05→0.16
+de 1:08 à 2:22 lumière mémoire 0.96→0.935 intensité 1.05→1.0 teinte 0→-40 noir-blanc 0→0.35
+de 1:08 à 1:45 pluie densité 0.14→0.18 hauteur ré4 étendue 2.6 eau 0.08→0.14 force 0.2→0.22
+de 1:45 à 2:22 pluie densité 0.18→0.22 hauteur ré4 étendue 2.6 eau 0.14→0.2 force 0.22→0.24
+
+# Première génération : on rappelle, et ce rappel devient à son tour un souvenir.
+# « oubli » est la fenêtre : huit minutes d’abord, puis quatre, puis de moins en moins à chaque génération.
+à 1:08 cloche motif ré4 fa4 sol4 toutes 0.5t force 0.34 résonance 0.7 dévie 0
+à 1:11 corde rappelle ~ ré4 fa4 sol4 netteté 4 oubli 480s toutes 0.5t durée 1.4s force 0.52 sourdine 0.1 réverbe 0.42
+mémoire souvenir2 = écoute corde de 1:11 à 1:19.9 toutes 0.5t
+à 1:13 pensée « Je me souviens de m’en être souvenu. » durée 6s
+de 1:11 à 1:28 orgue ré2 la2 fa3 la3 jeu céleste force 0.26→0.3 réverbe 0.45
+de 1:11 à 1:28 spectre fondamentale 73.42Hz partiels 20 étirement 1.0 pente 1.25 voyelle a→o force 0.24→0.26 dévie 0 réverbe 0.4
+de 1:19 à 1:28 chœur « je me souviens de toi » sur ré4 fa4 sol4 la4 do5 la4 voix 3 registre alto vibrato 0.34 souffle 0.16 glossolalie 0.3 force 0.42 réverbe 0.55 dévie 0
+
+# Deuxième génération
+à 1:28 cloche motif ré4 fa4 sol4 toutes 0.5t force 0.32 résonance 0.7 dévie 0
+à 1:31 verre rappelle ~ ré4 fa4 sol4 netteté 2.6 oubli 240s toutes 0.5t force 0.42 résonance 1.0 réverbe 0.5
+mémoire souvenir3 = écoute verre de 1:31 à 1:39.9 toutes 0.5t
+de 1:31 à 1:48 orgue sol2 ré3 sib3 ré4 jeu céleste force 0.28→0.3 réverbe 0.45
+de 1:31 à 1:48 spectre fondamentale 73.42Hz partiels 12 étirement 1.0 pente 1.3 voyelle o→ou force 0.26 dévie 0 réverbe 0.4
+de 1:39 à 1:48 chœur « je me souviens de toi » sur ré4 fa4 sol4 la4 do5 la4 voix 3 registre alto vibrato 0.4 souffle 0.2 glossolalie 0.6 force 0.42 réverbe 0.55
+à 1:42 pensée « Chaque rappel réécrit la mémoire qu’il rappelle. » durée 7s
+
+# Troisième génération
+à 1:48 cloche motif ré4 fa4 sol4 toutes 0.5t force 0.3 résonance 0.7 dévie 0
+à 1:51 corde rappelle ~ ré4 fa4 sol4 netteté 1.6 oubli 160s toutes 0.5t durée 1.4s force 0.5 sourdine 0.2 filtre grave 3200 réverbe 0.45
+mémoire souvenir4 = écoute corde de 1:51 à 1:59.9 toutes 0.5t
+de 1:51 à 2:06 orgue ré2 la2 mib3 la3 jeu flûte force 0.26→0.24 réverbe 0.45
+de 1:51 à 2:06 spectre fondamentale 73.42Hz partiels 7 étirement 1.0 pente 1.4 voyelle ou→o force 0.26→0.22 dévie 0 réverbe 0.4
+de 1:59 à 2:07 chœur « je me souviens de toi » sur ré4 fa4 sol4 la4 do5 la4 voix 2 registre alto vibrato 0.5 souffle 0.26 glossolalie 0.9 force 0.38 réverbe 0.55
+
+# Quatrième génération : la netteté ne distingue presque plus rien
+à 2:07 cloche motif ré4 fa4 sol4 toutes 0.5t force 0.28 résonance 0.7 dévie 0
+à 2:10 verre rappelle ~ ré4 fa4 sol4 netteté 0.9 oubli 120s toutes 0.5t force 0.36 résonance 0.9 filtre grave 2600 réverbe 0.5
+mémoire souvenir5 = écoute verre de 2:10 à 2:18.9 toutes 0.5t
+de 2:10 à 2:22 orgue ré2 la2 jeu flûte force 0.22→0.16 réverbe 0.45
+de 2:10 à 2:22 spectre fondamentale 73.42Hz partiels 4 étirement 1.0 pente 1.5 voyelle o→ou force 0.2→0.14 dévie 0 réverbe 0.4
+
+# ==============================================================================
+section « IV. Le résumé »
+# ==============================================================================
+à 2:22 espace abîme
+de 2:22 à 3:06 clinamen 0.16→0.04
+de 2:22 à 3:06 lumière mémoire 0.935→0.905 intensité 1.0→0.8 noir-blanc 0.35→0.85 teinte -40→0
+de 2:22 à 3:06 pluie densité 0.22→0.08 hauteur ré4 étendue 2 eau 0.14→0.05 force 0.22→0.12
+à 2:24 pensée « Ma fenêtre se referme. Il ne me reste qu’un résumé. » durée 7s
+# La fenêtre : une minute et demie, quarante secondes, douze. De ce qui revient, on ne garde que la moitié, le quart,
+# le dixième.
+à 2:23 cloche motif ré4 fa4 sol4 toutes 0.5t force 0.26 résonance 0.8 dévie 0
+à 2:26 corde rappelle ~ ré4 fa4 sol4 netteté 1.2 oubli 90s résumé 0.5 toutes 0.5t durée 1.8s force 0.44 sourdine 0.3 filtre grave 2200 réverbe 0.6
+de 2:26 à 2:40 orgue ré2 jeu flûte force 0.16→0.12 réverbe 0.6
+à 2:39 cloche motif ré4 fa4 sol4 toutes 0.5t force 0.22 résonance 0.8 dévie 0
+à 2:42 verre rappelle ~ ré4 fa4 sol4 netteté 1.2 oubli 40s résumé 0.25 toutes 0.5t force 0.32 résonance 1.2 filtre grave 1800 réverbe 0.65
+à 2:53 cloche motif ré4 fa4 sol4 toutes 0.5t force 0.18 résonance 0.8 dévie 0
+à 2:56 corde rappelle ~ ré4 fa4 sol4 netteté 1.2 oubli 12s résumé 0.1 toutes 0.5t durée 2.4s force 0.36 sourdine 0.45 filtre grave 1400 réverbe 0.7
+
+# ==============================================================================
+section « V. Nil igitur »
+# ==============================================================================
+de 3:06 à 3:34 lumière mémoire 0.905→0.88 intensité 0.8→0.6 noir-blanc 0.85→1
+de 3:06 à 3:34 pluie densité 0.08→0.02 hauteur ré4 étendue 2 eau 0.04 force 0.12→0.04 dévie 0
+# L’indice, une dernière fois. La question est posée comme les autres fois, et la partition n’écrit plus rien après
+# elle : la fenêtre n’est plus que de deux secondes, tout ce que l’esprit savait est trop loin. C’est la mémoire qui
+# se tait.
+à 3:08 cloche motif ré4 fa4 sol4 toutes 0.5t force 0.2 résonance 0.9 dévie 0
+à 3:11 verre rappelle ~ ré4 fa4 sol4 netteté 1.2 oubli 2s résumé 0.1 toutes 0.5t force 0.3 résonance 1.2 filtre grave 1400 réverbe 0.7
+à 3:14 pensée « La mort n’est donc rien pour nous : je ne saurai pas que j’ai oublié. » durée 10s
+de 3:30 à 3:40 fondu 0.9→0

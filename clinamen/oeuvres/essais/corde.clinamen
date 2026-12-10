@@ -1,0 +1,12 @@
+titre « Essai — Corde »
+graine 14
+tempo 84
+durée 0:18
+espace stade
+clinamen 0.05
+mode mi éolien
+
+à 0:00.5 corde motif mi3 sol3 si3 mi4 si3 sol3 toutes 0.5s force 0.75 dévie 0
+à 0:04.5 corde mi2 si2 mi3 sourdine 0.7 durée 2.5s force 0.75 dévie 0
+à 0:07.5 corde mi2 si2 mi3 sature 0.85 durée 4.5s force 0.85 dévie 0
+à 0:12.2 corde do2 sol2 do3 sature 0.9 larsen 0.8 durée 5s force 0.85 dévie 0
