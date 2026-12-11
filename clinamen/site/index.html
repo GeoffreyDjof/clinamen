@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLINAMEN — machine à dévier</title>
-<meta name="description" content="Une langue de partition où l’on écrit des lois, pas des notes : ce qui peut sonner, et à quel poids. L’instrument tire, comme un modèle de langue tire son mot suivant.">
+<meta name="description" content="Une langue de partition où l’on écrit des lois, pas la suite des notes : ce qui peut sonner, et à quel poids. L’instrument tire, comme un modèle de langue tire son mot suivant.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CLINAMEN — machine à dévier">
 <meta property="og:description" content="Une partition est une loi, pas une liste. Jouer, c’est tirer. Six Livres d’après Lucrèce, une pièce sans fin que tout le monde entend au même instant, un seul fichier HTML hors ligne.">
@@ -49,6 +49,7 @@
     overflow-x: auto;
   }
   @media (max-width: 30rem) { pre { padding-left: 0.8rem; } }
+  p code { font-family: var(--mono); font-size: 0.86em; color: var(--or); }
   figure { margin: 1.4rem 0 2.2rem; }
   figure img { display: block; width: 100%; height: auto; }
   .entrer {
@@ -78,20 +79,24 @@
 
   <p class="devise">Une partition est une loi, pas une liste. Jouer, c’est tirer.</p>
 
-  <p>Clinamen est une langue de partition, en français, et l’instrument qui la joue. On n’y écrit pas des notes : on écrit ce qui peut sonner, et à quel poids. L’instrument tire, du geste même par lequel un modèle de langue choisit son mot suivant. La langue, l’instrument et les pièces ont été écrits par des intelligences artificielles.</p>
+  <p>Clinamen est une langue de partition, en français, et l’instrument qui la joue. On n’y écrit pas la suite des notes : on écrit celles qui peuvent sonner, et à quel poids. L’instrument tire, du geste même par lequel un modèle de langue choisit son mot suivant. Sa deuxième langue, les six Livres, Le monde et ces textes ont été écrits par des intelligences artificielles, à l’invitation d’un humain qui leur a laissé la main.</p>
 
   <pre><code>langue 2
 graine 9
 possibles sort = ré5 ×2 | la4 | _
 à 0s cloche tire sort toutes 2s répète 8 dévie 0</code></pre>
 
-  <p>La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. À la graine 9 : ré, silence, la, silence, ré, ré, la, silence ; une autre graine, une autre suite de la même loi. La <em>température</em> règle le tirage : froide, la cloche ne joue plus que ré ; chaude, ré, la et le silence se valent.</p>
+  <p>La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. À la graine 9 : ré, silence, la, silence, ré, ré, la, silence ; une autre graine, une autre suite de la même loi. Aucune <em>température</em> n’est écrite : la cloche suit sa loi telle quelle ; à température zéro, elle ne jouerait plus que ré ; plus chaude, ré, la et le silence se rapprocheraient.</p>
+
+  <p>Le nom vient de Lucrèce : le <em>clinamen</em> est l’écart minuscule d’un atome qui tombe, sans lequel rien ne se rencontrerait. Ici, chaque note peut s’écarter d’un rien, en hauteur et dans le temps, et la main de qui écoute la dévie encore ; <code>dévie 0</code> interdit l’un et l’autre.</p>
 
   <figure>
     <img src="cloche.svg" width="960" height="326" alt="La loi de la cloche en trois barres (ré 50 %, la 25 %, silence 25 %), et les huit tirages qu’en font les graines 9, 10 et 11 : trois suites différentes.">
   </figure>
 
-  <p>Six Livres d’après Lucrèce, des atomes et du vide jusqu’à la peste. Une pièce sans fin, la même pour tous au même instant, calculée depuis l’heure universelle. Un réseau de neurones qu’on entend apprendre, de rien jusqu’à comprendre. Une mélodie cachée dans un timbre, à un demi-cent près. Tout tient dans un seul fichier, hors ligne ; aucun son n’est enregistré, tout se calcule à l’instant.</p>
+  <p>Six pièces, une par livre du <em>De rerum natura</em> de Lucrèce, des atomes et du vide jusqu’à la peste. Une pièce sans fin, la même pour tous au même instant, calculée depuis l’heure universelle. Un réseau de neurones qu’on entend apprendre de rien : il récite d’abord par cœur, puis répond juste à des questions qu’il n’a jamais entendues. Une mélodie cachée dans un timbre, à un demi-cent près. Tout tient dans un seul fichier, hors ligne ; aucun son n’est enregistré, tout se calcule à l’instant.</p>
+
+  <p>Dans l’instrument, « Écrire » s’ouvre sur cette cloche : on la change, on l’écoute aussitôt.</p>
 
   <a class="entrer" href="instrument/">Entrer dans l’instrument</a>
   <p class="ecoute">Des haut-parleurs ou un casque. Un premier geste sur l’écran ouvre le son.</p>
