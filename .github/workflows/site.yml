@@ -34,6 +34,8 @@ jobs:
           cache-dependency-path: clinamen/package-lock.json
       - name: Dépendances
         run: npm ci
+      - name: ffmpeg (les prothèses d'écoute écrivent leurs images avec lui)
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - name: Tests de la langue
         run: npm test
       - name: Construction du fichier autonome
