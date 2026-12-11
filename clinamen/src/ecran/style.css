@@ -890,6 +890,8 @@ button:focus-visible, select:focus-visible, textarea:focus-visible {
   border: 1px solid var(--ivoire-ligne);
   padding: 1.8rem 2rem;
   background: rgba(5, 5, 8, 0.92);
+  max-height: 100%;
+  overflow-y: auto;
 }
 
 .aide-boite h2 {
@@ -897,6 +899,22 @@ button:focus-visible, select:focus-visible, textarea:focus-visible {
   font-weight: 400;
   font-style: italic;
   font-size: 1.35rem;
+}
+
+.aide-principe p {
+  margin: 0 0 0.7rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.aide-boite h3 {
+  margin: 1.3rem 0 0.8rem;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ivoire-doux);
 }
 
 .aide-grille {

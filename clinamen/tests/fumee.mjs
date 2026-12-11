@@ -221,6 +221,12 @@ async function main() {
     await page.locator('.rep-btn', { hasText: 'Écrire' }).click();
     await page.waitForSelector('.ecrire.actif', { timeout: 5000 });
     await page.waitForTimeout(800);
+    // Rien de sauvegardé : « Écrire » s'ouvre sur la cloche du manifeste, et « Charger… » range les lois avant les listes
+    const premiere = await page.inputValue('.ecrire-zone');
+    assert.ok(premiere.includes('possibles sort = ré5 ×2 | la4 | _'), `première partition inattendue : ${premiere.slice(0, 120)}`);
+    const groupes = await page.locator('.ecrire-select optgroup').evaluateAll((og) => og.map((g) => g.label));
+    assert.deepEqual(groupes, ['Pour commencer', 'Les Six Livres', 'Hors des Livres', 'Avant la loi — première langue']);
+    await page.screenshot({ path: path.join(OUT, '05-ecrire-cloche.png') });
     await page.fill('.ecrire-zone', 'titre « Test »\nà 0:01 cloche rê4\n');
     await page.click('[data-act="jouer"]');
     await page.waitForSelector('.ecrire-erreur', { timeout: 3000 });
@@ -346,6 +352,18 @@ async function main() {
     assert.equal(deborde, false, 'Débordement horizontal détecté sur viewport mobile 390×844');
     await mobPage.screenshot({ path: path.join(OUT, '06-mobile.png') });
 
+    // Mobile : le guide dit ce qu'on entend avant les raccourcis ; sa boîte tient dans l'écran et son bouton se touche
+    await mobPage.locator('[data-act="aide"]').tap();
+    await mobPage.waitForSelector('.aide-voile:not([hidden])', { timeout: 3000 });
+    const guide = await mobPage.evaluate(() => {
+      const boite = document.querySelector('.aide-boite').getBoundingClientRect();
+      return { haut: boite.top, bas: boite.bottom, hauteur: window.innerHeight, principe: document.querySelector('.aide-principe')?.textContent || '' };
+    });
+    assert.ok(guide.principe.includes('comme un modèle de langue tire son mot suivant'), 'le guide dit ce qu’on entend');
+    assert.ok(guide.haut >= 0 && guide.bas <= guide.hauteur, `la boîte du guide doit tenir dans l’écran (${Math.round(guide.haut)}–${Math.round(guide.bas)} sur ${guide.hauteur})`);
+    await mobPage.locator('.aide-fermer').tap();
+    await mobPage.waitForSelector('.aide-voile[hidden]', { state: 'attached', timeout: 3000 });
+
     // Mobile : la sous-liste des Livres s'ouvre au doigt sans déborder ; puis un vrai glissement du doigt fait
     // défiler le répertoire et amène sa dernière entrée à l'écran, où elle se touche
     await mobPage.locator('.rep-btn', { hasText: 'Les Six Livres' }).tap();
@@ -434,6 +452,7 @@ async function main() {
             '02-repertoire.png',
             '03-concert-partition.png',
             '04-jeu-libre.png',
+            '05-ecrire-cloche.png',
             '05-ecrire-erreur.png',
             '06-mobile.png',
             '07-aeronef-corail.png',

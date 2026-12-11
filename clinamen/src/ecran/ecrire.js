@@ -5,17 +5,29 @@ import { compiler } from '../langue/compile.js';
 import { parser } from '../langue/parse.js';
 import { apprendre, resteAApprendre } from '../langue/apprendre.js';
 import { Ordonnanceur } from '../son/ordonnanceur.js';
+import { LIVRES } from '../generated/livres.js';
+import { HORS_LIVRES } from '../generated/hors-livres.js';
+import { CLOCHE } from './cloche.js';
 
 const CLE_STOCKAGE = 'clinamen.ecrire.source';
 
+// Ce que « Charger… » propose, par groupes : la cloche d'abord, puis les lois (langue 2), puis les listes (première langue).
+function groupesACharger(oeuvres) {
+  return [
+    { etiquette: 'Pour commencer', partitions: [{ id: 'cloche', titre: 'La cloche — quatre lignes, huit tirages', source: CLOCHE }] },
+    { etiquette: 'Les Six Livres', partitions: LIVRES.map((l) => ({ id: `livre:${l.id}`, titre: `Livre ${['I', 'II', 'III', 'IV', 'V', 'VI'][l.rang - 1] || l.rang} — ${l.titre}`, source: l.source })) },
+    { etiquette: 'Hors des Livres', partitions: HORS_LIVRES.map((p) => ({ id: `hors:${p.id}`, titre: p.titre, source: p.source })) },
+    { etiquette: 'Avant la loi — première langue', partitions: oeuvres.map((o) => ({ id: `oeuvre:${o.id}`, titre: o.titre, source: o.source })) },
+  ].filter((g) => g.partitions.length > 0);
+}
+
 export function monterEcrire(conteneur, app, { source: sourceInitiale = null } = {}) {
-  const tutoriel = app.oeuvres.find((o) => o.id.startsWith('00-')) || app.oeuvres[0];
   let depart = sourceInitiale;
   if (depart === null) {
     try {
-      depart = localStorage.getItem(CLE_STOCKAGE) || tutoriel?.source || '';
+      depart = localStorage.getItem(CLE_STOCKAGE) || CLOCHE;
     } catch {
-      depart = tutoriel?.source || '';
+      depart = CLOCHE;
     }
   }
 
@@ -51,12 +63,19 @@ export function monterEcrire(conteneur, app, { source: sourceInitiale = null } =
   const penseeEl = el.querySelector('.pensee-couche');
 
   textarea.value = depart;
-  app.oeuvres.forEach((o) => {
-    const opt = document.createElement('option');
-    opt.value = o.id;
-    opt.textContent = o.titre;
-    select.appendChild(opt);
-  });
+  const aCharger = new Map();
+  for (const groupe of groupesACharger(app.oeuvres)) {
+    const og = document.createElement('optgroup');
+    og.label = groupe.etiquette;
+    for (const p of groupe.partitions) {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = p.titre;
+      og.appendChild(opt);
+      aCharger.set(p.id, p);
+    }
+    select.appendChild(og);
+  }
 
   let demonte = false;
   let ordonnanceur = null;
@@ -191,7 +210,7 @@ export function monterEcrire(conteneur, app, { source: sourceInitiale = null } =
 
   textarea.addEventListener('input', sauvegarder);
   select.addEventListener('change', () => {
-    const o = app.oeuvres.find((x) => x.id === select.value);
+    const o = aCharger.get(select.value);
     if (o) {
       arreterLecture();
       textarea.value = o.source;
