@@ -155,7 +155,13 @@ function demarrerApplication() {
   aideVoile.setAttribute('aria-label', 'Guide de CLINAMEN');
   aideVoile.innerHTML = `
     <div class="aide-boite">
-      <h2>CLINAMEN — gestes &amp; raccourcis</h2>
+      <h2>CLINAMEN — machine à dévier</h2>
+      <div class="aide-principe">
+        <p>Dans les Livres et dans Le monde, une partition n’écrit pas la suite des notes : elle écrit celles qui peuvent sonner, et à quel poids. L’instrument tire, comme un modèle de langue tire son mot suivant.</p>
+        <p>La <em>température</em> règle le tirage : à zéro, il joue toujours le possible le plus lourd ; plus chaude, les possibles se rapprochent. La <em>graine</em> fixe le hasard : même graine, mêmes tirages. Chaque note peut encore s’écarter d’un rien, en hauteur et dans le temps : c’est le <em>clinamen</em> ; votre main la dévie aussi, sauf là où une partition en langue 2 écrit « dévie 0 ».</p>
+        <p>« Écrire » s’ouvre sur une loi de quatre lignes, la cloche, tant qu’aucune partition n’y est sauvegardée ; « Charger… » la rend toujours. Changez la graine, ajoutez une température, écoutez.</p>
+      </div>
+      <h3>Gestes et raccourcis</h3>
       <div class="aide-grille">
         <kbd>1 – 9, 0</kbd><span>Choisir une œuvre, le Jeu libre ou Écrire depuis le répertoire</span>
         <kbd>Pointeur</kbd><span>Courber la pluie d’atomes et dévier les prochaines notes en direct</span>
