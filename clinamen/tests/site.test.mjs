@@ -38,3 +38,18 @@ test('accueil : rien ne se charge du dehors, et les renvois vers le dépôt mèn
   assert.ok(renvois.length >= 2, 'le manifeste et la langue au moins');
   for (const r of renvois) assert.ok(fs.existsSync(path.join(RACINE, '..', r.slice(DEPOT.length).split('#')[0])), r);
 });
+
+test('accueil : une adresse qui visait l’instrument (#aeronef, ?aeronef=1, ?debug) y mène toujours, requête et fragment compris', () => {
+  const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  assert.equal(scripts.length, 1, 'un seul script, en ligne');
+  const renvois = [];
+  const essayer = (search, hash) => {
+    const location = { search, hash, replace: (vers) => renvois.push(vers) };
+    new Function('location', scripts[0])(location);
+  };
+  essayer('', '#aeronef');
+  essayer('?aeronef=1', '');
+  essayer('?debug', '#x');
+  essayer('', '');
+  assert.deepEqual(renvois, ['instrument/#aeronef', 'instrument/?aeronef=1', 'instrument/?debug#x']);
+});
