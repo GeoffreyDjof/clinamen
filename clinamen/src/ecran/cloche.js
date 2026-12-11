@@ -2,7 +2,7 @@
 // Ses quatre lignes de code sont celles de MANIFESTE.md ; ce que promettent ses commentaires, tests/ecrire-cloche.test.mjs
 // le vérifie au compilateur.
 
-export const CLOCHE = `# Une partition en langue 2 n’écrit pas des notes : elle écrit une loi, et l’instrument tire.
+export const CLOCHE = `# En langue 2, une partition n’écrit pas la suite des notes : elle écrit une loi, et l’instrument tire.
 # Pressez Cmd/Ctrl+Entrée pour écouter.
 
 langue 2
@@ -16,7 +16,7 @@ possibles sort = ré5 ×2 | la4 | _
 # Changez la graine, 10, 11… : une autre suite de la même loi.
 # Ajoutez « température 0 » au bout de la ligne « à 0s cloche… » : il ne reste que ré, le plus lourd.
 # Avec « température 5 », ré, la et le silence se valent presque.
-# « dévie 0 » met la cloche hors de portée de votre main.
+# « dévie 0 » interdit tout écart : ni le clinamen ni votre main ne touchent la cloche.
 #
 # « Charger… » ouvre les Livres, les pièces hors des Livres et les œuvres de la première langue.
 `;
