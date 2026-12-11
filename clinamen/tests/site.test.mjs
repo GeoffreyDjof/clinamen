@@ -39,17 +39,25 @@ test('accueil : rien ne se charge du dehors, et les renvois vers le dépôt mèn
   for (const r of renvois) assert.ok(fs.existsSync(path.join(RACINE, '..', r.slice(DEPOT.length).split('#')[0])), r);
 });
 
-test('accueil : une adresse qui visait l’instrument (#aeronef, ?aeronef=1, ?debug) y mène toujours, requête et fragment compris', () => {
+test('accueil : une adresse qui visait l’instrument (#aeronef, ?aeronef=1, ?debug) y mène, requête et fragment compris ; un lien partagé (?fbclid, ?utm_source) reste à l’accueil', () => {
   const scripts = [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
   assert.equal(scripts.length, 1, 'un seul script, en ligne');
   const renvois = [];
   const essayer = (search, hash) => {
     const location = { search, hash, replace: (vers) => renvois.push(vers) };
-    new Function('location', scripts[0])(location);
+    new Function('location', 'URLSearchParams', scripts[0])(location, URLSearchParams);
   };
   essayer('', '#aeronef');
   essayer('?aeronef=1', '');
   essayer('?debug', '#x');
+  essayer('?fbclid=IwAR0abc', '');
+  essayer('?utm_source=mastodon&utm_medium=social', '');
+  essayer('', '#ce-qui-est-neuf');
   essayer('', '');
   assert.deepEqual(renvois, ['instrument/#aeronef', 'instrument/?aeronef=1', 'instrument/?debug#x']);
+  // Ce sont bien les seules adresses que l'instrument lit
+  const main = fs.readFileSync(path.join(RACINE, 'src', 'main.js'), 'utf8');
+  const lus = [...main.matchAll(/\.has\('([a-z]+)'\)/g)].map((m) => m[1]).sort();
+  assert.deepEqual(lus, ['aeronef', 'debug']);
+  assert.match(main, /window\.location\.hash === '#aeronef'/);
 });

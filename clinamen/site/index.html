@@ -13,8 +13,12 @@
 <meta name="theme-color" content="#050508">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050508'/%3E%3Cline x1='12' y1='4' x2='12' y2='18' stroke='%23ede6d6' stroke-width='2'/%3E%3Cline x1='12' y1='18' x2='20' y2='28' stroke='%23e5c687' stroke-width='2'/%3E%3Ccircle cx='20' cy='28' r='2.5' fill='%23e5c687'/%3E%3C/svg%3E">
 <script>
-  // Les adresses qui visaient l’instrument avant cette page (#aeronef, ?aeronef=1, ?debug…) y mènent toujours.
-  if (location.search || location.hash) location.replace('instrument/' + location.search + location.hash);
+  // Les adresses qui visaient l’instrument avant cette page (#aeronef, ?aeronef=1, ?debug) y mènent toujours ; les
+  // autres (?fbclid=…, ?utm_source=… d’un lien partagé) restent ici. L’instrument ne lit que ces trois-là (src/main.js).
+  var demande = new URLSearchParams(location.search);
+  if (demande.has('aeronef') || demande.has('debug') || location.hash === '#aeronef') {
+    location.replace('instrument/' + location.search + location.hash);
+  }
 </script>
 <style>
   :root {
@@ -100,7 +104,7 @@ possibles sort = ré5 ×2 | la4 | _
 
   <p>Six pièces, une par livre du <em>De rerum natura</em> de Lucrèce, des atomes et du vide jusqu’à la peste. Une pièce sans fin, la même pour tous au même instant, calculée depuis l’heure universelle. Un réseau de neurones qu’on entend apprendre de rien : il récite d’abord par cœur, puis répond juste à des questions qu’il n’a jamais entendues. Une mélodie cachée dans un timbre, à un demi-cent près. Tout tient dans un seul fichier, hors ligne ; aucun son n’est enregistré, tout se calcule à l’instant.</p>
 
-  <p>Dans l’instrument, « Écrire » s’ouvre sur cette cloche : on la change, on l’écoute aussitôt.</p>
+  <p>Dans l’instrument, « Écrire » s’ouvre sur cette cloche, et « Charger… » la rend toujours : on la change, on l’écoute aussitôt.</p>
 
   <a class="entrer" href="instrument/">Entrer dans l’instrument</a>
   <p class="ecoute">Des haut-parleurs ou un casque. Un premier geste sur l’écran ouvre le son.</p>
