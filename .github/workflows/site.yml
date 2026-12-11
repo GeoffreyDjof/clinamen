@@ -1,0 +1,61 @@
+# Le site : l'instrument en ligne, sur GitHub Pages.
+# À chaque poussée sur main, la langue est testée, le fichier autonome reconstruit depuis les sources
+# (il doit être identique au fichier suivi), puis publié comme page d'accueil du site.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    defaults:
+      run:
+        working-directory: clinamen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: clinamen/package-lock.json
+      - name: Dépendances
+        run: npm ci
+      - name: Tests de la langue
+        run: npm test
+      - name: Construction du fichier autonome
+        run: npm run build
+      - name: Le fichier publié est celui des sources
+        run: git diff --exit-code -- dist/clinamen.html
+      - name: Assembler le site
+        run: |
+          mkdir -p ../_site
+          cp dist/clinamen.html ../_site/index.html
+          touch ../_site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publication.outputs.page_url }}
+    steps:
+      - id: publication
+        uses: actions/deploy-pages@v4
