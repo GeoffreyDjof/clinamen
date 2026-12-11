@@ -4236,7 +4236,8 @@ possibles sort = r\xE95 \xD72 | la4 | _
 # Changez la graine, 10, 11\u2026 : une autre suite de la m\xEAme loi.
 # Ajoutez \xAB temp\xE9rature 0 \xBB au bout de la ligne \xAB \xE0 0s cloche\u2026 \xBB : il ne reste que r\xE9, le plus lourd.
 # Avec \xAB temp\xE9rature 5 \xBB, r\xE9, la et le silence se valent presque.
-# \xAB d\xE9vie 0 \xBB interdit tout \xE9cart : ni le clinamen ni votre main ne touchent la cloche.
+# \xAB d\xE9vie 0 \xBB interdit tout \xE9cart : ni le clinamen ni votre main ne d\xE9calent ses notes.
+# (Le clinamen r\xE8gle encore sa temp\xE9rature, tant qu\u2019aucune n\u2019est \xE9crite sur la ligne.)
 #
 # \xAB Charger\u2026 \xBB ouvre les Livres, les pi\xE8ces hors des Livres et les \u0153uvres de la premi\xE8re langue.
 `;var Fs="clinamen.ecrire.source";function e2(t){return[{etiquette:"Pour commencer",partitions:[{id:"cloche",titre:"La cloche \u2014 quatre lignes, huit tirages",source:Zr}]},{etiquette:"Les Six Livres",partitions:vr.map(e=>({id:`livre:${e.id}`,titre:`Livre ${["I","II","III","IV","V","VI"][e.rang-1]||e.rang} \u2014 ${e.titre}`,source:e.source}))},{etiquette:"Hors des Livres",partitions:Jr.map(e=>({id:`hors:${e.id}`,titre:e.titre,source:e.source}))},{etiquette:"Avant la loi \u2014 premi\xE8re langue",partitions:t.map(e=>({id:`oeuvre:${e.id}`,titre:e.titre,source:e.source}))}].filter(e=>e.partitions.length>0)}function $s(t,e,{source:n=null}={}){let r=n;if(r===null)try{r=localStorage.getItem(Fs)||Zr}catch{r=Zr}let o=document.createElement("section");o.className="ecran ecrire",o.setAttribute("aria-label","Atelier d\u2019\xE9criture .clinamen"),o.innerHTML=`
@@ -4504,7 +4505,7 @@ possibles air-peste = mi4 \xD76 | si4 \xD73 | fa4 \xD72 | la4 \xD72 | sol4 | _ \
       <h2>CLINAMEN \u2014 machine \xE0 d\xE9vier</h2>
       <div class="aide-principe">
         <p>Dans les Livres et dans Le monde, une partition n\u2019\xE9crit pas la suite des notes : elle \xE9crit celles qui peuvent sonner, et \xE0 quel poids. L\u2019instrument tire, comme un mod\xE8le de langue tire son mot suivant.</p>
-        <p>La <em>temp\xE9rature</em> r\xE8gle le tirage : \xE0 z\xE9ro, il joue toujours le possible le plus lourd ; plus chaude, les possibles se rapprochent. La <em>graine</em> fixe le hasard : m\xEAme graine, m\xEAmes tirages. Chaque note peut encore s\u2019\xE9carter d\u2019un rien, en hauteur et dans le temps : c\u2019est le <em>clinamen</em> ; votre main la d\xE9vie aussi, sauf l\xE0 o\xF9 la partition \xE9crit \xAB d\xE9vie 0 \xBB.</p>
+        <p>La <em>temp\xE9rature</em> r\xE8gle le tirage : \xE0 z\xE9ro, il joue toujours le possible le plus lourd ; plus chaude, les possibles se rapprochent. La <em>graine</em> fixe le hasard : m\xEAme graine, m\xEAmes tirages. Chaque note peut encore s\u2019\xE9carter d\u2019un rien, en hauteur et dans le temps : c\u2019est le <em>clinamen</em> ; votre main la d\xE9vie aussi, sauf l\xE0 o\xF9 une partition en langue 2 \xE9crit \xAB d\xE9vie 0 \xBB.</p>
         <p>\xAB \xC9crire \xBB s\u2019ouvre sur une loi de quatre lignes, la cloche, tant qu\u2019aucune partition n\u2019y est sauvegard\xE9e ; \xAB Charger\u2026 \xBB la rend toujours. Changez la graine, ajoutez une temp\xE9rature, \xE9coutez.</p>
       </div>
       <h3>Gestes et raccourcis</h3>

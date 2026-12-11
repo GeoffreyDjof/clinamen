@@ -16,7 +16,8 @@ possibles sort = ré5 ×2 | la4 | _
 # Changez la graine, 10, 11… : une autre suite de la même loi.
 # Ajoutez « température 0 » au bout de la ligne « à 0s cloche… » : il ne reste que ré, le plus lourd.
 # Avec « température 5 », ré, la et le silence se valent presque.
-# « dévie 0 » interdit tout écart : ni le clinamen ni votre main ne touchent la cloche.
+# « dévie 0 » interdit tout écart : ni le clinamen ni votre main ne décalent ses notes.
+# (Le clinamen règle encore sa température, tant qu’aucune n’est écrite sur la ligne.)
 #
 # « Charger… » ouvre les Livres, les pièces hors des Livres et les œuvres de la première langue.
 `;
