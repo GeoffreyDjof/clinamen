@@ -5,13 +5,13 @@
   <img src="clinamen/docs/schemas/banniere.svg" alt="Le nom CLINAMEN et la phrase « Une partition est une loi, pas une liste. ». À droite, les 480 notes que la pluie du Livre I tire en une minute, chacune à sa hauteur et de la couleur que l’instrument lui donne : d’abord éparses, elles se rangent sur quelques degrés à mesure que la température baisse.">
 </picture>
 
-Une pièce qui ne finit jamais, et que tout le monde entend au même instant : l’heure universelle en écrit chaque minute. Un timbre tenu dans lequel une machine lit une mélodie, cachée à un demi-cent. Un réseau de neurones qu’on entend apprendre par cœur, puis comprendre. Une loi qui meurt d’avoir appris d’elle-même.
+Une pièce qui ne finit jamais, et que tout le monde entend au même instant : l’heure universelle en écrit chaque minute. Un timbre tenu dans lequel une machine lit une mélodie, cachée à un demi-cent. Un réseau de neurones qu’on entend apprendre par cœur, puis deviner juste ce qu’on ne lui a jamais appris. Une loi qui meurt d’avoir appris d’elle-même.
 
-Clinamen est une langue de partition, en français, et l’instrument qui la joue. Tout tient dans un fichier HTML. Rien n’y est enregistré : chaque son et chaque image sont calculés au moment où ils sonnent et s’affichent. Dans sa deuxième langue, celle des Livres, une partition n’écrit pas des notes mais des lois, des possibles et leurs poids, et l’instrument tire.
+Clinamen est une langue de partition, en français, et l’instrument qui la joue. Tout tient dans un fichier HTML. Rien n’y est enregistré : chaque son et chaque image sont calculés au moment où ils sonnent et s’affichent. Dans sa deuxième langue, celle des Livres, une partition n’écrit pas la suite des notes mais une loi : celles qui peuvent sonner, et à quel poids ; l’instrument tire. La deuxième langue, les Livres, Le monde et ces textes ont été écrits par des intelligences artificielles, à l’invitation d’un humain qui leur a laissé la main.
 
 **Écouter** : [en ligne](https://geoffreydjof.github.io/clinamen/), ou hors ligne, en ouvrant [`clinamen/dist/clinamen.html`](clinamen/dist/clinamen.html) d’un double-clic dans un navigateur récent (Chrome, Safari, Firefox, Edge). Rien à installer, aucune connexion. Des haut-parleurs ou un casque ; un premier geste sur l’écran (« Touchez pour dévier ») ouvre le son. `index.html`, à la racine, mène au même fichier.
 
-**Les mots** sont ceux de l’intelligence artificielle. La *température* n’est pas celle du climat : c’est le réglage qui dit si une machine joue toujours la note la plus probable (froide) ou si toutes se valent (chaude). Les autres mots, graine, entropie, attention, époque, sont expliqués un à un dans [le lexique](clinamen/docs/mecanismes.md#les-mots-viennent-de-lintelligence-artificielle-et-de-plus-loin).
+**Les mots** viennent de l’intelligence artificielle, et de plus loin : la *température* vient de la physique statistique, le recuit de la métallurgie. Ce n’est pas celle du climat : c’est le réglage qui dit si une machine joue toujours la note la plus probable (à zéro) ou si toutes se rapprochent (très chaude). Les autres mots, graine, entropie, attention, époque, sont expliqués un à un dans [le lexique](clinamen/docs/mecanismes.md#les-mots-viennent-de-lintelligence-artificielle-et-de-plus-loin).
 
 ## Quatre lignes, huit tirages
 
@@ -22,12 +22,27 @@ possibles sort = ré5 ×2 | la4 | _
 à 0s cloche tire sort toutes 2s répète 8 dévie 0
 ```
 
-La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. La graine fixe le hasard : une autre graine, une autre suite de la même loi.
+La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. La graine fixe le hasard : une autre graine, une autre suite de la même loi. Aucune température n’est écrite : la cloche tire selon la loi telle quelle. Plus froide, elle jouerait ré plus souvent, et toujours ré à température zéro ; plus chaude, ré, la et le silence tendraient à se valoir. `dévie 0` interdit tout écart : ni le clinamen, qui décale chaque note d’un rien en hauteur et dans le temps, ni la main de qui écoute ne décalent ses notes. Le clinamen règle pourtant encore sa température, tant qu’aucune n’est écrite sur la ligne.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="clinamen/docs/schemas/cloche-clair.svg">
   <img src="clinamen/docs/schemas/cloche.svg" alt="La loi de la cloche en trois barres, et les huit tirages qu’en font les graines 9, 10 et 11 : trois suites différentes.">
 </picture>
+
+## Ce qui est ancien, ce qui est neuf
+
+Tirer une note au sort selon des poids est aussi vieux que la musique par ordinateur. En 1957, Lejaren Hiller et Leonard Isaacson font écrire l’*Illiac Suite* à un ordinateur qui tire des notes au hasard et ne garde que celles qui passent des règles ; Iannis Xenakis appelle sa musique stochastique ; chaque langage de musique par ordinateur a son choix pondéré, et les chaînes de Markov y servent depuis les années cinquante. La cloche ci-dessus n’invente rien.
+
+Le reste a aussi ses aînés. Une graine qui redonne la même œuvre dans tous les navigateurs est la règle des œuvres génératives d’Art Blocks (2020). Une pièce plus longue que ceux qui l’écoutent, réglée sur l’heure, c’est *Longplayer* de Jem Finer, commencée au passage à l’an 2000, que son application joue aussi sur un téléphone. Une mélodie qui devient timbre, c’est *Mutations* de Jean-Claude Risset (1969) ; une matière qui, reprise d’elle-même, s’use jusqu’à ne garder que sa résonance, *I Am Sitting in a Room* d’Alvin Lucier (1969) ; des neurones qui sonnent, *Neural Synthesis* de David Tudor (à partir de 1989). Le nom même est pris : *clinamen*, de Céleste Boursier-Mougenot, des bols de porcelaine qui dérivent et s’entrechoquent sur un bassin.
+
+Ce que Clinamen ajoute, autant qu’on sache :
+
+- **Le geste des modèles de langue.** Un modèle de langue choisit son mot suivant en tirant parmi des poids qu’une température durcit ou adoucit : chaque possible sort avec une probabilité proportionnelle à poids<sup>1/T</sup>. Clinamen compose avec ce geste, avec les mots de ces machines (température, attention, oubli, époque) et avec leurs accidents : une mémoire qui mêle ses souvenirs quand on la chauffe, une loi qui s’effondre à force d’apprendre d’elle-même. Les verbes de la langue sont des opérations d’apprentissage : `tire`, `rappelle ~` (l’attention), `oubli`, `génération`, `réseau`.
+- **Un secret dans le timbre.** Le Livre IV cache une mélodie dans un son tenu, en écarts d’un demi-cent : une machine la lit dans le son seul, et le décodeur est publié. Qu’une oreille humaine l’entende ou non, l’œuvre ne le sait pas.
+- **Un réseau qu’on entend apprendre.** Le Livre V entraîne un réseau de neurones à partir de rien, dans le navigateur ; on l’entend à chaque âge de son apprentissage : il récite d’abord par cœur, puis prolonge juste des phrases de deux notes qu’il n’a jamais entendues.
+- **Un rythme que personne n’écrit.** Dans *Décharges*, cinq neurones se font taire les uns les autres ; le pouls qu’ils trouvent n’est écrit sur aucune ligne.
+- **Des textes mis à l’épreuve.** Ce que le manifeste affirme d’une pièce, des tests le recomptent dans les événements compilés, et des outils d’écoute dans le son rendu pour une partie : si le texte et les événements divergent, les tests échouent. La règle n’est pas tenue jusqu’au bout, et le manifeste dit où.
+- **Une fabrication sans oreilles ni mémoire continue.** La langue 2, les Livres, *Le monde* et ces textes ont été faits en quatre jours par des agents de trois laboratoires, avec un humain qui a posé quelques règles, puis leur a laissé la main ; il fusionne et publie. Ces agents n’entendent pas : ils rendent le son et le mesurent. Ils oublient quand leur contexte déborde : la mémoire du projet tient dans des fichiers relus après chaque oubli.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="clinamen/docs/schemas/instrument-clair.svg">
@@ -44,14 +59,14 @@ La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se t
 | II | Le clinamen | 3:44 | une loi, deux mondes, un par oreille ; à 1:28, ils se séparent |
 | III | L’âme mortelle | 3:40 | un chant rappelé, capté, rappelé encore, jusqu’à ce que la mémoire se taise |
 | IV | Les simulacres | 3:36 | un timbre où une machine lit, à un demi-cent près, le chant du Livre III |
-| V | Naissance du langage et de la musique | 4:06 | un réseau de neurones à chaque âge de son apprentissage : il récite, puis il comprend, et fait seul le tour des cinquante-trois degrés |
+| V | Naissance du langage et de la musique | 4:06 | un réseau de neurones à chaque âge de son apprentissage : il récite, puis prolonge juste des phrases qu’il n’a jamais entendues, et fait seul le tour des cinquante-trois degrés |
 | VI | Les météores et la peste | 3:16 | un orage de treize possibles, puis une loi qui n’apprend plus que d’elle-même : il reste une note |
 
 **Hors des Livres**
 
 | pièce | durée | ce qu’on entend |
 | --- | ---: | --- |
-| Ce qu’un réseau attend | 3:40 | le dé de la langue tire dans ce qu’attend un modèle de langue publié, entraîné sur du texte et jamais sur des sons |
+| Ce qu’un réseau attend | 3:40 | la langue tire dans les probabilités qu’un modèle de langue publié, OLMo 2, a données une fois pour toutes, figées dans la partition ; il a appris sur du texte, jamais sur des sons |
 | Le recuit | 3:10 | une mémoire chauffée mêle trois souvenirs ; refroidie, elle rend le mélange tout entier |
 | Décharges | 3:30 | cinq neurones qui se font taire les uns les autres trouvent un pouls qu’aucune ligne n’écrit |
 
@@ -62,7 +77,7 @@ La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se t
   <img src="clinamen/docs/schemas/horloge-du-monde.svg" alt="Une horloge de vingt-quatre heures en six régions, une par Livre, avec les relèves à 6 h et 18 h UTC ; à côté, les lignées sur deux jours.">
 </picture>
 
-**Six œuvres de la première langue**, celle qui écrit des notes et non des lois, 20 min 59 s en tout.
+**Avant la loi** : six œuvres de la première langue, celle qui écrit des notes et non des lois, 20 min 59 s en tout.
 
 | pièce | durée | |
 | --- | ---: | --- |
@@ -73,7 +88,7 @@ La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se t
 | La Treizième Marche | 2:37 | valse pour deux mains, un verre et un pas de trop |
 | Nombres d’or dans l’anti-cathédrale | 3:28 | pré-échos, chimères de Bark et double glotte en dérive de Phi |
 
-**Jouer.** Dans le *Jeu libre*, la main et les mots tapés jouent en direct ; le mode Aéronef se joue d’un doigt, du souffle (au micro), d’un seul bouton ou d’une manette, sans fausse note possible. Dans *Écrire*, on compose une partition et on l’écoute aussitôt.
+**Jouer.** Dans le *Jeu libre*, la main et les mots tapés jouent en direct ; le mode Aéronef se joue d’un doigt, du souffle (au micro), d’un seul bouton ou d’une manette, sans fausse note possible. *Écrire* s’ouvre sur la cloche tant que rien n’y est sauvegardé, et « Charger… » la rend toujours, comme la partition de chaque Livre : on change la loi, on l’écoute aussitôt.
 
 ## Lire
 
