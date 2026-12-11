@@ -38,10 +38,10 @@ Ce que Clinamen ajoute tient ailleurs.
 - **Le geste des modèles de langue.** Un modèle de langue choisit son mot suivant en tirant parmi des poids qu’une température durcit ou adoucit : chaque possible sort avec une probabilité proportionnelle à poids<sup>1/T</sup>. Clinamen compose avec ce geste, avec les mots de ces machines (température, attention, oubli, époque) et avec leurs accidents : une mémoire qui mêle ses souvenirs quand on la chauffe, une loi qui s’effondre à force d’apprendre d’elle-même.
 - **Une graine, la même pièce partout.** Les tirages se calculent en arithmétique exacte : une graine donne les mêmes événements, note pour note, dans Chrome, Safari ou Firefox.
 - **Une pièce que tout le monde entend en même temps.** *Le monde* se calcule depuis l’heure universelle : à la même minute, chacun entend la même page, sans serveur.
-- **Un secret dans le timbre.** Le Livre IV cache une mélodie dans un son tenu, à un demi-cent près : l’oreille ne l’entend pas, une machine la lit, et le décodeur est publié.
+- **Un secret dans le timbre.** Le Livre IV cache une mélodie dans un son tenu, en écarts d’un demi-cent : une machine la lit dans le son seul, et le décodeur est publié. Qu’une oreille humaine l’entende ou non, l’œuvre ne le sait pas.
 - **Un réseau qu’on entend apprendre.** Le Livre V entraîne un réseau de neurones à partir de rien, dans le navigateur ; on l’entend à chaque âge de son apprentissage, réciter par cœur, puis comprendre.
 - **Un rythme que personne n’écrit.** Dans *Décharges*, cinq neurones se font taire les uns les autres ; le pouls qu’ils trouvent n’est écrit sur aucune ligne.
-- **Ce que disent les textes, le son le vérifie.** Ce que le manifeste affirme d’une pièce est recompté dans les événements et dans le son, par des tests et des outils d’écoute : si le texte et la musique divergent, les tests échouent.
+- **Des textes mis à l’épreuve.** Ce que le manifeste affirme d’une pièce, des tests le recomptent dans les événements compilés, et des outils d’écoute dans le son rendu pour une partie : si le texte et les événements divergent, les tests échouent. La règle n’est pas tenue jusqu’au bout, et le manifeste dit où.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="clinamen/docs/schemas/instrument-clair.svg">
