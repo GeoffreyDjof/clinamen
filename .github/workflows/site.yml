@@ -42,10 +42,12 @@ jobs:
         run: npm run build
       - name: Le fichier publié est celui des sources
         run: git diff --exit-code -- dist/clinamen.html
-      - name: Assembler le site
+      - name: Assembler le site — l’accueil à la racine, l’instrument dans instrument/
         run: |
-          mkdir -p ../_site
-          cp dist/clinamen.html ../_site/index.html
+          mkdir -p ../_site/instrument
+          cp site/index.html ../_site/index.html
+          cp docs/schemas/cloche.svg ../_site/cloche.svg
+          cp dist/clinamen.html ../_site/instrument/index.html
           touch ../_site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
