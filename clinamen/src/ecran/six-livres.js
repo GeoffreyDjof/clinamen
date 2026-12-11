@@ -12,12 +12,23 @@ const RANGS = ['I', 'II', 'III', 'IV', 'V', 'VI'];
 // Rang du dernier Livre lancé : au retour du concert, le répertoire se rouvre sur la sous-liste, à ce rang.
 let rangEnCours = null;
 
+// « 3:30 » + « 3:44 » + … : la durée des Livres écrits, en minutes et secondes.
+function dureeDesLivres() {
+  const s = LIVRES.reduce((t, l) => {
+    const [m, sec] = String(l.dureeTexte || '0:00').split(':').map(Number);
+    return t + (m || 0) * 60 + (sec || 0);
+  }, 0);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
 export function entreeSixLivres() {
   return {
     type: 'livres',
     titre: 'Les Six Livres',
-    detail: 'D’après Lucrèce — une partition est une loi, jouer c’est tirer',
-    duree: `${LIVRES.length} sur ${RANGS.length}`,
+    detail: LIVRES.length < RANGS.length
+      ? `D’après Lucrèce — ${LIVRES.length} Livres écrits sur ${RANGS.length}`
+      : 'D’après Lucrèce — chaque Livre fait entendre un mécanisme ; à leur suite, les pièces hors des Livres',
+    duree: dureeDesLivres(),
   };
 }
 
