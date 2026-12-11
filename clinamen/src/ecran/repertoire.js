@@ -104,7 +104,8 @@ export function monterRepertoire(conteneur, app) {
       </span>
       <span class="rep-duree">${ent.duree}</span>
     `;
-    if (ent.etiquette) btn.setAttribute('aria-label', `${ent.etiquette} — ${ent.titre}`);
+    // Le nom accessible garde tout ce que la ligne montre : l'intertitre, le chiffre, le titre, le détail, la durée.
+    if (ent.etiquette) btn.setAttribute('aria-label', `${ent.etiquette} — ${ROMAINS[i] || i + 1}. ${ent.titre} — ${ent.detail}${ent.duree ? ` (${ent.duree})` : ''}`);
     btn.addEventListener('mouseenter', () => {
       if (!auClavier) majSelection(i);
     });
