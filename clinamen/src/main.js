@@ -159,7 +159,7 @@ function demarrerApplication() {
       <div class="aide-principe">
         <p>Dans les Livres et dans Le monde, une partition n’écrit pas la suite des notes : elle écrit celles qui peuvent sonner, et à quel poids. L’instrument tire, comme un modèle de langue tire son mot suivant.</p>
         <p>La <em>température</em> règle le tirage : à zéro, il joue toujours le possible le plus lourd ; plus chaude, les possibles se rapprochent. La <em>graine</em> fixe le hasard : même graine, mêmes tirages. Chaque note peut encore s’écarter d’un rien, en hauteur et dans le temps : c’est le <em>clinamen</em> ; votre main la dévie aussi, sauf là où la partition écrit « dévie 0 ».</p>
-        <p>« Écrire » s’ouvre sur une loi de quatre lignes : changez la graine, ajoutez une température, écoutez.</p>
+        <p>« Écrire » s’ouvre sur une loi de quatre lignes, la cloche, tant qu’aucune partition n’y est sauvegardée ; « Charger… » la rend toujours. Changez la graine, ajoutez une température, écoutez.</p>
       </div>
       <h3>Gestes et raccourcis</h3>
       <div class="aide-grille">
