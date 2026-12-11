@@ -36,7 +36,7 @@ Tirer une note au sort selon des poids est aussi vieux que la musique par ordina
 Ce que Clinamen ajoute tient ailleurs.
 
 - **Le geste des modèles de langue.** Un modèle de langue choisit son mot suivant en tirant parmi des poids qu’une température durcit ou adoucit : chaque possible sort avec une probabilité proportionnelle à poids<sup>1/T</sup>. Clinamen compose avec ce geste, avec les mots de ces machines (température, attention, oubli, époque) et avec leurs accidents : une mémoire qui mêle ses souvenirs quand on la chauffe, une loi qui s’effondre à force d’apprendre d’elle-même.
-- **Une graine, les mêmes décisions partout.** Les tirages se calculent en arithmétique exacte : une graine donne les mêmes événements, note pour note, dans Chrome, Safari ou Firefox ; seuls les haut-parleurs diffèrent.
+- **Une graine, les mêmes décisions partout.** Les tirages ne se calculent qu’avec les quatre opérations, que tous les moteurs arrondissent au même bit : une graine donne les mêmes événements, note pour note, dans Chrome, Safari ou Firefox. Le son, lui, peut encore différer d’une machine à l’autre.
 - **Une pièce sans fin, sans serveur.** Comme *Longplayer*, *Le monde* dure plus longtemps que ceux qui l’écoutent ; ici, chaque navigateur le calcule depuis l’heure universelle : à la même minute, chacun entend la même page, et à 6 h et 18 h UTC une lignée de lois meurt et une autre naît.
 - **Un secret dans le timbre.** Le Livre IV cache une mélodie dans un son tenu, en écarts d’un demi-cent : une machine la lit dans le son seul, et le décodeur est publié. Qu’une oreille humaine l’entende ou non, l’œuvre ne le sait pas.
 - **Un réseau qu’on entend apprendre.** Le Livre V entraîne un réseau de neurones à partir de rien, dans le navigateur ; on l’entend à chaque âge de son apprentissage : il récite d’abord par cœur, puis répond juste à des questions qu’il n’a jamais entendues.
@@ -87,7 +87,7 @@ Ce que Clinamen ajoute tient ailleurs.
 | La Treizième Marche | 2:37 | valse pour deux mains, un verre et un pas de trop |
 | Nombres d’or dans l’anti-cathédrale | 3:28 | pré-échos, chimères de Bark et double glotte en dérive de Phi |
 
-**Jouer.** Dans le *Jeu libre*, la main et les mots tapés jouent en direct ; le mode Aéronef se joue d’un doigt, du souffle (au micro), d’un seul bouton ou d’une manette, sans fausse note possible. *Écrire* s’ouvre sur la cloche : on change la loi, on l’écoute aussitôt ; « Charger… » ouvre la partition de chaque Livre.
+**Jouer.** Dans le *Jeu libre*, la main et les mots tapés jouent en direct ; le mode Aéronef se joue d’un doigt, du souffle (au micro), d’un seul bouton ou d’une manette, sans fausse note possible. *Écrire* s’ouvre sur la cloche tant que rien n’y est sauvegardé, et « Charger… » la rend toujours, comme la partition de chaque Livre : on change la loi, on l’écoute aussitôt.
 
 ## Lire
 
