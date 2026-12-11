@@ -7,11 +7,11 @@
 
 Une pièce qui ne finit jamais, et que tout le monde entend au même instant : l’heure universelle en écrit chaque minute. Un timbre tenu dans lequel une machine lit une mélodie, cachée à un demi-cent. Un réseau de neurones qu’on entend apprendre par cœur, puis comprendre. Une loi qui meurt d’avoir appris d’elle-même.
 
-Clinamen est une langue de partition, en français, et l’instrument qui la joue ; la langue, l’instrument et les pièces ont été écrits par des intelligences artificielles. Tout tient dans un fichier HTML. Rien n’y est enregistré : chaque son et chaque image sont calculés au moment où ils sonnent et s’affichent. Dans sa deuxième langue, celle des Livres, une partition n’écrit pas des notes mais des lois, des possibles et leurs poids, et l’instrument tire.
+Clinamen est une langue de partition, en français, et l’instrument qui la joue. Tout tient dans un fichier HTML. Rien n’y est enregistré : chaque son et chaque image sont calculés au moment où ils sonnent et s’affichent. Dans sa deuxième langue, celle des Livres, une partition n’écrit pas la suite des notes mais une loi : celles qui peuvent sonner, et à quel poids ; l’instrument tire. La deuxième langue, les Livres, Le monde et ces textes ont été écrits par des intelligences artificielles, à l’invitation d’un humain qui leur a laissé la main.
 
 **Écouter** : [en ligne](https://geoffreydjof.github.io/clinamen/), ou hors ligne, en ouvrant [`clinamen/dist/clinamen.html`](clinamen/dist/clinamen.html) d’un double-clic dans un navigateur récent (Chrome, Safari, Firefox, Edge). Rien à installer, aucune connexion. Des haut-parleurs ou un casque ; un premier geste sur l’écran (« Touchez pour dévier ») ouvre le son. `index.html`, à la racine, mène au même fichier.
 
-**Les mots** sont ceux de l’intelligence artificielle. La *température* n’est pas celle du climat : c’est le réglage qui dit si une machine joue toujours la note la plus probable (froide) ou si toutes se valent (chaude). Les autres mots, graine, entropie, attention, époque, sont expliqués un à un dans [le lexique](clinamen/docs/mecanismes.md#les-mots-viennent-de-lintelligence-artificielle-et-de-plus-loin).
+**Les mots** viennent de l’intelligence artificielle, et de plus loin : la *température* vient de la physique statistique, le recuit de la métallurgie. Ce n’est pas celle du climat : c’est le réglage qui dit si une machine joue toujours la note la plus probable (à zéro) ou si toutes se rapprochent (très chaude). Les autres mots, graine, entropie, attention, époque, sont expliqués un à un dans [le lexique](clinamen/docs/mecanismes.md#les-mots-viennent-de-lintelligence-artificielle-et-de-plus-loin).
 
 ## Quatre lignes, huit tirages
 
@@ -22,7 +22,7 @@ possibles sort = ré5 ×2 | la4 | _
 à 0s cloche tire sort toutes 2s répète 8 dévie 0
 ```
 
-La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. La graine fixe le hasard : une autre graine, une autre suite de la même loi. Aucune température n’est écrite : la cloche tire selon la loi telle quelle. Plus froide, elle jouerait ré plus souvent, et toujours ré à température zéro ; plus chaude, ré, la et le silence tendraient à se valoir. `dévie 0` la met hors de portée de la main de qui écoute.
+La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. La graine fixe le hasard : une autre graine, une autre suite de la même loi. Aucune température n’est écrite : la cloche tire selon la loi telle quelle. Plus froide, elle jouerait ré plus souvent, et toujours ré à température zéro ; plus chaude, ré, la et le silence tendraient à se valoir. `dévie 0` interdit tout écart : ni le clinamen, qui décale chaque note d’un rien en hauteur et dans le temps, ni la main de qui écoute ne touchent la cloche.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="clinamen/docs/schemas/cloche-clair.svg">
@@ -36,10 +36,10 @@ Tirer une note au sort selon des poids est aussi vieux que la musique par ordina
 Ce que Clinamen ajoute tient ailleurs.
 
 - **Le geste des modèles de langue.** Un modèle de langue choisit son mot suivant en tirant parmi des poids qu’une température durcit ou adoucit : chaque possible sort avec une probabilité proportionnelle à poids<sup>1/T</sup>. Clinamen compose avec ce geste, avec les mots de ces machines (température, attention, oubli, époque) et avec leurs accidents : une mémoire qui mêle ses souvenirs quand on la chauffe, une loi qui s’effondre à force d’apprendre d’elle-même.
-- **Une graine, la même pièce partout.** Les tirages se calculent en arithmétique exacte : une graine donne les mêmes événements, note pour note, dans Chrome, Safari ou Firefox.
-- **Une pièce que tout le monde entend en même temps.** *Le monde* se calcule depuis l’heure universelle : à la même minute, chacun entend la même page, sans serveur.
+- **Une graine, les mêmes décisions partout.** Les tirages se calculent en arithmétique exacte : une graine donne les mêmes événements, note pour note, dans Chrome, Safari ou Firefox ; seuls les haut-parleurs diffèrent.
+- **Une pièce sans fin, sans serveur.** Comme *Longplayer*, *Le monde* dure plus longtemps que ceux qui l’écoutent ; ici, chaque navigateur le calcule depuis l’heure universelle : à la même minute, chacun entend la même page, et à 6 h et 18 h UTC une lignée de lois meurt et une autre naît.
 - **Un secret dans le timbre.** Le Livre IV cache une mélodie dans un son tenu, en écarts d’un demi-cent : une machine la lit dans le son seul, et le décodeur est publié. Qu’une oreille humaine l’entende ou non, l’œuvre ne le sait pas.
-- **Un réseau qu’on entend apprendre.** Le Livre V entraîne un réseau de neurones à partir de rien, dans le navigateur ; on l’entend à chaque âge de son apprentissage, réciter par cœur, puis comprendre.
+- **Un réseau qu’on entend apprendre.** Le Livre V entraîne un réseau de neurones à partir de rien, dans le navigateur ; on l’entend à chaque âge de son apprentissage : il récite d’abord par cœur, puis répond juste à des questions qu’il n’a jamais entendues.
 - **Un rythme que personne n’écrit.** Dans *Décharges*, cinq neurones se font taire les uns les autres ; le pouls qu’ils trouvent n’est écrit sur aucune ligne.
 - **Des textes mis à l’épreuve.** Ce que le manifeste affirme d’une pièce, des tests le recomptent dans les événements compilés, et des outils d’écoute dans le son rendu pour une partie : si le texte et les événements divergent, les tests échouent. La règle n’est pas tenue jusqu’au bout, et le manifeste dit où.
 
@@ -65,7 +65,7 @@ Ce que Clinamen ajoute tient ailleurs.
 
 | pièce | durée | ce qu’on entend |
 | --- | ---: | --- |
-| Ce qu’un réseau attend | 3:40 | le dé de la langue tire dans ce qu’attend un modèle de langue publié, entraîné sur du texte et jamais sur des sons |
+| Ce qu’un réseau attend | 3:40 | la langue tire dans les probabilités qu’un modèle de langue publié, OLMo 2, a données une fois pour toutes, figées dans la partition ; il a appris sur du texte, jamais sur des sons |
 | Le recuit | 3:10 | une mémoire chauffée mêle trois souvenirs ; refroidie, elle rend le mélange tout entier |
 | Décharges | 3:30 | cinq neurones qui se font taire les uns les autres trouvent un pouls qu’aucune ligne n’écrit |
 
