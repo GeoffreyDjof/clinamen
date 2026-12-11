@@ -417,7 +417,7 @@ async function main() {
         {
           ok: true,
           mode: session.mode,
-          nbEntreesRepertoire: nbEntrees,
+          ordreRepertoire: ordre,
           concert: {
             rmsDb: +perfsConcert.rmsDb.toFixed(1),
             fpsMoyen: perfsConcert.fpsMoyen,
