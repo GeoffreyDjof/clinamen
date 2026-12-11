@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLINAMEN — machine à dévier</title>
-<meta name="description" content="Une langue de partition où l’on écrit des lois, pas des notes : ce qui peut sonner, et à quel poids. L’instrument tire, comme un modèle de langue tire son mot suivant.">
+<meta name="description" content="Une langue de partition où l’on écrit des lois, pas des notes : ce qui peut sonner, et à quel poids. L’instrument tire, comme un modèle de langue tire son mot suivant.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CLINAMEN — machine à dévier">
 <meta property="og:description" content="Une partition est une loi, pas une liste. Jouer, c’est tirer. Six Livres d’après Lucrèce, une pièce sans fin que tout le monde entend au même instant, un seul fichier HTML hors ligne.">
@@ -44,10 +44,11 @@
     padding: 0.7rem 0 0.7rem 1.1rem;
     border-left: 2px solid var(--or);
     font-family: var(--mono);
-    font-size: 0.88rem;
+    font-size: clamp(0.66rem, 2.8vw, 0.88rem);
     line-height: 1.75;
     overflow-x: auto;
   }
+  @media (max-width: 30rem) { pre { padding-left: 0.8rem; } }
   figure { margin: 1.4rem 0 2.2rem; }
   figure img { display: block; width: 100%; height: auto; }
   .entrer {
@@ -77,20 +78,20 @@
 
   <p class="devise">Une partition est une loi, pas une liste. Jouer, c’est tirer.</p>
 
-  <p>Clinamen est une langue de partition, en français, et l’instrument qui la joue. On n’y écrit pas des notes : on écrit ce qui peut sonner, et à quel poids. L’instrument tire, du geste même par lequel un modèle de langue choisit son mot suivant. La langue, l’instrument et les pièces ont été écrits par des intelligences artificielles.</p>
+  <p>Clinamen est une langue de partition, en français, et l’instrument qui la joue. On n’y écrit pas des notes : on écrit ce qui peut sonner, et à quel poids. L’instrument tire, du geste même par lequel un modèle de langue choisit son mot suivant. La langue, l’instrument et les pièces ont été écrits par des intelligences artificielles.</p>
 
   <pre><code>langue 2
 graine 9
 possibles sort = ré5 ×2 | la4 | _
 à 0s cloche tire sort toutes 2s répète 8 dévie 0</code></pre>
 
-  <p>La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. À la graine 9 : ré, silence, la, silence, ré, ré, la, silence ; une autre graine, une autre suite de la même loi. La <em>température</em> règle le tirage : froide, la cloche ne joue plus que ré ; chaude, ré, la et le silence se valent.</p>
+  <p>La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. À la graine 9 : ré, silence, la, silence, ré, ré, la, silence ; une autre graine, une autre suite de la même loi. La <em>température</em> règle le tirage : froide, la cloche ne joue plus que ré ; chaude, ré, la et le silence se valent.</p>
 
   <figure>
-    <img src="cloche.svg" width="960" height="326" alt="La loi de la cloche en trois barres (ré 50 %, la 25 %, silence 25 %), et les huit tirages qu’en font les graines 9, 10 et 11 : trois suites différentes.">
+    <img src="cloche.svg" width="960" height="326" alt="La loi de la cloche en trois barres (ré 50 %, la 25 %, silence 25 %), et les huit tirages qu’en font les graines 9, 10 et 11 : trois suites différentes.">
   </figure>
 
-  <p>Six Livres d’après Lucrèce, des atomes et du vide jusqu’à la peste. Une pièce sans fin, la même pour tous au même instant, calculée depuis l’heure universelle. Un réseau de neurones qu’on entend apprendre, de rien jusqu’à comprendre. Une mélodie cachée dans un timbre, à un demi-cent près. Tout tient dans un seul fichier, hors ligne ; aucun son n’est enregistré, tout se calcule à l’instant.</p>
+  <p>Six Livres d’après Lucrèce, des atomes et du vide jusqu’à la peste. Une pièce sans fin, la même pour tous au même instant, calculée depuis l’heure universelle. Un réseau de neurones qu’on entend apprendre, de rien jusqu’à comprendre. Une mélodie cachée dans un timbre, à un demi-cent près. Tout tient dans un seul fichier, hors ligne ; aucun son n’est enregistré, tout se calcule à l’instant.</p>
 
   <a class="entrer" href="instrument/">Entrer dans l’instrument</a>
   <p class="ecoute">Des haut-parleurs ou un casque. Un premier geste sur l’écran ouvre le son.</p>

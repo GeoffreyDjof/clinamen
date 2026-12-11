@@ -20,7 +20,8 @@ test('accueil : la cloche de la page est celle du manifeste, et à la graine 9 e
   assert.equal(code.trim(), exemple.trim());
   const dits = { 'ré5': 'ré', 'la4': 'la', _: 'silence' };
   const suite = compiler(exemple).tirages.map((t) => dits[t.valeur]).join(', ');
-  assert.ok(page.includes(`À la graine 9 : ${suite} ;`), `la suite tirée est « ${suite} »`);
+  // La page met des espaces insécables devant « : » et « ; » ; la phrase se compare espaces ramenés à l'ordinaire.
+  assert.ok(page.replace(/[\u00a0\u202f]/g, ' ').includes(`À la graine 9 : ${suite} ;`), `la suite tirée est « ${suite} »`);
 });
 
 test('accueil : chaque fichier local que la page demande, le pipeline le publie à cette place', () => {
