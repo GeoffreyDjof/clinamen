@@ -130,6 +130,8 @@ async function main() {
     assert.deepEqual(ordre.slice(0, 5), ['Les Six Livres', 'Le monde', 'Jeu libre', 'Écrire', '— Avant la loi — la première langue, qui écrit la suite des notes'], `ordre du répertoire : ${ordre.join(' | ')}`);
     assert.equal(ordre.length, 11, `quatre entrées, l’intertitre et six œuvres : ${ordre.join(' | ')}`);
     assert.equal(await page.locator('.rep-devise').textContent(), 'Une partition est une loi, pas une liste. Jouer, c’est tirer.');
+    const nomAccessible = await page.locator('.rep-liste > li:not(.rep-intertitre) .rep-btn').nth(4).getAttribute('aria-label');
+    assert.match(nomAccessible || '', /^Avant la loi — V\. .+ — .+ \(\d+:\d\d\)$/, `nom accessible de la première œuvre d’avant la loi : ${nomAccessible}`);
     await page.screenshot({ path: path.join(OUT, '02-repertoire.png') });
 
     // Test accessibilité : touche M (mouvement réduit)
