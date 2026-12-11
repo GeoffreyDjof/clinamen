@@ -1,0 +1,685 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>L’oreille que tu m’as laissée · Clinamen</title>
+<style>
+:root{color-scheme:dark;--or:#edd6ac}*{box-sizing:border-box}body{margin:0;background:#101517;color:#edece0;font:16px/1.44 system-ui}main{max-width:980px;margin:0 auto;padding:clamp(12px,3vw,34px)}header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}h1{font:400 clamp(1.7rem,5vw,3rem)/1.08 Georgia,serif;margin:0 0 .4rem}small{color:#c1b49c;letter-spacing:.13em}figure{position:relative;margin:10px 0 12px;border:1px solid #48504c;background:#0d1214}canvas{width:100%;height:auto;display:block}figure span{position:absolute;bottom:.6rem;left:.8rem;color:var(--or);background:#101517d9;padding:0 .4rem;font-variant-numeric:tabular-nums}nav,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:.6rem 0}button{background:#242d2e;border:1px solid #697373;color:inherit;padding:.48rem .85rem;font:inherit;cursor:pointer;border-radius:.2rem}button:focus-visible,summary:focus-visible{outline:2px solid #ffdc93;outline-offset:3px}button:hover{border-color:var(--or)}button:disabled{opacity:.55;cursor:default}#play{background:#dac599;color:#172125}#stop{border-color:#ad9372}summary{cursor:pointer;color:var(--or)}details{padding:.5rem 0}p{max-width:74ch;margin:.4rem 0 .7rem}.blind canvas{visibility:hidden}.muted{color:#c7c7b9}kbd{font:inherit;color:var(--or)}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}</style>
+<main><header><small>CLINAMEN · ATELIER 19</small><h1>L’oreille que tu m’as laissée</h1></header>
+<figure><canvas id="plate" width="900" height="500" role="img" aria-label="Une feuille de métal sous un éclairage rasant, la prise d’écoute cerclée près du bord droit."></canvas><span id="clock">0:00</span></figure>
+<nav aria-label="Transport"><button id="play">Jouer la pièce</button><button id="stop" disabled>Silence</button><button id="blind" aria-pressed="false">Écouter dans le noir</button></nav><div id="status" role="status" class="muted">Deux corps devant la même feuille. Pas de micro.</div>
+<details><summary>Reprendre à un endroit</summary><div class="row"><button data-key="duo">La rencontre</button><button data-key="empreinte">Après la rencontre</button><button data-key="temoin">La jumelle</button><button data-key="reste">Les deux, inversées</button><button data-key="zero">La même, inversée</button></div><p>Chaque bouton joue la prise seule, au même gain. Le dernier est un témoin : deux copies de la même onde doivent se taire.</p></details>
+<details><summary>Après l’écoute</summary><p>Une interprète voit les vibrations, l’autre ne reçoit que la prise cerclée sur la feuille. La pince change ses résonances. Chacune peut frapper, frotter ou amortir le métal. Quand la première part, deux versions de l’oreille essaient un appui neuf : l’une s’est exercée auprès d’elle, l’autre aussi longtemps, seule. Le dernier passage fait entendre l’une moins l’autre, et montre la différence des hauteurs de la feuille.</p><p>Simulation modale, aucun enregistrement. L’image échantillonne les vibrations ; ce n’est pas un film des cycles audio à vitesse réelle. Une différence de phase laisse déjà un son. Aucun mot n’a été identifié. <kbd>Échap</kbd> rend le silence.</p></details>
+<noscript>Cette édition calcule la pièce en JavaScript. Le pli contient aussi un fichier audio.</noscript></main><script>
+(() => {
+  // feuille.mjs
+  var SR = 24e3;
+  var MS = 24;
+  var W = 9;
+  var H = 7;
+  var PIX = W * H;
+  var MIC = 3 * W + 7;
+  var SITES = [
+    [0.22, 0.33],
+    [0.46, 0.74],
+    [0.73, 0.32]
+  ];
+  var NACT = 9;
+  var PAIRS = [
+    [1, 1],
+    [2, 1],
+    [1, 2],
+    [2, 2],
+    [3, 1],
+    [1, 3],
+    [3, 2],
+    [2, 3],
+    [4, 1],
+    [3, 3],
+    [2, 4],
+    [4, 3]
+  ];
+  var M = PAIRS.length;
+  var PI = Math.PI;
+  var F = Float64Array;
+  function rng(seed) {
+    let s = seed >>> 0;
+    return () => {
+      s = s + 1831565813 >>> 0;
+      let t = Math.imul(s ^ s >>> 15, 1 | s);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var round = (n) => Number(n.toFixed(7));
+  function dot(a, b) {
+    let v = 0;
+    for (let i = 0; i < a.length; i++) v += a[i] * b[i];
+    return v;
+  }
+  var mode = (p, q, x2, y) => Math.sin(PI * p * x2) * Math.sin(PI * q * y);
+  var Plate = class {
+    constructor(clamp) {
+      this.q = new F(M);
+      this.u = new F(M);
+      this.clock = 0;
+      this.setClamp(clamp);
+    }
+    setClamp(c) {
+      this.clamp = c;
+      let [cx, cy] = c;
+      const at = (x2, y) => F.from(
+        PAIRS,
+        ([p, q]) => mode(p, q, x2, y) - Math.exp(-((x2 - cx) ** 2 + (y - cy) ** 2) / 0.049) * mode(p, q, cx, cy)
+      );
+      this.at = at;
+      this.pix = Array.from(
+        { length: PIX },
+        (_, i) => at((i % W + 0.5) / W, ((i / W | 0) + 0.5) / H)
+      );
+      this.mic = this.pix[MIC];
+      this.sites = SITES.map(([x2, y]) => at(x2, y));
+      this.amb = at(0.33, 0.51);
+      this.co = new F(M);
+      this.si = new F(M);
+      this.cc = new F(MS * M);
+      this.ss = new F(MS * M);
+      for (let m = 0; m < M; m++) {
+        let [p, q] = PAIRS[m], pin = mode(p, q, cx, cy) ** 2;
+        let hz = 58.3 * (p * p + 0.83 * q * q) * (1 + 0.104 * pin + 0.012 * Math.sin(7 * p + 3 * q)), decay = 1.85 + 1.6 * pin + 0.43 * (p + q);
+        let w = 2 * PI * hz / SR;
+        for (let k = 0; k <= MS; k++) {
+          let a = Math.exp(-decay * k / SR), b = a * Math.cos(w * k), s = a * Math.sin(w * k);
+          if (k === MS) {
+            this.co[m] = b;
+            this.si[m] = s;
+          } else {
+            this.cc[k * M + m] = b;
+            this.ss[k * M + m] = s;
+          }
+        }
+      }
+    }
+    kick(shape, amp) {
+      for (let i = 0; i < M; i++) this.u[i] += shape[i] * amp / Math.sqrt(1 + i * 0.7);
+    }
+    touch(shape) {
+      for (let i = 0; i < M; i++) {
+        let d = Math.exp(-3.2 * shape[i] ** 2);
+        this.q[i] *= d;
+        this.u[i] *= d;
+      }
+    }
+    micValue() {
+      return dot(this.q, this.mic);
+    }
+    field() {
+      return this.pix.map((p) => dot(p, this.q));
+    }
+    step() {
+      for (let i = 0; i < M; i++) {
+        let q = this.q[i], u = this.u[i], c = this.co[i], s = this.si[i];
+        this.q[i] = q * c + u * s;
+        this.u[i] = u * c - q * s;
+      }
+      this.clock++;
+    }
+    audio(out, index) {
+      for (let k = 0; k < MS; k++) {
+        let v = 0;
+        for (let m = 0; m < M; m++)
+          v += this.mic[m] * (this.q[m] * this.cc[k * M + m] + this.u[m] * this.ss[k * M + m]);
+        out[index + k] = v;
+      }
+    }
+  };
+  var TICKETS = [
+    [[0, 1]],
+    [
+      [0, 0.44],
+      [11, -0.33],
+      [24, 0.53],
+      [39, -0.49],
+      [60, 0.43],
+      [78, -0.31]
+    ],
+    [
+      [0, 0.84],
+      [13, -0.54]
+    ]
+  ].map((a) => {
+    let e = Math.sqrt(a.reduce((s, [, f]) => s + f * f, 0));
+    return a.map(([t, f]) => [t, f / e]);
+  });
+  var Take = class {
+    constructor(n) {
+      this.pcm = new Float32Array(n * MS);
+      this.frames = [];
+      this.ms = 0;
+    }
+    write(p) {
+      p.audio(this.pcm, this.ms * MS);
+      if (this.ms % 40 === 0) this.frames.push(p.field());
+      this.ms++;
+    }
+  };
+  function listen(samples) {
+    let e = 0, de = 0, d2 = 0, d4 = 0, cross = 0, early = 0, tail = 0, n = samples.length;
+    for (let t = 0; t < n; t++) {
+      let v = samples[t], v2 = v * v, prev = t ? samples[t - 1] : 0;
+      e += v2;
+      de += (v - prev) ** 2;
+      d2 += (v - (samples[t - 2] || 0)) ** 2;
+      d4 += (v - (samples[t - 4] || 0)) ** 2;
+      if (prev * v < 0) cross++;
+      if (t < 80) early += v2;
+      if (t >= n - 60) tail += v2;
+    }
+    const norm = e + 1e-10, level = (x2) => Math.tanh(2.4 * Math.sqrt(x2));
+    return {
+      heard: e / n,
+      ear: [
+        level(e / n),
+        level(early / 80),
+        level(tail / 60),
+        de / norm / 2 - 1,
+        d2 / norm / 2 - 1,
+        d4 / norm / 2 - 1,
+        2 * cross / n - 1
+      ]
+    };
+  }
+  function slot(plate, id, length, disturb = 0, take = null, optical = true) {
+    let pix = new F(PIX), nPic = 0, samples = new F(length);
+    let kind = id < 0 ? 0 : id % 3, shape = id < 0 ? null : plate.sites[id / 3 | 0], ticket = id < 0 ? [] : TICKETS[kind], next = 0;
+    for (let t = 0; t < length; t++) {
+      if (shape && kind === 2 && (t === 0 || t === 31)) plate.touch(shape);
+      if (next < ticket.length && t === ticket[next][0]) plate.kick(shape, ticket[next++][1]);
+      if (t === 3 && disturb) plate.kick(plate.amb, disturb);
+      if (take) take.write(plate);
+      samples[t] = plate.micValue();
+      if (optical && t % 10 === 0) {
+        for (let j = 0; j < PIX; j++) {
+          let w = dot(plate.q, plate.pix[j]);
+          pix[j] += w * w;
+        }
+        nPic++;
+      }
+      plate.step();
+    }
+    return {
+      ...listen(samples),
+      samples,
+      eye: optical ? Array.from(pix, (v) => Math.tanh(2.4 * Math.sqrt(v / nPic))) : null,
+      seen: optical ? pix[MIC] / nPic : 0
+    };
+  }
+
+  // appuis.mjs
+  var TRAIN = [
+    [0.21, 0.34],
+    [0.24, 0.71],
+    [0.51, 0.7],
+    [0.44, 0.27],
+    [0.73, 0.32],
+    [0.77, 0.67],
+    [0.55, 0.47],
+    [0.32, 0.56],
+    [0.69, 0.55]
+  ];
+  var TEST = [
+    [0.28, 0.39],
+    [0.49, 0.62],
+    [0.68, 0.37],
+    [0.79, 0.58],
+    [0.39, 0.69],
+    [0.61, 0.27]
+  ];
+
+  // reseaux.mjs
+  var N = 16;
+  var F2 = Float64Array;
+  var dot2 = (x2, y) => x2.reduce((s, v, i) => s + v * y[i], 0);
+  var Player = class _Player {
+    constructor(sense, seed) {
+      this.sense = sense;
+      this.seed = seed;
+      let d = sense === "eye" ? PIX : 7, r = rng(seed), sym = () => 2 * r() - 1;
+      this.input = Array.from(
+        { length: N },
+        () => F2.from({ length: d }, () => sym() * 2.9 / Math.sqrt(d))
+      );
+      this.loop = Array.from(
+        { length: N },
+        () => F2.from({ length: N }, () => sym() * 1.14 / Math.sqrt(N))
+      );
+      this.bias = F2.from({ length: N }, () => sym() * 0.33);
+      this.weights = Array.from(
+        { length: NACT },
+        () => F2.from({ length: N + 1 }, () => sym() * 0.016)
+      );
+      this.reset();
+    }
+    reset() {
+      this.h = new F2(N);
+      this.phi = F2.from([1, ...this.h]);
+      return this;
+    }
+    observe(o) {
+      let x2 = o[this.sense];
+      this.h = F2.from(
+        this.h,
+        (v, i) => 0.28 * v + 0.72 * Math.tanh(this.bias[i] + dot2(this.input[i], x2) + dot2(this.loop[i], this.h))
+      );
+      this.phi = F2.from([1, ...this.h]);
+    }
+    motor(coin = 0.99, draw = 0.5, epsilon = 0) {
+      if (coin < epsilon) return Math.min(NACT - 1, Math.floor(draw * NACT));
+      let best = -1, bv = -Infinity;
+      for (let a = 0; a < NACT; a++) {
+        let v = dot2(this.weights[a], this.phi);
+        if (v > bv) {
+          bv = v;
+          best = a;
+        }
+      }
+      return best;
+    }
+    adjust(a, phi, power) {
+      let w = this.weights[a], err = Math.log1p(8 * power) - dot2(w, phi), alpha = 0.21 / (0.2 + dot2(phi, phi));
+      for (let i = 0; i < w.length; i++) w[i] += alpha * err * phi[i];
+    }
+    clone(keepState = false) {
+      let b = new _Player(this.sense, this.seed);
+      b.weights = this.weights.map((v) => v.slice());
+      if (keepState) {
+        b.h = this.h.slice();
+        b.phi = this.phi.slice();
+      }
+      return b;
+    }
+    measure(o) {
+      return this.sense === "eye" ? o.seen : o.heard;
+    }
+  };
+
+  // protocole.mjs
+  var TRAIN_PAIRS = 504;
+  var DUO_PAIRS = 42;
+  var TEST_PAIRS = 22;
+  function plan(seed, n, clamps, concert = false) {
+    let r = rng(seed), arr = [], c = -1, rest = 0;
+    for (let i = 0; i < n; i++) {
+      if (rest-- <= 0) {
+        let s = Math.floor(r() * (clamps.length - 1));
+        c = c < 0 ? Math.floor(r() * clamps.length) : (c + 1 + s) % clamps.length;
+        rest = 5 + Math.floor(r() * 7);
+      }
+      let gap = (a, b) => a + Math.floor(r() * b);
+      arr.push({
+        c,
+        clamp: clamps[c],
+        la: gap(142, 191) + (concert && i % 7 === 5 ? 274 : 0),
+        lb: gap(171, 272) + (concert && i % 9 === 8 ? 345 : 0),
+        na: (r() - 0.5) * 0.045,
+        nb: (r() - 0.5) * 0.045,
+        ea: r(),
+        ma: r(),
+        eb: r(),
+        mb: r()
+      });
+    }
+    return arr;
+  }
+  function authored(seed) {
+    let seq = plan(4259840 + seed, TRAIN_PAIRS, TRAIN, true);
+    return seq;
+  }
+  var totalMS = (p) => p.reduce((s, v) => s + v.la + v.lb, 0);
+  var freshB = (seed) => new Player("ear", seed + 8960);
+  var freshA = (seed) => new Player("eye", seed + 17920);
+  function encounter(seed, seq, {
+    a = freshA(seed),
+    b = freshB(seed),
+    adaptA = true,
+    adaptB = true,
+    motors = null,
+    record = false,
+    tape = null,
+    shift = 0,
+    take = null,
+    takeFrom = 0
+  } = {}) {
+    let p = new Plate(seq[0].clamp), actions = [], responses = [], raw = [], prev = -1;
+    let look = !!a && a.sense === "eye";
+    for (let i = 0; i < seq.length; i++) {
+      let s = seq[i], rec = take && i >= takeFrom ? take : null;
+      if (s.c !== prev) {
+        p.setClamp(s.clamp);
+        prev = s.c;
+      }
+      let ep = 0.42 - 0.23 * i / seq.length, phiA = a?.phi, ia = motors ? motors[i] : a ? a.motor(s.ea, s.ma, adaptA ? ep : 0) : -1;
+      let o = slot(p, ia, s.la, s.na, rec, look);
+      if (a) a.observe(o);
+      let f = tape ? tape[(i + shift) % tape.length] : null;
+      b.observe(f ? listen(f[0]) : o);
+      let phiB = b.phi, ib = b.motor(s.eb, s.mb, ep);
+      let z = slot(p, ib, s.lb, s.nb, rec, look);
+      if (a) a.observe(z);
+      let oz = f ? listen(f[1]) : z;
+      b.observe(oz);
+      if (adaptA && a && ia >= 0) a.adjust(ia, phiA, 0.3 * a.measure(o) + 0.7 * a.measure(z));
+      if (adaptB) b.adjust(ib, phiB, oz.heard);
+      actions.push(ia);
+      responses.push(ib);
+      if (record) raw.push([o.samples, z.samples]);
+    }
+    return { a, b, actions, responses, raw, plate: p };
+  }
+  function solitude(player, seq, { take = null, probe = false, fixed = null } = {}) {
+    let b = player.clone(), p = new Plate(seq[0].clamp), acts = [], power = [], peak = -1, best = 0;
+    for (let i = 0; i < seq.length; i++) {
+      let s = seq[i];
+      if (i && s.c !== seq[i - 1].c) p.setClamp(s.clamp);
+      let quiet = slot(p, -1, s.la, s.na, take, false);
+      b.observe(quiet);
+      let ib = fixed !== null ? fixed : probe ? i < NACT ? i : best : b.motor();
+      let z = slot(p, ib, s.lb, s.nb, take, false);
+      b.observe(z);
+      if (i < NACT && z.heard > peak) {
+        peak = z.heard;
+        best = ib;
+      }
+      acts.push(ib);
+      power.push((quiet.heard * s.la + z.heard * s.lb) / 1e3);
+    }
+    return { acts, power, plate: p };
+  }
+  function testPlan(seed, c, n = TEST_PAIRS) {
+    return plan(11206656 + seed + 991 * TEST.indexOf(c), n, [c]);
+  }
+
+  // piece.mjs
+  var CONCERT = 19;
+  var PAD = 800;
+  var PAGE = 40;
+  var GAIN = 0.25;
+  var tailPlan = 760;
+  var tailTrials = 880;
+  var fade = (i, n) => Math.min(1, i / (0.012 * SR), (n - 1 - i) / (0.028 * SR));
+  function padding(ms) {
+    return Math.ceil(ms / PAGE) * PAGE - ms;
+  }
+  function part(ms, tail) {
+    return new Take(ms + tail + padding(ms + tail));
+  }
+  function finish(t, plate) {
+    let n = t.pcm.length / MS - t.ms;
+    if (n > 0) slot(plate, -1, n, 0, t, false);
+    let f = t.pcm;
+    for (let i = 0; i < f.length; i++) f[i] *= fade(i, f.length);
+    return t;
+  }
+  function subtract(a, b) {
+    if (a.ms !== b.ms) throw Error("prises non synchrones");
+    let t = new Take(a.ms);
+    t.ms = a.ms;
+    for (let i = 0; i < t.pcm.length; i++) t.pcm[i] = a.pcm[i] - b.pcm[i];
+    t.frames = a.frames.map((row, i) => row.map((v, j) => v - b.frames[i][j]));
+    return t;
+  }
+  var magnitude = (v) => {
+    let peak = 0, power = 0;
+    for (let x2 of v) {
+      peak = Math.max(peak, Math.abs(x2));
+      power += x2 * x2;
+    }
+    return { peak, rms: Math.sqrt(power / v.length) };
+  };
+  function piece(seed = CONCERT) {
+    let seq = authored(seed), from = seq.length - DUO_PAIRS, duo = part(totalMS(seq.slice(from)), tailPlan);
+    let trained = encounter(seed, seq, { take: duo, takeFrom: from }), solitary = encounter(seed, seq, { a: null });
+    finish(duo, trained.plate);
+    let after = testPlan(seed, TEST[0], 14), ms = totalMS(after), alpha = part(ms, tailTrials), beta = part(ms, tailTrials), a = solitude(trained.b, after, { take: alpha }), b = solitude(solitary.b, after, { take: beta });
+    finish(alpha, a.plate);
+    finish(beta, b.plate);
+    let rest = subtract(alpha, beta), zero = subtract(beta, beta);
+    let sections = [
+      ["duo", duo],
+      ["empreinte", alpha],
+      ["temoin", beta],
+      ["reste", rest]
+    ], spans = {}, now = 0, peak = 0;
+    for (let [key, tk] of sections) {
+      spans[key] = [now, now + tk.ms];
+      peak = Math.max(peak, magnitude(tk.pcm).peak);
+      now += tk.ms + PAD;
+    }
+    now -= PAD;
+    let gain = Math.min(GAIN, 0.78 / Math.max(1e-8, peak)), pcm = new Float32Array(now * MS), frames = [], blank = Array(PIX).fill(0);
+    for (let [key, tk] of sections) {
+      let at = spans[key][0] * MS;
+      for (let i = 0; i < tk.pcm.length; i++) pcm[at + i] = gain * tk.pcm[i];
+      while (frames.length < at / MS / PAGE) frames.push(blank);
+      for (let f of tk.frames) frames.push(f);
+    }
+    let stats = {
+      seed,
+      sr: SR,
+      ms: now,
+      spans,
+      pin: TEST[0],
+      actions: {
+        duoA: trained.actions.slice(from),
+        duoB: trained.responses.slice(from),
+        apresRencontre: a.acts,
+        jumelle: b.acts
+      },
+      distinct: a.acts.filter((x2, i) => x2 !== b.acts[i]).length,
+      essais: a.acts.length,
+      gainCommun: gain,
+      differenceRMS: round(magnitude(rest.pcm).rms * gain),
+      nullPeak: magnitude(zero.pcm).peak,
+      peak: round(magnitude(pcm).peak),
+      frames: frames.length
+    };
+    return { pcm, frames, spans, gain, stats, zero };
+  }
+
+  // lumiere.mjs
+  function engrave(canvas2, field) {
+    const g = canvas2.getContext("2d", { alpha: false }), w = canvas2.width, h = canvas2.height;
+    g.fillStyle = "#111719";
+    g.fillRect(0, 0, w, h);
+    const grad = g.createRadialGradient(w * 0.49, h * 0.51, h * 0.08, w * 0.49, h * 0.51, w * 0.63);
+    grad.addColorStop(0, "#2c3433");
+    grad.addColorStop(1, "#0e1214");
+    g.fillStyle = grad;
+    g.fillRect(0, 0, w, h);
+    const dx = 34, dy = 25, amp = 0.085 * h;
+    function lattice(u2, n) {
+      return u2 < 0.5 / n ? 2 * u2 * n - 1 : u2 > 1 - 0.5 / n ? n - 1 + (u2 - 1 + 0.5 / n) * 2 * n : u2 * n - 0.5;
+    }
+    function z(u2, v2) {
+      let x3 = lattice(u2, W), y2 = lattice(v2, H), px = Math.floor(x3), py = Math.floor(y2), fx = x3 - px, fy = y2 - py;
+      function read(i, j) {
+        return i < 0 || i >= W || j < 0 || j >= H ? 0 : field?.[j * W + i] ?? 0;
+      }
+      return (1 - fy) * ((1 - fx) * read(px, py) + fx * read(px + 1, py)) + fy * ((1 - fx) * read(px, py + 1) + fx * read(px + 1, py + 1));
+    }
+    function loc(u2, v2, zz) {
+      return [
+        w * (0.5 + 0.78 * (u2 - 0.5) + 0.095 * (v2 - 0.5)),
+        h * (0.52 + 0.63 * (v2 - 0.5) - 0.14 * (u2 - 0.5)) - amp * zz
+      ];
+    }
+    let grid = [];
+    for (let j = 0; j <= dy; j++) {
+      let row = [];
+      for (let i = 0; i <= dx; i++) {
+        let u2 = i / dx, v2 = j / dy, zz = z(u2, v2);
+        row.push([...loc(u2, v2, zz), zz]);
+      }
+      grid.push(row);
+    }
+    const line = (p, q, ink, width) => {
+      g.beginPath();
+      g.strokeStyle = ink;
+      g.lineWidth = width;
+      g.moveTo(p[0], p[1]);
+      g.lineTo(q[0], q[1]);
+      g.stroke();
+    };
+    for (let j = 0; j < dy; j++)
+      for (let i = 0; i < dx; i++) {
+        let a = grid[j][i], b = grid[j][i + 1], c = grid[j + 1][i + 1], d = grid[j + 1][i];
+        let slope = (b[2] - a[2]) * dx * 0.35 - (d[2] - a[2]) * dy * 0.8;
+        let glint = Math.tanh(slope * 0.83), t = 0.5 + 0.5 * glint, brush = 2 * Math.sin(i * 0.62 + j * 5.2), r = 65 + 113 * t + brush, green = 82 + 65 * t + brush, blue = 84 + 32 * t + brush;
+        let ink = `rgb(${r | 0} ${green | 0} ${blue | 0})`;
+        g.beginPath();
+        g.fillStyle = ink;
+        g.strokeStyle = ink;
+        g.lineWidth = 0.65;
+        g.moveTo(a[0], a[1]);
+        g.lineTo(b[0], b[1]);
+        g.lineTo(c[0], c[1]);
+        g.lineTo(d[0], d[1]);
+        g.closePath();
+        g.fill();
+        g.stroke();
+        line(a, b, `rgba(246,219,168,${0.09 + 0.3 * t * t})`, 0.8);
+        if (Math.abs(glint) > 0.45)
+          line(
+            [(a[0] + d[0]) * 0.5, (a[1] + d[1]) * 0.5],
+            [(b[0] + c[0]) * 0.5, (b[1] + c[1]) * 0.5],
+            `rgba(251,233,196,${0.35 * Math.abs(glint)})`,
+            0.8
+          );
+      }
+    let u = (MIC % W + 0.5) / W, v = ((MIC / W | 0) + 0.5) / H, [x2, y] = loc(u, v, z(u, v));
+    g.strokeStyle = "#263a3c";
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.arc(x2, y, Math.max(3, w * 42e-4), 0, Math.PI * 2);
+    g.stroke();
+    g.beginPath();
+    g.moveTo(x2 - 3, y);
+    g.lineTo(x2 + 3, y);
+    g.stroke();
+  }
+
+  // salle.mjs
+  var $ = (q) => document.querySelector(q);
+  var canvas = $("#plate");
+  var fig = $("figure");
+  var stat = $("#status");
+  var timeEl = $("#clock");
+  var stopB = $("#stop");
+  var x;
+  var context;
+  var source;
+  var raf = 0;
+  var token = 0;
+  var blind = false;
+  var active = "";
+  var begin = 0;
+  var first = 0;
+  var last = 0;
+  var clockSec = (n) => `${Math.floor(n / 60)}:${("0" + Math.floor(n % 60)).slice(-2)}`;
+  function text(t) {
+    stat.textContent = t;
+  }
+  function silence(notify = true) {
+    token++;
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    if (source) {
+      source.onended = null;
+      try {
+        source.stop();
+      } catch {
+      }
+      source.disconnect();
+      source = null;
+    }
+    active = "";
+    stopB.disabled = true;
+    timeEl.textContent = "0:00";
+    engrave(canvas, null);
+    if (notify) text("Silence.");
+  }
+  function paint() {
+    if (!source) return;
+    let t = Math.min(last, first + Math.max(0, context.currentTime - begin) * 1e3), i = Math.min(x.frames.length - 1, Math.floor(t / 40));
+    if (!blind) engrave(canvas, active === "zero" ? null : x.frames[i]);
+    timeEl.textContent = clockSec(t / 1e3);
+    raf = requestAnimationFrame(paint);
+  }
+  async function play(key) {
+    silence(false);
+    let my = token;
+    stopB.disabled = false;
+    text("Les mains se préparent…");
+    try {
+      context ||= new (window.AudioContext || window.webkitAudioContext)();
+      await context.resume();
+      if (my !== token) return;
+      x ||= piece();
+      let bounds = x.spans[key] ?? [0, x.stats.ms];
+      if (key === "zero") bounds = [0, x.zero.ms];
+      [first, last] = bounds;
+      let samples = key === "zero" ? x.zero.pcm : x.pcm.subarray(Math.round(first * SR / 1e3), Math.round(last * SR / 1e3));
+      let buf = context.createBuffer(1, samples.length, SR);
+      buf.copyToChannel(samples, 0);
+      source = context.createBufferSource();
+      source.buffer = buf;
+      source.connect(context.destination);
+      source.onended = () => {
+        if (my !== token) return;
+        silence(false);
+        text("La feuille est libre.");
+      };
+      active = key;
+      begin = context.currentTime + 0.035;
+      source.start(begin);
+      stopB.disabled = false;
+      text(blind ? "Écoute dans le noir." : "À l’écoute.");
+      paint();
+    } catch (e) {
+      if (my === token) {
+        silence(false);
+        text("La sortie audio ne s’est pas ouverte : " + e.message);
+      }
+    }
+  }
+  $("#play").onclick = () => play("tout");
+  stopB.onclick = () => silence();
+  for (let button of document.querySelectorAll("[data-key]"))
+    button.onclick = () => play(button.dataset.key);
+  function blackout(v) {
+    blind = v;
+    fig.classList.toggle("blind", v);
+    $("#blind").setAttribute("aria-pressed", String(v));
+    $("#blind").textContent = v ? "Revoir la feuille" : "Écouter dans le noir";
+    if (source) text(v ? "Écoute dans le noir." : "À l’écoute.");
+  }
+  $("#blind").onclick = () => blackout(!blind);
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      silence();
+    }
+  });
+  window.addEventListener("pagehide", () => silence(false));
+  engrave(canvas, null);
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) blackout(true);
+  if (location.hash === "#projection")
+    window.projection = () => {
+      let p = piece();
+      return {
+        frames: p.frames.length,
+        draw: (i) => {
+          engrave(canvas, p.frames[i]);
+          return canvas.toDataURL("image/jpeg", 0.91).split(",")[1];
+        }
+      };
+    };
+})();
+
+</script></html>
