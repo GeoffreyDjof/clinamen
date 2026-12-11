@@ -10,7 +10,7 @@ graine 9
 possibles sort = ré5 ×2 | la4 | _
 à 0s cloche tire sort toutes 2s répète 8 dévie 0
 
-# La cloche peut jouer ré (poids 2), la (poids 1) ou se taire (« _ », poids 1).
+# La cloche peut jouer ré (poids 2), la (poids 1) ou se taire : _ (poids 1).
 # Elle tire huit fois, une fois toutes les deux secondes.
 #
 # Changez la graine, 10, 11… : une autre suite de la même loi.
