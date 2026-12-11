@@ -22,7 +22,7 @@ possibles sort = ré5 ×2 | la4 | _
 à 0s cloche tire sort toutes 2s répète 8 dévie 0
 ```
 
-La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. La graine fixe le hasard : une autre graine, une autre suite de la même loi. Aucune température n’est écrite : la cloche tire selon la loi telle quelle. Plus froide, elle jouerait ré plus souvent, et toujours ré à température zéro ; plus chaude, ré, la et le silence tendraient à se valoir. `dévie 0` interdit tout écart : ni le clinamen, qui décale chaque note d’un rien en hauteur et dans le temps, ni la main de qui écoute ne touchent la cloche.
+La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. La graine fixe le hasard : une autre graine, une autre suite de la même loi. Aucune température n’est écrite : la cloche tire selon la loi telle quelle. Plus froide, elle jouerait ré plus souvent, et toujours ré à température zéro ; plus chaude, ré, la et le silence tendraient à se valoir. `dévie 0` interdit tout écart : ni le clinamen, qui décale chaque note d’un rien en hauteur et dans le temps, ni la main de qui écoute ne décalent ses notes. Le clinamen règle pourtant encore sa température, tant qu’aucune n’est écrite sur la ligne.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="clinamen/docs/schemas/cloche-clair.svg">
