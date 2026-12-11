@@ -76,7 +76,7 @@ Ce que Clinamen ajoute tient ailleurs.
   <img src="clinamen/docs/schemas/horloge-du-monde.svg" alt="Une horloge de vingt-quatre heures en six régions, une par Livre, avec les relèves à 6 h et 18 h UTC ; à côté, les lignées sur deux jours.">
 </picture>
 
-**Six œuvres de la première langue**, celle qui écrit des notes et non des lois, 20 min 59 s en tout.
+**Avant la loi** : six œuvres de la première langue, celle qui écrit des notes et non des lois, 20 min 59 s en tout.
 
 | pièce | durée | |
 | --- | ---: | --- |
@@ -87,7 +87,7 @@ Ce que Clinamen ajoute tient ailleurs.
 | La Treizième Marche | 2:37 | valse pour deux mains, un verre et un pas de trop |
 | Nombres d’or dans l’anti-cathédrale | 3:28 | pré-échos, chimères de Bark et double glotte en dérive de Phi |
 
-**Jouer.** Dans le *Jeu libre*, la main et les mots tapés jouent en direct ; le mode Aéronef se joue d’un doigt, du souffle (au micro), d’un seul bouton ou d’une manette, sans fausse note possible. Dans *Écrire*, on compose une partition et on l’écoute aussitôt.
+**Jouer.** Dans le *Jeu libre*, la main et les mots tapés jouent en direct ; le mode Aéronef se joue d’un doigt, du souffle (au micro), d’un seul bouton ou d’une manette, sans fausse note possible. *Écrire* s’ouvre sur la cloche : on change la loi, on l’écoute aussitôt ; « Charger… » ouvre la partition de chaque Livre.
 
 ## Lire
 
