@@ -6,23 +6,30 @@ import { entreeSixLivres, ouvrirSixLivres, sixLivresARouvrir, pointeurABouge, co
 // Dix entrées aujourd'hui ; une œuvre de plus ne s'écrirait pas « 11 » au milieu des chiffres romains.
 const ROMAINS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
+// Les œuvres de la première langue écrivent la suite des notes, pas une loi : elles viennent après, sous cet intertitre.
+export const AVANT_LA_LOI = 'Avant la loi';
+
+// Comme « Hors des Livres » : l'intertitre se voit sans se lire ; chaque œuvre le porte dans son nom accessible.
+function intertitreAvantLaLoi() {
+  const li = document.createElement('li');
+  li.className = 'rep-intertitre';
+  li.setAttribute('aria-hidden', 'true');
+  li.textContent = `${AVANT_LA_LOI} — la première langue, qui écrit la suite des notes`;
+  return li;
+}
+
 export function monterRepertoire(conteneur, app) {
   const el = document.createElement('section');
   el.className = 'ecran repertoire';
   el.setAttribute('aria-label', 'Répertoire');
 
-  // Filtrer le tutoriel dès que les œuvres 01..04 existent ; sinon le proposer en I
+  // Le tutoriel (00-…) reste dans « Écrire › Charger… » ; il n'est une entrée que s'il n'y a pas d'autre œuvre.
   const oeuvresPrincipales = app.oeuvres.filter((o) => !o.id.startsWith('00-'));
   const listeOeuvres = oeuvresPrincipales.length > 0 ? oeuvresPrincipales : app.oeuvres;
 
+  // D'abord ce qui écrit des lois (les Livres, Le monde), puis les mains (Jeu libre, Écrire) ; les œuvres de la
+  // première langue, qui écrivent des notes, viennent après, sous l'intertitre « Avant la loi ».
   const entrees = [
-    ...listeOeuvres.map((o) => ({
-      type: 'oeuvre',
-      titre: o.titre,
-      detail: o.sousTitre || 'Partition .clinamen',
-      duree: o.dureeTexte || '',
-      oeuvre: o,
-    })),
     entreeSixLivres(),
     {
       type: 'monde',
@@ -40,14 +47,24 @@ export function monterRepertoire(conteneur, app) {
     {
       type: 'ecrire',
       titre: 'Écrire',
-      detail: 'Composer dans la langue .clinamen et écouter sur-le-champ',
+      detail: 'Une loi de quatre lignes : la changer, l’écouter aussitôt',
       duree: 'atelier',
     },
+    ...listeOeuvres.map((o, k) => ({
+      type: 'oeuvre',
+      titre: o.titre,
+      detail: o.sousTitre || 'Partition .clinamen',
+      duree: o.dureeTexte || '',
+      oeuvre: o,
+      etiquette: AVANT_LA_LOI,
+      intertitre: k === 0,
+    })),
   ];
 
   el.innerHTML = `
     <header class="rep-entete">
       <h1 class="rep-marque">CLINAMEN <span class="rep-sous">machine à dévier</span></h1>
+      <p class="rep-devise">Une partition est une loi, pas une liste. Jouer, c’est tirer.</p>
     </header>
     <ol class="rep-liste" role="menu"></ol>
     <footer class="rep-pied">
@@ -87,11 +104,13 @@ export function monterRepertoire(conteneur, app) {
       </span>
       <span class="rep-duree">${ent.duree}</span>
     `;
+    if (ent.etiquette) btn.setAttribute('aria-label', `${ent.etiquette} — ${ent.titre}`);
     btn.addEventListener('mouseenter', () => {
       if (!auClavier) majSelection(i);
     });
     btn.addEventListener('click', () => activer(i));
     li.appendChild(btn);
+    if (ent.intertitre) ol.appendChild(intertitreAvantLaLoi());
     ol.appendChild(li);
     boutons.push(btn);
   });

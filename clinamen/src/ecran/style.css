@@ -137,10 +137,20 @@ button:focus-visible, select:focus-visible, textarea:focus-visible {
 
 .rep-entete {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
   pointer-events: auto;
+}
+
+.rep-devise {
+  flex-basis: 100%;
+  margin: -0.45rem 0 0;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ivoire-doux);
+  letter-spacing: 0.02em;
 }
 
 .rep-marque {

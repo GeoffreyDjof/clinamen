@@ -120,12 +120,16 @@ async function main() {
     await page.waitForTimeout(450);
     await page.screenshot({ path: path.join(OUT, '01-ouverture.png') });
 
-    // 2. Clic d'ouverture → transition vers Répertoire (6 entrées : I..IV + Jeu libre + Écrire)
+    // 2. Clic d'ouverture → transition vers Répertoire : les lois d'abord (Livres, monde), puis les mains (Jeu libre,
+    // Écrire), puis, sous l'intertitre « Avant la loi », les six œuvres de la première langue
     await page.mouse.click(720, 420);
     await page.waitForSelector('.repertoire.actif', { timeout: 6000 });
     await page.waitForTimeout(550);
-    const nbEntrees = await page.locator('.rep-btn').count();
-    assert.ok(nbEntrees >= 6, `Attendu au moins 6 entrées dans le répertoire, trouvé ${nbEntrees}`);
+    const ordre = await page.evaluate(() => [...document.querySelectorAll('.rep-liste > li')].map((li) =>
+      li.classList.contains('rep-intertitre') ? `— ${li.textContent}` : li.querySelector('.rep-nom')?.textContent));
+    assert.deepEqual(ordre.slice(0, 5), ['Les Six Livres', 'Le monde', 'Jeu libre', 'Écrire', '— Avant la loi — la première langue, qui écrit la suite des notes'], `ordre du répertoire : ${ordre.join(' | ')}`);
+    assert.equal(ordre.length, 11, `quatre entrées, l’intertitre et six œuvres : ${ordre.join(' | ')}`);
+    assert.equal(await page.locator('.rep-devise').textContent(), 'Une partition est une loi, pas une liste. Jouer, c’est tirer.');
     await page.screenshot({ path: path.join(OUT, '02-repertoire.png') });
 
     // Test accessibilité : touche M (mouvement réduit)
@@ -136,8 +140,8 @@ async function main() {
     const reduitRetabli = await page.evaluate(() => window.CLINAMEN._etat().mouvementReduit);
     assert.equal(reduitRetabli, false, 'Une seconde pression sur M doit rétablir le mouvement');
 
-    // 3. Concert (œuvre I) + mesure RMS & perfs temps réel + partition vivante (P)
-    await page.keyboard.press('1');
+    // 3. Concert (la première œuvre d'avant la loi, touche 5) + mesure RMS & perfs temps réel + partition vivante (P)
+    await page.keyboard.press('5');
     await page.waitForSelector('.concert.actif', { timeout: 5000 });
     await page.waitForSelector('.concert-accord.cache', { timeout: 25000 });
     const perfsConcert = await mesurerConcertEtPerfs(page, 3400);

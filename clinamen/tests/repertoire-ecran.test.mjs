@@ -92,13 +92,10 @@ test('répertoire : Entrée sur le bouton « Guide » l’active, elle ne lance 
     // Le focus est sur « Guide » (atteint par Tab) : Entrée revient au navigateur, qui active le bouton.
     assert.equal(touche('Enter', guide), false, 'Entrée sur « Guide » ne doit pas être interceptée');
     assert.deepEqual(navigations, [], 'Entrée sur « Guide » a lancé la ligne choisie du répertoire');
-    // Témoin : sans bouton sous le focus, Entrée lance la ligne choisie.
-    assert.equal(touche('Enter'), true);
-    assert.deepEqual(navigations.splice(0), [['concert', 'Œuvre 1']]);
-
-    // La sous-liste des Livres (cinquième entrée, touche 5).
+    // Témoin : sans bouton sous le focus, Entrée lance la ligne choisie — la première, les Six Livres, ouvre leur sous-liste.
     const principale = section.querySelector('.rep-liste');
-    touche('5');
+    assert.equal(touche('Enter'), true);
+    assert.deepEqual(navigations, [], 'la sous-liste s’ouvre sur place');
     assert.equal(principale.hidden, true, 'la sous-liste est ouverte');
     const sousListe = crees.filter((e) => e.tagName === 'BUTTON' && e.classList.contains('rep-btn') && e.dataset.index === undefined);
     assert.ok(sousListe.length >= 7);
@@ -110,6 +107,9 @@ test('répertoire : Entrée sur le bouton « Guide » l’active, elle ne lance 
     assert.equal(navigations.splice(0)[0][0], 'concert');
     touche('Escape');
     assert.equal(principale.hidden, false, 'Échap referme la sous-liste');
+    // Témoin au répertoire : la cinquième touche lance la première œuvre d'avant la loi.
+    assert.equal(touche('5'), true);
+    assert.deepEqual(navigations.splice(0), [['concert', 'Œuvre 1']]);
   });
 });
 
@@ -132,7 +132,7 @@ test('répertoire : après les flèches, le pointeur qui bouge reprend la ligne 
     assert.equal(selection(boutons), 3);
 
     // La sous-liste des Livres : même règle.
-    touche('5');
+    touche('1');
     const sousListe = crees.filter((e) => e.tagName === 'BUTTON' && e.classList.contains('rep-btn') && e.dataset.index === undefined);
     const sousOl = crees.find((e) => e.tagName === 'OL');
     touche('ArrowDown');
@@ -142,5 +142,17 @@ test('répertoire : après les flèches, le pointeur qui bouge reprend la ligne 
     sousOl.ecouteurs.pointermove({ movementX: 2, movementY: 0, target: sousListe[3] });
     assert.equal(selection(sousListe), 3);
     touche('Escape');
+  });
+});
+
+test('répertoire : les lois d’abord — les Six Livres et Le monde, puis Jeu libre et Écrire ; les œuvres de la première langue après, sous « Avant la loi »', async () => {
+  await avecRepertoire(async ({ crees }) => {
+    const boutons = crees.filter((e) => e.dataset.index !== undefined);
+    const noms = boutons.map((b) => b.innerHTML.match(/rep-nom">([^<]*)</)[1]);
+    assert.deepEqual(noms, ['Les Six Livres', 'Le monde', 'Jeu libre', 'Écrire', 'Œuvre 1', 'Œuvre 2', 'Œuvre 3', 'Œuvre 4']);
+    const intertitres = crees.filter((e) => e.tagName === 'LI' && e.className === 'rep-intertitre');
+    assert.equal(intertitres.length, 1, 'un seul intertitre');
+    assert.match(intertitres[0].textContent, /^Avant la loi — /);
+    assert.match(boutons[0].innerHTML, /rep-duree">21:52</, 'les Six Livres disent leur durée');
   });
 });
