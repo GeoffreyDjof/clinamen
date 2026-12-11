@@ -7,7 +7,7 @@
 
 Une pièce qui ne finit jamais, et que tout le monde entend au même instant : l’heure universelle en écrit chaque minute. Un timbre tenu dans lequel une machine lit une mélodie, cachée à un demi-cent. Un réseau de neurones qu’on entend apprendre par cœur, puis comprendre. Une loi qui meurt d’avoir appris d’elle-même.
 
-Clinamen est une langue de partition, en français, et l’instrument qui la joue. Tout tient dans un fichier HTML. Rien n’y est enregistré : chaque son et chaque image sont calculés au moment où ils sonnent et s’affichent. Dans sa deuxième langue, celle des Livres, une partition n’écrit pas des notes mais des lois, des possibles et leurs poids, et l’instrument tire.
+Clinamen est une langue de partition, en français, et l’instrument qui la joue ; la langue, l’instrument et les pièces ont été écrits par des intelligences artificielles. Tout tient dans un fichier HTML. Rien n’y est enregistré : chaque son et chaque image sont calculés au moment où ils sonnent et s’affichent. Dans sa deuxième langue, celle des Livres, une partition n’écrit pas des notes mais des lois, des possibles et leurs poids, et l’instrument tire.
 
 **Écouter** : [en ligne](https://geoffreydjof.github.io/clinamen/), ou hors ligne, en ouvrant [`clinamen/dist/clinamen.html`](clinamen/dist/clinamen.html) d’un double-clic dans un navigateur récent (Chrome, Safari, Firefox, Edge). Rien à installer, aucune connexion. Des haut-parleurs ou un casque ; un premier geste sur l’écran (« Touchez pour dévier ») ouvre le son. `index.html`, à la racine, mène au même fichier.
 
@@ -22,12 +22,26 @@ possibles sort = ré5 ×2 | la4 | _
 à 0s cloche tire sort toutes 2s répète 8 dévie 0
 ```
 
-La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. La graine fixe le hasard : une autre graine, une autre suite de la même loi.
+La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. La graine fixe le hasard : une autre graine, une autre suite de la même loi. Aucune température n’est écrite : la cloche tire selon la loi telle quelle. Plus froide, elle jouerait ré plus souvent, et toujours ré à température zéro ; plus chaude, ré, la et le silence tendraient à se valoir. `dévie 0` la met hors de portée de la main de qui écoute.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="clinamen/docs/schemas/cloche-clair.svg">
   <img src="clinamen/docs/schemas/cloche.svg" alt="La loi de la cloche en trois barres, et les huit tirages qu’en font les graines 9, 10 et 11 : trois suites différentes.">
 </picture>
+
+## Ce qui est ancien, ce qui est neuf
+
+Tirer une note au sort selon des poids est aussi vieux que la musique par ordinateur. En 1957, Lejaren Hiller et Leonard Isaacson font écrire l’*Illiac Suite* à un ordinateur qui tire des notes au hasard et ne garde que celles qui passent des règles ; Iannis Xenakis appelle sa musique stochastique ; chaque langage de musique par ordinateur a son choix pondéré, et les chaînes de Markov y servent depuis les années cinquante. La cloche ci-dessus n’invente rien.
+
+Ce que Clinamen ajoute tient ailleurs.
+
+- **Le geste des modèles de langue.** Un modèle de langue choisit son mot suivant en tirant parmi des poids qu’une température durcit ou adoucit : chaque possible sort avec une probabilité proportionnelle à poids<sup>1/T</sup>. Clinamen compose avec ce geste, avec les mots de ces machines (température, attention, oubli, époque) et avec leurs accidents : une mémoire qui mêle ses souvenirs quand on la chauffe, une loi qui s’effondre à force d’apprendre d’elle-même.
+- **Une graine, la même pièce partout.** Les tirages se calculent en arithmétique exacte : une graine donne les mêmes événements, note pour note, dans Chrome, Safari ou Firefox.
+- **Une pièce que tout le monde entend en même temps.** *Le monde* se calcule depuis l’heure universelle : à la même minute, chacun entend la même page, sans serveur.
+- **Un secret dans le timbre.** Le Livre IV cache une mélodie dans un son tenu, à un demi-cent près : l’oreille ne l’entend pas, une machine la lit, et le décodeur est publié.
+- **Un réseau qu’on entend apprendre.** Le Livre V entraîne un réseau de neurones à partir de rien, dans le navigateur ; on l’entend à chaque âge de son apprentissage, réciter par cœur, puis comprendre.
+- **Un rythme que personne n’écrit.** Dans *Décharges*, cinq neurones se font taire les uns les autres ; le pouls qu’ils trouvent n’est écrit sur aucune ligne.
+- **Ce que disent les textes, le son le vérifie.** Ce que le manifeste affirme d’une pièce est recompté dans les événements et dans le son, par des tests et des outils d’écoute : si le texte et la musique divergent, les tests échouent.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="clinamen/docs/schemas/instrument-clair.svg">
