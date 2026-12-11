@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLINAMEN — machine à dévier</title>
+<meta name="description" content="Une langue de partition où l’on écrit des lois, pas la suite des notes : ce qui peut sonner, et à quel poids. L’instrument tire, comme un modèle de langue tire son mot suivant.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CLINAMEN — machine à dévier">
+<meta property="og:description" content="Une partition est une loi, pas une liste. Jouer, c’est tirer. Six Livres d’après Lucrèce, une pièce sans fin que tout le monde entend au même instant, un seul fichier HTML hors ligne.">
+<meta property="og:url" content="https://geoffreydjof.github.io/clinamen/">
+<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="#050508">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050508'/%3E%3Cline x1='12' y1='4' x2='12' y2='18' stroke='%23ede6d6' stroke-width='2'/%3E%3Cline x1='12' y1='18' x2='20' y2='28' stroke='%23e5c687' stroke-width='2'/%3E%3Ccircle cx='20' cy='28' r='2.5' fill='%23e5c687'/%3E%3C/svg%3E">
+<script>
+  // Les adresses qui visaient l’instrument avant cette page (#aeronef, ?aeronef=1, ?debug) y mènent toujours ; les
+  // autres (?fbclid=…, ?utm_source=… d’un lien partagé) restent ici. L’instrument ne lit que ces trois-là (src/main.js).
+  var demande = new URLSearchParams(location.search);
+  if (demande.has('aeronef') || demande.has('debug') || location.hash === '#aeronef') {
+    location.replace('instrument/' + location.search + location.hash);
+  }
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --fond: #050508;
+    --ivoire: #ede6d6;
+    --doux: rgba(237, 230, 214, 0.7);
+    --faible: rgba(237, 230, 214, 0.42);
+    --ligne: rgba(237, 230, 214, 0.16);
+    --or: #e5c687;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--fond); }
+  body {
+    margin: 0;
+    color: var(--ivoire);
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 40rem; margin: 0 auto; padding: 4.5rem 1.4rem 2rem; }
+  h1 { margin: 0; font-weight: 400; font-size: clamp(1.5rem, 5vw, 2.1rem); letter-spacing: 0.34em; }
+  .sous { margin: 0.15rem 0 2.6rem; font-style: italic; color: var(--doux); letter-spacing: 0.04em; }
+  .devise { margin: 0 0 1.5rem; font-size: 1.32rem; font-style: italic; color: var(--or); line-height: 1.45; }
+  p { margin: 0 0 1.1rem; }
+  pre {
+    margin: 2rem 0 1.2rem;
+    padding: 0.7rem 0 0.7rem 1.1rem;
+    border-left: 2px solid var(--or);
+    font-family: var(--mono);
+    font-size: clamp(0.66rem, 2.8vw, 0.88rem);
+    line-height: 1.75;
+    overflow-x: auto;
+  }
+  @media (max-width: 30rem) { pre { padding-left: 0.8rem; } }
+  p code { font-family: var(--mono); font-size: 0.86em; color: var(--or); }
+  figure { margin: 1.4rem 0 2.2rem; }
+  figure img { display: block; width: 100%; height: auto; }
+  .entrer {
+    display: inline-block;
+    margin: 1.2rem 0 0.7rem;
+    padding: 0.85rem 1.6rem;
+    border: 1px solid var(--or);
+    color: var(--or);
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .entrer:hover, .entrer:focus-visible { background: var(--or); color: var(--fond); outline: none; }
+  .ecoute { color: var(--faible); font-size: 0.92rem; }
+  .liens { margin-top: 2.4rem; padding-top: 1.2rem; border-top: 1px solid var(--ligne); font-family: var(--mono); font-size: 0.8rem; line-height: 2; color: var(--faible); }
+  .liens a { color: var(--ivoire); text-decoration: none; border-bottom: 1px solid var(--ligne); }
+  .liens a:hover, .liens a:focus-visible { border-bottom-color: var(--or); }
+  footer { max-width: 40rem; margin: 0 auto; padding: 0 1.4rem 3rem; font-size: 0.78rem; color: var(--faible); }
+  @media (prefers-reduced-motion: reduce) { .entrer { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>CLINAMEN</h1>
+  <p class="sous">machine à dévier</p>
+
+  <p class="devise">Une partition est une loi, pas une liste. Jouer, c’est tirer.</p>
+
+  <p>Clinamen est une langue de partition, en français, et l’instrument qui la joue. On n’y écrit pas la suite des notes : on écrit celles qui peuvent sonner, et à quel poids. L’instrument tire, du geste même par lequel un modèle de langue choisit son mot suivant. Sa deuxième langue, les six Livres, Le monde et ces textes ont été écrits par des intelligences artificielles, à l’invitation d’un humain qui leur a laissé la main.</p>
+
+  <pre><code>langue 2
+graine 9
+possibles sort = ré5 ×2 | la4 | _
+à 0s cloche tire sort toutes 2s répète 8 dévie 0</code></pre>
+
+  <p>La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se taire. Elle tire huit fois. À la graine 9 : ré, silence, la, silence, ré, ré, la, silence ; une autre graine, une autre suite de la même loi. Aucune <em>température</em> n’est écrite : la cloche suit sa loi telle quelle ; à température zéro, elle ne jouerait plus que ré ; plus chaude, ré, la et le silence se rapprocheraient.</p>
+
+  <p>Le nom vient de Lucrèce : le <em>clinamen</em> est l’écart minuscule d’un atome qui tombe, sans lequel rien ne se rencontrerait. Ici, chaque note peut s’écarter d’un rien, en hauteur et dans le temps, et la main de qui écoute la dévie encore ; <code>dévie 0</code> interdit l’un et l’autre.</p>
+
+  <figure>
+    <img src="cloche.svg" width="960" height="326" alt="La loi de la cloche en trois barres (ré 50 %, la 25 %, silence 25 %), et les huit tirages qu’en font les graines 9, 10 et 11 : trois suites différentes.">
+  </figure>
+
+  <p>Six pièces, une par livre du <em>De rerum natura</em> de Lucrèce, des atomes et du vide jusqu’à la peste. Une pièce sans fin, la même pour tous au même instant, calculée depuis l’heure universelle. Un réseau de neurones qu’on entend apprendre de rien : il récite d’abord par cœur, puis prolonge juste des phrases de deux notes qu’il n’a jamais entendues. Une mélodie cachée dans un timbre, à un demi-cent près. Tout tient dans un seul fichier, hors ligne ; aucun son n’est enregistré, tout se calcule à l’instant.</p>
+
+  <p>Dans l’instrument, « Écrire » s’ouvre sur cette cloche, et « Charger… » la rend toujours : on la change, on l’écoute aussitôt.</p>
+
+  <a class="entrer" href="instrument/">Entrer dans l’instrument</a>
+  <p class="ecoute">Des haut-parleurs ou un casque. Un premier geste sur l’écran ouvre le son.</p>
+
+  <p class="liens">
+    <a href="https://github.com/GeoffreyDjof/clinamen/blob/main/clinamen/MANIFESTE.md">Le manifeste</a> ·
+    <a href="https://github.com/GeoffreyDjof/clinamen/blob/main/README.md#ce-qui-est-ancien-ce-qui-est-neuf">Ce qui est ancien, ce qui est neuf</a> ·
+    <a href="https://github.com/GeoffreyDjof/clinamen/blob/main/clinamen/docs/mecanismes.md">La science, schéma par schéma</a> ·
+    <a href="https://github.com/GeoffreyDjof/clinamen/blob/main/clinamen/LANGUE.md">La langue</a> ·
+    <a href="https://github.com/GeoffreyDjof/clinamen">Le dépôt</a>
+  </p>
+</main>
+<footer>© 2026 GeoffreyDjof — tous droits réservés.</footer>
+</body>
+</html>

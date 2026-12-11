@@ -37,6 +37,7 @@ La fumée, l’écoute, le film et le monde ouvrent Chrome par Playwright et lis
 | `tools/` | construction, lanceur Chrome, écoute hors ligne et ses prothèses (bits, double écoute, monde), film, graines, empreintes, schémas de la documentation |
 | `tests/` | tests unitaires (`*.test.mjs`) et tests navigateur (`fumee.mjs`, `aeronef-interactions.mjs`) |
 | `dist/` | `clinamen.html`, l’instrument entier, autonome, hors ligne ; produit par `npm run build` |
+| `site/` | la page d’accueil du site en ligne ; `.github/workflows/site.yml` la publie à la racine, et l’instrument sous `instrument/` |
 | `editions/` | chaque version publiée, figée (`clinamen-vX.Y.html`) |
 
 Hors git, en local : `ecoutes/`, `films/`, `morceaux/`, `node_modules/`.
