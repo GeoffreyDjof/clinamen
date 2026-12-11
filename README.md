@@ -5,7 +5,7 @@
   <img src="clinamen/docs/schemas/banniere.svg" alt="Le nom CLINAMEN et la phrase « Une partition est une loi, pas une liste. ». À droite, les 480 notes que la pluie du Livre I tire en une minute, chacune à sa hauteur et de la couleur que l’instrument lui donne : d’abord éparses, elles se rangent sur quelques degrés à mesure que la température baisse.">
 </picture>
 
-Une pièce qui ne finit jamais, et que tout le monde entend au même instant : l’heure universelle en écrit chaque minute. Un timbre tenu dans lequel une machine lit une mélodie, cachée à un demi-cent. Un réseau de neurones qu’on entend apprendre par cœur, puis comprendre. Une loi qui meurt d’avoir appris d’elle-même.
+Une pièce qui ne finit jamais, et que tout le monde entend au même instant : l’heure universelle en écrit chaque minute. Un timbre tenu dans lequel une machine lit une mélodie, cachée à un demi-cent. Un réseau de neurones qu’on entend apprendre par cœur, puis deviner juste ce qu’on ne lui a jamais appris. Une loi qui meurt d’avoir appris d’elle-même.
 
 Clinamen est une langue de partition, en français, et l’instrument qui la joue. Tout tient dans un fichier HTML. Rien n’y est enregistré : chaque son et chaque image sont calculés au moment où ils sonnent et s’affichent. Dans sa deuxième langue, celle des Livres, une partition n’écrit pas la suite des notes mais une loi : celles qui peuvent sonner, et à quel poids ; l’instrument tire. La deuxième langue, les Livres, Le monde et ces textes ont été écrits par des intelligences artificielles, à l’invitation d’un humain qui leur a laissé la main.
 
@@ -33,15 +33,16 @@ La cloche peut jouer ré, deux fois sur quatre, la, une fois sur quatre, ou se t
 
 Tirer une note au sort selon des poids est aussi vieux que la musique par ordinateur. En 1957, Lejaren Hiller et Leonard Isaacson font écrire l’*Illiac Suite* à un ordinateur qui tire des notes au hasard et ne garde que celles qui passent des règles ; Iannis Xenakis appelle sa musique stochastique ; chaque langage de musique par ordinateur a son choix pondéré, et les chaînes de Markov y servent depuis les années cinquante. La cloche ci-dessus n’invente rien.
 
-Ce que Clinamen ajoute tient ailleurs.
+Le reste a aussi ses aînés. Une graine qui redonne la même œuvre dans tous les navigateurs est la règle des œuvres génératives d’Art Blocks (2020). Une pièce plus longue que ceux qui l’écoutent, réglée sur l’heure, c’est *Longplayer* de Jem Finer, commencée au passage à l’an 2000, que son application joue aussi sur un téléphone. Une mélodie qui devient timbre, c’est *Mutations* de Jean-Claude Risset (1969) ; une matière qui, reprise d’elle-même, s’use jusqu’à ne garder que sa résonance, *I Am Sitting in a Room* d’Alvin Lucier (1969) ; des neurones qui sonnent, *Neural Synthesis* de David Tudor (à partir de 1989). Le nom même est pris : *clinamen*, de Céleste Boursier-Mougenot, des bols de porcelaine qui dérivent et s’entrechoquent sur un bassin.
 
-- **Le geste des modèles de langue.** Un modèle de langue choisit son mot suivant en tirant parmi des poids qu’une température durcit ou adoucit : chaque possible sort avec une probabilité proportionnelle à poids<sup>1/T</sup>. Clinamen compose avec ce geste, avec les mots de ces machines (température, attention, oubli, époque) et avec leurs accidents : une mémoire qui mêle ses souvenirs quand on la chauffe, une loi qui s’effondre à force d’apprendre d’elle-même.
-- **Une graine, les mêmes décisions partout.** Les tirages ne se calculent qu’avec les quatre opérations, que tous les moteurs arrondissent au même bit : une graine donne les mêmes événements, note pour note, dans Chrome, Safari ou Firefox. Le son, lui, peut encore différer d’une machine à l’autre.
-- **Une pièce sans fin, sans serveur.** Comme *Longplayer*, *Le monde* dure plus longtemps que ceux qui l’écoutent ; ici, chaque navigateur le calcule depuis l’heure universelle : à la même minute, chacun entend la même page, et à 6 h et 18 h UTC une lignée de lois meurt et une autre naît.
+Ce que Clinamen ajoute, autant qu’on sache :
+
+- **Le geste des modèles de langue.** Un modèle de langue choisit son mot suivant en tirant parmi des poids qu’une température durcit ou adoucit : chaque possible sort avec une probabilité proportionnelle à poids<sup>1/T</sup>. Clinamen compose avec ce geste, avec les mots de ces machines (température, attention, oubli, époque) et avec leurs accidents : une mémoire qui mêle ses souvenirs quand on la chauffe, une loi qui s’effondre à force d’apprendre d’elle-même. Les verbes de la langue sont des opérations d’apprentissage : `tire`, `rappelle ~` (l’attention), `oubli`, `génération`, `réseau`.
 - **Un secret dans le timbre.** Le Livre IV cache une mélodie dans un son tenu, en écarts d’un demi-cent : une machine la lit dans le son seul, et le décodeur est publié. Qu’une oreille humaine l’entende ou non, l’œuvre ne le sait pas.
-- **Un réseau qu’on entend apprendre.** Le Livre V entraîne un réseau de neurones à partir de rien, dans le navigateur ; on l’entend à chaque âge de son apprentissage : il récite d’abord par cœur, puis répond juste à des questions qu’il n’a jamais entendues.
+- **Un réseau qu’on entend apprendre.** Le Livre V entraîne un réseau de neurones à partir de rien, dans le navigateur ; on l’entend à chaque âge de son apprentissage : il récite d’abord par cœur, puis prolonge juste des phrases de deux notes qu’il n’a jamais entendues.
 - **Un rythme que personne n’écrit.** Dans *Décharges*, cinq neurones se font taire les uns les autres ; le pouls qu’ils trouvent n’est écrit sur aucune ligne.
 - **Des textes mis à l’épreuve.** Ce que le manifeste affirme d’une pièce, des tests le recomptent dans les événements compilés, et des outils d’écoute dans le son rendu pour une partie : si le texte et les événements divergent, les tests échouent. La règle n’est pas tenue jusqu’au bout, et le manifeste dit où.
+- **Une fabrication sans oreilles ni mémoire continue.** La langue 2, les Livres, *Le monde* et ces textes ont été faits en quatre jours par des agents de trois laboratoires, avec un humain qui a posé quelques règles, puis leur a laissé la main ; il fusionne et publie. Ces agents n’entendent pas : ils rendent le son et le mesurent. Ils oublient quand leur contexte déborde : la mémoire du projet tient dans des fichiers relus après chaque oubli.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="clinamen/docs/schemas/instrument-clair.svg">
@@ -58,7 +59,7 @@ Ce que Clinamen ajoute tient ailleurs.
 | II | Le clinamen | 3:44 | une loi, deux mondes, un par oreille ; à 1:28, ils se séparent |
 | III | L’âme mortelle | 3:40 | un chant rappelé, capté, rappelé encore, jusqu’à ce que la mémoire se taise |
 | IV | Les simulacres | 3:36 | un timbre où une machine lit, à un demi-cent près, le chant du Livre III |
-| V | Naissance du langage et de la musique | 4:06 | un réseau de neurones à chaque âge de son apprentissage : il récite, puis il comprend, et fait seul le tour des cinquante-trois degrés |
+| V | Naissance du langage et de la musique | 4:06 | un réseau de neurones à chaque âge de son apprentissage : il récite, puis prolonge juste des phrases qu’il n’a jamais entendues, et fait seul le tour des cinquante-trois degrés |
 | VI | Les météores et la peste | 3:16 | un orage de treize possibles, puis une loi qui n’apprend plus que d’elle-même : il reste une note |
 
 **Hors des Livres**
