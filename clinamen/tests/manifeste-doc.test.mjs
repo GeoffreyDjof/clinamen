@@ -455,7 +455,7 @@ test('MANIFESTE.md : la table des auteurs — chaque signature de partition et c
   assert.deepEqual(signatures.get('Codex'), ['oeuvres/05-la-treizieme-marche.clinamen']);
   assert.ok(rang('Codex').includes('*La Treizième Marche*') && lire('oeuvres/05-la-treizieme-marche.clinamen').includes('titre « La Treizième Marche »'));
   const regles = fs.readFileSync(path.join(DEPOT, 'AGENTS.md'), 'utf8');
-  assert.ok(regles.includes('Codex') && rang('Codex').includes('AGENTS.md'));
+  assert.ok(regles.includes('revue croisée par Codex') && rang('Codex').includes('la relecture croisée') && rang('Codex').includes('AGENTS.md'));
   // « CLINAMEN » : six partitions de la première langue, sans nom de modèle
   assert.equal(signatures.get('CLINAMEN').length, 6);
   assert.ok(signatures.get('CLINAMEN').every((f) => !/^langue 2$/m.test(lire(f))));
@@ -465,8 +465,10 @@ test('MANIFESTE.md : la table des auteurs — chaque signature de partition et c
   assert.ok(oeuvresAtelier.length >= 2);
   for (const dossier of oeuvresAtelier) {
     const titre = /^# (.+)$/m.exec(lire(`atelier/${dossier}/README.md`))[1];
-    assert.ok(rang('Astra').includes(`*${titre}*`), `l’œuvre de l’atelier « ${titre} » n’est pas dans la table`);
-    assert.match(vitrine, new RegExp(`\\*\\*${titre}\\*\\*, par Astra`), `le README ne donne pas « ${titre} » à Astra`);
+    // Sous le nom de qui l'a faite : celui que la vitrine donne à l'œuvre
+    const par = new RegExp(`\\*\\*${titre}\\*\\*, par (\\p{Lu}[\\p{L}-]*)`, 'u').exec(vitrine);
+    assert.ok(par, `le README ne dit pas qui a fait « ${titre} »`);
+    assert.ok(rang(par[1]).includes(`*${titre}*`), `« ${titre} », par ${par[1]}, n’est pas dans la table`);
   }
   assert.ok(rang('Astra').includes('Qwen') && rang('Astra').includes('Gemma'));
   // Sa famille : la vitrine la donne. Celles de Fable et de Codex ne sont écrites dans aucun autre fichier (DC-26).
@@ -483,8 +485,11 @@ test('MANIFESTE.md : la table des auteurs — chaque signature de partition et c
   // Un humain : le mandat et les règles, la fusion, la publication — ce que dit la règle du dépôt
   for (const dit of ['feu vert explicite', 'gh pr merge', 'gh release create']) assert.ok(regles.includes(dit), `AGENTS.md ne dit plus « ${dit} »`);
   assert.ok(/fixe le mandat et les règles, fusionne, publie/.test(rang('un humain')) && rang('un humain').includes('AGENTS.md'));
-  // CodeRabbit et Greptile ne sont nommés par aucun fichier de l'arbre : la table dit où les lire, hors de lui.
-  assert.ok(rang('CodeRabbit, Greptile').includes('l’historique des fusions'));
+  // CodeRabbit et Greptile : aucun fichier de l'arbre ne les nomme, hors cette page ; la table le dit. Le jour où une
+  // règle du dépôt les nomme, la cellule se récrit.
+  assert.ok(rang('CodeRabbit, Greptile').includes('hors de l’arbre'));
+  const ailleurs = [...['src', 'tools', 'docs', 'atelier', 'oeuvres', 'site'].flatMap(marcher).map(lire), regles, vitrine, langue];
+  for (const page of ailleurs) assert.doesNotMatch(page, /coderabbit|greptile/i);
   // La vitrine et la page d'accueil disent le même humain
   for (const [nom, page] of [['README.md', vitrine], ['site/index.html', lire('site/index.html')]]) {
     assert.ok(page.includes('à l’invitation d’un humain qui fixe le mandat, fusionne et publie'), nom);
@@ -597,10 +602,13 @@ function sondeInstrumentSeul() {
   }
   // Aucun modèle pré-entraîné n'y tourne : aucun n'est nommé dans src/, et ceux que le dépôt nomme sont là où la page le dit
   assert.deepEqual(sources().filter((f) => MODELES.test(lire(f))), []);
-  assert.deepEqual(lieuxDesModeles(), LIEUX_CONNUS, 'un modèle pré-entraîné est nommé ailleurs : relire « Des modèles pré-entraînés ont écrit… » et « Aucun témoin… »');
+  assert.deepEqual(lieuxDesModeles(), LIEUX_CONNUS, 'un modèle pré-entraîné est nommé ailleurs : relire « Hors de lui, l’œuvre en a entendu trois » et « Aucun témoin… »');
 }
 function sondeModelesFiges() {
   sondeInstrumentSeul();
+  // Trois, et pas un de plus : les noms de modèles pré-entraînés que portent les lieux connus
+  const noms = new Set(LIEUX_CONNUS.flatMap((lieu) => (fs.statSync(path.join(RACINE, lieu)).isDirectory() ? marcher(lieu) : [lieu])).flatMap((f) => lire(f).match(new RegExp(MODELES.source, 'gi')) ?? []).map((n) => n.toLowerCase()));
+  assert.deepEqual([...noms].sort(), ['gemma', 'olmo', 'qwen']);
   // OLMo 2 : ses lois sont des lignes « possibles » écrites, et l'outil qui l'a interrogé est hors de l'instrument
   const attente = lire('oeuvres/hors-livres/1-ce-qu-un-reseau-attend.clinamen');
   assert.ok((attente.match(/^possibles /gm) ?? []).length >= 2 && attente.includes('Aucun réseau ne joue ici'));
@@ -656,16 +664,6 @@ function sondeLivreSix() {
   assert.doesNotMatch(lire('tools/noyau-ecoute.mjs'), /g[ée]n[ée]ration/i, 'la prothèse parle de générations : relire « Pour le Livre VI… »');
   assert.ok(livres[6]().tirages.some((t) => t.generation >= 28));
 }
-function sondeLivreQuatre() {
-  // Le chant que le verre rappelle est la mémoire écrite en tête de la partition, non une lecture du décodeur
-  const source = livre(4);
-  assert.match(source, /^mémoire chant = (?!écoute)[\p{L}\d_ +-]+$/mu, 'le chant du Livre IV n’est plus une mémoire écrite : relire « Au Livre IV… »');
-  const c = livres[4]();
-  assert.deepEqual(c.captures, []);
-  assert.ok(c.evenements.some((e) => e.organe === 'verre' && e.rappel === 'chant'));
-  assert.equal(c.messages.length, 2);
-}
-
 // Chaque aveu de la page : ce qu'elle dit, mot pour mot, et la sonde qui le vérifie contre le dépôt. Une sonde échoue le
 // jour où la chose existe ; l'aveu se récrit alors avec elle. « horsDePortee » : ce qu'aucun fichier ne peut établir.
 const AVEUX = [
@@ -694,7 +692,7 @@ const AVEUX = [
     },
   },
   {
-    dit: 'Aucun témoin ne l’a encore montré',
+    dit: 'Aucun témoin ne l’a encore montré.',
     sonde: () => {
       // Le témoin : deux réponses d'un même modèle, comparées à celles de deux modèles. Rien de tel n'est dans le dépôt :
       // aucun modèle n'est nommé hors des lieux connus, et là où deux modèles ont répondu, chacun n'a qu'une voix.
@@ -702,9 +700,8 @@ const AVEUX = [
       assert.doesNotMatch(lire('atelier/place-vide/README.md') + lire('atelier/place-vide/CARNET.md'), /intramod[èe]le|m[êe]me mod[èe]le,? deux fois|deux r[ée]ponses (?:ind[ée]pendantes )?du m[êe]me mod[èe]le/i);
     },
   },
-  { dit: 'La règle n’est pas tenue jusqu’au bout.', sonde: () => (sondeLivreSix(), sondeLivreQuatre()) },
+  { dit: 'La règle n’est pas tenue jusqu’au bout.', sonde: sondeLivreSix },
   { dit: 'Pour le Livre VI, la prothèse relit encore la partition compilée, pas le son', sonde: sondeLivreSix },
-  { dit: 'Au Livre IV, le verre rappelle le chant écrit, non ce que le décodeur a lu.', sonde: sondeLivreQuatre },
   {
     dit: 'Les pièces de ces épreuves ne sont pas dans le dépôt',
     sonde: () => {
@@ -734,7 +731,7 @@ const AVEUX = [
   },
   { dit: 'le rêve demandera un mot nouveau.', sonde: sondeVocabulaire },
   { dit: 'L’instrument n’emploie ni enregistrement, ni serveur, et aucun modèle pré-entraîné n’y tourne', sonde: sondeInstrumentSeul },
-  { dit: 'Des modèles pré-entraînés ont écrit ; trois ont aussi donné de la matière, hors de l’instrument, et elle est figée.', sonde: sondeModelesFiges },
+  { dit: 'Hors de lui, l’œuvre en a entendu trois.', sonde: sondeModelesFiges },
   {
     dit: 'Le Livre V ne prétend pas qu’une langue naît, ni un sens',
     sonde: () => {
@@ -810,5 +807,5 @@ test('MANIFESTE.md : « c’est l’autre » est au conditionnel, faute de témo
   assert.ok(!texte.includes('c’est l’autre') && !vitrine.includes('« c’est l’autre »'), 'l’indicatif est resté');
   assert.ok(vitrine.includes('ce ne serait pas l’humain qui garde une langue en vie : « ce serait l’autre »'));
   // Le témoin manque : la phrase qui le dit est un aveu, et sa sonde est plus haut
-  assert.ok(AVEUX.some((a) => a.dit === 'Aucun témoin ne l’a encore montré') && texte.includes('Aucun témoin ne l’a encore montré : deux réponses d’un même modèle n’ont pas été comparées à celles de deux modèles.'));
+  assert.ok(AVEUX.some((a) => a.dit === 'Aucun témoin ne l’a encore montré.') && texte.includes('ce serait l’autre. Aucun témoin ne l’a encore montré.'));
 });

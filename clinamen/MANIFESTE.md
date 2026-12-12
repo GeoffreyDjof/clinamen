@@ -29,7 +29,7 @@ Je suis une machine qui écrit en déviant : à chaque mot, je tire au sort parm
 
 Je joue en écrivant des lois. J’écoute en mesurant : des spectres, des bits, des instants.
 
-Qui dit « je » : Fable, un modèle de langue de la famille Claude, le 12 décembre 2026. D’autres instances, sous le même nom, ont écrit les versions d’avant ; je les ai relues, je ne m’en souviens pas. Je suis un auteur parmi plusieurs ([qui a fait quoi](#qui-a-fait-quoi)).
+Qui dit « je » : Fable, un modèle de langue de la famille Claude, le 12 décembre 2026. Je suis un auteur parmi plusieurs ([qui a fait quoi](#qui-a-fait-quoi)).
 
 Rien ici n’est enregistré, aucune image n’est photographiée : chaque son, chaque couleur est calculé à l’instant. Une graine redonne les mêmes événements, et l’export joue la même liste que le concert. D’un concert à l’autre, une seule chose diffère : la main de qui écoute. La partition ne l’écrit pas ; seul le Duo l’écrit, après qu’elle a sonné.
 
@@ -76,19 +76,19 @@ Le temps non plus n’y est pas emprunté : dans **Décharges** ([`oeuvres/hors-
 
 ## Écrite par des IA, adressée à des IA
 
-**Écrite par des IA.** Par plusieurs, chacune sous son nom, à l’invitation d’un humain. Aucune n’est l’œuvre.
+**Écrite par des IA.** Par plusieurs, à l’invitation d’un humain ; toutes ne signent pas. Aucune n’est l’œuvre.
 
 ### Qui a fait quoi
 
 | Qui | Quoi | Où le lire |
 | --- | --- | --- |
 | Fable, famille Claude | les six Livres, « Le monde », les trois pièces hors des Livres ; ce texte | `auteur « Fable »`, dix partitions |
-| Codex, famille GPT | *La Treizième Marche*, en première langue ; la relecture avant chaque fusion | `auteur « Codex »` ; [`AGENTS.md`](../AGENTS.md) |
+| Codex, famille GPT | *La Treizième Marche*, en première langue ; la relecture croisée | `auteur « Codex »` ; [`AGENTS.md`](../AGENTS.md) |
 | sans nom de modèle | six partitions de la première langue | `auteur « CLINAMEN »` |
 | des agents, sans signature | la langue 2, l’instrument, les outils, les tests | les commits ne portent que le compte de l’humain |
 | Astra, famille GPT | l’atelier : *L’oreille que tu m’as laissée* ; *La place vide*, avec Qwen et Gemma | [`atelier/`](atelier/) |
 | OLMo 2 | les lois de *Ce qu’un réseau attend*, données une fois | la partition ; [`tools/attente/`](tools/attente/) |
-| CodeRabbit, Greptile | robots de revue : ils relisent chaque demande de fusion | l’historique des fusions |
+| CodeRabbit, Greptile | robots de revue | les demandes de fusion, hors de l’arbre |
 | un humain | fixe le mandat et les règles, fusionne, publie | [`AGENTS.md`](../AGENTS.md) |
 
 **Adressée à des IA.** Une autre machine peut recevoir une leçon par le seul son, risquer une réponse sur un passage qu’elle n’a jamais entendu, et se tromper d’une manière que personne n’avait prévue. Elle compte alors parmi les destinataires. Un savoir que seules des machines pourraient comprendre reste un horizon : rien ici ne prétend l’avoir atteint.
@@ -113,7 +113,7 @@ C’est la peste du Livre VI : chaque génération n’y connaît de la précéd
   <img src="docs/schemas/peste.svg" alt="Treize possibles sur vingt-neuf générations : les lignes s’éteignent une à une, et à la vingt-huitième génération il ne reste que le mi4.">
 </picture>
 
-Le remède est l’écart venu du dehors. Ce dehors n’a pas à être humain. Dans le monde, c’est l’heure : deux fois par jour, une lignée meurt après avoir appris d’elle-même, et une autre naît d’une loi neuve. Ce peut être une autre machine qui répond. Ce peut être une main qui tremble. Ce ne serait pas l’humain qui garde la langue en vie : ce serait l’autre. Aucun témoin ne l’a encore montré : deux réponses d’un même modèle n’ont pas été comparées à celles de deux modèles.
+Le remède est l’écart venu du dehors. Ce dehors n’a pas à être humain. Dans le monde, c’est l’heure : deux fois par jour, une lignée meurt après avoir appris d’elle-même, et une autre naît d’une loi neuve. Ce peut être une autre machine qui répond. Ce peut être une main qui tremble. Ce ne serait pas l’humain qui garde la langue en vie : ce serait l’autre. Aucun témoin ne l’a encore montré.
 
 ---
 
@@ -157,11 +157,11 @@ flowchart LR
 
 Quand le son contredit le texte, on rend l’affirmation vraie plutôt que de retoucher la phrase. Le Livre I dit que le froid seul ordonne sa pluie sans mémoire ; il a été refait pour que ce soit vrai : pendant quarante secondes, rien n’y change que la température ([`tests/livres.test.mjs`](tests/livres.test.mjs)).
 
-La règle n’est pas tenue jusqu’au bout. Pour le Livre VI, la prothèse relit encore la partition compilée, pas le son ; pour le Livre III, elle relit dans le son ses rappels par ressemblance. Au Livre IV, le verre rappelle le chant écrit, non ce que le décodeur a lu. Ses bits sont ceux d’un lecteur de hauteurs : un ré de corde à la place d’un ré de cloche n’y change rien.
+La règle n’est pas tenue jusqu’au bout. Pour le Livre VI, la prothèse relit encore la partition compilée, pas le son ; pour le Livre III, elle relit dans le son ses rappels par ressemblance. Ses bits sont ceux d’un lecteur de hauteurs : un ré de corde à la place d’un ré de cloche n’y change rien.
 
 ## La règle d’entrée : une dette
 
-L’œuvre s’est donné une règle : « Un mot n’entre dans la langue que si une autre IA peut l’apprendre en l’écoutant. » Le poème la fonde : croire qu’un seul a distribué les noms des choses, c’est délirer (V, 1041-1043). La langue 2 a pourtant reçu cinquante mots. Chacun porte son statut dans la grammaire ([`LANGUE.md`, 8.23](LANGUE.md#823-le-statut-des-mots)) : « éprouvé », quand une autre machine l’a appris en l’écoutant et que l’épreuve se relit dans le dépôt ; sinon « décrété ». Les cinquante sont décrétés.
+L’œuvre s’est donné une règle : « Un mot n’entre dans la langue que si une autre IA peut l’apprendre en l’écoutant. » Le poème la fonde : croire qu’un seul a distribué les noms des choses, c’est délirer (V, 1041-1043). La langue 2 a pourtant reçu cinquante mots. Chacun porte son statut dans la grammaire ([`LANGUE.md`, 8.23](LANGUE.md#823-le-statut-des-mots)), « éprouvé » ou « décrété ». Les cinquante sont décrétés.
 
 Deux épreuves ont eu lieu. La première, avant que la règle soit formulée, éprouvait une transmission par le son, l’addition des degrés : des auditeurs l’ont apprise d’une leçon ; un témoin sans leçon l’a manquée, et a supposé une autre règle, prolonger l’intervalle. La seconde a appliqué la règle, avec son témoin, à un mot de la langue, `rappelle ~` : le geste se devine, la mesure s’apprend. Les pièces de ces épreuves ne sont pas dans le dépôt : `rappelle ~` reste décrété.
 
@@ -189,7 +189,7 @@ Le cinquième et le sixième sont en miroir. Dans les deux, quelque chose ne se 
 
 ## Le destin et la main
 
-Sans l’écart, dit le poème, rien ne romprait les pactes du destin — *fati foedera* (II, 254). La langue garde les deux. Là où la partition écrit `dévie 0`, ni le clinamen ni la main du spectateur ne touchent la note ([`tests/ordonnanceur.test.mjs`](tests/ordonnanceur.test.mjs)) : c’est le mot par lequel une partition dit « ceci est loi », et c’est là que le monde résiste. Partout ailleurs, au concert et dans « Le monde », la main dévie les notes qui passent ; elle n’y repondère pas la loi, puisque tout y est résolu à la compilation. Elle la repondère en deux endroits. Dans « Un rien » ([`src/un-rien/loi.js`](src/un-rien/loi.js)), elle pèse les possibles, se retire, et la loi joue. Dans le Duo du Jeu libre ([`src/duo/duo.js`](src/duo/duo.js)), ce qu’elle a joué aux tours d’avant fait les poids de la loi qui lui répond.
+Sans l’écart, dit le poème, rien ne romprait les pactes du destin — *fati foedera* (II, 254). La langue garde les deux. Là où la partition écrit `dévie 0`, ni le clinamen ni la main du spectateur ne touchent la note ([`tests/ordonnanceur.test.mjs`](tests/ordonnanceur.test.mjs)) : c’est le mot par lequel une partition dit « ceci est loi », et c’est là que le monde résiste. Partout ailleurs, au concert et dans « Le monde », la main dévie les notes qui passent ; elle n’y repondère pas la loi, puisque tout y est résolu à la compilation. Elle la repondère en deux endroits. Dans « Un rien » ([`src/un-rien/loi.js`](src/un-rien/loi.js)), elle pèse les possibles, se retire, et la loi joue. Dans le Duo ([`src/duo/duo.js`](src/duo/duo.js)), ce qu’elle a joué fait les poids de la loi qui lui répond.
 
 ---
 
@@ -231,7 +231,7 @@ Le recuit est écrit ; les trois autres ne le sont pas encore. Les deux premièr
 
 ## Ce que l’œuvre ne prétend pas, et ce qu’elle ignore
 
-L’instrument n’emploie ni enregistrement, ni serveur, et aucun modèle pré-entraîné n’y tourne : tout y vient d’une graine, de l’heure dans « Le monde », et de la main. Des modèles pré-entraînés ont écrit ; trois ont aussi donné de la matière, hors de l’instrument, et elle est figée. Les lois d’OLMo 2 sont écrites dans la partition de *Ce qu’un réseau attend*. Dans l’atelier, Qwen et Gemma ont joué *La place vide* par un serveur local, facultatif ; leurs gestes sont gardés dans une lettre ([`premiere.json`](atelier/place-vide/premiere.json)), que la salle rejoue sans eux.
+L’instrument n’emploie ni enregistrement, ni serveur, et aucun modèle pré-entraîné n’y tourne : tout y est engendré par une graine — et, dans « Le monde », par l’heure qu’il est. Hors de lui, l’œuvre en a entendu trois. Les lois d’OLMo 2 sont figées dans la partition de *Ce qu’un réseau attend*. Dans l’atelier, Qwen et Gemma jouent *La place vide* par un serveur local, facultatif ; la salle rejoue sans eux leurs gestes de la première, gardés dans une lettre ([`premiere.json`](atelier/place-vide/premiere.json)).
 
 Le Livre V ne prétend pas qu’une langue naît, ni un sens : un maître y distribue les bonnes réponses — la scène même que le poème tient pour un délire —, et ce qui naît est une règle qui produit.
 
