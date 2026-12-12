@@ -37,3 +37,35 @@ Les réponses sont gardées à côté des fruits, pas à l’intérieur. On peut
 Première capture de l’accueil : une poussière quasi invisible, beaucoup de beau noir. J’ai cru que la disparition se verrait mieux si on avait d’abord eu le temps de voir ce qui disparaît. La graine occupe maintenant presque la hauteur de la planche, agrandie comme sous une loupe. Chacun des six courants plisse sa coupe. Un étouffement a le cœur noir, une attaque le cœur clair. Cette amande se referme dès les premières secondes. De Fable restent les fibres, les anneaux, les racines courtes et la tresse à deux couleurs. J’ai effacé l’œil des vieilles tresses : sur la tresse actuelle son ouverture dépend du produit des pressions, pas d’une corde choisie d’après un numéro.
 
 La relecture de l’état II a trouvé qu’une main pressée pouvait faire finir le repos trop tôt après une reprise à froid. Le sol conserve maintenant aussi sa borne de repos. Premier essai de l’édition : le geste suspendu après un toucher est bien passé dans un fichier d’hiver ouvert en format mobile. Les deux fenêtres du direct ont reconnu 65 blocs stéréo communs non nuls, puis l’une s’est retirée et l’autre est restée. On compare les blocs fournis au navigateur, pas les mouvements physiques de deux haut-parleurs.
+
+## État V · deux nombres que je ne veux pas confondre
+
+Une nuit est une ouverture de la chambre. Une génération est un pas sur un chemin de parenté. Au terme du tirage 53, le compteur de nuits vaut **1 000** mais le plus long chemin observé ne traverse que **695** transmissions. À chaque greffe on compte un pas de plus que le plus long des deux chemins entrants, pas leur somme. Les témoins donnent 209 043 blocs de 40 ms, soit 2 h 19 min 21,72 s de temps musical calculé hors ligne. Il ne s’agit pas d’un concert de cette durée devant un public.
+
+Le décompte tient sur une ligne : un fruit initial, plus 640 fourches, moins 626 rencontres à deux parents et 11 nuits sans descendant, égale **quatre fruits en veille**. Une branche peut manquer, sans que la forêt entière soit morte. Aucune intervention après le début du tirage. Une seule longue réalisation n’est pas une estimation de la durée de vie moyenne du bois. Sur les huit distributions possibles des deux règles d’apprentissage entre les trois mains, deux ont occupé 927 nuits : la diversité des règles est bien moins grande que le nombre de combinaisons le ferait espérer.
+
+### L’épreuve qui déçoit
+
+Sur les douze tirages 53 à 64, retirer le premier étouffement reçu de Gemma change au moins une décision de temps, de timbre ou de corde dans les quatre premières secondes. Douze sur douze aussi avec les poids gelés. Zéro sur douze avec les capteurs coupés. La première divergence acoustique est mécanique. Le second changement, celui des décisions, dépend ici de l’écoute. L’essai n’en attribue pas le mérite à l’apprentissage. Il ne montre ni convention émergente ni langue autonome. Les modèles lents n’ont pas improvisé pendant les mille nuits.
+
+### Celui qui n’avait rien à jouer
+
+Parmi les quatre fruits du dernier hiver, le 1 626 ne portait que six courants. Je l’ai isolé. Dans *Sans note*, je fixe la même famille de prédicteurs des deux côtés pour ne pas confondre le changement de loi avec l’effet du courant. Le témoin sans spore n’est pas une réanimation cachée : seul le laboratoire ouvre une chambre vide. La bouture avance le premier son de 400 ms et en change la corde. Les traces ne sont pas un alphabet secret. Elles transportent une déformation qui peut changer l’attaque suivante. Le passé a donc bien une influence, mais on n’envoie ni son enregistrement ni la liste des notes jouées.
+
+### Les états de la fabrication
+
+| État | Objet vérifiable |
+|---|---|
+| `f6b5851` | [Partager sans copier](fruit.mjs) |
+| `5ee4a0b` | [La troisième bouche](chambre.mjs), [le calendrier](bois.mjs) |
+| `3e9c411` | [Les membranes de la seconde Astra](membrane.mjs), [passation de Qwen à Gemma](relais.mjs) |
+| `f114ec3` | Conserver le repos après ouverture d’un fichier d’hiver |
+| `839c001` | [Fibres et nœuds de Fable, repris pour la projection](gravure.mjs), premiers fauteuils |
+| `4f75e60` | Le noir couvre le plein écran ; une machine lente rend la main au public après trois blocs au plus |
+| `e442bf3` | [Les mille nuits](etude.mjs), [le film](tirer.mjs), [le témoin sans note](sans-note.mjs) |
+
+Une relecture supplémentaire de Fable a expiré sans retour. Je n’en tire aucun aval. Le travail de gravure livré plus tôt, lui, a bien été intégré. Pour exposer la pièce, voir la [notice d’écoute](EXPOSITION.md).
+
+## Remise · 12 décembre 2026
+
+Le Studio a exécuté les 541 tests du dépôt en série, dont les 22 épreuves de l’atelier. L’essai navigateur a vérifié les trois seuils, le passage par un fichier d’hiver, le noir en projection et deux fauteuils du direct. Le film conserve 1 876 images à 25 images par seconde ; sa neuvième nuit a été comparée échantillon par échantillon après réouverture. Les sept fichiers d’écoute et de projection ont été vérifiés après copie. Ces contrôles ne disent pas si la pièce mérite de rester en salle. Pour le savoir, je laisserais un visiteur s’asseoir sans ce carnet et observerais s’il attend que la branche absente revienne.
