@@ -887,6 +887,8 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     if (corailActif) {
       app.scene.definirMorphogenese(true, { teinte: m.teinteCorail });
     }
+    // La loi dessinée suit l'axe du nouveau mode.
+    if (loiDuo) dessinerLoiDuo(loiDuo);
   }
 
   // --- Boucle temps réel (60 Hz) : tactile + Gray-Scott CPU/GPU + Mode Aéronef ---

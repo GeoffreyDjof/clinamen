@@ -79,6 +79,9 @@ async function energieDb(page, dureeMs) {
   }, dureeMs);
 }
 
+// L'écart d'énergie exigé quand la réponse est tirée (troisième tour), comme pour l'écho.
+const SEUIL_TIRAGE_DB = 3;
+
 const etatDuo = (page) => page.evaluate(() => window.CLINAMEN._etat().duo);
 
 // Quatre notes à la cloche : un clic ou un toucher sur la scène (à gauche de la partition sur le bureau, sous elle
@@ -96,9 +99,28 @@ async function quatreNotesPuisEcouter(page, { toucher, largeur, hauteur, pendant
   return await energieDb(page, 1500);
 }
 
+// Trois gestes puis le silence : `accord` met au milieu un accord (le chiffre 3 : l'orgue) ; sans lui, trois cloches.
+// Rend l'énergie de la sortie sur la même fenêtre qu'au premier tour. L'orgue sonne fort et longtemps : l'énergie ne
+// se compare qu'aux trois cloches (mesuré : un accord d'orgue à −15 dB couvre la réponse à 1,6 dB près).
+async function troisGestesPuisEcouter(page, { toucher, largeur, hauteur, accord }) {
+  const x = toucher ? largeur * 0.5 : largeur * 0.3;
+  const frapper = (fy) => (toucher ? page.touchscreen.tap(x, hauteur * fy) : page.mouse.click(x, hauteur * fy));
+  await frapper(toucher ? 0.7 : 0.45);
+  await page.waitForTimeout(300);
+  if (accord) await page.keyboard.press('Digit3');
+  else await frapper(toucher ? 0.55 : 0.3);
+  await page.waitForTimeout(300);
+  await frapper(toucher ? 0.62 : 0.6);
+  await page.waitForTimeout(750);
+  return await energieDb(page, 1500);
+}
+
 async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
-  // Le témoin : les mêmes quatre notes, sans duo. Rien ne leur répond ; puis on laisse la cloche s'éteindre.
+  // Les témoins : les mêmes gestes que les deux appels, sans duo. Rien ne leur répond ; après chacun, on laisse les
+  // cloches et l'orgue s'éteindre.
   const temoin = await quatreNotesPuisEcouter(page, { toucher, largeur, hauteur });
+  await page.waitForTimeout(7000);
+  const temoin3 = await troisGestesPuisEcouter(page, { toucher, largeur, hauteur, accord: false });
   await page.waitForTimeout(7000);
 
   if (toucher) await page.tap('[data-cmd="duo"]');
@@ -140,15 +162,10 @@ async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
   assert.equal((await etatDuo(page)).tours, 1, `${nom} : sans appel, Clinamen se tait`);
   // Deuxième tour : la main reprend, un accord compris (un chiffre : l'orgue). Clinamen ne rend plus la phrase à
   // l'envers : il tire dans la loi du premier tour, autant de fois que l'appel a de notes.
+  // Comme avant le témoin, l'écho du premier tour et les cloches s'éteignent d'abord.
+  await page.waitForTimeout(6000);
   const avant = await etatDuo(page);
-  const x = toucher ? largeur * 0.5 : largeur * 0.3;
-  const frapper = (fy) => (toucher ? page.touchscreen.tap(x, hauteur * fy) : page.mouse.click(x, hauteur * fy));
-  await frapper(toucher ? 0.7 : 0.45);
-  await page.waitForTimeout(300);
-  await page.keyboard.press('Digit3');
-  await page.waitForTimeout(300);
-  await frapper(toucher ? 0.62 : 0.6);
-  await page.waitForTimeout(1200);
+  await troisGestesPuisEcouter(page, { toucher, largeur, hauteur, accord: true });
   etat = await etatDuo(page);
   assert.equal(etat.tours, 2, `${nom} : un deuxième appel, un deuxième tour`);
   assert.deepEqual(etat.dernier.main.map((e) => e.organe), ['cloche', 'orgue', 'cloche'], `${nom} : l'accord entre dans l'appel, avec son organe`);
@@ -171,8 +188,7 @@ async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
   assert.equal(etat.axe.visible, true, `${nom} : la loi est dessinée`);
   assert.ok(etat.axe.traits >= 3, `${nom} : un trait par possible (${etat.axe.traits})`);
   assert.equal(await page.locator('.duo-loi').evaluate((n) => getComputedStyle(n).pointerEvents), 'none');
-  // Elle sonne : tout ce qui est tiré est remis au moteur, la sortie n'est pas muette, l'or suit le tirage.
-  const rms2 = await mesurerRmsDb(page, 1200);
+  // Tout ce qui est tiré est remis au moteur, et l'or suit le tirage.
   await page.waitForFunction(() => {
     const d = window.CLINAMEN._etat().duo;
     return d.reponsesJouees === d.reponsesProgrammees;
@@ -180,9 +196,28 @@ async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
   await page.waitForTimeout(400);
   etat = await etatDuo(page);
   assert.equal(etat.reponsesJouees - avant.reponsesJouees, etat.dernier.aJouer.length, `${nom} : chaque tirage sonore est joué`);
-  assert.ok(rms2 > -60, `${nom} : RMS du deuxième tour trop faible : ${rms2.toFixed(1)} dBFS`);
   if (etat.dernier.aJouer.length) assert.ok(etat.axe.dore >= 0, `${nom} : le dernier tiré est en or`);
-  console.log(`${nom} : tour 2 — ${etat.dernier.aJouer.length} tirage(s) sonore(s) sur 3, température ${etat.dernier.loi.temperature}, RMS ${rms2.toFixed(1)} dBFS`);
+  const tirages2 = etat.dernier.aJouer.length;
+
+  // Troisième tour, trois cloches : la réponse tirée s'entend. Par-dessus la queue des cloches, la même fenêtre porte
+  // plus d'énergie que le témoin (les mêmes trois cloches, sans duo).
+  await page.waitForTimeout(6000);
+  const avant3 = await etatDuo(page);
+  const avecDuo3 = await troisGestesPuisEcouter(page, { toucher, largeur, hauteur, accord: false });
+  await page.waitForFunction(() => {
+    const d = window.CLINAMEN._etat().duo;
+    return d.tours === 3 && d.reponsesJouees === d.reponsesProgrammees;
+  }, null, { timeout: 10000 });
+  etat = await etatDuo(page);
+  assert.equal(etat.dernier.loi?.nom, 'loi-3');
+  assert.ok(etat.dernier.aJouer.every((e) => e.tirage), `${nom} : la réponse du troisième tour est tirée`);
+  assert.equal(etat.reponsesJouees - avant3.reponsesJouees, etat.dernier.aJouer.length);
+  assert.ok(etat.dernier.aJouer.length >= 1, `${nom} : au moins un tirage sonne`);
+  assert.ok(avecDuo3 - temoin3 > SEUIL_TIRAGE_DB, `${nom} : la réponse tirée doit s’entendre au-dessus de la queue des cloches (témoin ${temoin3.toFixed(1)} dB, duo ${avecDuo3.toFixed(1)} dB)`);
+  const r3 = compiler(etat.texte);
+  assert.ok(r3.ok, JSON.stringify(r3.erreurs));
+  assert.deepEqual(r3.avertissements, []);
+  console.log(`${nom} : tour 2 (accord) — ${tirages2} tirage(s) sonore(s) sur 3 ; tour 3 — ${etat.dernier.aJouer.length} sur 3, température ${etat.dernier.loi.temperature}, énergie témoin ${temoin3.toFixed(1)} dB, duo ${avecDuo3.toFixed(1)} dB`);
   await page.screenshot({ path: path.join(OUT, `duo-loi-${nom}.png`) });
 
   // « Télécharger » rend le texte du duo, tel quel.

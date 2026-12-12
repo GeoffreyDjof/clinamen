@@ -207,3 +207,33 @@ test('Duo, la loi : la partition téléchargée, recompilée, redonne la main, l
   for (const notes of tours) phrase(bis, notes);
   assert.equal(bis.texte(), duo.texte());
 });
+
+test('Duo, la loi : en La lydien, les altérations s’écrivent et se relisent — chaque tirage sonne le possible tiré', () => {
+  const LYDIEN = gammeMode(9, 'lydien', 52, 84);
+  const duo = creerDuo({ graine: 13, gamme: () => LYDIEN });
+  // do#5, ré#5, sol#4 ; puis un accord grave altéré (Maj + chiffre descend jusque vers le MIDI 38).
+  const un = phrase(duo, [[0, 'do#5'], [0.3, 'ré#5'], [0.6, 'sol#4'], [0.9, 'ré#2 la#2 ré#3', 'corde']]);
+  assert.ok(un.resultat.ok, JSON.stringify(un.resultat.erreurs));
+  assert.deepEqual(un.resultat.avertissements, []);
+  // La langue écrit l'altération à sa façon (mib2, sib2…) : ce sont les hauteurs qui doivent revenir.
+  assert.deepEqual(un.main[3].notes.map((n) => n.midi), midis('ré#2 la#2 ré#3'));
+  assert.deepEqual(un.main.slice(0, 3).map((e) => e.notes[0].midi), midis('do#5 ré#5 sol#4'));
+  const sorties = [];
+  for (let k = 0; k < 6; k++) {
+    const t0 = 4 + k * 4;
+    const tour = phrase(duo, [[t0, 'fa#5'], [t0 + 0.3, 'do#5'], [t0 + 0.6, 'ré#2 la#2 ré#3', 'corde'], [t0 + 0.9, 'si4']]);
+    assert.ok(tour.resultat.ok, JSON.stringify(tour.resultat.erreurs));
+    assert.deepEqual(tour.resultat.avertissements, []);
+    for (const e of tour.aJouer) {
+      const p = tour.loi.possibles[e.tirage.choisi];
+      assert.deepEqual(e.notes.map((n) => n.midi), p.midis, `le tirage ${e.tirage.choisi} sonne ${p.midis}`);
+      sorties.push(e);
+    }
+  }
+  assert.ok(sorties.some((e) => e.notes.length === 3), 'un accord altéré est tiré et sonne entier');
+  const altere = new Set([1, 3, 6, 8, 10]);
+  assert.ok(sorties.some((e) => e.notes.length === 1 && altere.has(e.notes[0].midi % 12)), 'une note altérée est tirée');
+  const r = compiler(duo.texte());
+  assert.ok(r.ok);
+  assert.deepEqual(r.avertissements, []);
+});
