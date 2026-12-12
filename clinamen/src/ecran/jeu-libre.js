@@ -3,7 +3,7 @@
 // Glisser = courber la pluie ; clic = collision cloche ; maintien = voix/spectre ;
 // 2 doigts ou molette = dilater α ; balayage vif = mitose ; arrêt long + relâche = puits & fronde ;
 // Alt+G / F3 = Corail Gray-Scott ; Alt+A / F2 = Mode Aéronef (1 doigt, souffle, 1 bouton, manette) ;
-// Alt+D / F4 = Duo : la main joue la cloche, une loi répond au verre (src/duo/duo.js) ; Alt+P = sa partition.
+// Alt+D / F4 = Duo : la main joue (cloche, accords), une loi répond au verre (src/duo/duo.js) ; Alt+P = sa partition.
 
 import { gammeMode, accordDegre, midiVersHz, hzVersMidi, midiVersNom } from '../solfege.js';
 import { phonetiser } from '../langue/phonetique.js';
@@ -59,6 +59,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
       <span class="contacteur-sous">1 bouton ou barre Espace</span>
     </button>
     <div class="jeu-mots" aria-live="polite"></div>
+    <div class="duo-loi" aria-hidden="true" hidden></div>
     <div class="jeu-bandeau">
       <div class="jeu-guides">
         <div><strong>Jeu libre</strong> · <span class="jeu-mode">Ré dorien</span></div>
@@ -94,6 +95,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
   const btnDuoPartition = el.querySelector('[data-cmd="duo-partition"]');
   const btnDuoTelecharger = el.querySelector('[data-cmd="duo-telecharger"]');
   const duoStatutEl = el.querySelector('.jeu-duo-statut');
+  const loiDuoEl = el.querySelector('.duo-loi');
 
   let demonte = false;
   let idxMode = 0;
@@ -137,6 +139,9 @@ export function monterJeuLibre(conteneur, app, options = {}) {
   let reponsesProgrammees = 0;
   let partitionDuo = null;
   const timersDuo = new Set();
+  let loiDuo = null; // la loi dessinée : celle du dernier tour qui tire
+  let traitsLoi = []; // un trait par possible (null pour le silence, qui n'a pas de hauteur)
+  let traitDore = -1;
 
   app.scene.reinitialiser(7);
   app.scene.particules.etat.clinamen = 0.28;
@@ -560,6 +565,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
       };
       moteur.jouer(evt, t);
       app.scene.particules.injecterEvenement(evt, app.tempsScene());
+      if (duoActif) noterDuo(t, notes.map((n) => n.midi), 'corde');
     } else {
       const note = noteSelonY(ny, 52, 84);
       const evt = {
@@ -572,11 +578,13 @@ export function monterJeuLibre(conteneur, app, options = {}) {
       };
       moteur.jouer(evt, t);
       app.scene.particules.injecterEvenement(evt, app.tempsScene());
-      if (duoActif) noterDuo(t, note.midi);
+      if (duoActif) noterDuo(t, note.midi, 'cloche');
     }
   }
 
-  // --- Duo : la main joue la cloche ; au premier silence de 0,6 s, une loi écrite répond au verre ---
+  // --- Duo : la main joue (la cloche au clic, les accords de Maj + clic et des chiffres) ; au premier silence de
+  // 0,6 s, une loi écrite répond au verre. Les voix tenues, le chœur des lettres et l'Aéronef restent hors du duo :
+  // des sons continus, ou sans hauteur écrite. ---
   function annoncerDuo(texte) {
     duoStatutEl.textContent = texte;
     duoStatutEl.hidden = !texte;
@@ -610,7 +618,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
-  function noterDuo(tAudio, midi) {
+  function noterDuo(tAudio, midi, organe) {
     if (!duo || duo.termine()) return;
     if (duoOrigine === null) {
       duoOrigine = tAudio;
@@ -618,7 +626,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
       timerFinDuo = setTimeout(finirDixMinutes, DUREE_MAX_S * 1000);
     }
     clearTimeout(timerDuo);
-    const ferme = duo.noter(tAudio - duoOrigine, midi);
+    const ferme = duo.noter(tAudio - duoOrigine, midi, organe);
     if (ferme) jouerTourDuo(ferme);
     if (duo.termine()) {
       finirDuo(MESSAGE_DIX_MINUTES);
@@ -638,6 +646,50 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     if (tour) jouerTourDuo(tour);
   }
 
+  // La loi du prochain tirage, le long de l'axe où le clic choisit la hauteur de la cloche (noteSelonY, de 52 à 84) :
+  // un trait par possible, long de sa probabilité après température ; en or, celui qui vient d'être tiré. Une hauteur
+  // hors de l'axe (un accord grave, sa note la plus grave ; la note d'un mode quitté) y est ramenée d'octave en
+  // octave, entre les deux degrés du mode qui l'encadrent. Le silence n'a pas de hauteur : pas de trait.
+  function yDeHauteur(midis) {
+    const m = modeActuel();
+    const g = gammeMode(m.tonique, m.nom, 52, 84);
+    let h = midis[0];
+    while (h < 52) h += 12;
+    while (h > 84) h -= 12;
+    const i = g.indexOf(h);
+    const rang = i >= 0 ? i + 0.5 : g.filter((x) => x < h).length;
+    return 1 - rang / g.length;
+  }
+
+  function dessinerLoiDuo(loi) {
+    loiDuo = loi;
+    traitsLoi = [];
+    traitDore = -1;
+    loiDuoEl.replaceChildren();
+    loiDuoEl.hidden = !loi;
+    if (!loi) return;
+    loi.possibles.forEach((p, i) => {
+      if (!p.midis) {
+        traitsLoi.push(null);
+        return;
+      }
+      const trait = document.createElement('span');
+      trait.className = 'duo-loi-trait';
+      trait.style.top = `${(yDeHauteur(p.midis) * 100).toFixed(3)}%`;
+      trait.style.width = `${(loi.probabilites[i] * 100).toFixed(3)}%`;
+      loiDuoEl.appendChild(trait);
+      traitsLoi.push(trait);
+    });
+  }
+
+  // En mouvement réduit, l'or ne saute pas de trait en trait au pouls : la loi reste, immobile.
+  function dorerTirage(choisi) {
+    if (app.mouvementReduit) return;
+    traitsLoi[traitDore]?.classList.remove('tire');
+    traitDore = traitsLoi[choisi] ? choisi : -1;
+    traitsLoi[traitDore]?.classList.add('tire');
+  }
+
   function jouerTourDuo(tour) {
     if (!tour.resultat.ok) {
       finirDuo('Le duo s’arrête : sa partition ne compile plus.');
@@ -645,6 +697,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     }
     partitionDuo?.ecrire(duo.texte());
     for (const e of tour.main) partitionDuo?.illuminer(e);
+    if (tour.loi) dessinerLoiDuo(tour.loi);
     // Ne sonne que ce qui est nouveau : la réponse. La main a déjà sonné sous la main. Une réponse peut durer
     // longtemps (ses pas × le pouls) : chaque note n'est remise au moteur qu'un quart de seconde avant son instant,
     // comme le fait l'ordonnanceur, et tout ce qui n'est pas encore remis s'annule avec le duo ou l'écran.
@@ -658,11 +711,12 @@ export function monterJeuLibre(conteneur, app, options = {}) {
         reponsesJouees++;
         programmerDuo(quand, () => {
           partitionDuo?.illuminer(e);
+          if (e.tirage && tour.loi && loiDuo === tour.loi) dorerTirage(e.tirage.choisi);
           app.scene.particules.injecterEvenement(e, app.tempsScene());
         });
       });
     }
-    annoncerDuo(`Duo · tour ${tour.tour} · le verre répond`);
+    annoncerDuo(tour.loi ? `Duo · tour ${tour.tour} · le verre tire dans la loi de vos tours` : `Duo · tour ${tour.tour} · le verre répond`);
     majBoutonsDuo();
   }
 
@@ -703,7 +757,11 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     if (cible === duoActif) return duoActif;
     if (cible) {
       assurerMoteurAudio();
-      duo = creerDuo({ graine: 1 + Math.floor(Math.random() * 9999) });
+      duo = creerDuo({
+        graine: 1 + Math.floor(Math.random() * 9999),
+        gamme: () => gammeMode(modeActuel().tonique, modeActuel().nom, 52, 84),
+      });
+      dessinerLoiDuo(null);
       annulerReponsesDuo();
       clearTimeout(timerFinDuo);
       duoOrigine = null;
@@ -717,13 +775,14 @@ export function monterJeuLibre(conteneur, app, options = {}) {
       }
       duoActif = true;
       basculerPartitionDuo(true);
-      annoncerDuo('Duo · jouez une phrase à la cloche, puis taisez-vous : le verre répond.');
+      annoncerDuo('Duo · jouez une phrase (cloche, accords), puis taisez-vous : le verre répond.');
     } else {
       // L'appel en cours, s'il y en a un, reçoit encore sa réponse : sans appel seulement, Clinamen se tait.
       clearTimeout(timerDuo);
       if (duo?.enAttente()) fermerTourDuo();
       clearTimeout(timerFinDuo);
       duoActif = false;
+      dessinerLoiDuo(null);
       annoncerDuo('');
       basculerPartitionDuo(false);
     }
@@ -807,8 +866,10 @@ export function monterJeuLibre(conteneur, app, options = {}) {
           params: { jeu: 'celeste', force: 0.6 },
           ecart: { cents: 0, dt: 0, devie: false, collision: false, parent: null },
         };
-    moteur.jouer(evt, ctx.currentTime + 0.01);
+    const t = ctx.currentTime + 0.01;
+    moteur.jouer(evt, t);
     app.scene.particules.injecterEvenement(evt, app.tempsScene());
+    if (duoActif) noterDuo(t, midis, evt.organe);
   }
 
   function changerMode() {
@@ -1232,6 +1293,15 @@ export function monterJeuLibre(conteneur, app, options = {}) {
           reponsesProgrammees,
           partitionOuverte: Boolean(partitionDuo?.estOuvert()),
           texte: duo?.texte() ?? '',
+          dernier: duo?.dernier()
+            ? {
+                tour: duo.dernier().tour,
+                loi: duo.dernier().loi && { nom: duo.dernier().loi.nom, temperature: duo.dernier().loi.temperature, n: duo.dernier().loi.n },
+                main: duo.dernier().main.map((e) => ({ t: e.t, organe: e.organe, notes: e.notes.map((n) => n.midi) })),
+                aJouer: duo.dernier().aJouer.map((e) => ({ t: e.t, notes: e.notes.map((n) => n.midi), tirage: Boolean(e.tirage) })),
+              }
+            : null,
+          axe: { visible: !loiDuoEl.hidden, traits: traitsLoi.filter(Boolean).length, dore: traitDore },
         },
       };
     },

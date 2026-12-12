@@ -2,8 +2,10 @@
 // Fumée du Duo dans Chrome, sur dist/clinamen.html : bureau 1440×900, puis mobile tactile 390×844.
 // Dans le Jeu libre, le bouton « Duo » ; quatre notes à la cloche ; le silence ; la réponse au verre (le contrôleur
 // dit qu'elle est programmée, la partition l'écrit, et la sortie n'est pas muette après le silence) ; la partition
-// ouverte, son texte recompilé sans erreur ; « Télécharger », puis le fichier ouvert et joué dans « Écrire » ;
-// 0 erreur de console, 0 requête réseau, aucun débordement sur mobile.
+// ouverte, son texte recompilé sans erreur ; un deuxième tour, un accord compris, auquel Clinamen répond en tirant
+// dans la loi du premier (non plus en le rendant à l'envers), sa loi dessinée le long de l'axe du clic ;
+// « Télécharger », puis le fichier ouvert et joué dans « Écrire » ; 0 erreur de console, 0 requête réseau, aucun
+// débordement sur mobile.
 
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -133,6 +135,56 @@ async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
   assert.ok(lignes.some((l) => /cloche .* dévie 0/.test(l)), `${nom} : la partition affiche la main`);
   await page.screenshot({ path: path.join(OUT, `duo-${nom}.png`) });
 
+  // Sans appel, pas de réponse : un silence de plus ne fait pas un tour.
+  await page.waitForTimeout(1000);
+  assert.equal((await etatDuo(page)).tours, 1, `${nom} : sans appel, Clinamen se tait`);
+  // Deuxième tour : la main reprend, un accord compris (un chiffre : l'orgue). Clinamen ne rend plus la phrase à
+  // l'envers : il tire dans la loi du premier tour, autant de fois que l'appel a de notes.
+  const avant = await etatDuo(page);
+  const x = toucher ? largeur * 0.5 : largeur * 0.3;
+  const frapper = (fy) => (toucher ? page.touchscreen.tap(x, hauteur * fy) : page.mouse.click(x, hauteur * fy));
+  await frapper(toucher ? 0.7 : 0.45);
+  await page.waitForTimeout(300);
+  await page.keyboard.press('Digit3');
+  await page.waitForTimeout(300);
+  await frapper(toucher ? 0.62 : 0.6);
+  await page.waitForTimeout(1200);
+  etat = await etatDuo(page);
+  assert.equal(etat.tours, 2, `${nom} : un deuxième appel, un deuxième tour`);
+  assert.deepEqual(etat.dernier.main.map((e) => e.organe), ['cloche', 'orgue', 'cloche'], `${nom} : l'accord entre dans l'appel, avec son organe`);
+  // L'accord d'un chiffre : fondamentale, tierce, quinte et octave (accordDegre), écrit entier.
+  assert.equal(etat.dernier.main[1].notes.length, 4, `${nom} : l'accord y est entier`);
+  assert.equal(etat.dernier.loi?.nom, 'loi-2', `${nom} : le deuxième tour tire dans une loi`);
+  assert.equal(etat.dernier.loi.n, 3);
+  assert.match(etat.texte, /^à \S+ orgue \S+ \S+ \S+ \S+ dévie 0$/m);
+  assert.match(etat.texte, /^possibles loi-2 = .+ \| _$/m);
+  assert.match(etat.texte, /^à \S+ verre tire loi-2 toutes \S+ répète 3 température [0-9.]+ dévie 0$/m);
+  // Ce n'est pas la phrase retournée : un seul rappel dans toute la partition, celui du premier tour, et chaque
+  // réponse du deuxième est un tirage.
+  assert.equal((etat.texte.match(/ rappelle /g) || []).length, 1, `${nom} : pas de second écho`);
+  assert.ok(etat.dernier.aJouer.every((e) => e.tirage), `${nom} : la réponse est tirée, non rappelée`);
+  const r2 = compiler(etat.texte);
+  assert.ok(r2.ok, JSON.stringify(r2.erreurs));
+  assert.deepEqual(r2.avertissements, []);
+  assert.equal(r2.evenements.filter((e) => e.organe === 'verre').length, etat.reponsesProgrammees);
+  // La loi se dessine le long de l'axe du clic, sans rien prendre à la main.
+  assert.equal(etat.axe.visible, true, `${nom} : la loi est dessinée`);
+  assert.ok(etat.axe.traits >= 3, `${nom} : un trait par possible (${etat.axe.traits})`);
+  assert.equal(await page.locator('.duo-loi').evaluate((n) => getComputedStyle(n).pointerEvents), 'none');
+  // Elle sonne : tout ce qui est tiré est remis au moteur, la sortie n'est pas muette, l'or suit le tirage.
+  const rms2 = await mesurerRmsDb(page, 1200);
+  await page.waitForFunction(() => {
+    const d = window.CLINAMEN._etat().duo;
+    return d.reponsesJouees === d.reponsesProgrammees;
+  }, null, { timeout: 10000 });
+  await page.waitForTimeout(400);
+  etat = await etatDuo(page);
+  assert.equal(etat.reponsesJouees - avant.reponsesJouees, etat.dernier.aJouer.length, `${nom} : chaque tirage sonore est joué`);
+  assert.ok(rms2 > -60, `${nom} : RMS du deuxième tour trop faible : ${rms2.toFixed(1)} dBFS`);
+  if (etat.dernier.aJouer.length) assert.ok(etat.axe.dore >= 0, `${nom} : le dernier tiré est en or`);
+  console.log(`${nom} : tour 2 — ${etat.dernier.aJouer.length} tirage(s) sonore(s) sur 3, température ${etat.dernier.loi.temperature}, RMS ${rms2.toFixed(1)} dBFS`);
+  await page.screenshot({ path: path.join(OUT, `duo-loi-${nom}.png`) });
+
   // « Télécharger » rend le texte du duo, tel quel.
   const [telechargement] = await Promise.all([
     page.waitForEvent('download', { timeout: 3000 }),
@@ -142,9 +194,6 @@ async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
   const fichier = await telechargement.path();
   assert.equal(fs.readFileSync(fichier, 'utf8'), etat.texte, `${nom} : le fichier téléchargé est la partition du duo`);
 
-  // Sans appel, pas de réponse : un silence de plus ne fait pas un tour.
-  await page.waitForTimeout(1000);
-  assert.equal((await etatDuo(page)).tours, 1, `${nom} : sans appel, Clinamen se tait`);
   return { texte: etat.texte, fichier };
 }
 
