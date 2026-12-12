@@ -112,6 +112,7 @@ async function chargerDansEcrire(stockage) {
   const { monterEcrire } = await import('../src/ecran/ecrire.js');
   const avant = { window: globalThis.window, document: globalThis.document, raf: globalThis.requestAnimationFrame, localStorage: Object.getOwnPropertyDescriptor(globalThis, 'localStorage') };
   const groupes = [];
+  const statuts = [];
   let options = [];
   // Les options s'ajoutent à leur groupe, puis le groupe à la liste : un groupe porte « label », une option « value ».
   const surAjout = (enfant) => {
@@ -120,6 +121,8 @@ async function chargerDansEcrire(stockage) {
       options = [];
     } else if (typeof enfant.value === 'string' && typeof enfant.textContent === 'string') {
       options.push({ id: enfant.value, titre: enfant.textContent });
+    } else if (typeof enfant.textContent === 'string') {
+      statuts.push(enfant.textContent);
     }
   };
   globalThis.window = fauxElement();
@@ -144,7 +147,7 @@ async function chargerDansEcrire(stockage) {
     if (avant.localStorage) Object.defineProperty(globalThis, 'localStorage', avant.localStorage);
     else delete globalThis.localStorage;
   };
-  return { groupes, ecran, choisir, fermer };
+  return { groupes, statuts, ecran, choisir, fermer };
 }
 
 test('Écrire : « Charger… » propose « La partition précédente » dans « Pour commencer », seulement si elle existe, et la rend', async () => {
@@ -178,5 +181,25 @@ test('Écrire : « Charger… » propose « La partition précédente » dans «
     assert.deepEqual(vide.groupes[0].options.map((o) => o.titre), ['La cloche — quatre lignes, huit tirages']);
   } finally {
     vide.fermer();
+  }
+});
+
+test('Écrire : si la partition en cours ne peut pas être mise de côté, « La partition précédente » ne la remplace pas', async () => {
+  // Un stockage plein : il se lit, mais n'accepte plus rien sous la clé de la précédente.
+  const stockage = fauxStockage({ [CLE_ECRIRE]: LOI, [CLE_PRECEDENTE]: A_MOI });
+  const ecrireDans = stockage.setItem;
+  stockage.setItem = (cle, valeur) => {
+    if (cle === CLE_PRECEDENTE) throw new Error('stockage plein');
+    ecrireDans(cle, valeur);
+  };
+  const ecran = await chargerDansEcrire(stockage);
+  try {
+    const id = ecran.groupes[0].options[1].id;
+    assert.equal(ecran.choisir(id), LOI, 'la partition en cours reste dans la zone de texte');
+    assert.deepEqual(stockage.contenu(), { [CLE_ECRIRE]: LOI, [CLE_PRECEDENTE]: A_MOI }, 'rien n’est écrasé');
+    assert.ok(ecran.statuts.some((texte) => /mise de côté/.test(texte)), `l’écran le dit : ${ecran.statuts.join(' | ')}`);
+    assert.ok(!ecran.statuts.some((texte) => /^Partition « .* » chargée\.$/.test(texte)), 'et ne dit pas qu’elle est chargée');
+  } finally {
+    ecran.fermer();
   }
 });

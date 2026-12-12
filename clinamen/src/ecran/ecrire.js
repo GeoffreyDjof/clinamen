@@ -229,12 +229,19 @@ export function monterEcrire(conteneur, app, { source: sourceInitiale = null } =
       arreterLecture();
       let source = o.source;
       if (o.id === ID_PRECEDENTE) {
-        // La partition précédente revient, et celle qu'elle remplace prend sa place : rien ne se perd.
+        // La partition précédente revient, et celle qu'elle remplace prend sa place : rien ne se perd. Si celle-ci
+        // ne peut pas être mise de côté (stockage plein), la précédente n'est pas chargée : elle l'écraserait.
         source = lirePrecedente() ?? o.source;
         try {
           if (textarea.value && textarea.value !== source) localStorage.setItem(CLE_PRECEDENTE, textarea.value);
         } catch {
-          // Stockage bloqué : la partition revient quand même
+          statutEl.textContent = '';
+          const d = document.createElement('div');
+          d.className = 'ecrire-avert';
+          d.textContent = 'La partition en cours n’a pas pu être mise de côté : la précédente n’est pas chargée. Téléchargez d’abord celle-ci.';
+          statutEl.appendChild(d);
+          select.value = '';
+          return;
         }
       }
       textarea.value = source;
