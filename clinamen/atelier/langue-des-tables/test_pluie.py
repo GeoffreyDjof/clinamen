@@ -1,4 +1,5 @@
 import unittest
+from fractions import Fraction
 import numpy as np
 import pluie as p
 
@@ -8,6 +9,8 @@ class Epreuves(unittest.TestCase):
         self.assertEqual(p.contraste([(1, 0)] * 12)['p'], 1/4096)
         self.assertEqual(p.contraste([(1, 0), (0, 1), (.5, .5)])['p'], .75)
         self.assertEqual(p.contraste([(0, 0)] * 12)['p'], 1)
+        self.assertEqual(p.contraste([(0, 1), (.5, .5)])['p'], 1)
+        self.assertEqual(p.contraste([(Fraction(1, 3), 0), (0, Fraction(1, 3))])['p'], .75)
         for x in ([], [(1, 0)] * 17, [(1, float('nan'))], [(1.1, 1)]):
             with self.assertRaises(ValueError):
                 p.contraste(x)
