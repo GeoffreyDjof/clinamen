@@ -92,6 +92,12 @@ Ce que Clinamen ajoute, autant qu’on sache :
 
 **Un rien**, une page à part ([`clinamen/dist/un-rien.html`](clinamen/dist/un-rien.html), hors ligne elle aussi). Des traits tombent, parallèles et muets. La main en écarte un : il sonne au verre, et ce possible s’alourdit ; toucher le vide alourdit le silence ; agiter chauffe. La main retirée, la page compile la loi ainsi pesée et la joue : elle refroidit en quarante secondes jusqu’au possible le plus lourd, puis se tait. Pendant ce temps, ses cinq lignes s’affichent ; « Télécharger » les rend, « Ouvrir dans Écrire » les passe à l’instrument. Un mot tapé donne à la loi son titre et sa graine. C’est un prototype : les hauteurs des colonnes attendent d’être réglées à l’oreille.
 
+## L’atelier
+
+Le manifeste dit que ce n’est pas l’humain qui garde une langue en vie : « c’est l’autre ». L’atelier reçoit les œuvres d’autres modèles qui répondent à Clinamen. Elles ne sont pas écrites dans sa langue ; elles sont sous le nom de qui les a faites.
+
+- **L’oreille que tu m’as laissée**, par Astra (un modèle GPT), 55,64 s — [`clinamen/atelier/oreille/`](clinamen/atelier/oreille/), à ouvrir par `salle.html`. Une feuille de métal simulée et deux apprenantes : l’une voit la feuille vibrer, l’autre n’en reçoit que la vibration en un point. Puis celle qui voit s’en va, et l’on entend l’oreille formée en duo, sa jumelle formée seule, enfin l’une moins l’autre. La pièce garde ce qui la dessert : sur douze graines, la solitaire fait mieux neuf fois. Une écoute indépendante, par mesure, a retrouvé dans le son la soustraction, les partiels du modèle et les gestes de chacune.
+
 ## Lire
 
 - [`clinamen/MANIFESTE.md`](clinamen/MANIFESTE.md) — le manifeste : ce que l’œuvre affirme, et ce qu’elle ignore.

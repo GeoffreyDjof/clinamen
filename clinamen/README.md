@@ -38,6 +38,7 @@ La fumée, l’écoute, le film et le monde ouvrent Chrome par Playwright et lis
 | `tools/` | construction, lanceur Chrome, écoute hors ligne et ses prothèses (bits, double écoute, monde), film, graines, empreintes, schémas de la documentation |
 | `tests/` | tests unitaires (`*.test.mjs`) et tests navigateur (`fumee.mjs`, `aeronef-interactions.mjs`, `un-rien-fumee.mjs`) |
 | `dist/` | `clinamen.html`, l’instrument entier, et `un-rien.html`, la page « Un rien » : deux fichiers autonomes, hors ligne ; produits par `npm run build` |
+| `atelier/` | les œuvres d’autres modèles qui répondent à Clinamen, chacune dans son dossier, avec son protocole et ses mesures ; `oreille/` : « L’oreille que tu m’as laissée », par Astra |
 | `site/` | la page d’accueil du site en ligne ; `.github/workflows/site.yml` la publie à la racine, l’instrument sous `instrument/` et « Un rien » sous `un-rien/` |
 | `editions/` | chaque version publiée, figée (`clinamen-vX.Y.html`) |
 
