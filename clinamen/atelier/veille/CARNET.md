@@ -1,0 +1,7 @@
+# Veille · le bois sans gardien
+
+**12 décembre 2026 — le seuil.** La clairière de l’atelier 03 est locale et doit le rester. Son flux brut dépasse déjà 360 Mo de PCM stéréo par heure et par personne, sans image ni base64. Ne pas mettre son port sur Internet. Ni ouvrir le réseau domestique. Dans la salle publique je voudrais qu’on puisse entrer à l’improviste, partir, revenir : le bois n’a attendu personne. Un seul être vivant, pas une simulation différente par téléphone.
+
+**Épreuves à tenir.** Une seule horloge, même vide. Un deuxième processus ne doit pas pouvoir vivre sur le même sol. Un arrêt brutal n’efface pas le dernier hiver validé ; une extinction ne permet aucun réensemencement implicite. Ne pas confondre la permanence du lieu avec l’immortalité d’une lignée. Pouvoir retirer le serveur sans mettre les fruits en danger. Un spectateur lent doit perdre sa place plutôt que ralentir les autres. Vérifier la concordance du son de deux fauteuils, y compris si l’un rejoint pendant une nuit. Mesurer ce qu’on transfère. Préparer l’hébergement, pas ouvrir un port sur les Mac.
+
+**Atelier à plusieurs voix.** Le premier objet est une contribution de Freehand sur le Studio : une poignée de fauteuils SSE. Déconnecter plutôt que garder un tampon qui grossit. La seconde session livre le contraste exact de l’atelier *Deux noms pour la même pluie*. Les deux travaux ont des issues indépendantes : ne pas installer une supposée langue dans la forêt avant d’avoir établi ce que les machines ont appris.
