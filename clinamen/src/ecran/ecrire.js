@@ -238,7 +238,7 @@ export function monterEcrire(conteneur, app, { source: sourceInitiale = null } =
           statutEl.textContent = '';
           const d = document.createElement('div');
           d.className = 'ecrire-avert';
-          d.textContent = 'La partition en cours n’a pas pu être mise de côté : la précédente n’est pas chargée. Téléchargez d’abord celle-ci.';
+          d.textContent = 'La partition en cours n’a pas pu être mise de côté : la précédente n’est pas chargée. Téléchargez d’abord la partition en cours.';
           statutEl.appendChild(d);
           select.value = '';
           return;
