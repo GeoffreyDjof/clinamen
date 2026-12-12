@@ -661,7 +661,9 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     return 1 - rang / g.length;
   }
 
+  // Redessinée (le mode a changé), la même loi garde son or ; une loi nouvelle commence sans.
   function dessinerLoiDuo(loi) {
+    const garde = loi && loi === loiDuo ? traitDore : -1;
     loiDuo = loi;
     traitsLoi = [];
     traitDore = -1;
@@ -680,6 +682,10 @@ export function monterJeuLibre(conteneur, app, options = {}) {
       loiDuoEl.appendChild(trait);
       traitsLoi.push(trait);
     });
+    if (traitsLoi[garde]) {
+      traitDore = garde;
+      traitsLoi[garde].classList.add('tire');
+    }
   }
 
   // En mouvement réduit, l'or ne saute pas de trait en trait au pouls : la loi reste, immobile. Un silence tiré n'a pas

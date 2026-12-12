@@ -211,7 +211,8 @@ async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
   // Troisième tour, trois cloches : la réponse tirée s'entend. Par-dessus la queue des cloches, la même fenêtre porte
   // plus d'énergie que le témoin (les mêmes trois cloches, sans duo). La graine du duo est tirée au hasard, et
   // l'instant écrit sur la ligne « tire » varie d'une exécution à l'autre : la loi peut tirer le silence. On ne mesure
-  // donc qu'un tour dont au moins deux tirages sonnent ; sinon la main rejoue l'appel (trois fois au plus).
+  // donc qu'un tour dont au moins deux tirages sonnent, le dernier compris (l'or doit y être posé pour vérifier qu'un
+  // changement de mode le garde) ; sinon la main rejoue l'appel (trois fois au plus).
   let avecDuo3 = null;
   let r3 = null;
   for (let essai = 0; essai < 3 && avecDuo3 === null; essai++) {
@@ -230,10 +231,30 @@ async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
     assert.ok(r3.ok, JSON.stringify(r3.erreurs));
     assert.deepEqual(r3.avertissements, []);
     await orSurLeDernierTirage(page, r3, etat.dernier.loi.nom, nom);
-    if (etat.dernier.aJouer.length >= 2) avecDuo3 = energie;
-    else console.log(`${nom} : ${etat.dernier.loi.nom} n'a tiré que ${etat.dernier.aJouer.length} note(s) sonore(s) : la main rejoue l'appel`);
+    const dernierSonne = r3.tirages.filter((x) => x.nom === etat.dernier.loi.nom).at(-1).valeur !== '_';
+    if (etat.dernier.aJouer.length >= 2 && dernierSonne) avecDuo3 = energie;
+    else console.log(`${nom} : ${etat.dernier.loi.nom} a tiré ${etat.dernier.aJouer.length} note(s) sonore(s), la dernière ${dernierSonne ? 'sonore' : 'un silence'} : la main rejoue l'appel`);
   }
   assert.ok(avecDuo3 !== null, `${nom} : en trois appels, aucun tour n'a tiré deux notes sonores`);
+  // Changer de mode redessine la loi sur le nouvel axe : le dernier tiré (sonore) y reste en or, dans l'état et à
+  // l'écran (un seul trait porte « tire », celui du possible tiré).
+  const traitOr = () =>
+    page.evaluate(() => {
+      const traits = [...document.querySelectorAll('.duo-loi .duo-loi-trait')];
+      return { dores: traits.filter((t) => t.classList.contains('tire')).length, top: traits.find((t) => t.classList.contains('tire'))?.style.top ?? null };
+    });
+  const doreAvant = (await etatDuo(page)).axe.dore;
+  assert.ok(doreAvant >= 0, `${nom} : l'or est posé avant le changement de mode`);
+  assert.equal((await traitOr()).dores, 1);
+  const topAvant = (await traitOr()).top;
+  await (toucher ? page.tap('[data-cmd="mode"]') : page.click('[data-cmd="mode"]'));
+  const apresMode = (await etatDuo(page)).axe;
+  assert.equal(apresMode.visible, true);
+  assert.equal(apresMode.dore, doreAvant, `${nom} : le changement de mode garde l'or`);
+  const orApres = await traitOr();
+  assert.equal(orApres.dores, 1, `${nom} : un trait doré à l'écran après le changement de mode`);
+  assert.notEqual(orApres.top, null);
+  console.log(`${nom} : changement de mode, le trait doré passe de ${topAvant} à ${orApres.top}`);
   assert.ok(avecDuo3 - temoin3 > SEUIL_TIRAGE_DB, `${nom} : la réponse tirée doit s’entendre au-dessus de la queue des cloches (témoin ${temoin3.toFixed(1)} dB, duo ${avecDuo3.toFixed(1)} dB)`);
   console.log(`${nom} : tour 2 (accord) — ${tirages2} tirage(s) sonore(s) sur 3 ; ${etat.dernier.loi.nom} — ${etat.dernier.aJouer.length} sur 3, température ${etat.dernier.loi.temperature}, énergie témoin ${temoin3.toFixed(1)} dB, duo ${avecDuo3.toFixed(1)} dB`);
   await page.screenshot({ path: path.join(OUT, `duo-loi-${nom}.png`) });
