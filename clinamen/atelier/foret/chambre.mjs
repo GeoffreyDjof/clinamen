@@ -9,7 +9,7 @@ import { CAPACITE, fruit, suspendre } from './fruit.mjs';
 // A duet has two physical tables. A third voice has no score, strings or
 // release: it is the instantaneous product of their two pressures. Zero on
 // either side means zero in the middle, even when the other plays loudly.
-class Bouche {
+export class Bouche {
   constructor() {
     this.lr = [new Float32Array(SAMPLES), new Float32Array(SAMPLES)];
     this.ear = creerPercepteurTampon({
