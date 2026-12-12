@@ -197,7 +197,9 @@ test('Écrire : si la partition en cours ne peut pas être mise de côté, « La
     const id = ecran.groupes[0].options[1].id;
     assert.equal(ecran.choisir(id), LOI, 'la partition en cours reste dans la zone de texte');
     assert.deepEqual(stockage.contenu(), { [CLE_ECRIRE]: LOI, [CLE_PRECEDENTE]: A_MOI }, 'rien n’est écrasé');
-    assert.ok(ecran.statuts.some((texte) => /mise de côté/.test(texte)), `l’écran le dit : ${ecran.statuts.join(' | ')}`);
+    const avis = ecran.statuts.find((texte) => /mise de côté/.test(texte));
+    assert.ok(avis, `l’écran le dit : ${ecran.statuts.join(' | ')}`);
+    assert.match(avis, /Téléchargez d’abord la partition en cours\.$/, 'et nomme la partition à télécharger, sans pronom qui renverrait à l’autre');
     assert.ok(!ecran.statuts.some((texte) => /^Partition « .* » chargée\.$/.test(texte)), 'et ne dit pas qu’elle est chargée');
   } finally {
     ecran.fermer();
