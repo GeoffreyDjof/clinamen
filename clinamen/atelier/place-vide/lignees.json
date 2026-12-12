@@ -1,0 +1,473 @@
+{
+  "earlier": {
+    "format": "clinamen/spore-1",
+    "gestes": [
+      {
+        "at": 0,
+        "kind": "grain",
+        "reed": 1,
+        "force": 0.4
+      },
+      {
+        "at": 16,
+        "kind": "grain",
+        "reed": 2,
+        "force": 0.37
+      },
+      {
+        "at": 29,
+        "kind": "peau",
+        "reed": 1,
+        "force": 0.62
+      }
+    ]
+  },
+  "later": {
+    "format": "clinamen/spore-1",
+    "gestes": [
+      {
+        "at": 15,
+        "kind": "grain",
+        "reed": 2,
+        "force": 0.37
+      },
+      {
+        "at": 28,
+        "kind": "peau",
+        "reed": 1,
+        "force": 0.62
+      }
+    ]
+  },
+  "graft": {
+    "format": "clinamen/spore-1",
+    "gestes": [
+      {
+        "at": 0,
+        "kind": "grain",
+        "reed": 1,
+        "force": 0.4
+      },
+      {
+        "at": 15,
+        "kind": "grain",
+        "reed": 2,
+        "force": 0.37
+      },
+      {
+        "at": 28,
+        "kind": "peau",
+        "reed": 1,
+        "force": 0.62
+      }
+    ]
+  },
+  "controls": {
+    "jeu": [
+      [
+        {
+          "at": 1,
+          "kind": "pince",
+          "reed": 0,
+          "force": 0.57
+        },
+        {
+          "at": 2,
+          "kind": "pince",
+          "reed": 6,
+          "force": 0.76
+        },
+        {
+          "at": 40,
+          "kind": "peau",
+          "reed": 9,
+          "force": 0.61
+        },
+        {
+          "at": 42,
+          "kind": "halo",
+          "reed": 1,
+          "force": 0.61
+        },
+        {
+          "at": 85,
+          "kind": "halo",
+          "reed": 3,
+          "force": 0.88
+        }
+      ],
+      [
+        {
+          "at": 1,
+          "kind": "pince",
+          "reed": 0,
+          "force": 0.56
+        },
+        {
+          "at": 2,
+          "kind": "pince",
+          "reed": 6,
+          "force": 0.75
+        },
+        {
+          "at": 40,
+          "kind": "peau",
+          "reed": 8,
+          "force": 0.61
+        },
+        {
+          "at": 41,
+          "kind": "halo",
+          "reed": 10,
+          "force": 0.8
+        },
+        {
+          "at": 85,
+          "kind": "halo",
+          "reed": 3,
+          "force": 0.87
+        }
+      ],
+      [
+        {
+          "at": 1,
+          "kind": "pince",
+          "reed": 0,
+          "force": 0.57
+        },
+        {
+          "at": 2,
+          "kind": "pince",
+          "reed": 6,
+          "force": 0.75
+        },
+        {
+          "at": 40,
+          "kind": "peau",
+          "reed": 8,
+          "force": 0.61
+        },
+        {
+          "at": 42,
+          "kind": "halo",
+          "reed": 1,
+          "force": 0.62
+        },
+        {
+          "at": 85,
+          "kind": "halo",
+          "reed": 3,
+          "force": 0.87
+        }
+      ]
+    ],
+    "poidsFixes": [
+      [
+        {
+          "at": 1,
+          "kind": "pince",
+          "reed": 0,
+          "force": 0.53
+        },
+        {
+          "at": 2,
+          "kind": "pince",
+          "reed": 6,
+          "force": 0.9
+        },
+        {
+          "at": 30,
+          "kind": "pince",
+          "reed": 6,
+          "force": 0.52
+        },
+        {
+          "at": 31,
+          "kind": "peau",
+          "reed": 2,
+          "force": 0.76
+        },
+        {
+          "at": 45,
+          "kind": "pince",
+          "reed": 10,
+          "force": 0.4
+        },
+        {
+          "at": 56,
+          "kind": "trait",
+          "reed": 11,
+          "force": 0.58
+        },
+        {
+          "at": 85,
+          "kind": "halo",
+          "reed": 2,
+          "force": 0.46
+        }
+      ],
+      [
+        {
+          "at": 1,
+          "kind": "pince",
+          "reed": 0,
+          "force": 0.53
+        },
+        {
+          "at": 2,
+          "kind": "pince",
+          "reed": 6,
+          "force": 0.83
+        },
+        {
+          "at": 30,
+          "kind": "pince",
+          "reed": 6,
+          "force": 0.53
+        },
+        {
+          "at": 31,
+          "kind": "peau",
+          "reed": 2,
+          "force": 0.76
+        },
+        {
+          "at": 45,
+          "kind": "pince",
+          "reed": 10,
+          "force": 0.4
+        },
+        {
+          "at": 56,
+          "kind": "trait",
+          "reed": 11,
+          "force": 0.58
+        },
+        {
+          "at": 85,
+          "kind": "halo",
+          "reed": 2,
+          "force": 0.46
+        }
+      ],
+      [
+        {
+          "at": 1,
+          "kind": "pince",
+          "reed": 0,
+          "force": 0.53
+        },
+        {
+          "at": 2,
+          "kind": "pince",
+          "reed": 6,
+          "force": 0.9
+        },
+        {
+          "at": 30,
+          "kind": "pince",
+          "reed": 6,
+          "force": 0.52
+        },
+        {
+          "at": 31,
+          "kind": "peau",
+          "reed": 2,
+          "force": 0.76
+        },
+        {
+          "at": 45,
+          "kind": "pince",
+          "reed": 10,
+          "force": 0.4
+        },
+        {
+          "at": 56,
+          "kind": "trait",
+          "reed": 11,
+          "force": 0.58
+        },
+        {
+          "at": 85,
+          "kind": "halo",
+          "reed": 2,
+          "force": 0.46
+        }
+      ]
+    ],
+    "sansCapteurs": [
+      [
+        {
+          "at": 1,
+          "kind": "pince",
+          "reed": 0,
+          "force": 0.47
+        },
+        {
+          "at": 2,
+          "kind": "pince",
+          "reed": 1,
+          "force": 0.5
+        },
+        {
+          "at": 22,
+          "kind": "peau",
+          "reed": 6,
+          "force": 0.64
+        },
+        {
+          "at": 45,
+          "kind": "pince",
+          "reed": 9,
+          "force": 0.34
+        },
+        {
+          "at": 56,
+          "kind": "trait",
+          "reed": 10,
+          "force": 0.52
+        },
+        {
+          "at": 85,
+          "kind": "halo",
+          "reed": 2,
+          "force": 0.4
+        }
+      ],
+      [
+        {
+          "at": 1,
+          "kind": "pince",
+          "reed": 0,
+          "force": 0.47
+        },
+        {
+          "at": 2,
+          "kind": "pince",
+          "reed": 1,
+          "force": 0.5
+        },
+        {
+          "at": 22,
+          "kind": "peau",
+          "reed": 6,
+          "force": 0.64
+        },
+        {
+          "at": 45,
+          "kind": "pince",
+          "reed": 9,
+          "force": 0.34
+        },
+        {
+          "at": 56,
+          "kind": "trait",
+          "reed": 10,
+          "force": 0.52
+        },
+        {
+          "at": 85,
+          "kind": "halo",
+          "reed": 2,
+          "force": 0.4
+        }
+      ],
+      [
+        {
+          "at": 1,
+          "kind": "pince",
+          "reed": 0,
+          "force": 0.47
+        },
+        {
+          "at": 2,
+          "kind": "pince",
+          "reed": 1,
+          "force": 0.5
+        },
+        {
+          "at": 22,
+          "kind": "peau",
+          "reed": 6,
+          "force": 0.64
+        },
+        {
+          "at": 45,
+          "kind": "pince",
+          "reed": 9,
+          "force": 0.34
+        },
+        {
+          "at": 56,
+          "kind": "trait",
+          "reed": 10,
+          "force": 0.52
+        },
+        {
+          "at": 85,
+          "kind": "halo",
+          "reed": 2,
+          "force": 0.4
+        }
+      ]
+    ]
+  },
+  "pairs": [
+    7,
+    11,
+    19,
+    23,
+    31,
+    43,
+    53,
+    71,
+    83,
+    97,
+    109,
+    127
+  ],
+  "trial": {
+    "jeu": [
+      "++++++",
+      "f+++++",
+      "++++++",
+      "++++++",
+      "++++++",
+      "++++++",
+      "++++++",
+      "+f====",
+      "f=====",
+      "++++++",
+      "+f====",
+      "++++++"
+    ],
+    "poidsFixes": [
+      "++++++",
+      "+++++f",
+      "++++++",
+      "++++++",
+      "++f===",
+      "++++==",
+      "+++++f",
+      "++++++",
+      "f=====",
+      "++++++",
+      "======",
+      "+f===="
+    ],
+    "sansCapteurs": [
+      "======",
+      "======",
+      "======",
+      "======",
+      "======",
+      "======",
+      "======",
+      "======",
+      "======",
+      "======",
+      "======",
+      "======"
+    ]
+  }
+}
