@@ -27,7 +27,7 @@
 
 ---
 
-## II. Registre des décisions conceptuelles et architecturales (`DC-01` à `DC-22`)
+## II. Registre des décisions conceptuelles et architecturales (`DC-01` à `DC-23`)
 
 ### `DC-01` — Autonomie absolue : zéro échantillon, zéro photo, zéro réseau
 - **Contexte** : L’instrument doit traverser le temps et fonctionner chez n’importe qui en double-cliquant sur un fichier unique (`file://`), en salle de concert hors-ligne comme sur un ordinateur familial.
@@ -168,3 +168,11 @@
 - **Raison** : Ce qu’un visiteur change ne doit défaire ni ce que la pièce affirme d’elle-même — une réponse, puis son absence à l’heure de la relève —, ni ce que deux visiteurs ont en commun.
 - **Limite** : Celle de `DC-16` : la main dévie des notes déjà tirées, elle ne repondère pas la loi.
 - **Fichiers** : `oeuvres/monde/monde.clinamen`, `src/monde/jeu.js`, `src/son/ordonnanceur.js` ; `tests/monde-jeu.test.mjs`, `tests/monde-loi.test.mjs`.
+
+### `DC-23` — « Un rien » : la main pèse la loi, et la page n’en garde qu’un texte (*prototype*)
+- **Contexte** : `DC-16` et `DC-22` s’arrêtent au même point : la main dévie des notes déjà tirées, elle ne repondère pas la loi. Et l’on ne voit à l’écran que ce qui sonne, jamais les possibles.
+- **Décision** : Une page à part, « Un rien », à côté de l’instrument. Une colonne de traits par possible ; son épaisseur est son poids, le tremblement de la pluie la température. Toucher une colonne l’écarte, la fait sonner et l’alourdit ; toucher le vide alourdit le silence ; agiter chauffe ; un mot tapé donne le titre, et son hachage la graine. La page ne retient aucune note jouée : des poids, une chaleur, un mot. Quand la main se retire, elle écrit le texte de la loi (cinq lignes de langue 2), le compile tel quel et le joue par le chemin d’« Écrire ». Ce texte est le seul objet : c’est lui qui s’affiche pendant la suite, lui que « Télécharger » rend, lui qu’« Ouvrir dans Écrire » dépose sous la clé `clinamen.ecrire.source` avant de mener à l’adresse `#ecrire` de l’instrument. Si une autre partition était sauvegardée sous cette clé, elle est d’abord gardée sous `clinamen.ecrire.precedente` : dans « Écrire », « Charger… » la propose alors sous le nom « La partition précédente », et la choisir met à sa place celle qu’elle remplace.
+- **Raison** : L’export rend la loi, pas la performance. Si la suite était tirée à la volée, le texte rendu ne serait qu’une description de ce qu’on a entendu ; compilé, il en est la cause, et l’instrument rejoue les mêmes événements pour le même texte.
+- **Limite** : L’égalité est tenue sur les événements remis au moteur, non sur le son mesuré. La main reste le seul hasard que la partition n’écrit pas : la note qui sonne sous le doigt n’est pas dans le texte. Les hauteurs des colonnes (le mode de la pluie de fond du Livre I, par défaut) n’ont été entendues par personne : elles se règlent en un seul endroit, `HAUTEURS`. Hors ligne, le passage de la clé d’un fichier à l’autre n’est vérifié que dans Chrome. Une seule partition précédente est gardée : deux lois ouvertes de suite dans « Écrire », sans y reprendre la sienne entre-temps, et c’est la première loi qui est gardée, non la partition d’origine.
+- **Alternatives écartées** : une entrée de plus au Répertoire, ou un mode du Jeu libre, qui parle la première langue ; la scène WebGL de l’instrument, où l’on ne peut pas compter les colonnes ; des réglages à l’écran (grille, pas, boucle, tempo), qui en feraient une boîte à rythmes.
+- **Fichiers** : `un-rien.html`, `src/un-rien/loi.js`, `src/un-rien/suite.js`, `src/un-rien/pluie.js`, `src/un-rien/portes.js`, `src/un-rien/main.js`, `tools/build.mjs`, `src/main.js` (`#ecrire`), `src/ecran/ecrire.js` (la partition précédente), `site/index.html` ; `tests/un-rien.test.mjs`, `tests/un-rien-suite.test.mjs`, `tests/un-rien-page.test.mjs`, `tests/un-rien-fumee.mjs`, `tests/site.test.mjs`.

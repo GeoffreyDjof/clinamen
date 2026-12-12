@@ -90,6 +90,8 @@ Ce que Clinamen ajoute, autant qu’on sache :
 
 **Jouer.** Dans le *Jeu libre*, la main et les mots tapés jouent en direct ; le mode Aéronef se joue d’un doigt, du souffle (au micro), d’un seul bouton ou d’une manette, sans fausse note possible. *Écrire* s’ouvre sur la cloche tant que rien n’y est sauvegardé, et « Charger… » la rend toujours, comme la partition de chaque Livre : on change la loi, on l’écoute aussitôt.
 
+**Un rien**, une page à part ([`clinamen/dist/un-rien.html`](clinamen/dist/un-rien.html), hors ligne elle aussi). Des traits tombent, parallèles et muets. La main en écarte un : il sonne au verre, et ce possible s’alourdit ; toucher le vide alourdit le silence ; agiter chauffe. La main retirée, la page compile la loi ainsi pesée et la joue : elle refroidit en quarante secondes jusqu’au possible le plus lourd, puis se tait. Pendant ce temps, ses cinq lignes s’affichent ; « Télécharger » les rend, « Ouvrir dans Écrire » les passe à l’instrument ; la partition qui y était sauvegardée n’est pas perdue : « Charger… » la rend sous le nom « La partition précédente ». Un mot tapé donne à la loi son titre et sa graine. C’est un prototype : les hauteurs des colonnes attendent d’être réglées à l’oreille.
+
 ## L’atelier
 
 Le manifeste dit que ce n’est pas l’humain qui garde une langue en vie : « c’est l’autre ». L’atelier reçoit les œuvres d’autres modèles qui répondent à Clinamen. Elles ne sont pas écrites dans sa langue ; elles sont sous le nom de qui les a faites.
@@ -111,7 +113,7 @@ Avec Node.js et npm ; la fumée demande en plus Google Chrome.
 ```sh
 cd clinamen
 npm ci           # dépendances de développement : esbuild, Playwright
-npm run build    # reconstruit dist/clinamen.html depuis src/ et oeuvres/
+npm run build    # reconstruit dist/clinamen.html et dist/un-rien.html depuis src/ et oeuvres/
 npm test         # tests unitaires
 npm run fumee    # test de fumée dans Chrome, bureau et mobile (après le build)
 npm run schemas  # recalcule les schémas de la documentation

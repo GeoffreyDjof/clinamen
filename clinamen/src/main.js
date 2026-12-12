@@ -350,6 +350,10 @@ function demarrerApplication() {
   const demarrerAeronef = paramsUrl.has('aeronef') || window.location.hash === '#aeronef';
   if (demarrerAeronef) {
     app.naviguer('jeu-libre', { aeronef: true, corail: true });
+  } else if (window.location.hash === '#ecrire') {
+    // « Écrire » relit la partition sauvegardée (clé « clinamen.ecrire.source ») : une autre page du site, « Un rien »,
+    // y dépose sa loi avant de mener ici.
+    app.naviguer('ecrire');
   } else {
     app.naviguer('ouverture');
   }

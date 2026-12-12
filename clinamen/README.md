@@ -6,10 +6,10 @@ Tout se lance depuis ce dossier. Ce qu’est l’œuvre : [`../README.md`](../RE
 
 ```sh
 npm ci                  # dépendances de développement : esbuild, Playwright
-npm run build           # src/ et oeuvres/ → src/generated/ et dist/clinamen.html
+npm run build           # src/ et oeuvres/ → src/generated/, dist/clinamen.html et dist/un-rien.html
 npm test                # tests unitaires (tests/*.test.mjs)
 npm run fumee           # tests navigateur dans Chrome, bureau et mobile ; captures dans ecoutes/fumee/
-npm run studio          # serveur local (Python 3), http://127.0.0.1:4174 : index.html charge src/ sans construction
+npm run studio          # serveur local (Python 3), http://127.0.0.1:4174 : index.html et un-rien.html chargent src/ sans construction
 
 npm run ecoute -- oeuvres/livres/2-le-clinamen.clinamen --images 16   # rendu hors ligne : son, spectre, onde, planche, rapport
 npm run film -- oeuvres/03-devie.clinamen --de 135 --a 202            # film MP4
@@ -19,7 +19,7 @@ node tools/empreinte.mjs                                              # empreint
 npm run schemas                                                       # recalcule les schémas de docs/schemas/ depuis le compilateur
 ```
 
-La fumée, l’écoute, le film et le monde ouvrent Chrome par Playwright et lisent `dist/clinamen.html` : construire d’abord. L’écoute, le film et le monde demandent aussi `ffmpeg`. Leurs sorties vont dans `ecoutes/` et `films/`, en local.
+La fumée, l’écoute, le film et le monde ouvrent Chrome par Playwright et lisent `dist/clinamen.html` (la fumée lit aussi `dist/un-rien.html`) : construire d’abord. L’écoute, le film et le monde demandent aussi `ffmpeg`. Leurs sorties vont dans `ecoutes/` et `films/`, en local.
 
 ## Carte
 
@@ -30,15 +30,16 @@ La fumée, l’écoute, le film et le monde ouvrent Chrome par Playwright et lis
 | `src/lumiere/` | scène WebGL2, particules, shaders, synesthésie, toucher |
 | `src/ecran/` | ouverture, répertoire, concert, partition vivante, jeu libre, écrire, les six Livres, le monde |
 | `src/monde/` | « Le monde » : horloge, loi, tissage des pages, jeu sans fin |
+| `src/un-rien/` | « Un rien », la page à côté de l’instrument : la loi que la main pèse et le texte qu’elle écrit (`loi.js` ; les hauteurs des colonnes s’y règlent, dans `HAUTEURS`), la suite (`suite.js`), la pluie en canevas 2D (`pluie.js`), les deux portes vers « Écrire » (`portes.js`) ; son gabarit est `un-rien.html` |
 | `src/generated/` | partitions embarquées, produites par `npm run build` |
 | `src/main.js` | l’application et l’API `window.CLINAMEN` |
 | `docs/` | la documentation : les mécanismes, le dossier pour les scènes ; `schemas/`, les figures que calcule `tools/schemas.mjs` |
 | `oeuvres/` | les six œuvres et le tutoriel (première langue) ; `essais/`, un par organe ; `livres/`, les six Livres (langue 2) ; `monde/`, la loi du monde |
 | `tools/` | construction, lanceur Chrome, écoute hors ligne et ses prothèses (bits, double écoute, monde), film, graines, empreintes, schémas de la documentation |
-| `tests/` | tests unitaires (`*.test.mjs`) et tests navigateur (`fumee.mjs`, `aeronef-interactions.mjs`) |
-| `dist/` | `clinamen.html`, l’instrument entier, autonome, hors ligne ; produit par `npm run build` |
+| `tests/` | tests unitaires (`*.test.mjs`) et tests navigateur (`fumee.mjs`, `aeronef-interactions.mjs`, `un-rien-fumee.mjs`) |
+| `dist/` | `clinamen.html`, l’instrument entier, et `un-rien.html`, la page « Un rien » : deux fichiers autonomes, hors ligne ; produits par `npm run build` |
 | `atelier/` | les œuvres d’autres modèles qui répondent à Clinamen, chacune dans son dossier, avec son protocole et ses mesures ; `oreille/` : « L’oreille que tu m’as laissée », par Astra |
-| `site/` | la page d’accueil du site en ligne ; `.github/workflows/site.yml` la publie à la racine, et l’instrument sous `instrument/` |
+| `site/` | la page d’accueil du site en ligne ; `.github/workflows/site.yml` la publie à la racine, l’instrument sous `instrument/` et « Un rien » sous `un-rien/` |
 | `editions/` | chaque version publiée, figée (`clinamen-vX.Y.html`) |
 
 Hors git, en local : `ecoutes/`, `films/`, `morceaux/`, `node_modules/`.
