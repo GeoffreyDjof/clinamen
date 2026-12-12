@@ -1,0 +1,2325 @@
+{
+  "unite": "intégrale du déplacement à la prise au carré (secondes) par ticket moteur unitaire, sur les deux fenêtres du tour; débit de force fixé, pas des joules ni une sonie",
+  "preflight": {
+    "pinID": {
+      "right": 60,
+      "total": 60,
+      "chance": 0.16666666666666666
+    },
+    "optimalTickets": [
+      7,
+      7,
+      0,
+      0,
+      1,
+      1,
+      0,
+      7,
+      4,
+      7,
+      0,
+      1,
+      6,
+      1,
+      1
+    ],
+    "curves": [
+      [
+        0.0008787,
+        0.0006004,
+        0.0008926,
+        0.0798008,
+        0.081388,
+        0.0250114,
+        0.103139,
+        0.1645718,
+        0.021453
+      ],
+      [
+        0.109458,
+        0.139412,
+        0.0305494,
+        0.0861426,
+        0.101927,
+        0.0337549,
+        0.1055535,
+        0.1395697,
+        0.0286562
+      ],
+      [
+        0.126458,
+        0.0651044,
+        0.0369871,
+        0.0178967,
+        0.0172886,
+        0.0168032,
+        0.1142134,
+        0.0650586,
+        0.0381134
+      ],
+      [
+        0.1272538,
+        0.0699793,
+        0.0431912,
+        0.0758327,
+        0.0946055,
+        0.0326595,
+        0.1233523,
+        0.0806174,
+        0.0409815
+      ],
+      [
+        0.063198,
+        0.1167564,
+        0.0169352,
+        0.0572419,
+        0.0919014,
+        0.0236882,
+        0,
+        0,
+        0
+      ],
+      [
+        0.0510266,
+        0.0577004,
+        0.0116922,
+        0.0530004,
+        0.0504475,
+        0.0177147,
+        0.0426854,
+        0.0471911,
+        0.0102086
+      ],
+      [
+        0.1240657,
+        0.0602862,
+        0.029663,
+        0.0572293,
+        0.0318989,
+        0.0198708,
+        0.0973332,
+        0.0439636,
+        0.0239746
+      ],
+      [
+        0.08007,
+        0.1303589,
+        0.0275516,
+        0.0689042,
+        0.0920842,
+        0.0267506,
+        0.1029167,
+        0.183711,
+        0.0287518
+      ],
+      [
+        0.0436157,
+        0.0511366,
+        0.0170536,
+        0.0447606,
+        0.0538468,
+        0.0223841,
+        0.0203304,
+        0.0280348,
+        0.0097809
+      ],
+      [
+        0.024875,
+        0.0262072,
+        0.0134253,
+        0.0726324,
+        0.1328914,
+        0.029841,
+        0.1015267,
+        0.1726305,
+        0.0275103
+      ],
+      [
+        0.1282164,
+        0.0643283,
+        0.0369139,
+        0.0382041,
+        0.0997075,
+        0.0179215,
+        0.1109126,
+        0.0636785,
+        0.0342432
+      ],
+      [
+        0.0680183,
+        0.0970963,
+        0.0211335,
+        0.0572577,
+        0.0726905,
+        0.0255154,
+        0.0216661,
+        0.0333423,
+        0.01597
+      ],
+      [
+        0.0229997,
+        0.0182181,
+        0.0037999,
+        0.017755,
+        0.0158982,
+        0.0073018,
+        0.0277949,
+        0.0251962,
+        0.0046654
+      ],
+      [
+        0.1237111,
+        0.1674765,
+        0.043563,
+        0.0266102,
+        0.0379739,
+        0.0232975,
+        0.1108423,
+        0.1451172,
+        0.0380962
+      ],
+      [
+        0.1211472,
+        0.1415691,
+        0.0440289,
+        0.0746639,
+        0.1127233,
+        0.0342674,
+        0.067248,
+        0.0830393,
+        0.0319113
+      ]
+    ],
+    "supportsSeparation": 0.0707106781186547,
+    "forceBudget": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "contactFixe": 7,
+  "rows": [
+    {
+      "seed": 7,
+      "scores": {
+        "duo": 0.0305865,
+        "seule": 0.0307008,
+        "gelee": 0.0146079,
+        "bande": 0.0305865,
+        "bandeDecalee": 0.0134761,
+        "gestesDecales": 0.0278864,
+        "sondeFixe": 0.0261887,
+        "contactFixe": 0.0266702
+      },
+      "distinctGestures": 50,
+      "comparisons": 132,
+      "sortiesPlastiques": 153,
+      "replayExact": true,
+      "frozenExact": true,
+      "intervention": {
+        "changed": 29,
+        "n": 90,
+        "nullChanges": 0,
+        "byKind": [
+          13,
+          9,
+          7
+        ],
+        "transitions": [
+          [
+            5,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            4,
+            0,
+            2,
+            0,
+            0,
+            0,
+            52,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "interventionGelee": {
+        "changed": 22,
+        "n": 90
+      },
+      "third": {
+        "eleve": 0.0241228,
+        "solitaire": 0.0248384,
+        "vierge": 0.0316389,
+        "absente": 0.0279435
+      },
+      "swaps": {
+        "eleve": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            0,
+            1,
+            7
+          ],
+          "changed": [
+            18,
+            11
+          ],
+          "actualMinusSubstituted": [
+            0.0009866,
+            0.0000948
+          ]
+        },
+        "absente": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            0,
+            1,
+            7
+          ],
+          "changed": [
+            16,
+            14
+          ],
+          "actualMinusSubstituted": [
+            0.0002254,
+            -0.0004302
+          ]
+        }
+      }
+    },
+    {
+      "seed": 11,
+      "scores": {
+        "duo": 0.0262875,
+        "seule": 0.0265511,
+        "gelee": 0.0161305,
+        "bande": 0.0262875,
+        "bandeDecalee": 0.0243396,
+        "gestesDecales": 0.0260691,
+        "sondeFixe": 0.0271043,
+        "contactFixe": 0.0263968
+      },
+      "distinctGestures": 8,
+      "comparisons": 132,
+      "sortiesPlastiques": 153,
+      "replayExact": true,
+      "frozenExact": true,
+      "intervention": {
+        "changed": 0,
+        "n": 90,
+        "nullChanges": 0,
+        "byKind": [
+          0,
+          0,
+          0
+        ],
+        "transitions": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            90,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "interventionGelee": {
+        "changed": 3,
+        "n": 90
+      },
+      "third": {
+        "eleve": 0.0229374,
+        "solitaire": 0.0234801,
+        "vierge": 0.0262581,
+        "absente": 0.0262581
+      },
+      "swaps": {
+        "eleve": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            1,
+            7
+          ],
+          "changed": [
+            25,
+            3
+          ],
+          "actualMinusSubstituted": [
+            0.0009383,
+            0.0002297
+          ]
+        },
+        "absente": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            1,
+            7
+          ],
+          "changed": [
+            0,
+            0
+          ],
+          "actualMinusSubstituted": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 19,
+      "scores": {
+        "duo": 0.0281305,
+        "seule": 0.0325858,
+        "gelee": 0.0072282,
+        "bande": 0.0281305,
+        "bandeDecalee": 0.0191983,
+        "gestesDecales": 0.026752,
+        "sondeFixe": 0.0279736,
+        "contactFixe": 0.0272675
+      },
+      "distinctGestures": 102,
+      "comparisons": 132,
+      "sortiesPlastiques": 153,
+      "replayExact": true,
+      "frozenExact": true,
+      "intervention": {
+        "changed": 14,
+        "n": 90,
+        "nullChanges": 0,
+        "byKind": [
+          7,
+          6,
+          1
+        ],
+        "transitions": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            66,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "interventionGelee": {
+        "changed": 1,
+        "n": 90
+      },
+      "third": {
+        "eleve": 0.0186853,
+        "solitaire": 0.0182454,
+        "vierge": 0.0267985,
+        "absente": 0.0299886
+      },
+      "swaps": {
+        "eleve": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            1,
+            6
+          ],
+          "changed": [
+            63,
+            56
+          ],
+          "actualMinusSubstituted": [
+            0.0017082,
+            -0.0019048
+          ]
+        },
+        "absente": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            0,
+            1,
+            6
+          ],
+          "changed": [
+            44,
+            42
+          ],
+          "actualMinusSubstituted": [
+            -0.0010771,
+            0.0005982
+          ]
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "scores": {
+        "duo": 0.0250489,
+        "seule": 0.027576,
+        "gelee": 0.0247739,
+        "bande": 0.0250489,
+        "bandeDecalee": 0.0173451,
+        "gestesDecales": 0.0283469,
+        "sondeFixe": 0.0269611,
+        "contactFixe": 0.0263863
+      },
+      "distinctGestures": 126,
+      "comparisons": 132,
+      "sortiesPlastiques": 153,
+      "replayExact": true,
+      "frozenExact": true,
+      "intervention": {
+        "changed": 27,
+        "n": 90,
+        "nullChanges": 0,
+        "byKind": [
+          9,
+          12,
+          6
+        ],
+        "transitions": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            45,
+            0,
+            0,
+            0,
+            0,
+            0,
+            15,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            18,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "interventionGelee": {
+        "changed": 25,
+        "n": 90
+      },
+      "third": {
+        "eleve": 0.0264234,
+        "solitaire": 0.0230278,
+        "vierge": 0.0248519,
+        "absente": 0.0310538
+      },
+      "swaps": {
+        "eleve": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            1,
+            4,
+            7
+          ],
+          "changed": [
+            30,
+            33
+          ],
+          "actualMinusSubstituted": [
+            0.0015943,
+            0.0000806
+          ]
+        },
+        "absente": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            1,
+            4,
+            7
+          ],
+          "changed": [
+            3,
+            3
+          ],
+          "actualMinusSubstituted": [
+            -0.0000735,
+            -0.0000403
+          ]
+        }
+      }
+    },
+    {
+      "seed": 31,
+      "scores": {
+        "duo": 0.0273025,
+        "seule": 0.0338596,
+        "gelee": 0.0079661,
+        "bande": 0.0273025,
+        "bandeDecalee": 0.0260503,
+        "gestesDecales": 0.0274394,
+        "sondeFixe": 0.0272563,
+        "contactFixe": 0.0266413
+      },
+      "distinctGestures": 96,
+      "comparisons": 132,
+      "sortiesPlastiques": 153,
+      "replayExact": true,
+      "frozenExact": true,
+      "intervention": {
+        "changed": 12,
+        "n": 90,
+        "nullChanges": 0,
+        "byKind": [
+          2,
+          8,
+          2
+        ],
+        "transitions": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            7,
+            0,
+            0,
+            1,
+            0,
+            0,
+            3,
+            78,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "interventionGelee": {
+        "changed": 37,
+        "n": 90
+      },
+      "third": {
+        "eleve": 0.0212376,
+        "solitaire": 0.0221589,
+        "vierge": 0.0257176,
+        "absente": 0.0264943
+      },
+      "swaps": {
+        "eleve": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            6,
+            7
+          ],
+          "changed": [
+            62,
+            49
+          ],
+          "actualMinusSubstituted": [
+            -0.0058653,
+            -0.0002102
+          ]
+        },
+        "absente": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            6,
+            7
+          ],
+          "changed": [
+            36,
+            34
+          ],
+          "actualMinusSubstituted": [
+            0.0046949,
+            0.0012967
+          ]
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "scores": {
+        "duo": 0.027264,
+        "seule": 0.0320067,
+        "gelee": 0.0100208,
+        "bande": 0.027264,
+        "bandeDecalee": 0.012298,
+        "gestesDecales": 0.026917,
+        "sondeFixe": 0.0277217,
+        "contactFixe": 0.0268991
+      },
+      "distinctGestures": 57,
+      "comparisons": 132,
+      "sortiesPlastiques": 153,
+      "replayExact": true,
+      "frozenExact": true,
+      "intervention": {
+        "changed": 17,
+        "n": 90,
+        "nullChanges": 0,
+        "byKind": [
+          6,
+          9,
+          2
+        ],
+        "transitions": [
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            69,
+            0,
+            0,
+            0,
+            0,
+            0,
+            10,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "interventionGelee": {
+        "changed": 37,
+        "n": 90
+      },
+      "third": {
+        "eleve": 0.0231175,
+        "solitaire": 0.0228529,
+        "vierge": 0.0224466,
+        "absente": 0.0229581
+      },
+      "swaps": {
+        "eleve": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            1,
+            7
+          ],
+          "changed": [
+            34,
+            11
+          ],
+          "actualMinusSubstituted": [
+            -0.0001129,
+            0.0002601
+          ]
+        },
+        "absente": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            1,
+            7
+          ],
+          "changed": [
+            33,
+            21
+          ],
+          "actualMinusSubstituted": [
+            0.0018313,
+            0.0009554
+          ]
+        }
+      }
+    },
+    {
+      "seed": 59,
+      "scores": {
+        "duo": 0.015326,
+        "seule": 0.0234566,
+        "gelee": 0.0094084,
+        "bande": 0.015326,
+        "bandeDecalee": 0.0069525,
+        "gestesDecales": 0.0232144,
+        "sondeFixe": 0.0281964,
+        "contactFixe": 0.0260872
+      },
+      "distinctGestures": 126,
+      "comparisons": 132,
+      "sortiesPlastiques": 153,
+      "replayExact": true,
+      "frozenExact": true,
+      "intervention": {
+        "changed": 55,
+        "n": 90,
+        "nullChanges": 0,
+        "byKind": [
+          15,
+          23,
+          17
+        ],
+        "transitions": [
+          [
+            0,
+            1,
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            0,
+            11,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            0,
+            18,
+            0,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            3,
+            0,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "interventionGelee": {
+        "changed": 28,
+        "n": 90
+      },
+      "third": {
+        "eleve": 0.0205867,
+        "solitaire": 0.0260872,
+        "vierge": 0.023718,
+        "absente": 0.0207879
+      },
+      "swaps": {
+        "eleve": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            0,
+            1,
+            3,
+            6,
+            7
+          ],
+          "changed": [
+            21,
+            21
+          ],
+          "actualMinusSubstituted": [
+            0.0011552,
+            0.0005098
+          ]
+        },
+        "absente": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            0,
+            1,
+            3,
+            6
+          ],
+          "changed": [
+            32,
+            40
+          ],
+          "actualMinusSubstituted": [
+            0.0006669,
+            0.0006519
+          ]
+        }
+      }
+    },
+    {
+      "seed": 71,
+      "scores": {
+        "duo": 0.0267622,
+        "seule": 0.0254759,
+        "gelee": 0.0213757,
+        "bande": 0.0267622,
+        "bandeDecalee": 0.0074182,
+        "gestesDecales": 0.0259556,
+        "sondeFixe": 0.0288224,
+        "contactFixe": 0.0262682
+      },
+      "distinctGestures": 115,
+      "comparisons": 132,
+      "sortiesPlastiques": 153,
+      "replayExact": true,
+      "frozenExact": true,
+      "intervention": {
+        "changed": 23,
+        "n": 90,
+        "nullChanges": 0,
+        "byKind": [
+          9,
+          10,
+          4
+        ],
+        "transitions": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            19,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0,
+            0,
+            0,
+            48,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "interventionGelee": {
+        "changed": 15,
+        "n": 90
+      },
+      "third": {
+        "eleve": 0.0257714,
+        "solitaire": 0.0257734,
+        "vierge": 0.0257602,
+        "absente": 0.0262126
+      },
+      "swaps": {
+        "eleve": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            1,
+            6,
+            7
+          ],
+          "changed": [
+            7,
+            6
+          ],
+          "actualMinusSubstituted": [
+            0.0001341,
+            -0.0001172
+          ]
+        },
+        "absente": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            1,
+            6,
+            7
+          ],
+          "changed": [
+            7,
+            8
+          ],
+          "actualMinusSubstituted": [
+            -0.0002472,
+            -0.000033
+          ]
+        }
+      }
+    },
+    {
+      "seed": 83,
+      "scores": {
+        "duo": 0.0222657,
+        "seule": 0.0275671,
+        "gelee": 0.0184164,
+        "bande": 0.0222657,
+        "bandeDecalee": 0.021381,
+        "gestesDecales": 0.0230729,
+        "sondeFixe": 0.0271936,
+        "contactFixe": 0.0259406
+      },
+      "distinctGestures": 114,
+      "comparisons": 132,
+      "sortiesPlastiques": 153,
+      "replayExact": true,
+      "frozenExact": true,
+      "intervention": {
+        "changed": 31,
+        "n": 90,
+        "nullChanges": 0,
+        "byKind": [
+          11,
+          12,
+          8
+        ],
+        "transitions": [
+          [
+            1,
+            2,
+            0,
+            0,
+            3,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            0,
+            0,
+            24,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            9,
+            0,
+            0,
+            25,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "interventionGelee": {
+        "changed": 48,
+        "n": 90
+      },
+      "third": {
+        "eleve": 0.0188222,
+        "solitaire": 0.0268927,
+        "vierge": 0.027068,
+        "absente": 0.0278239
+      },
+      "swaps": {
+        "eleve": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            0,
+            1,
+            4,
+            7
+          ],
+          "changed": [
+            20,
+            58
+          ],
+          "actualMinusSubstituted": [
+            -0.000254,
+            -0.0077084
+          ]
+        },
+        "absente": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            1,
+            4,
+            7
+          ],
+          "changed": [
+            8,
+            10
+          ],
+          "actualMinusSubstituted": [
+            0.000034,
+            0.0000554
+          ]
+        }
+      }
+    },
+    {
+      "seed": 97,
+      "scores": {
+        "duo": 0.0284302,
+        "seule": 0.0292928,
+        "gelee": 0.0200408,
+        "bande": 0.0284302,
+        "bandeDecalee": 0.0214184,
+        "gestesDecales": 0.024113,
+        "sondeFixe": 0.027825,
+        "contactFixe": 0.0257309
+      },
+      "distinctGestures": 91,
+      "comparisons": 132,
+      "sortiesPlastiques": 153,
+      "replayExact": true,
+      "frozenExact": true,
+      "intervention": {
+        "changed": 19,
+        "n": 90,
+        "nullChanges": 0,
+        "byKind": [
+          7,
+          3,
+          9
+        ],
+        "transitions": [
+          [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            0,
+            0,
+            1,
+            0,
+            0,
+            65,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "interventionGelee": {
+        "changed": 49,
+        "n": 90
+      },
+      "third": {
+        "eleve": 0.023584,
+        "solitaire": 0.0206622,
+        "vierge": 0.0248308,
+        "absente": 0.0271397
+      },
+      "swaps": {
+        "eleve": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            0,
+            1,
+            4,
+            7
+          ],
+          "changed": [
+            37,
+            38
+          ],
+          "actualMinusSubstituted": [
+            0.0006129,
+            0.0010286
+          ]
+        },
+        "absente": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            0,
+            1,
+            7
+          ],
+          "changed": [
+            2,
+            5
+          ],
+          "actualMinusSubstituted": [
+            -0.0000316,
+            -0.0003741
+          ]
+        }
+      }
+    },
+    {
+      "seed": 109,
+      "scores": {
+        "duo": 0.0261586,
+        "seule": 0.0239692,
+        "gelee": 0.0152503,
+        "bande": 0.0261586,
+        "bandeDecalee": 0.0240286,
+        "gestesDecales": 0.027115,
+        "sondeFixe": 0.0269545,
+        "contactFixe": 0.0259635
+      },
+      "distinctGestures": 129,
+      "comparisons": 132,
+      "sortiesPlastiques": 153,
+      "replayExact": true,
+      "frozenExact": true,
+      "intervention": {
+        "changed": 13,
+        "n": 90,
+        "nullChanges": 0,
+        "byKind": [
+          5,
+          4,
+          4
+        ],
+        "transitions": [
+          [
+            73,
+            4,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "interventionGelee": {
+        "changed": 33,
+        "n": 90
+      },
+      "third": {
+        "eleve": 0.0266303,
+        "solitaire": 0.0260495,
+        "vierge": 0.0234592,
+        "absente": 0.0244459
+      },
+      "swaps": {
+        "eleve": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            0,
+            1,
+            4,
+            7
+          ],
+          "changed": [
+            3,
+            3
+          ],
+          "actualMinusSubstituted": [
+            0.0001019,
+            0.0001019
+          ]
+        },
+        "absente": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            0,
+            1,
+            4,
+            7
+          ],
+          "changed": [
+            26,
+            29
+          ],
+          "actualMinusSubstituted": [
+            -0.0014836,
+            -0.0015141
+          ]
+        }
+      }
+    },
+    {
+      "seed": 127,
+      "scores": {
+        "duo": 0.0298034,
+        "seule": 0.0283626,
+        "gelee": 0.0108044,
+        "bande": 0.0298034,
+        "bandeDecalee": 0.0177027,
+        "gestesDecales": 0.024955,
+        "sondeFixe": 0.0271586,
+        "contactFixe": 0.0262462
+      },
+      "distinctGestures": 111,
+      "comparisons": 132,
+      "sortiesPlastiques": 153,
+      "replayExact": true,
+      "frozenExact": true,
+      "intervention": {
+        "changed": 13,
+        "n": 90,
+        "nullChanges": 0,
+        "byKind": [
+          3,
+          5,
+          5
+        ],
+        "transitions": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            76,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "interventionGelee": {
+        "changed": 32,
+        "n": 90
+      },
+      "third": {
+        "eleve": 0.0263646,
+        "solitaire": 0.0277964,
+        "vierge": 0.0237511,
+        "absente": 0.0225474
+      },
+      "swaps": {
+        "eleve": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            1,
+            7
+          ],
+          "changed": [
+            21,
+            29
+          ],
+          "actualMinusSubstituted": [
+            0.0021465,
+            0.0022312
+          ]
+        },
+        "absente": {
+          "turns": 90,
+          "distinctSourceTickets": [
+            1
+          ],
+          "changed": [
+            10,
+            19
+          ],
+          "actualMinusSubstituted": [
+            0.0001342,
+            -0.0010986
+          ]
+        }
+      }
+    }
+  ],
+  "moyennes": {
+    "duo": 0.0261138,
+    "seule": 0.0284504,
+    "gelee": 0.0146686,
+    "bande": 0.0261138,
+    "bandeDecalee": 0.0176341,
+    "gestesDecales": 0.0259864,
+    "sondeFixe": 0.0274463,
+    "contactFixe": 0.0263748
+  },
+  "ecarts": {
+    "duoMoinsSeule": {
+      "moyenne": -0.0023365,
+      "positives": 3,
+      "negatives": 9,
+      "n": 12
+    },
+    "duoMoinsSonde": {
+      "moyenne": -0.0013325,
+      "positives": 5,
+      "negatives": 7,
+      "n": 12
+    },
+    "troisiemeAvecEleveMoinsAvecSolitaire": {
+      "moyenne": -0.0007985,
+      "positives": 5,
+      "negatives": 7,
+      "n": 12
+    },
+    "troisiemeAvecEleveMoinsSansPartenaire": {
+      "moyenne": -0.0029475,
+      "positives": 3,
+      "negatives": 9,
+      "n": 12
+    }
+  },
+  "interventions": {
+    "changed": 253,
+    "n": 1080,
+    "nullChanges": 0,
+    "frozen": 330
+  },
+  "replayExact": true
+}
