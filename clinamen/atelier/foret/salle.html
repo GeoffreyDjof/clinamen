@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Le bois dort debout · Clinamen</title>
+<style>
+:root{--papier:#f3e8d2;--brume:#b4b8af;--vert:#84d5bc;--feu:#e69b68;--ligne:#303936;--noir:#090d12;color:var(--papier);background:var(--noir);font:16px/1.45 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:1390px;padding:clamp(16px,3vw,42px) clamp(18px,5vw,68px) 48px;margin:auto}button,summary,label,.entete{touch-action:manipulation}button,label{font:inherit;background:transparent;color:inherit;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}button{border:1px solid #49534e;border-radius:28px;padding:8px 18px;font-size:.94rem}button:enabled:hover{border-color:var(--vert);color:var(--vert)}button:disabled{opacity:.42;cursor:default}button:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid var(--feu);outline-offset:3px}#jouer,#jouer:hover{background:var(--papier);border:1px solid var(--papier);color:var(--noir);font-weight:550;min-width:9em}#jouer:hover{background:var(--vert)}.ligne{display:flex;align-items:center;justify-content:space-between;gap:12px}.entete,small,dt,footer{font:500 11px/1.55 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.15em}.entete{color:var(--vert)}.marque{display:flex;align-items:center;gap:12px}.marque svg{width:26px;height:26px}#source{color:var(--brume);text-align:right}h1{font:italic 400 clamp(2.4rem,5.25vw,5.15rem)/1.15 Georgia,serif;letter-spacing:-.043em;margin:.21em 0 .11em}#nuit{font:italic 400 clamp(1.2rem,2.4vw,2.1rem)/1 Georgia,serif;white-space:nowrap;color:var(--feu)}figure{margin:0;position:relative}canvas{width:100%;height:min(56vw,54vh);min-height:270px;display:block;cursor:crosshair;outline:none}#planche{position:relative}#planche:fullscreen canvas{height:100%;background:var(--noir);width:100%}#voile{position:absolute;inset:0;background:#000;pointer-events:none}figcaption{padding:10px 0 15px;border-bottom:1px solid var(--ligne);color:var(--brume)}.pastille{display:inline-block;width:8px;height:8px;border:1px solid var(--vert);border-radius:100%;margin-right:8px}#etat{color:var(--vert)}#dormantes{letter-spacing:.09em}.partie{padding:18px 0 3px;flex-wrap:wrap}.boutons, .outils{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.mince{border:none;padding:6px;color:var(--brume);font-size:.92em}#avis{min-height:1.55em;font:italic 1.17rem/1.45 Georgia,serif;margin:8px 0 20px;color:var(--papier)}.pied{border-top:1px solid var(--ligne);padding:14px 0;color:var(--brume)}summary{cursor:pointer;min-height:34px;padding:4px 0;font-size:.98em}details p{max-width:75ch}b{color:var(--papier);font-weight:550}.atelier{display:flex;gap:14px 24px;flex-wrap:wrap;align-items:center}select{font:inherit;background:var(--noir);border:1px solid #62736b;color:var(--papier);padding:9px;min-height:42px;border-radius:7px}.pied button{font-size:.88rem}footer{margin-top:22px;color:#8e9995}kbd{font:inherit;color:var(--vert)}[hidden]{display:none!important}
+@media(max-width:720px){main{padding-top:18px}.entete,small,footer{letter-spacing:.07em;font-size:10px}h1{font-size:clamp(1.92rem,8vw,3rem);margin:.52em 0 .1em}#nuit{font-size:1.07rem}canvas{height:min(43vh,88vw)}.partie{gap:4px}button{font-size:.89rem;padding:8px 14px}#avis{font-size:1.08rem;margin-top:3px}.outils{gap:15px}.atelier{gap:10px}.marque{gap:6px}.marque svg{width:20px}#source{max-width:37vw}.pied label{white-space:normal}#dormantes{text-align:right}footer{line-height:2}}
+</style>
+</head>
+<body><main>
+<div class="entete ligne"><span class="marque"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M16 31V1M5 8Q16 10 16 24Q16 10 27 8M2 14Q14 15 16 28Q18 15 30 14"/><circle cx="16" cy="8" r="5"/></svg>Clinamen &nbsp; / &nbsp; Atelier 03</span><span id="source">Forêt autonome</span></div>
+<div class="ligne"><h1>Le bois dort debout</h1><span id="nuit">Prologue</span></div>
+<figure><div id="planche"><canvas id="bois" width="1200" height="680" tabindex="0" aria-label="Table des douze cordes. Touchez du grave à gauche à l’aigu à droite. Au clavier : flèches puis espace."></canvas><div id="voile" hidden></div></div>
+<figcaption class="ligne"><small><span class="pastille"></span><span id="etat">La graine</span></small><small id="dormantes"></small></figcaption></figure>
+<div class="ligne partie"><div class="boutons"><button id="jouer">Entrer dans le bois</button><button id="couper" disabled>Couper la nuit</button></div><div class="outils"><button class="mince" id="noir" aria-pressed="false">Noir</button><button class="mince" id="plein">Plein écran</button><button class="mince" id="son" aria-pressed="false">Silence</button></div></div>
+<p id="avis" role="status">Laisse-les d’abord jouer seules. Puis touche le bois.</p>
+<div class="pied" id="seuils"><div class="boutons"><button id="suite">Après le film · nuit 9</button><button id="mille">Nuit 1 001</button><button id="seule">Un fruit sans note</button></div></div>
+<details class="pied" id="jardin"><summary>Réveiller, emporter ou planter</summary>
+<div class="atelier"><label>Fruit <select id="choix" aria-label="Fruit en sommeil"></select></label><button id="reveil">Réveiller</button><button id="prendre">Emporter ce fruit</button><button id="planter">Planter un fruit</button></div>
+<p>Une bouture est une copie. <b>Réveiller</b> rend le fruit disponible après le repos, sans lui garantir la prochaine nuit. <b>Mettre en hiver</b> coupe la nuit et télécharge une copie du sol. Reprendre ici et ailleurs crée deux histoires. La reprise oublie les dessins des ancêtres. Le navigateur n’enregistre rien d’autre.</p>
+<div class="boutons"><button id="hiver">Mettre en hiver</button><button id="ouvrir">Reprendre un sol</button><button id="neuf">Autre commencement</button></div><input id="fichier" type="file" accept=".json,application/json" hidden></details>
+<details class="pied"><summary>À quoi prêter l’oreille ?</summary>
+<p id="invitation">Un archet se pose. Presque aussitôt quelqu’un l’étouffe. Voici le fruit laissé par deux modèles à la sortie d’une autre salle. Les étouffements restants vont-ils trouver quelque chose à faire taire ?</p>
+<p>Trois petites mains apprennent en écoutant le son commun. Les arcs qui se resserrent sont des contacts déjà partis. À la coupe, seuls voyagent ces rendez-vous non joués et les déformations encore retenues sous le seuil d’un geste. Les nouveaux corps n’ont pas la mémoire des anciens.</p>
+<p>Un cercle sur tige attend. Une braise joue. Un cerne est un corps disparu. Quand deux branches se rencontrent, chacune apporte sa propre table. <b>Entre les deux, l’œil ne s’ouvre que lorsque les deux tables vibrent ensemble.</b> Leur produit entre aussi dans l’oreille des interprètes.</p>
+<p id="raccourcis">Sur la table, <kbd>←</kbd> <kbd>→</kbd> puis <kbd>Espace</kbd> font partir une pince. <kbd>C</kbd> coupe avant qu’elle n’arrive. <kbd>N</kbd> voile la planche. <kbd>Échap</kbd> interrompt ton écoute.</p>
+<label><input id="immobile" type="checkbox">Limiter le mouvement</label></details>
+<footer>Une œuvre d’atelier d’Astra · gravure avec Fable · réflexes avec Astra · graine de Qwen et Gemma</footer>
+</main><script>(() => {
+  // ../../src/hasard.js
+  function hashChaine(...parties) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < parties.length; i++) {
+      const s = String(parties[i]);
+      for (let j = 0; j < s.length; j++) {
+        h ^= s.charCodeAt(j);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      h ^= 255;
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    h ^= h >>> 16;
+    h = Math.imul(h, 2246822507) >>> 0;
+    h ^= h >>> 13;
+    h = Math.imul(h, 3266489909) >>> 0;
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+  function creerPRNG(graine) {
+    let etat = (typeof graine === "number" ? graine : hashChaine(graine)) >>> 0;
+    function next() {
+      etat = etat + 1831565813 >>> 0;
+      let t = Math.imul(etat ^ etat >>> 15, 1 | etat);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    }
+    return {
+      next,
+      entre(min, max) {
+        return min + next() * (max - min);
+      },
+      entier(min, maxInclus) {
+        return min + Math.floor(next() * (maxInclus - min + 1));
+      },
+      choix(liste) {
+        return liste[Math.floor(next() * liste.length)];
+      },
+      gauss() {
+        const u1 = Math.max(1e-7, next());
+        const u2 = next();
+        return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      }
+    };
+  }
+
+  // ../../src/son/perception.js
+  function fftRadix2(re, im) {
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) {
+      let bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j) {
+        let tmp = re[i];
+        re[i] = re[j];
+        re[j] = tmp;
+        tmp = im[i];
+        im[i] = im[j];
+        im[j] = tmp;
+      }
+    }
+    for (let len = 2; len <= n; len <<= 1) {
+      const ang = -2 * Math.PI / len;
+      const wRe = Math.cos(ang);
+      const wIm = Math.sin(ang);
+      for (let i = 0; i < n; i += len) {
+        let curRe = 1;
+        let curIm = 0;
+        const half = len >> 1;
+        for (let j = 0; j < half; j++) {
+          const uRe = re[i + j];
+          const uIm = im[i + j];
+          const vRe = re[i + j + half] * curRe - im[i + j + half] * curIm;
+          const vIm = re[i + j + half] * curIm + im[i + j + half] * curRe;
+          re[i + j] = uRe + vRe;
+          im[i + j] = uIm + vIm;
+          re[i + j + half] = uRe - vRe;
+          im[i + j + half] = uIm - vIm;
+          const nRe = curRe * wRe - curIm * wIm;
+          curIm = curRe * wIm + curIm * wRe;
+          curRe = nRe;
+        }
+      }
+    }
+  }
+  var BORNES_BANDES = [20, 80, 180, 400, 900, 2e3, 4500, 9e3, 18e3];
+  function creerPercepteurTampon(audioBuffer) {
+    const sr = audioBuffer.sampleRate;
+    const chL = audioBuffer.getChannelData(0);
+    const chR = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : chL;
+    const N2 = 1024;
+    const re = new Float64Array(N2);
+    const im = new Float64Array(N2);
+    const fenetre = new Float64Array(N2);
+    for (let i = 0; i < N2; i++) {
+      fenetre[i] = 0.5 * (1 - Math.cos(2 * Math.PI * i / (N2 - 1)));
+    }
+    const precMag = new Float64Array(N2 >> 1);
+    const binHz = sr / N2;
+    return {
+      evaluer(t) {
+        const i0 = Math.max(0, Math.min(chL.length - N2, Math.floor(t * sr) - (N2 >> 1)));
+        let sumSq = 0;
+        for (let i = 0; i < N2; i++) {
+          const x = 0.5 * ((chL[i0 + i] || 0) + (chR[i0 + i] || 0));
+          sumSq += x * x;
+          re[i] = x * fenetre[i];
+          im[i] = 0;
+        }
+        const rms = Math.sqrt(sumSq / N2);
+        fftRadix2(re, im);
+        const half = N2 >> 1;
+        let sumMag = 0;
+        let sumFreqMag = 0;
+        let flux = 0;
+        const bandes = new Float64Array(8);
+        const compte = new Uint16Array(8);
+        const norm = 2 / N2;
+        for (let k = 1; k < half; k++) {
+          const mag = Math.hypot(re[k], im[k]) * norm;
+          const f = k * binHz;
+          sumMag += mag;
+          sumFreqMag += f * mag;
+          const diff = mag - precMag[k];
+          if (diff > 0) flux += diff;
+          precMag[k] = mag;
+          for (let b2 = 0; b2 < 8; b2++) {
+            if (f >= BORNES_BANDES[b2] && f < BORNES_BANDES[b2 + 1]) {
+              bandes[b2] += mag;
+              compte[b2]++;
+              break;
+            }
+          }
+        }
+        for (let b2 = 0; b2 < 8; b2++) {
+          bandes[b2] = compte[b2] > 0 ? Math.min(1, bandes[b2] / compte[b2] * 18) : 0;
+        }
+        return {
+          rms: Math.min(1, rms * 2.2),
+          centroide: sumMag > 1e-6 ? sumFreqMag / sumMag : 0,
+          bandes: Array.from(bandes),
+          flux: Math.min(1, flux * 1.4)
+        };
+      }
+    };
+  }
+
+  // ../../src/solfege.js
+  function midiVersHz(midi) {
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  // ../place-vide/table.mjs
+  var SR = 25600;
+  var SAMPLES = 1024;
+  var HZ = 25;
+  var KINDS = ["peau", "pince", "grain", "trait", "halo", "retient", "vide"];
+  var DEGREES = [0, 22, 31, 44, 53, 62, 75, 84, 97, 106, 108, 137];
+  var angles = DEGREES.map((d) => 2 * Math.PI * midiVersHz(38) * 2 ** (d / 53) / SR);
+  var tau = 2 * Math.PI;
+  var params = {
+    // length, attack, fall, friction, detune through attack, modal colours.
+    peau: [0.91, 2e-3, 5.6, 0.18, 0.58, [1, 0.68, 0.23, 0.17, 0.22]],
+    pince: [1.49, 3e-3, 4.1, 0.08, 0.019, [0.63, 0.67, 0.34, 0.37, 0.31]],
+    grain: [0.39, 3e-3, 8.2, 0.88, 0.041, [0.22, 0.29, 0.35, 0.82, 0.39]],
+    trait: [1.63, 0.31, 2.4, 0.14, -0.095, [0.64, 0.42, 0.29, 0.18, 0.19]],
+    halo: [2.98, 0.83, 1.9, 0.042, 0.016, [0.31, 0.27, 0.25, 0.19, 0.13]]
+  };
+  var Excitation = class {
+    constructor({ kind, reed, force: force2, id }, seed) {
+      this.kind = kind;
+      this.reed = reed;
+      this.force = force2;
+      this.param = params[kind];
+      this.age = 0;
+      this.press = 1;
+      this.damping = 1;
+      this.r = creerPRNG(seed);
+      this.noise = 0;
+      this.bend = this.r.entre(-4e-3, 4e-3);
+      this.w = angles[reed];
+      this.phase = this.r.entre(0.3, 1.7);
+      const pan = [-0.39, 0.58, 0.02, -0.75, 0.75, -0.09, 0.07, 0][id] + 0.12 * Math.sin(reed * 3.1);
+      this.l = Math.sqrt((1 - pan) * 0.5);
+      this.rg = Math.sqrt((1 + pan) * 0.5);
+    }
+    block(l, r, field) {
+      const [dur, rise, fall, air, bend, modes] = this.param;
+      let ang = this.phase;
+      let pwr = 0;
+      const soft = this.kind === "halo", rub = this.kind === "trait", dust = this.kind === "grain";
+      let start = this.age / SR, amp = 0;
+      for (let k = 0; k < SAMPLES; k++) {
+        const t = start + k / SR;
+        if (t >= dur) break;
+        this.press *= this.damping;
+        const a = Math.min(1, t / rise) * Math.exp(-fall * Math.max(0, t - rise)) * Math.min(1, (dur - t) * 11);
+        const fil = dust ? 0.16 + 0.84 * Math.cos(88 * t + 75 * t * t) ** 10 : rub ? 0.74 + 0.26 * Math.cos(39 * t + 10 * t * t) : 1;
+        amp = a * fil * this.force * this.press;
+        const w = this.w * (1 + bend * Math.exp(-t * (rub ? 3 : 38)) + this.bend + 45e-4 * Math.sin(29 * t + this.reed) * Math.min(1, t * 3));
+        ang += w;
+        const n = this.r.entre(-1, 1);
+        this.noise += 0.31 * (n - this.noise);
+        const thin = Math.exp(-t * (soft ? 0.12 : 3.3));
+        let sig = modes[0] * Math.sin(ang) + modes[1] * Math.sin(ang * (soft ? 1.008 : 2.001)) + thin * (modes[2] * Math.sin(ang * 3.016) + modes[3] * Math.sin(ang * (dust ? 6.74 : 4.19)) + modes[4] * Math.sin(ang * 7.083));
+        sig = amp * (sig + air * (this.noise * 0.9 + n * 0.24) * (dust || rub ? 1 : Math.exp(-t * 18)));
+        pwr += sig * sig;
+        l[k] += sig * this.l;
+        r[k] += sig * this.rg;
+      }
+      this.phase = ang;
+      this.age += SAMPLES;
+      field[this.reed] += Math.sqrt(pwr / SAMPLES);
+      return this.age < dur * SR && this.press > 1e-4;
+    }
+  };
+  var Table = class {
+    constructor(seed) {
+      this.seed = seed;
+      this.strikes = [];
+      this.lines = [new Float32Array(2767), new Float32Array(3691)];
+      this.ptr = [0, 0];
+      this.lp = [0, 0];
+      this.channels = [new Float32Array(SAMPLES), new Float32Array(SAMPLES)];
+      this.ear = creerPercepteurTampon({
+        sampleRate: SR,
+        numberOfChannels: 2,
+        getChannelData: (i) => this.channels[i]
+      });
+    }
+    excite(g, t) {
+      if (g.kind === "vide") return;
+      if (g.kind === "retient") {
+        for (const v of this.strikes) {
+          if (Math.abs(v.reed - g.reed) <= 1) v.damping = 1 - (9e-4 + 4e-3 * g.force);
+        }
+        return;
+      }
+      this.strikes.push(new Excitation(g, hashChaine(this.seed, t, g.id, g.reed, g.kind)));
+      if (this.strikes.length > 32) this.strikes.shift();
+    }
+    render() {
+      let [l, r] = this.channels;
+      l.fill(0);
+      r.fill(0);
+      let field = new Float32Array(12);
+      this.strikes = this.strikes.filter((v) => v.block(l, r, field));
+      for (let k = 0; k < SAMPLES; k++) {
+        const a = this.lines[0][this.ptr[0]], b3 = this.lines[1][this.ptr[1]];
+        this.lp[0] += 0.56 * (b3 - this.lp[0]);
+        this.lp[1] += 0.56 * (a - this.lp[1]);
+        this.lines[0][this.ptr[0]] = l[k] + this.lp[0] * 0.59;
+        this.lines[1][this.ptr[1]] = r[k] + this.lp[1] * 0.61;
+        this.ptr[0] = (this.ptr[0] + 1) % 2767;
+        this.ptr[1] = (this.ptr[1] + 1) % 3691;
+        l[k] = 0.8 * Math.tanh(0.53 * (l[k] + 0.31 * a));
+        r[k] = 0.8 * Math.tanh(0.53 * (r[k] + 0.31 * b3));
+      }
+      const { rms, bandes: b2, centroide, flux } = this.ear.evaluer(0);
+      const clip = (v) => Math.min(1, v), compress = (v) => Math.tanh(v);
+      const sensory = [
+        compress(1.7 * (b2[0] + b2[1])),
+        compress(2.4 * (b2[2] + b2[3])),
+        compress(9 * (b2[4] + b2[5] + b2[6])),
+        compress(3.2 * rms),
+        clip(flux * 2.7),
+        clip(centroide / 2300)
+      ];
+      const pcm = new Int16Array(SAMPLES * 2);
+      for (let k = 0; k < SAMPLES; k++) {
+        pcm[k * 2] = Math.round(l[k] * 32767);
+        pcm[2 * k + 1] = Math.round(r[k] * 32767);
+      }
+      return { pcm, sensory, field: Array.from(field) };
+    }
+  };
+
+  // ../place-vide/futurs.mjs
+  var MAX_AHEAD = HZ * 16;
+  var format = "clinamen/spore-1";
+  var MAX_BYTES = 512 * 1024;
+  var GHOST = 7;
+  var empty = () => ({ format, gestes: [] });
+  var exact = (obj, keys) => obj && typeof obj === "object" && !Array.isArray(obj) && Object.keys(obj).length === keys.length && keys.every((k) => Object.hasOwn(obj, k));
+  var cmp = (a, b2) => a.at - b2.at || a.reed - b2.reed || KINDS.indexOf(a.kind) - KINDS.indexOf(b2.kind) || a.force - b2.force;
+  function contact(g) {
+    return KINDS.includes(g.kind) && Number.isInteger(g.reed) && g.reed >= 0 && g.reed < 12 && Number.isFinite(g.force) && g.force >= 0.05 && g.force <= 1;
+  }
+  function readSpore(raw) {
+    if (!exact(raw, ["format", "gestes"]) || raw.format !== format || !Array.isArray(raw.gestes) || raw.gestes.length > 4096)
+      throw Error("Spore illisible.");
+    const s = empty();
+    for (const g of raw.gestes) {
+      if (!exact(g, ["at", "kind", "reed", "force"]) || !Number.isInteger(g.at) || g.at < 0 || g.at > MAX_AHEAD || !contact(g) || g.kind === "vide")
+        throw Error("Geste de spore illisible.");
+      s.gestes.push({ at: g.at, kind: g.kind, reed: g.reed, force: g.force });
+    }
+    s.gestes.sort(cmp);
+    return s;
+  }
+
+  // ../place-vide/attente.mjs
+  var N = 14;
+  var D = 10;
+  var F = Float64Array;
+  var clamp = (x) => Math.max(0, Math.min(1, x));
+  function dot(a, b2) {
+    let v = 0;
+    for (let i = 0; i < a.length; i++) v += a[i] * b2[i];
+    return v;
+  }
+  function matrix(n, m, r, scale) {
+    return Array.from({ length: n }, () => F.from({ length: m }, () => r.entre(-scale, scale)));
+  }
+  function learn(layer, inputs, delta, rate) {
+    let back = new F(inputs.length);
+    for (let j = 0; j < layer.length; j++) {
+      let row = layer[j];
+      for (let i = 0; i < row.length; i++) {
+        back[i] += row[i] * delta[j];
+        row[i] += rate * delta[j] * inputs[i];
+      }
+    }
+    return back;
+  }
+  var Expectation = class {
+    constructor(seed, horizon, plastic = true) {
+      this.horizon = horizon;
+      this.plastic = plastic;
+      const r = creerPRNG(seed);
+      this.w1 = matrix(N, 1 + 6 + N, r, 0.21);
+      this.w2 = matrix(D, 1 + N + D, r, 0.23);
+      this.out = matrix(4, 1 + D, r, 0.09);
+      this.h = new F(N);
+      this.v = new F(D);
+      this.queue = [];
+      this.updates = 0;
+    }
+    observe(x) {
+      let old = this.queue.length === this.horizon ? this.queue.shift() : null;
+      let pred = old ? old.y : new F(4), err = F.from(pred, (y2, i) => x[i] - y2);
+      if (old && this.plastic) {
+        let dv = learn(this.out, old.b, err, 0.057);
+        let dz = F.from(old.v, (v2, i) => 0.42 * (1 - v2 * v2) * dv[i + 1]);
+        let dh = learn(this.w2, old.a, dz, 0.026);
+        let du = F.from(old.h, (h2, i) => 0.72 * (1 - h2 * h2) * dh[i + 1]);
+        learn(this.w1, old.x, du, 0.019);
+        this.updates++;
+      }
+      let feature = [1, ...x, ...this.h], h = this.w1.map((w) => Math.tanh(dot(feature, w)));
+      this.h = this.h.map((v2, i) => 0.28 * v2 + 0.72 * h[i]);
+      let a = [1, ...this.h, ...this.v], v = this.w2.map((w) => Math.tanh(dot(a, w)));
+      this.v = this.v.map((z, i) => 0.58 * z + 0.42 * v[i]);
+      let b2 = [1, ...this.v];
+      let y = this.out.map((w) => clamp(dot(b2, w) + 0.09));
+      this.queue.push({ x: feature, a, b: b2, h, v, y });
+      return { y, err, pred };
+    }
+  };
+
+  // nerf.mjs
+  var clamp2 = (x) => Math.max(0, Math.min(1, x));
+  var muet = [0, 0, 0, 0, 0, 0];
+  var Pousse = class {
+    constructor(seed, { voix = 0, traces = [], plastic = true, deaf = false } = {}) {
+      this.i = voix;
+      this.deaf = deaf;
+      this.r = creerPRNG(hashChaine(seed, "motricité"));
+      this.net = new Expectation(seed, [13, 6, 23][voix], plastic);
+      this.refractaire = 0;
+      this.c = Array.from(
+        { length: 6 },
+        (_, k) => Math.tanh(traces.reduce((x, v) => x + v[k] / 127, 0))
+      );
+      this.gain = this.c.map((x) => Math.exp(0.8 * x));
+      this.pente = [0.043, 0.071, 0.032][voix] * this.r.entre(0.85, 1.15);
+    }
+    pas(ear) {
+      const e = this.deaf ? muet : ear, i = this.i, { err, y } = this.net.observe(e);
+      const [couleur, elan, bruit] = [this.r.next(), this.r.next(), this.r.next()];
+      let geste = null;
+      const erreur = Math.abs(err[3]);
+      if (this.refractaire > 0) {
+        this.refractaire--;
+        return { geste, tension: 0, erreur };
+      }
+      let fort = -1, cellule = 0;
+      for (let k = 0; k < 6; k++) {
+        const bande = k % 3, signe = k < 3 ? 1 : -1;
+        const ecoute = signe * (err[bande] + 0.58 * err[3]);
+        const envie = this.pente * (bande === i ? 1 : 0.76) * this.gain[k];
+        const v = 0.956 * this.c[k] + envie * (0.46 + 0.76 * this.r.next()) * (1 - 0.82 * e[3]) + 0.25 * ecoute + 0.035 * e[4] - 6e-3;
+        this.c[k] = Math.max(-0.99, v);
+        if (v > fort) {
+          fort = v;
+          cellule = k;
+        }
+      }
+      if (fort >= 1) {
+        const b2 = cellule % 3, kind = [
+          ["peau", "pince"],
+          ["grain", "pince"],
+          ["trait", "halo"]
+        ][i][Number(cellule >= 3)];
+        const reed = 4 * b2 + Math.min(3, Math.floor(4 * clamp2(0.65 * couleur + 0.24 * e[5] + 0.3 * y[b2])));
+        geste = { kind, reed, force: 0.29 + 0.37 * elan + 0.27 * clamp2(2 * erreur) };
+        this.refractaire = Math.floor([8, 3, 18][i] + bruit * 13);
+        this.c.fill(0);
+      }
+      return { geste, tension: clamp2(fort), erreur };
+    }
+    reste() {
+      return Math.max(...this.c) < 0.48 ? [] : [this.c.map((x) => Math.round(x * 127))];
+    }
+  };
+
+  // membrane.mjs
+  var six = (f) => Array.from({ length: 6 }, (_, i) => f(i));
+  var somme = (a) => a.reduce((s, x) => s + x, 0);
+  var timbres = [
+    ["peau", "grain"],
+    ["pince", "retient"],
+    ["trait", "halo"]
+  ];
+  var Pousse2 = class {
+    constructor(seed, { voix = 0, traces = [], plastic = true, deaf = false } = {}) {
+      this.voix = voix;
+      this.plastic = plastic;
+      this.deaf = deaf;
+      this.rng = creerPRNG((seed ^ Math.imul(voix + 1, 2654435769)) >>> 0);
+      this.w = six((i) => six((j) => (i === j ? 0.32 : 0) + 0.28 * (this.rng.next() - 0.5)));
+      this.avant = six(() => 0);
+      const n = Math.max(1, traces.length);
+      this.v = six((i) => somme(traces.map((t) => t[i])) / (128 * n));
+      const masse = somme(traces.map((t) => somme(t.map(Math.abs)))) / 128;
+      this.porosite = 1 - Math.exp(-masse / 2.4);
+      this.vent = 0;
+      this.repos = 0;
+    }
+    pas(ear) {
+      const x = six((i) => this.deaf ? 0 : Math.sqrt(ear[i]));
+      const son2 = Math.tanh(2.8 * (x[3] + 0.55 * x[4] + 0.2 * (x[0] + x[1] + x[2])));
+      x[5] *= son2;
+      const a = this.avant;
+      const d = six((i) => x[i] - somme(this.w[i].map((w, j) => w * a[j])));
+      const erreur = Math.sqrt(somme(d.map((e) => e * e)) / 6);
+      if (this.plastic) {
+        const pas = 0.14 / (0.25 + somme(a.map((z) => z * z)));
+        for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) this.w[i][j] += pas * d[i] * a[j];
+      }
+      this.avant = x;
+      const rafale = this.rng.next();
+      const air = six(() => 2 * this.rng.next() - 1);
+      const souffle = this.rng.next();
+      this.vent = rafale < [0.072, 0.061, 0.052][this.voix] ? 1 : Math.max(0, this.vent - 0.042);
+      if (this.repos > 0) {
+        this.repos--;
+        return { geste: null, tension: 0, erreur };
+      }
+      const v = this.v;
+      const charge = somme(v.map((z) => z * z));
+      const fuite = 0.925 + 0.048 * this.porosite;
+      const agitation = (0.55 * this.vent + son2 * (0.4 - 0.31 * this.vent)) * (1 + 0.18 * this.porosite);
+      const courant = six((i) => {
+        const j = (i + 1 + this.voix) % 6;
+        const surprise = 0.21 * Math.tanh(3 * (d[i] - 0.72 * d[j]));
+        const rivalite = 0.055 * (charge - v[i] * v[i]);
+        const z = (fuite - rivalite) * v[i] + surprise + 0.065 * (x[i] - x[j]) + agitation * air[i];
+        return Math.sign(z) * Math.max(0, Math.abs(z) - 8e-3);
+      });
+      let k = 0;
+      for (let i = 1; i < 6; i++) if (Math.abs(courant[i]) > Math.abs(courant[k])) k = i;
+      const tension = Math.abs(courant[k]);
+      if (tension < 1) {
+        this.v = courant;
+        return { geste: null, tension, erreur };
+      }
+      const attaque = Math.abs(courant[k] - v[k]);
+      const reed = (2 * k + Number(courant[k] < 0) + 5 * this.voix) % 12;
+      const kind = timbres[this.voix][attaque < 0.32 ? 1 : 0];
+      const force2 = Math.min(1, 0.14 + 1.15 * attaque + 0.13 * son2);
+      this.v = six(() => 0);
+      this.repos = 5 + 2 * this.voix + Math.floor(10 * souffle);
+      return { geste: { kind, reed, force: force2 }, tension: 1, erreur };
+    }
+    // Au rideau, rien que la déformation encore présente.
+    reste() {
+      const t = this.v.map((z) => Math.trunc(128 * z) || 0);
+      return t.some((z) => z !== 0) ? [t] : [];
+    }
+  };
+
+  // fruit.mjs
+  var FORMAT = "clinamen/spore-2";
+  var CAPACITE = 64;
+  var vivant = ({ gestes, traces }) => gestes.length + traces.length > 0;
+  function fruit(raw) {
+    const ancien = raw?.format === "clinamen/spore-1";
+    if (!ancien && (raw?.format !== FORMAT || !Array.isArray(raw.traces) || Object.keys(raw).length !== 3 || !["format", "gestes", "traces"].every((k) => Object.hasOwn(raw, k))))
+      throw Error("Fruit illisible.");
+    if (!Array.isArray(raw.gestes) || raw.gestes.length > CAPACITE)
+      throw Error("Trop de contacts pour cette chambre.");
+    const { gestes } = readSpore(ancien ? raw : { format: "clinamen/spore-1", gestes: raw.gestes });
+    const traces = ancien ? [] : Array.from(raw.traces);
+    if (traces.length > 3) throw Error("Plus de trois courants.");
+    for (const v of traces) {
+      if (!Array.isArray(v) || v.length !== 6 || !Array.from(v).every((n) => Number.isInteger(n) && Math.abs(n) <= 127) || !v.some(Boolean))
+        throw Error("Courant illisible.");
+    }
+    return {
+      format: FORMAT,
+      gestes,
+      traces: traces.map((v) => v.slice()).sort((a, b2) => {
+        for (let i = 0; i < 6; i++) if (a[i] !== b2[i]) return a[i] - b2[i];
+        return 0;
+      })
+    };
+  }
+  function suspendre(at, attente, mains) {
+    return fruit({
+      format: FORMAT,
+      gestes: attente.map(({ at: t, reed, force: force2, kind }) => ({ at: t - at, reed, force: force2, kind })),
+      traces: mains.flatMap((m) => m.reste())
+    });
+  }
+  function diviser(source2, fourche) {
+    const f = fruit(source2);
+    if (!vivant(f)) return [];
+    if (!fourche || f.gestes.length + f.traces.length < 2) return [f];
+    const soeurs = [0, 1].map(() => ({ format: FORMAT, gestes: [], traces: [] }));
+    let i = 0;
+    for (const cle of ["gestes", "traces"]) for (const x of f[cle]) soeurs[i++ % 2][cle].push(x);
+    return soeurs;
+  }
+
+  // chambre.mjs
+  var Bouche = class {
+    constructor() {
+      this.lr = [new Float32Array(SAMPLES), new Float32Array(SAMPLES)];
+      this.ear = creerPercepteurTampon({
+        sampleRate: SR,
+        numberOfChannels: 2,
+        getChannelData: (i) => this.lr[i]
+      });
+    }
+    croiser(a, b2) {
+      const [l, r] = this.lr, pcm = new Int16Array(SAMPLES * 2);
+      let masse = 0;
+      for (let k = 0; k < SAMPLES; k++) {
+        const x = (a.pcm[k * 2] + a.pcm[k * 2 + 1]) / 65536;
+        const y = (b2.pcm[k * 2] + b2.pcm[k * 2 + 1]) / 65536;
+        const z = 5 * x * y;
+        masse += z * z;
+        l[k] = 0.88 * Math.tanh(x + 0.15 * y + z);
+        r[k] = 0.88 * Math.tanh(y + 0.15 * x + z);
+        pcm[k * 2] = Math.round(32767 * l[k]);
+        pcm[k * 2 + 1] = Math.round(32767 * r[k]);
+      }
+      const { rms, bandes: d, flux, centroide } = this.ear.evaluer(0);
+      const sensory = [
+        Math.tanh(1.7 * (d[0] + d[1])),
+        Math.tanh(2.4 * (d[2] + d[3])),
+        Math.tanh(9 * (d[4] + d[5] + d[6])),
+        Math.tanh(3.2 * rms),
+        Math.min(1, 2.7 * flux),
+        Math.min(1, centroide / 2300)
+      ];
+      return {
+        pcm,
+        sensory,
+        field: a.field.map((v, i) => Math.hypot(v, b2.field[i])),
+        croisement: Math.sqrt(masse / SAMPLES)
+      };
+    }
+  };
+  var Chambre = class {
+    constructor(seed, sources, { plastic = true, deaf = false, souche = false } = {}) {
+      const fruits = sources.map(fruit);
+      if (fruits.length < 1 || fruits.length > 2) throw Error("Une ou deux entrées.");
+      this.tables = fruits.map((_, i) => new Table(hashChaine(seed, "bois", i)));
+      this.bouche = fruits.length === 2 ? new Bouche() : null;
+      this.attente = fruits.flatMap((f, cote) => f.gestes.map((g) => ({ ...g, cote, id: GHOST })));
+      if (this.attente.length > CAPACITE) throw Error("Rencontre trop dense.");
+      this.at = 0;
+      this.gauche = 0;
+      this.droite = 0;
+      this.ear = [0, 0, 0, 0, 0, 0];
+      const traces = fruits.flatMap((f) => f.traces);
+      this.mains = [0, 1, 2].map((voix) => {
+        const charge = traces.reduce((n, v) => n + v[voix] + v[voix + 3], 0);
+        const pore = !souche && (charge === 0 ? voix === 1 : charge < 0);
+        const Main = pore ? Pousse2 : Pousse;
+        return new Main(hashChaine(seed, "nerf", voix), { voix, traces, plastic, deaf });
+      });
+      this.peaux = this.mains.map((m) => Number(m instanceof Pousse2));
+      this.tensions = [0, 0, 0];
+    }
+    // Untrusted players can only choose a contact, never a clock or a seat.
+    proposer(g, dans, cote = 0) {
+      if (!g || !contact(g) || g.kind === "vide" || !Number.isInteger(dans) || dans < 1 || dans > MAX_AHEAD || !Number.isInteger(cote) || !this.tables[cote] || this.attente.length >= CAPACITE)
+        return false;
+      const { kind, reed, force: force2 } = g;
+      this.attente.push({ at: this.at + dans, id: 6, cote, kind, reed, force: force2 });
+      return true;
+    }
+    couper() {
+      return suspendre(this.at, this.attente, this.mains);
+    }
+    pas() {
+      const t = this.at, contacts = this.attente.filter((g) => g.at === t);
+      this.attente = this.attente.filter((g) => g.at > t);
+      const decisions = [];
+      for (const [id, m] of this.mains.entries()) {
+        const { geste, tension } = m.pas(this.ear);
+        this.tensions[id] = tension;
+        if (!geste || this.attente.length >= CAPACITE) continue;
+        const { kind, reed, force: force2 } = geste;
+        const cote = !this.bouche ? 0 : id < 2 ? id : Number(this.droite < this.gauche);
+        const g = { id, cote, kind, reed, force: force2, at: t + [14, 6, 25][id] };
+        this.attente.push(g);
+        decisions.push(g);
+      }
+      for (const g of contacts) this.tables[g.cote].excite(g, t);
+      let son2 = this.tables[0].render();
+      if (this.bouche) {
+        const b2 = this.tables[1].render();
+        this.gauche = son2.sensory[3];
+        this.droite = b2.sensory[3];
+        son2 = this.bouche.croiser(son2, b2);
+      }
+      this.ear = son2.sensory;
+      this.at++;
+      return { ...son2, contacts, decisions };
+    }
+  };
+
+  // bois.mjs
+  var PLACES = 12;
+  var ECORCES = 46;
+  var format2 = "clinamen/sol-1";
+  function nombre(x, max = Number.MAX_SAFE_INTEGER - 1e4) {
+    if (!Number.isSafeInteger(x) || x < 0 || x > max) throw Error("Sol illisible.");
+    return x;
+  }
+  function adresse(id) {
+    if (id === 1) return { x: 0.5, y: 0.5 };
+    const a = 2.39996323 * id, r = 0.14 + 0.28 * (id * 0.271828 % 1);
+    return { x: 0.5 + r * Math.cos(a), y: 0.5 + r * Math.sin(a) };
+  }
+  var force = (f) => Math.min(1, 0.2 + 0.45 * Math.max(0, ...f.gestes.map((g) => g.force)) + 0.12 * f.traces.length);
+  function ecart(a, b2) {
+    const registre = (f) => f.gestes.reduce((s, g) => s + g.reed, 0) / (f.gestes.length || 1);
+    const charge = (f) => f.traces.flat().reduce((s, v) => s + v, 0) / (127 * 6 * (f.traces.length || 1));
+    return Math.abs(registre(a) - registre(b2)) / 11 + 0.5 * Math.abs(charge(a) - charge(b2));
+  }
+  function lit(sol) {
+    if (sol?.format !== format2 || !Array.isArray(sol.places) || sol.places.length > PLACES)
+      throw Error("Sol illisible.");
+    const ids = /* @__PURE__ */ new Set(), t = nombre(sol.t), nuit = nombre(sol.nuit), numero = nombre(sol.numero);
+    const places = sol.places.map((p) => {
+      const id = nombre(p.id, numero), ne = nombre(p.ne, t), reveil = nombre(p.reveil, t + 2e3), f = fruit(p.fruit);
+      if (id === 0 || ids.has(id) || !vivant(f) || reveil < ne) throw Error("Dormance illisible.");
+      ids.add(id);
+      return { id, ne, reveil, fruit: f, parents: [] };
+    });
+    return {
+      t,
+      nuit,
+      numero,
+      seed: nombre(sol.seed, 4294967295),
+      repos: nombre(sol.repos, t + 14),
+      places
+    };
+  }
+  var Bois = class _Bois {
+    constructor(seed, sources = [], options = {}) {
+      this.seed = nombre(seed, 4294967295);
+      this.options = options;
+      this.t = 0;
+      this.nuit = 0;
+      this.numero = 0;
+      this.places = [];
+      this.traces = [];
+      this.chambre = null;
+      this.jeu = [];
+      this.histoire = [];
+      this.repos = 0;
+      for (const f of sources) this.planter(f);
+    }
+    static reprendre(sol, options = {}) {
+      const etat = lit(sol);
+      const b2 = new _Bois(etat.seed, [], options);
+      return Object.assign(b2, etat);
+    }
+    get fini() {
+      return !this.chambre && !this.places.length;
+    }
+    // Cold storage is a boundary, not a way of smuggling the hands' weights.
+    sauver() {
+      if (this.chambre) throw Error("Couper avant de sauver.");
+      const { t, nuit, numero, seed } = this;
+      const places = this.places.map(({ id, ne, reveil, fruit: f }) => ({
+        id,
+        ne,
+        reveil: Math.max(reveil, this.repos),
+        fruit: fruit(f)
+      }));
+      return { format: format2, t, nuit, numero, seed, repos: this.repos, places };
+    }
+    planter(source2) {
+      const f = fruit(source2);
+      if (!vivant(f) || this.places.length >= PLACES - Number(!!this.chambre))
+        throw Error("Fruit vide ou clairière pleine.");
+      return this.entrer(f, this.t, []);
+    }
+    entrer(f, reveil, parents) {
+      const p = {
+        id: ++this.numero,
+        ne: this.t,
+        reveil: Math.max(reveil, this.repos),
+        parents,
+        fruit: f
+      };
+      this.places.push(p);
+      return p.id;
+    }
+    reveiller(id) {
+      const p = this.places.find((x) => x.id === id);
+      if (!p) return false;
+      p.reveil = Math.max(this.t, this.repos);
+      return true;
+    }
+    // A separate draw per function: removing a sibling does not consume any
+    // draw that would have gone to the new brains or their acoustic tables.
+    ouvrir() {
+      const libres = this.places.filter((p) => p.reveil <= this.t).sort((a2, b2) => a2.reveil - b2.reveil || a2.id - b2.id);
+      if (!libres.length || this.t < this.repos) return false;
+      const n = ++this.nuit;
+      const r = creerPRNG(hashChaine(this.seed, n, "rencontre"));
+      const a = libres.shift();
+      this.jeu = [a];
+      let score = -1, autre = null;
+      for (const p of libres) {
+        if (a.fruit.gestes.length + p.fruit.gestes.length > CAPACITE) continue;
+        const s = 0.68 * ecart(a.fruit, p.fruit) + r.next();
+        if (s > score) {
+          autre = p;
+          score = s;
+        }
+      }
+      if (autre && score > 0.64 - 0.09 * libres.length) this.jeu.push(autre);
+      this.places = this.places.filter((p) => !this.jeu.includes(p));
+      this.fin = this.t + creerPRNG(hashChaine(this.seed, n, "nuit")).entier(112, 285);
+      this.chambre = new Chambre(
+        hashChaine(this.seed, n, "pluie"),
+        this.jeu.map((p) => p.fruit),
+        this.options
+      );
+      return true;
+    }
+    toucher(g, dans = 19, cote = 0) {
+      return this.chambre?.proposer(g, dans, cote) ?? false;
+    }
+    couper() {
+      if (!this.chambre) return null;
+      const reste = this.chambre.couper();
+      const parents = this.jeu.map((p) => p.id);
+      const r = creerPRNG(hashChaine(this.seed, this.nuit, "hiver"));
+      const libres = PLACES - this.places.length;
+      const fourche = libres >= 2 && (this.places.length < 3 || r.next() < 0.63);
+      const fruits = diviser(reste, fourche);
+      for (const { id, ne, parents: parents2 } of this.jeu)
+        this.traces.push({ id, ne, parents: parents2, fin: !fruits.length });
+      this.traces = this.traces.slice(-ECORCES);
+      const duree = this.chambre.at;
+      const peaux = this.chambre.peaux;
+      this.chambre = null;
+      this.jeu = [];
+      this.histoire = [];
+      this.repos = this.t + r.entier(5, 14);
+      for (const p of this.places) p.reveil = Math.max(p.reveil, this.repos);
+      const enfants = fruits.map(
+        (f, i) => this.entrer(f, i ? this.t + r.entier(250, 1090) : this.repos, parents)
+      );
+      return {
+        nuit: this.nuit,
+        t: this.t,
+        duree,
+        peaux,
+        parents,
+        enfants,
+        gestes: reste.gestes.length,
+        courants: reste.traces.length
+      };
+    }
+    image(son2 = {}) {
+      const nodes = [], links = [];
+      const ajouter = (p, etat) => {
+        const { id, ne, parents } = p;
+        nodes.push({
+          id,
+          ...adresse(id),
+          age: this.t - ne,
+          etat,
+          force: p.fruit ? force(p.fruit) : 0.2
+        });
+        for (const a of parents) links.push({ a, b: id, greffe: parents.length === 2 });
+      };
+      for (const p of this.traces) ajouter(p, p.fin ? "fin" : "trace");
+      for (const p of this.places) ajouter(p, "veille");
+      for (const p of this.jeu) ajouter(p, "jeu");
+      if (this.jeu.length === 2) links.push({ a: this.jeu[0].id, b: this.jeu[1].id, greffe: true });
+      const c = this.chambre;
+      const pending = c ? c.attente.map((g) => ({
+        dans: g.at - c.at + 1,
+        reed: g.reed,
+        force: g.force,
+        id: this.jeu[g.cote].id
+      })) : [];
+      return {
+        t: this.t,
+        nuit: this.nuit,
+        nodes,
+        links,
+        gestes: this.histoire,
+        pending,
+        amande: this.t < 45 && this.numero === 1 ? (this.jeu[0] ?? this.places[0])?.fruit : void 0,
+        field: son2.field ?? Array(12).fill(0),
+        ear: son2.sensory ?? Array(6).fill(0),
+        pulsions: c ? [...c.tensions] : [0, 0, 0],
+        croisement: son2.croisement || 0,
+        fin: c ? this.fin - this.t : 0
+      };
+    }
+    pas() {
+      if (this.fini) return null;
+      const debut = !this.chambre && this.ouvrir();
+      const son2 = this.chambre?.pas();
+      if (son2) {
+        this.histoire = this.histoire.filter((g) => this.t - g.t < 32);
+        for (const g of son2.contacts)
+          this.histoire.push({
+            t: this.t,
+            reed: g.reed,
+            force: g.force,
+            kind: g.kind,
+            id: this.jeu[g.cote].id
+          });
+        if (this.fin === this.t + 1)
+          for (let k = 0; k < 256; k++)
+            for (let d = 0; d < 2; d++) {
+              const i = (SAMPLES - 1 - k) * 2 + d;
+              son2.pcm[i] = Math.round(son2.pcm[i] * k / 255);
+            }
+      }
+      const frame = this.image(son2);
+      this.t++;
+      const bilan = this.chambre && this.t >= this.fin ? this.couper() : null;
+      return {
+        pcm: son2?.pcm ?? new Int16Array(SAMPLES * 2),
+        frame,
+        bilan,
+        debut,
+        decisions: son2?.decisions ?? []
+      };
+    }
+  };
+
+  // gravure.mjs
+  var TAU = Math.PI * 2;
+  var FOND = "#090d12";
+  var CUIVRE = "#d9763a";
+  var IVOIRE = "#f4ecd8";
+  var MER = "#3fb8a0";
+  var BRAISE = "#8a3a22";
+  var NOIR = "#020304";
+  var hash = (n) => {
+    const s = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+    return s - Math.floor(s);
+  };
+  var m12 = (n) => (n % 12 + 12) % 12;
+  var corde = (g, ax, ay, bx, by, amp, ph, modes) => {
+    const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+    g.moveTo(ax, ay);
+    for (let i = 1; i <= 16; i++) {
+      const s = i / 16, o = amp * Math.sin(Math.PI * s) * Math.sin(modes * Math.PI * s + ph);
+      g.lineTo(ax + dx * s + nx * o, ay + dy * s + ny * o);
+    }
+  };
+  var Gravure = class {
+    constructor(canvas) {
+      this.c = canvas;
+      this.g = canvas.getContext("2d");
+      this.m = /* @__PURE__ */ new Map();
+      this.ex = new Float32Array(12);
+      this.k = new Float32Array(12);
+    }
+    draw(f) {
+      const g = this.g, W = this.c.width, H = this.c.height, u = Math.min(W, H) / 720, m = this.m, ex = this.ex, K = this.k;
+      const t = f.t | 0, nuit = f.nuit | 0, nodes = f.nodes || [], links = f.links || [], field = f.field || [], ear = f.ear || [];
+      const gestes = f.gestes || [], puls = f.pulsions || [], pend = f.pending || [];
+      const rms = ear[3] || 0, flux = ear[4] || 0, cen = ear[5] || 0;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = "source-over";
+      g.fillStyle = FOND;
+      g.fillRect(0, 0, W, H);
+      g.lineCap = "round";
+      g.lineJoin = "round";
+      m.clear();
+      ex.fill(0);
+      let nk = 0, seul = null;
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        m.set(n.id, n);
+        if (n.etat === "jeu" && nk < 3) {
+          const o = nk * 4;
+          K[o] = n.x * W;
+          K[o + 1] = n.y * H;
+          K[o + 2] = u * (46 + 130 * rms + 60 * (puls[nk] || 0));
+          K[o + 3] = 0.7 + 0.6 * n.force;
+          nk++;
+        } else if (n.etat === "veille" && (!seul || n.force > seul.force)) seul = n;
+      }
+      const nj = nk;
+      if (!nk && seul) {
+        K[0] = seul.x * W;
+        K[1] = seul.y * H;
+        K[2] = u * (30 + 60 * rms);
+        K[3] = 0.35;
+        nk = 1;
+      }
+      for (let i = 0; i < gestes.length; i++) {
+        const q = gestes[i], r = m12(q.reed | 0), v = (q.force || 0) * Math.max(0, 1 - (t - q.t) / 32);
+        if (v > ex[r]) ex[r] = v;
+      }
+      const pente = Math.sin(nuit * 2.399) * 0.05 * H, pas = H * 0.84 / 12;
+      for (let i = 0; i < 12; i++) {
+        const a = field[i] || 0, e = ex[i], w = t * (0.22 + i * 0.035) + nuit;
+        g.beginPath();
+        for (let s = 0; s < 3; s++) {
+          const y0 = H * 0.08 + pas * (i + (s + 0.5) / 3), amp = a * H * 0.11 * Math.cos(w + s * 2.1);
+          for (let j = 0; j <= 64; j++) {
+            const xn = j / 64, x = xn * W;
+            let y = y0 + (xn - 0.5) * pente + amp * Math.sin(Math.PI * xn * (i % 4 + s + 1));
+            for (let k = 0; k < nk; k++) {
+              const o = k * 4, dx = x - K[o], dy = y0 - K[o + 1], R = K[o + 2];
+              y += K[o + 3] * 0.55 * R * dy / (Math.abs(dy) + 5 * u) * R * R / (dx * dx + dy * dy + R * R);
+            }
+            if (j) g.lineTo(x, y);
+            else g.moveTo(x, y);
+          }
+        }
+        g.strokeStyle = e > 0.02 ? IVOIRE : i % 4 === 3 ? CUIVRE : MER;
+        g.globalAlpha = Math.min(0.9, 0.17 + 1.5 * a + 0.8 * e);
+        g.lineWidth = u * (0.8 + 2.2 * e + 1.5 * a);
+        g.stroke();
+      }
+      if (f.amande) {
+        const alpha = nj ? Math.max(0, 1 - f.t / 45) : 1;
+        const R = Math.min(H * 0.405, W * 0.28) * (0.32 + 0.68 * alpha);
+        if (alpha > 0) amande(g, seul?.x * W || K[0], seul?.y * H || K[1], R, f.amande, alpha);
+      }
+      g.beginPath();
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (n.etat === "veille") continue;
+        const x = n.x * W, y = n.y * H, L = u * (12 + 90 * Math.min(1, n.age / 900)) * (n.etat === "fin" ? 0.5 : 1);
+        const b2 = (hash(n.id) - 0.5) * 26 * u + (field[m12(n.id)] || 0) * 60 * u * Math.sin(t * 0.5 + n.id);
+        g.moveTo(x, y);
+        g.quadraticCurveTo(x + b2, y + L * 0.5, x + b2 * 0.4, y + L);
+        g.moveTo(x + b2 * 0.62, y + L * 0.6);
+        g.lineTo(x + b2 * 1.6 + 5 * u, y + L * 0.92);
+      }
+      g.strokeStyle = CUIVRE;
+      g.globalAlpha = 0.38;
+      g.lineWidth = u;
+      g.stroke();
+      g.beginPath();
+      for (let i = 0; i < links.length; i++) {
+        const l = links[i], a = m.get(l.a), b2 = m.get(l.b);
+        if (!a || !b2 || l.greffe) continue;
+        const hot = a.etat === "jeu" || b2.etat === "jeu" ? 1 : 0;
+        corde(
+          g,
+          a.x * W,
+          a.y * H,
+          b2.x * W,
+          b2.y * H,
+          u * (50 * (field[m12(l.a + l.b)] || 0) + 14 * hot * rms),
+          t * 0.9 + i,
+          2 + i % 3
+        );
+      }
+      g.strokeStyle = IVOIRE;
+      g.globalAlpha = 0.3 + 0.4 * rms;
+      g.lineWidth = u * 1.1;
+      g.stroke();
+      for (let i = 0; i < links.length; i++) {
+        const l = links[i], a = m.get(l.a), b2 = m.get(l.b);
+        if (!a || !b2 || !l.greffe) continue;
+        const ax = a.x * W, ay = a.y * H, bx = b2.x * W, by = b2.y * H, vivant2 = a.etat === "jeu" && b2.etat === "jeu", v = vivant2 ? Math.tanh(5 * f.croisement) : 0, amp = u * (5 + 60 * v), ph = i * 1.7 + 8 * v * Math.sin(t * 0.7);
+        g.globalAlpha = vivant2 ? 0.95 : 0.18;
+        g.lineWidth = u * (vivant2 ? 2.3 : 1);
+        g.beginPath();
+        corde(g, ax, ay, bx, by, amp, ph, 3);
+        g.strokeStyle = CUIVRE;
+        g.stroke();
+        g.beginPath();
+        corde(g, ax, ay, bx, by, -amp, ph, 3);
+        g.strokeStyle = MER;
+        g.stroke();
+        if (!vivant2 || !v) continue;
+        g.beginPath();
+        g.ellipse(
+          (ax + bx) / 2,
+          (ay + by) / 2,
+          u * (11 + 40 * v),
+          u * (6 + 22 * v),
+          Math.atan2(by - ay, bx - ax),
+          0,
+          TAU
+        );
+        g.fillStyle = FOND;
+        g.globalAlpha = 0.55;
+        g.fill();
+        g.strokeStyle = IVOIRE;
+        g.globalAlpha = 0.85;
+        g.lineWidth = u * 1.2;
+        g.stroke();
+      }
+      g.beginPath();
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (n.etat !== "veille") continue;
+        const x = n.x * W, y = n.y * H, r = u * (2.6 + 2.5 * n.force + 2 * rms);
+        g.moveTo(x + r, y);
+        g.arc(x, y, r, 0, TAU);
+        g.moveTo(x, y + r);
+        g.lineTo(x, y + r + u * (5 + 6 * n.force));
+      }
+      g.strokeStyle = IVOIRE;
+      g.globalAlpha = 0.5;
+      g.lineWidth = u * 1.1;
+      g.stroke();
+      g.beginPath();
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (n.etat !== "trace") continue;
+        const x = n.x * W, y = n.y * H, c = 1 + Math.min(3, n.age / 300 | 0), a0 = hash(n.id) * TAU;
+        for (let j = 0; j < c; j++) {
+          const r = u * (4 + 4.5 * j + 3 * n.force);
+          g.moveTo(x + r * Math.cos(a0 + j), y + r * Math.sin(a0 + j));
+          g.arc(x, y, r, a0 + j, a0 + j + TAU * 0.82);
+        }
+      }
+      g.strokeStyle = CUIVRE;
+      g.globalAlpha = 0.7;
+      g.lineWidth = u * 1.2;
+      g.stroke();
+      let kj = 0;
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i], x = n.x * W, y = n.y * H, a0 = hash(n.id) * TAU;
+        if (n.etat === "fin") {
+          const r = u * (5 + 7 * n.force);
+          g.globalAlpha = 1;
+          g.fillStyle = NOIR;
+          g.beginPath();
+          g.arc(x, y, r, 0, TAU);
+          g.fill();
+          g.globalAlpha = 0.65;
+          g.strokeStyle = BRAISE;
+          g.lineWidth = u * 1.4;
+          g.beginPath();
+          g.arc(x, y, r + 2 * u, a0, a0 + TAU * Math.max(0.12, 1 - n.age / 600));
+          g.stroke();
+        } else if (n.etat === "jeu") {
+          const p = puls[kj++] || 0, R = u * (60 + 170 * rms + 80 * p), gr = g.createRadialGradient(x, y, 0, x, y, R);
+          gr.addColorStop(0, "rgba(244,236,216,.95)");
+          gr.addColorStop(0.1, "rgba(217,118,58,.6)");
+          gr.addColorStop(0.4, "rgba(217,118,58,.12)");
+          gr.addColorStop(1, "rgba(63,184,160,0)");
+          g.globalCompositeOperation = "lighter";
+          g.globalAlpha = 0.55 + 0.45 * n.force;
+          g.fillStyle = gr;
+          g.beginPath();
+          g.arc(x, y, R, 0, TAU);
+          g.fill();
+          g.beginPath();
+          for (let j = 0; j < 12; j++) {
+            const an = a0 + j / 12 * TAU, r1 = u * (33 + 21 * flux), r2 = r1 + u * (6 + 300 * (field[j] || 0) + 40 * ex[j]), cs = Math.cos(an), sn = Math.sin(an);
+            g.moveTo(x + cs * r1, y + sn * r1);
+            g.lineTo(x + cs * r2, y + sn * r2);
+          }
+          g.strokeStyle = IVOIRE;
+          g.globalAlpha = 0.9;
+          g.lineWidth = u * 1.5;
+          g.stroke();
+          g.beginPath();
+          for (let j = 0; j < 3; j++) {
+            const r = u * (10 + 9 * j) * (1 + 0.7 * flux), s0 = cen * TAU + j * 2.1 + a0;
+            g.moveTo(x + r * Math.cos(s0), y + r * Math.sin(s0));
+            g.arc(x, y, r, s0, s0 + TAU * (0.3 + 0.7 * p));
+          }
+          g.strokeStyle = MER;
+          g.lineWidth = u * 2;
+          g.stroke();
+          g.globalCompositeOperation = "source-over";
+          g.globalAlpha = 1;
+          g.fillStyle = IVOIRE;
+          g.beginPath();
+          g.arc(x, y, u * (4 + 6 * n.force + 5 * (ear[0] || 0)), 0, TAU);
+          g.fill();
+        }
+      }
+      g.strokeStyle = CUIVRE;
+      for (let i = 0; i < gestes.length; i++) {
+        const q = gestes[i], n = m.get(q.id), k = (t - q.t) / 32;
+        if (!n || k < 0 || k > 1) continue;
+        const fo = q.force || 0;
+        g.globalAlpha = (1 - k) * (1 - k);
+        g.lineWidth = u * (1 + 3 * fo * (1 - k));
+        g.beginPath();
+        g.arc(n.x * W, n.y * H, u * (9 + 80 * k * (0.4 + fo)), 0, TAU);
+        g.stroke();
+      }
+      for (let i = 0; i < pend.length; i++) {
+        const q = pend[i], n = m.get(q.id);
+        if (!n) continue;
+        const d = Math.min(1, Math.max(0, q.dans / 100)), x = n.x * W, y = n.y * H, r = u * (7 + 85 * d), s0 = (q.reed | 0) / 12 * TAU + d * 4, fo = q.force || 0;
+        g.globalAlpha = (1 - d) * (0.35 + 0.65 * fo);
+        g.strokeStyle = IVOIRE;
+        g.lineWidth = u * 1.3;
+        g.beginPath();
+        for (let j = 0; j < 3; j++) {
+          const s = s0 + j * TAU / 3;
+          g.moveTo(x + r * Math.cos(s), y + r * Math.sin(s));
+          g.arc(x, y, r, s, s + 0.7);
+        }
+        g.stroke();
+        if (nj) {
+          g.fillStyle = CUIVRE;
+          g.globalAlpha = 0.9;
+          g.beginPath();
+          g.arc(K[0] + (x - K[0]) * (1 - d), K[1] + (y - K[1]) * (1 - d), u * (1.6 + 3 * fo), 0, TAU);
+          g.fill();
+        }
+      }
+      g.globalAlpha = 1;
+    }
+  };
+  function amande(g, x, y, R, fruit2, ouverture) {
+    const { gestes, traces } = fruit2;
+    const pli = Array.from(
+      { length: 6 },
+      (_, k) => traces.reduce((s, v) => s + v[k] / 127, 0) / Math.max(1, traces.length)
+    );
+    const pente = gestes.reduce((s, q) => s + (q.reed - 5.5) * q.force, 0) / (gestes.length || 1);
+    g.save();
+    g.translate(x, y);
+    g.rotate(-0.16 + 0.027 * pente);
+    g.scale(R, R);
+    const lueur = g.createRadialGradient(0, 0, 0.03, 0, 0, 1.9);
+    lueur.addColorStop(0, "#ffb85a66");
+    lueur.addColorStop(0.28, "#ae452e30");
+    lueur.addColorStop(0.65, "#166a6327");
+    lueur.addColorStop(1, "#166a6300");
+    g.globalAlpha = ouverture;
+    g.fillStyle = lueur;
+    g.fillRect(-2, -2, 4, 4);
+    const n = 96;
+    for (let i = 0; i < 42; i++) {
+      const p = (i + 0.5) / 42;
+      g.beginPath();
+      for (let j = 0; j <= n; j++) {
+        const a = TAU * j / n, k = Math.floor(6 * j / n), u = 6 * j / n - k;
+        const charge = (1 - u) * pli[k % 6] + u * pli[(k + 1) % 6];
+        const r = (0.15 + 0.85 * p) * (1 + 0.18 * charge + 0.065 * Math.sin(5 * a + 7 * p) + 0.04 * Math.sin(11 * a - 5 * p));
+        const X = 1.48 * r * Math.cos(a) - 0.36 * p * Math.sin(a), Y = 0.89 * r * Math.sin(a) + 0.11 * Math.sin(3 * a) * p;
+        if (j) g.lineTo(X, Y);
+        else g.moveTo(X, Y);
+      }
+      g.closePath();
+      g.globalAlpha = ouverture * (i % 7 === 0 ? 0.89 : 0.14 + 0.25 * hash(i));
+      g.strokeStyle = i % 7 === 0 ? IVOIRE : p < 0.46 ? CUIVRE : MER;
+      g.lineWidth = i % 7 === 0 ? 8e-3 : 5e-3;
+      g.stroke();
+    }
+    for (let i = 0; i < gestes.length; i++) {
+      const q = gestes[i], a = TAU * (q.reed / 12 + 0.024 * i), r = 0.49 + 0.46 * q.force;
+      const X = 1.31 * r * Math.cos(a), Y = 0.89 * r * Math.sin(a);
+      g.globalAlpha = ouverture;
+      g.strokeStyle = q.kind === "retient" ? CUIVRE : MER;
+      g.lineWidth = 0.012;
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.quadraticCurveTo(X * 0.2 + 0.22 * Math.sin(q.at), Y * 0.91, X, Y);
+      g.stroke();
+      g.beginPath();
+      g.arc(X, Y, 0.033 + 0.028 * q.force, 0, TAU);
+      g.fillStyle = q.kind === "retient" ? NOIR : IVOIRE;
+      g.fill();
+      g.stroke();
+    }
+    g.beginPath();
+    g.arc(0, 0, 0.055, 0, TAU);
+    g.fillStyle = IVOIRE;
+    g.fill();
+    g.restore();
+  }
+
+  // temoins/b.json
+  var b_default = { format: "clinamen/spore-2", gestes: [{ at: 1, kind: "trait", reed: 2, force: 0.4671466505029571 }, { at: 7, kind: "retient", reed: 1, force: 0.46 }, { at: 20, kind: "retient", reed: 7, force: 0.4 }, { at: 33, kind: "retient", reed: 11, force: 0.35 }], traces: [[54, 105, 74, 22, -51, -16]] };
+
+  // temoins/apres-le-film.json
+  var apres_le_film_default = { format: "clinamen/sol-1", t: 1876, nuit: 8, numero: 15, seed: 53, repos: 1887, places: [{ id: 8, ne: 892, reveil: 1887, fruit: { format: "clinamen/spore-2", gestes: [{ at: 21, kind: "halo", reed: 7, force: 0.5697229362846643 }], traces: [] } }, { id: 12, ne: 1436, reveil: 1887, fruit: { format: "clinamen/spore-2", gestes: [{ at: 11, kind: "trait", reed: 0, force: 0.665988795553606 }], traces: [] } }, { id: 13, ne: 1595, reveil: 1887, fruit: { format: "clinamen/spore-2", gestes: [{ at: 1, kind: "pince", reed: 3, force: 0.7453161155793434 }], traces: [[66, -46, 32, -37, 74, 3]] } }, { id: 14, ne: 1595, reveil: 1887, fruit: { format: "clinamen/spore-2", gestes: [], traces: [[-5, 26, 12, 77, 29, 45]] } }, { id: 15, ne: 1876, reveil: 1887, fruit: { format: "clinamen/spore-2", gestes: [{ at: 13, kind: "halo", reed: 10, force: 0.5803854265970466 }], traces: [[47, 84, 46, 32, 47, 40], [54, 78, 64, 52, 6, 14]] } }] };
+
+  // temoins/hiver-long.json
+  var hiver_long_default = { format: "clinamen/sol-1", t: 209043, nuit: 1e3, numero: 1630, seed: 53, repos: 209057, places: [{ id: 1626, ne: 208391, reveil: 209180, fruit: { format: "clinamen/spore-2", gestes: [], traces: [[58, 93, 23, 70, 79, 97]] } }, { id: 1628, ne: 208665, reveil: 209057, fruit: { format: "clinamen/spore-2", gestes: [{ at: 5, kind: "trait", reed: 7, force: 0.5526634862839047 }], traces: [] } }, { id: 1629, ne: 208904, reveil: 209057, fruit: { format: "clinamen/spore-2", gestes: [{ at: 14, kind: "trait", reed: 6, force: 0.5845165651199188 }], traces: [[120, 94, 84, -60, -54, -39]] } }, { id: 1630, ne: 209043, reveil: 209057, fruit: { format: "clinamen/spore-2", gestes: [{ at: 11, kind: "trait", reed: 6, force: 0.4877032100159222 }], traces: [[74, 94, 103, 75, 24, 9]] } }] };
+
+  // temoins/fruit-1626.json
+  var fruit_1626_default = { format: "clinamen/spore-2", gestes: [], traces: [[58, 93, 23, 70, 79, 97]] };
+
+  // salle.mjs
+  var $ = (id) => document.getElementById(id);
+  var direct = document.documentElement.hasAttribute("data-direct");
+  var toile = $("bois");
+  var plaque = new Gravure(toile);
+  var nouveau = () => new Bois(crypto.getRandomValues(new Uint32Array(1))[0], [b_default]);
+  var b = nouveau();
+  var image = b.image();
+  var audio;
+  var gain;
+  var source;
+  var file = [];
+  var prochain = 0;
+  var actif = false;
+  var muet2 = false;
+  var corde2 = 5;
+  var outil = "";
+  var version = 0;
+  var dernier = -1;
+  var avis = (s) => $("avis").textContent = s;
+  $("immobile").checked = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function peindre(f, force2 = false) {
+    image = f;
+    if (force2 || !$("immobile").checked || dernier !== f.nuit) {
+      if ($("voile").hidden) plaque.draw(f);
+    }
+    dernier = f.nuit;
+    const corps = f.nodes.filter((n) => n.etat === "jeu").length;
+    const attente = f.nodes.filter((n) => n.etat === "veille").length;
+    $("nuit").textContent = f.nuit ? "Nuit " + f.nuit : "Prologue";
+    $("etat").textContent = !actif ? direct ? "Fauteuil libre" : b.fini ? "Forêt éteinte" : b.t ? "En suspens" : "La graine" : corps === 2 ? "Deux tables" : corps === 1 ? "Une table" : "Dormance";
+    $("dormantes").textContent = `${attente} en veille · ${f.pending.length} en chemin`;
+  }
+  function taille() {
+    const scale = Math.min(2, 1700 / toile.clientWidth, window.devicePixelRatio || 1);
+    toile.width = Math.max(1, Math.round(toile.clientWidth * scale));
+    toile.height = Math.max(1, Math.round(toile.clientHeight * scale));
+    peindre(image, true);
+  }
+  new ResizeObserver(taille).observe(toile);
+  function outils() {
+    $("jouer").disabled = !direct && b.fini;
+    $("jouer").textContent = direct ? actif ? "Quitter le direct" : "Écouter le direct" : actif ? "Suspendre" : b.t ? "Reprendre" : "Entrer dans le bois";
+    if (direct) return;
+    $("couper").disabled = !b.chambre;
+    const sel = $("choix"), ancien = sel.value;
+    sel.replaceChildren(...b.places.map((p) => new Option(`n° ${p.id}`, p.id)));
+    if (b.places.some((p) => String(p.id) === ancien)) sel.value = ancien;
+    for (const id of ["choix", "reveil", "prendre"]) $(id).disabled = !sel.value;
+  }
+  var dernierBloc;
+  function relacher() {
+    if (!dernierBloc || !audio || prochain <= audio.currentTime) return;
+    const debut = Math.max(audio.currentTime, prochain - 256 / SR);
+    dernierBloc.gain.setValueAtTime(1, debut);
+    dernierBloc.gain.linearRampToValueAtTime(0, prochain);
+    dernierBloc = null;
+  }
+  function son({ frame, pcm }) {
+    const t = audio.currentTime;
+    if (prochain < t + 4e-3) prochain = t + (direct ? 0.22 : 0.045);
+    if (prochain > t + 0.65) return;
+    const buf = audio.createBuffer(2, SAMPLES, SR);
+    for (let d = 0; d < 2; d++) {
+      const canal = buf.getChannelData(d);
+      for (let i = 0; i < SAMPLES; i++) canal[i] = pcm[i * 2 + d] / 32768;
+    }
+    const voix = audio.createBufferSource();
+    voix.buffer = buf;
+    dernierBloc = audio.createGain();
+    voix.connect(dernierBloc).connect(gain);
+    voix.start(prochain);
+    file.push({ frame, temps: prochain });
+    prochain += SAMPLES / SR;
+    if (file.length > 40) file.shift();
+  }
+  function dessiner() {
+    let vue;
+    while (file.length && file[0].temps <= audio.currentTime) vue = file.shift().frame;
+    if (vue) peindre(vue);
+    if (actif || file.length) animation = requestAnimationFrame(dessiner);
+    else peindre(direct ? image : b.image(), true);
+  }
+  var pompe;
+  var animation;
+  function arret(message) {
+    if (direct) relacher();
+    version++;
+    actif = false;
+    source?.close();
+    source = null;
+    clearInterval(pompe);
+    outils();
+    avis(message);
+    if (!file.length) peindre(direct ? image : b.image(), true);
+  }
+  function jouer() {
+    if (audio.state !== "running") return;
+    const seuil = audio.currentTime + 0.115;
+    for (let i = 0; i < 3 && prochain < seuil; i++) {
+      const bloc = b.pas();
+      if (!bloc) {
+        arret("Plus de courant, plus de geste. La forêt s’est éteinte.");
+        return;
+      }
+      son(bloc);
+      if (bloc.debut || bloc.bilan) outils();
+    }
+  }
+  function rejoindre() {
+    const s = source = new EventSource("/plateau");
+    s.onmessage = (e) => {
+      if (source !== s || audio.state !== "running") return;
+      const { pcm, frame } = JSON.parse(e.data);
+      const octets = Uint8Array.from(atob(pcm), (c) => c.charCodeAt(0));
+      son({ frame, pcm: new Int16Array(octets.buffer) });
+    };
+    s.addEventListener("fin", () => arret("La clairière s’est refermée."));
+    s.onerror = () => {
+      if (source === s) arret("Le direct s’est interrompu.");
+    };
+  }
+  $("jouer").onclick = async () => {
+    if (actif)
+      return arret(
+        direct ? "Tu quittes la salle. Les autres restent." : "Le temps est suspendu. Les gestes attendent."
+      );
+    const essai = ++version;
+    try {
+      if (!audio) {
+        audio = new AudioContext();
+        gain = audio.createGain();
+        gain.gain.value = muet2 ? 0 : 0.85;
+        gain.connect(audio.destination);
+      }
+      await audio.resume();
+      if (essai !== version) return;
+      actif = true;
+      outils();
+      avis(
+        direct ? "Tu entres dans le concert en cours." : "Touche la table. Coupe avant que ta pince arrive."
+      );
+      if (direct) rejoindre();
+      else {
+        pompe = setInterval(jouer, 22);
+        jouer();
+      }
+      cancelAnimationFrame(animation);
+      animation = requestAnimationFrame(dessiner);
+    } catch {
+      arret("Ouverture du son impossible. Essaie un navigateur récent.");
+    }
+  };
+  $("son").onclick = () => {
+    muet2 = !muet2;
+    if (gain) gain.gain.setTargetAtTime(muet2 ? 0 : 0.85, audio.currentTime, 0.01);
+    $("son").textContent = muet2 ? "Rétablir" : "Silence";
+    $("son").setAttribute("aria-pressed", String(muet2));
+  };
+  $("noir").onclick = () => {
+    $("voile").hidden = !$("voile").hidden;
+    $("noir").setAttribute("aria-pressed", String(!$("voile").hidden));
+    $("noir").textContent = $("voile").hidden ? "Noir" : "Lumière";
+    if ($("voile").hidden) peindre(image, true);
+  };
+  if (!$("planche").requestFullscreen) $("plein").hidden = true;
+  $("plein").onclick = () => {
+    if (!$("voile").hidden) $("noir").click();
+    $("planche").requestFullscreen().catch(() => avis("Plein écran indisponible."));
+  };
+  $("immobile").onchange = () => peindre(image, true);
+  function couper() {
+    const l = b.couper();
+    if (!l) return;
+    relacher();
+    avis(
+      l.enfants.length ? `${l.gestes} geste(s) et ${l.courants} courant(s) passent à ${l.enfants.length} fruit(s).` : "Cette branche ne laisse rien."
+    );
+    outils();
+    if (!actif) peindre(b.image(), true);
+  }
+  $("couper").onclick = couper;
+  function toucher(reed) {
+    if (direct || !actif) return;
+    corde2 = reed;
+    const ok = b.toucher(
+      { kind: "pince", reed, force: 0.78 },
+      24,
+      Number(b.jeu.length === 2 && reed > 5)
+    );
+    avis(
+      ok ? `Corde ${reed + 1} en chemin. C pour couper.` : "Entre deux nuits, les mains sont fermées."
+    );
+  }
+  toile.onpointerdown = (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    const r = toile.getBoundingClientRect();
+    toucher(Math.max(0, Math.min(11, Math.floor(12 * (e.clientX - r.left) / r.width))));
+  };
+  window.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.matches("input,select")) return;
+    if (e.key === "Escape" && actif && !document.fullscreenElement) $("jouer").click();
+    if (e.key.toLowerCase() === "n") $("noir").click();
+    if (direct) return;
+    if (e.key.toLowerCase() === "c") couper();
+    if (e.target !== toile) return;
+    if (e.key === " ") {
+      e.preventDefault();
+      toucher(corde2);
+    }
+    if (["ArrowRight", "ArrowLeft"].includes(e.key)) {
+      e.preventDefault();
+      corde2 = (corde2 + (e.key === "ArrowRight" ? 1 : 11)) % 12;
+      avis("Corde " + (corde2 + 1));
+    }
+  });
+  function telecharger(nom, f) {
+    const a = document.createElement("a");
+    a.download = nom + ".json";
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(f) + "\n"], { type: "application/json" }));
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+  }
+  $("reveil").onclick = () => {
+    if (b.reveiller(Number($("choix").value))) avis("Fruit disponible après le repos. Il peut encore attendre.");
+  };
+  $("prendre").onclick = () => {
+    const p = b.places.find((p2) => p2.id === Number($("choix").value));
+    if (p) telecharger("bouture-" + p.id, p.fruit);
+  };
+  $("hiver").onclick = () => {
+    couper();
+    arret("Copie du sol en hiver. Tu peux reprendre ici ou ouvrir la copie ailleurs.");
+    telecharger("hiver-" + b.nuit, b.sauver());
+  };
+  function remplacer(n, texte) {
+    if ((b.t || b.places.length > 1) && !confirm("Remplacer le bois actuel sans le conserver ?"))
+      return false;
+    b = n;
+    file = [];
+    arret(texte);
+    peindre(b.image(), true);
+    return true;
+  }
+  function entrer(etat, indication) {
+    if (!remplacer(etat, indication)) return;
+    $("jouer").click();
+    $("jouer").focus({ preventScroll: true });
+  }
+  $("suite").onclick = () => entrer(Bois.reprendre(apres_le_film_default), "La nuit qui manquait au film.");
+  $("mille").onclick = () => entrer(Bois.reprendre(hiver_long_default), "Le millième hiver vient de finir.");
+  $("seule").onclick = () => entrer(new Bois(53, [fruit_1626_default]), "Sans note : six courants et pas un geste.");
+  $("neuf").onclick = () => remplacer(nouveau(), "Nouvelles mains, même premier fruit.");
+  for (const cle of ["planter", "ouvrir"])
+    $(cle).onclick = () => {
+      outil = cle;
+      $("fichier").value = "";
+      $("fichier").click();
+    };
+  $("fichier").onchange = async (e) => {
+    const fichier = e.target.files[0];
+    if (!fichier) return;
+    const op = outil;
+    try {
+      if (fichier.size > 524288) throw Error("Document trop volumineux.");
+      const f = JSON.parse(await fichier.text());
+      if (op === "ouvrir")
+        remplacer(Bois.reprendre(f), "L’hiver est fini. Les dessins des mortes ont disparu.");
+      else {
+        b.planter(f);
+        outils();
+        if (!actif) peindre(b.image(), true);
+        avis("Un fruit étranger attend son heure.");
+      }
+    } catch {
+      avis("Impossible de lire ce document ici. Vérifie le format et la place disponible.");
+    }
+  };
+  if (direct) {
+    $("seuils").hidden = true;
+    $("jardin").hidden = $("couper").hidden = $("raccourcis").hidden = true;
+    $("source").textContent = "Clairière · direct";
+    avis("Les interprètes jouent, même sans nous.");
+    $("invitation").textContent = "Ce fauteuil écoute une scène locale commune. La quitter ne coupe pas la nuit.";
+    toile.setAttribute("aria-label", "Gravure sonore du concert en direct");
+    toile.style.cursor = "default";
+  }
+  outils();
+  taille();
+})();
+</script></body></html>
