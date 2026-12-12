@@ -31,6 +31,12 @@ async function ouvrir(dest = url.href, width = 1180) {
   await p.addInitScript(() => {
     const start = AudioBufferSourceNode.prototype.start;
     window.blocs = [];
+    window.relaches = [];
+    const rampe = AudioParam.prototype.linearRampToValueAtTime;
+    AudioParam.prototype.linearRampToValueAtTime = function (v, t) {
+      if (v === 0) window.relaches.push(t);
+      return rampe.call(this, v, t);
+    };
     AudioBufferSourceNode.prototype.start = function (t) {
       let h = 0,
         energie = 0;
@@ -61,6 +67,7 @@ try {
   await p.locator('#bois').focus();
   await p.keyboard.press('Space');
   await p.keyboard.press('c');
+  assert.ok(await p.evaluate(() => window.relaches.length > 0));
   await p.click('#jouer');
   await p.click('#jardin summary');
   const sol = await telecharger(p, '#hiver', 'hiver.json');

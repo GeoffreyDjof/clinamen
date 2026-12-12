@@ -21,7 +21,7 @@
 <div class="pied" id="seuils"><div class="boutons"><button id="suite">Après le film · nuit 9</button><button id="mille">Nuit 1 001</button><button id="seule">Un fruit sans note</button></div></div>
 <details class="pied" id="jardin"><summary>Réveiller, emporter ou planter</summary>
 <div class="atelier"><label>Fruit <select id="choix" aria-label="Fruit en sommeil"></select></label><button id="reveil">Réveiller</button><button id="prendre">Emporter ce fruit</button><button id="planter">Planter un fruit</button></div>
-<p>Une bouture est une copie. <b>Réveiller</b> avance sa rencontre, sans interrompre la nuit. Pour rouvrir le bois sur une autre machine, <b>mettre en hiver</b> coupe la nuit et télécharge la terre avec toutes les dormantes. La reprise oublie les dessins des ancêtres. Le navigateur n’enregistre rien d’autre.</p>
+<p>Une bouture est une copie. <b>Réveiller</b> rend le fruit disponible après le repos, sans lui garantir la prochaine nuit. <b>Mettre en hiver</b> coupe la nuit et télécharge une copie du sol. Reprendre ici et ailleurs crée deux histoires. La reprise oublie les dessins des ancêtres. Le navigateur n’enregistre rien d’autre.</p>
 <div class="boutons"><button id="hiver">Mettre en hiver</button><button id="ouvrir">Reprendre un sol</button><button id="neuf">Autre commencement</button></div><input id="fichier" type="file" accept=".json,application/json" hidden></details>
 <details class="pied"><summary>À quoi prêter l’oreille ?</summary>
 <p id="invitation">Un archet se pose. Presque aussitôt quelqu’un l’étouffe. Voici le fruit laissé par deux modèles à la sortie d’une autre salle. Les étouffements restants vont-ils trouver quelque chose à faire taire ?</p>
@@ -1305,6 +1305,14 @@
     if (b.places.some((p) => String(p.id) === ancien)) sel.value = ancien;
     for (const id of ["choix", "reveil", "prendre"]) $(id).disabled = !sel.value;
   }
+  var dernierBloc;
+  function relacher() {
+    if (!dernierBloc || !audio || prochain <= audio.currentTime) return;
+    const debut = Math.max(audio.currentTime, prochain - 256 / SR);
+    dernierBloc.gain.setValueAtTime(1, debut);
+    dernierBloc.gain.linearRampToValueAtTime(0, prochain);
+    dernierBloc = null;
+  }
   function son({ frame, pcm }) {
     const t = audio.currentTime;
     if (prochain < t + 4e-3) prochain = t + (direct ? 0.22 : 0.045);
@@ -1316,7 +1324,8 @@
     }
     const voix = audio.createBufferSource();
     voix.buffer = buf;
-    voix.connect(gain);
+    dernierBloc = audio.createGain();
+    voix.connect(dernierBloc).connect(gain);
     voix.start(prochain);
     file.push({ frame, temps: prochain });
     prochain += SAMPLES / SR;
@@ -1332,6 +1341,7 @@
   var pompe;
   var animation;
   function arret(message) {
+    if (direct) relacher();
     version++;
     actif = false;
     source?.close();
@@ -1419,6 +1429,7 @@
   function couper() {
     const l = b.couper();
     if (!l) return;
+    relacher();
     avis(
       l.enfants.length ? `${l.gestes} geste(s) et ${l.courants} courant(s) passent à ${l.enfants.length} fruit(s).` : "Cette branche ne laisse rien."
     );
@@ -1468,7 +1479,7 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
   }
   $("reveil").onclick = () => {
-    if (b.reveiller(Number($("choix").value))) avis("Le fruit rejoint les prochaines naissances.");
+    if (b.reveiller(Number($("choix").value))) avis("Fruit disponible après le repos. Il peut encore attendre.");
   };
   $("prendre").onclick = () => {
     const p = b.places.find((p2) => p2.id === Number($("choix").value));
@@ -1476,7 +1487,7 @@
   };
   $("hiver").onclick = () => {
     couper();
-    arret("Le sol est en hiver. Garde le fichier pour rouvrir cette clairière.");
+    arret("Copie du sol en hiver. Tu peux reprendre ici ou ouvrir la copie ailleurs.");
     telecharger("hiver-" + b.nuit, b.sauver());
   };
   function remplacer(n, texte) {

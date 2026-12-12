@@ -8,7 +8,11 @@ export function verifierTemoin(calcul, archive) {
   function comparerFruit(f, ref) {
     for (const [i, g] of f.gestes.entries()) {
       const x = ref?.gestes[i]?.force;
-      if (Number.isFinite(g.force) && Number.isFinite(x) && Math.abs(g.force - x) <= 1e-12)
+      if (
+        Number.isFinite(g.force) &&
+        Number.isFinite(x) &&
+        Math.abs(g.force - x) <= 8 * Number.EPSILON * Math.max(Math.abs(g.force), Math.abs(x))
+      )
         g.force = x;
     }
   }
