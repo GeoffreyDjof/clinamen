@@ -1,0 +1,11 @@
+{
+  "format": "clinamen/spore-1",
+  "gestes": [
+    {
+      "at": 17,
+      "kind": "halo",
+      "reed": 3,
+      "force": 0.51
+    }
+  ]
+}

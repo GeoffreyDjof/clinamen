@@ -30,6 +30,7 @@ export function diptych(take) {
             [0, 0],
           ],
         };
+      for (const g of frame.gestures) g.at += outputs.length - i;
       frame.t = outputs.length;
       if (!i) frame.turn = cut ? 2 : 1;
       outputs.push({ pcm, frame });

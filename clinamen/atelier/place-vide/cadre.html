@@ -72,9 +72,9 @@
       }
       canvas {
         display: block;
-        width: 100%;
+        width: min(100%, 110.22svh);
         height: auto;
-        max-height: 62svh;
+        margin: auto;
         object-fit: contain;
         touch-action: manipulation;
         cursor: crosshair;
@@ -183,7 +183,31 @@
       kbd {
         font-size: 0.92em;
       }
-      button[hidden] {
+      #succession {
+        margin-top: 14px;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+      }
+      #succession .row {
+        margin-top: 9px;
+      }
+      #succession button {
+        font-size: 15px;
+      }
+      #cut,
+      #grow {
+        color: #fff6bd;
+        border-color: #aa9965;
+      }
+      #succession small {
+        display: block;
+        margin-top: 8px;
+        max-width: 76ch;
+      }
+      #piece {
+        color: #fff6bd;
+      }
+      [hidden] {
         display: none;
       }
       @media (max-width: 650px) {
@@ -217,7 +241,7 @@
           font-size: 14px;
         }
         canvas {
-          max-height: none;
+          width: 100%;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -250,6 +274,7 @@
       </figure>
       <nav aria-label="Écoute">
         <button id="go" class="primary">Ouvrir la salle</button>
+        <button id="piece" hidden>À une nuit près · 32 s</button>
         <button id="take" hidden>La première nuit</button>
         <button id="echo" hidden>Un grain de moins</button>
         <button id="dark" aria-pressed="false">Noir</button>
@@ -274,14 +299,30 @@
         <small>En jeu libre, retire une main, puis rappelle-la.</small>
         <small>Touche la table · Espace</small>
       </div>
+      <section id="succession" aria-label="Jouer la suite" hidden>
+        <div class="rubric">Les futurs empêchés　 /　 <span id="bud"></span></div>
+        <div class="row">
+          <button id="grow">Faire pousser</button>
+          <button id="cut" hidden>Couper ici · C</button>
+          <button id="save">Emporter la spore</button>
+          <button id="load">Charger une spore</button>
+          <input type="file" accept=".json,application/json" id="file" hidden />
+          <button id="root" hidden>Repartir du halo</button>
+        </div>
+        <small
+          >Fais pousser. Touche une corde, puis coupe avant qu’elle ne sonne : elle attendra la
+          prochaine nuit. Silence abandonne l’essai. Fermer la page oublie tout sauf la spore que tu
+          as emportée.</small
+        >
+      </section>
       <details>
         <summary>QU’EST-CE QUI JOUE ?</summary>
         <p id="explain"></p>
         <p>
           Terre, Éclisse et Iris font une prévision à chaque battement de la table. Leurs réseaux
-          apprennent du mélange. Retirer une main l’empêche de toucher les cordes ; elle entend
-          toujours les deux autres. Une pression sur la table pince une corde, du grave à gauche à
-          l’aigu à droite. Essaie trois coups, attends le quatrième.
+          apprennent du mélange. Retirer une main empêche tout nouveau départ ; les gestes déjà
+          engagés vont au bout. La main écoute toujours. Une pression sur la table pince une corde,
+          du grave à gauche à l’aigu à droite. Essaie trois coups, attends le quatrième.
         </p>
         <p>
           Au bord du disque, douze nervures mesurent le son des cordes. Au centre, les arcs se
@@ -296,6 +337,12 @@
           <kbd>3</kbd>
           départ ou retour.
         </p>
+        <p id="forkInfo" hidden>
+          Dans « À une nuit près », deux lignées de trois nuits. Seule la toute première coupe
+          change, d’un battement de 40 ms. Les points évidés voyagent vers les cordes ; les perles
+          claires viennent d’une nuit antérieure. La pièce ne remplace jamais ta spore.
+        </p>
+        <button id="graft" hidden>La greffe · trois écoutes, 13 s</button>
         <p id="invites"></p>
       </details>
     </main>

@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { openRoom } from './regie.mjs';
 import assert from 'node:assert/strict';
@@ -107,7 +108,69 @@ try {
     );
     assert.equal((await metrics(page)).active, 0);
   }
+  // Public intervention travels for two seconds. Cut while it is in flight.
+  const exportBud = async (p) => {
+    const download = p.waitForEvent('download');
+    await p.click('#save');
+    return JSON.parse(await readFile(await (await download).path(), 'utf8'));
+  };
+  const root = await exportBud(page);
+  assert.equal(root.gestes[0].at, 17);
+  await page.click('#grow');
+  await page.waitForFunction(() => !document.querySelector('[data-id="0"]').disabled);
+  await page.click('#stage', { position: { x: 343, y: 95 } });
+  await page.keyboard.press('c');
+  await page.waitForFunction(() => !document.querySelector('#save').disabled);
+  const parcel = await exportBud(page);
+  assert.ok(
+    parcel.gestes.some(
+      (g) => g.kind === 'pince' && g.reed === 11 && g.force === 0.83 && g.at > 0 && g.at <= 50,
+    ),
+  );
+  const transfer = async (p, data) =>
+    p.setInputFiles('#file', {
+      name: 'spore.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(data)),
+    });
+  await transfer(page, { ...parcel, seed: 53 });
+  await page.waitForFunction(() =>
+    document.querySelector('#status').textContent.startsWith('Fichier refusé'),
+  );
+  assert.deepEqual(await exportBud(page), parcel);
+  await page.click('#piece');
+  await page.waitForFunction(
+    () => document.querySelector('#status').textContent.startsWith('Deux lignées'),
+    null,
+    { timeout: 35000 },
+  );
+  assert.deepEqual(await exportBud(page), parcel);
+  assert.equal((await metrics(page)).active, 0);
+  await page.click('summary');
+  await page.click('#graft');
+  await page.waitForFunction(
+    () => document.querySelector('#status').textContent.startsWith('III :'),
+    null,
+    { timeout: 17000 },
+  );
+  assert.deepEqual(await exportBud(page), parcel);
   await page.close();
+  const fresh = await create(new URL('./tirage/salle-vierge.html', import.meta.url).href);
+  assert.ok(await fresh.isDisabled('#grow'));
+  for (const key of ['#piece', '#take', '#echo', '#root', '#graft'])
+    assert.ok(await fresh.isHidden(key));
+  await transfer(fresh, parcel);
+  await fresh.waitForFunction(() =>
+    document.querySelector('#status').textContent.startsWith('Spore reçue'),
+  );
+  await fresh.click('#grow');
+  await fresh.waitForFunction(() => window.meter.starts > 60);
+  assert.ok((await metrics(fresh)).nonzero);
+  await leave(fresh);
+  assert.deepEqual(await exportBud(fresh), parcel, 'Silence ne transmet rien');
+  console.log('Coupe, export, refus, autre fenêtre, reprise, Silence et six nuits vérifiés.');
+  await fresh.close();
+
   room = await openRoom({ port: 0 });
   let url = room.origin + '/direct',
     a = await create(url);

@@ -1,7 +1,8 @@
 import { Resident } from './attente.mjs';
-import { Table, NAMES, KINDS, HZ } from './table.mjs';
+import { Table, NAMES } from './table.mjs';
 import { hashChaine } from '../../src/hasard.js';
-export const MAX_AHEAD = HZ * 16;
+import { MAX_AHEAD, GHOST, readSpore, contact } from './futurs.mjs';
+export { MAX_AHEAD };
 export function valid(g) {
   return Boolean(
     g &&
@@ -11,15 +12,7 @@ export function valid(g) {
     Number.isInteger(g.id) &&
     g.id >= 0 &&
     g.id < NAMES.length &&
-    (g.id < 3
-      ? typeof g.away === 'boolean'
-      : KINDS.includes(g.kind) &&
-        Number.isInteger(g.reed) &&
-        g.reed >= 0 &&
-        g.reed < 12 &&
-        Number.isFinite(g.force) &&
-        g.force >= 0.05 &&
-        g.force <= 1),
+    (g.id < 3 ? typeof g.away === 'boolean' : contact(g)),
   );
 }
 // The actual clock is owned by an audio scheduler or a monotonic server, not by
@@ -34,6 +27,15 @@ export class Scene {
     this.pending = new Map();
     this.last = [0, 0, 0, 0, 0, 0];
     this.history = [];
+    if (options.spore !== undefined) {
+      this.flight = new Map();
+      for (const g of readSpore(options.spore).gestes) this.commit({ ...g, id: GHOST });
+    }
+  }
+  commit(g) {
+    const list = this.flight.get(g.at) || [];
+    list.push(g);
+    this.flight.set(g.at, list);
   }
   offer(g) {
     if (!valid(g)) return 'invalide';
@@ -49,13 +51,19 @@ export class Scene {
     let t = this.at,
       ext = (this.pending.get(t) || []).sort((a, b) => a.id - b.id);
     this.pending.delete(t);
-    const gestures = [];
+    const gestures = this.flight?.get(t) || [];
+    this.flight?.delete(t);
     for (let e of ext)
       if (e.id < 3) this.away[e.id] = e.away;
       else gestures.push(e);
     let traces = this.residents.map((r, id) => {
       let { gesture, forecast, loss, prob } = r.listen(this.last);
-      if (gesture && !this.away[id]) gestures.push({ id, at: t, ...gesture });
+      if (gesture && !this.away[id]) {
+        // A decision cannot be recalled. Six of this hand's prediction
+        // horizons between leaving the body and touching the string.
+        if (this.flight) this.commit({ id, at: t + 6 * r.net.horizon, ...gesture });
+        else gestures.push({ id, at: t, ...gesture });
+      }
       return [forecast[id], loss, prob];
     });
     for (let e of gestures) this.board.excite(e, t);
@@ -64,7 +72,14 @@ export class Scene {
     this.history.push(sensory);
     if (this.history.length > 100) this.history.shift();
     this.at++;
-    return { pcm, frame: { t, field, traces, ear: sensory, away: [...this.away], gestures } };
+    const frame = { t, field, traces, ear: sensory, away: [...this.away], gestures };
+    if (this.flight) {
+      frame.flight = Array.from(this.flight.values()).flat();
+      // View only: visitors see their own journey. The models still hear PCM.
+      for (const list of this.pending.values())
+        for (const g of list) if (g.id === 6 && g.kind !== 'vide') frame.flight.push(g);
+    }
+    return { pcm, frame };
   }
   observation() {
     // Recent envelopes averaged over 400 ms windows, no event lists or agent IDs.
@@ -93,4 +108,11 @@ export function partition(letters) {
     }
     return scene.tick();
   };
+}
+
+// v1: the Studio premiere. v2: the same inputs plus an anonymous spore.
+export function replay(doc) {
+  const scene = new Scene(doc.seed, { spore: doc.spore });
+  const step = partition(doc.events);
+  return () => step(scene);
 }

@@ -1,3 +1,4 @@
+import { MAX_AHEAD, readSpore } from './futurs.mjs';
 import { KINDS, HZ } from './table.mjs';
 export const MODELS = ['qwen2.5:3b', 'gemma3:12b'];
 export const DELAY = 90,
@@ -132,4 +133,38 @@ export class Invitations {
     for (let c of this.active.values()) c.abort();
     this.active.clear();
   }
+}
+
+// The v1 server refused entire phrases crossing the curtain. Only the
+// strictly future suffix of a timely, otherwise admissible phrase qualifies.
+export function fromPremiere(doc) {
+  if (doc.version !== 1 || doc.hz !== HZ || !Number.isSafeInteger(doc.ticks) || doc.ticks < 1)
+    throw Error('Lettre v1 attendue');
+  const gestes = [];
+  for (const { model, from, received, target, status, g } of doc.invitations) {
+    const i = MODELS.indexOf(model);
+    if (
+      status !== 'lointain' ||
+      i < 0 ||
+      ![from, received, target].every(Number.isSafeInteger) ||
+      from < 0 ||
+      target !== from + DELAY ||
+      received < from ||
+      received >= doc.ticks ||
+      received > target
+    )
+      continue;
+    const list = strokes(g, 3 + i, target);
+    if (
+      list.some(
+        (x) =>
+          x.at > received + MAX_AHEAD || doc.events.some((y) => y.at === x.at && y.id === x.id),
+      )
+    )
+      continue;
+    for (const { at, kind, reed, force } of list)
+      if (at >= doc.ticks && kind !== 'vide')
+        gestes.push({ at: at - doc.ticks, kind, reed, force });
+  }
+  return readSpore({ format: 'clinamen/spore-1', gestes });
 }

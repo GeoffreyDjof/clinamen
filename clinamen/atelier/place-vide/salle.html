@@ -72,9 +72,9 @@
       }
       canvas {
         display: block;
-        width: 100%;
+        width: min(100%, 110.22svh);
         height: auto;
-        max-height: 62svh;
+        margin: auto;
         object-fit: contain;
         touch-action: manipulation;
         cursor: crosshair;
@@ -183,7 +183,31 @@
       kbd {
         font-size: 0.92em;
       }
-      button[hidden] {
+      #succession {
+        margin-top: 14px;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+      }
+      #succession .row {
+        margin-top: 9px;
+      }
+      #succession button {
+        font-size: 15px;
+      }
+      #cut,
+      #grow {
+        color: #fff6bd;
+        border-color: #aa9965;
+      }
+      #succession small {
+        display: block;
+        margin-top: 8px;
+        max-width: 76ch;
+      }
+      #piece {
+        color: #fff6bd;
+      }
+      [hidden] {
         display: none;
       }
       @media (max-width: 650px) {
@@ -217,7 +241,7 @@
           font-size: 14px;
         }
         canvas {
-          max-height: none;
+          width: 100%;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -250,6 +274,7 @@
       </figure>
       <nav aria-label="Écoute">
         <button id="go" class="primary">Ouvrir la salle</button>
+        <button id="piece" hidden>À une nuit près · 32 s</button>
         <button id="take" hidden>La première nuit</button>
         <button id="echo" hidden>Un grain de moins</button>
         <button id="dark" aria-pressed="false">Noir</button>
@@ -274,14 +299,30 @@
         <small>En jeu libre, retire une main, puis rappelle-la.</small>
         <small>Touche la table · Espace</small>
       </div>
+      <section id="succession" aria-label="Jouer la suite" hidden>
+        <div class="rubric">Les futurs empêchés　 /　 <span id="bud"></span></div>
+        <div class="row">
+          <button id="grow">Faire pousser</button>
+          <button id="cut" hidden>Couper ici · C</button>
+          <button id="save">Emporter la spore</button>
+          <button id="load">Charger une spore</button>
+          <input type="file" accept=".json,application/json" id="file" hidden />
+          <button id="root" hidden>Repartir du halo</button>
+        </div>
+        <small
+          >Fais pousser. Touche une corde, puis coupe avant qu’elle ne sonne : elle attendra la
+          prochaine nuit. Silence abandonne l’essai. Fermer la page oublie tout sauf la spore que tu
+          as emportée.</small
+        >
+      </section>
       <details>
         <summary>QU’EST-CE QUI JOUE ?</summary>
         <p id="explain"></p>
         <p>
           Terre, Éclisse et Iris font une prévision à chaque battement de la table. Leurs réseaux
-          apprennent du mélange. Retirer une main l’empêche de toucher les cordes ; elle entend
-          toujours les deux autres. Une pression sur la table pince une corde, du grave à gauche à
-          l’aigu à droite. Essaie trois coups, attends le quatrième.
+          apprennent du mélange. Retirer une main empêche tout nouveau départ ; les gestes déjà
+          engagés vont au bout. La main écoute toujours. Une pression sur la table pince une corde,
+          du grave à gauche à l’aigu à droite. Essaie trois coups, attends le quatrième.
         </p>
         <p>
           Au bord du disque, douze nervures mesurent le son des cordes. Au centre, les arcs se
@@ -296,6 +337,12 @@
           <kbd>3</kbd>
           départ ou retour.
         </p>
+        <p id="forkInfo" hidden>
+          Dans « À une nuit près », deux lignées de trois nuits. Seule la toute première coupe
+          change, d’un battement de 40 ms. Les points évidés voyagent vers les cordes ; les perles
+          claires viennent d’une nuit antérieure. La pièce ne remplace jamais ta spore.
+        </p>
+        <button id="graft" hidden>La greffe · trois écoutes, 13 s</button>
         <p id="invites"></p>
       </details>
     </main>
@@ -303,6 +350,9 @@
       (() => {
   // <define:PREMIERE>
   var define_PREMIERE_default = { seed: 53, ticks: 3e3, events: [{ at: 8, id: 3, kind: "grain", reed: 0, force: 0.65 }, { at: 21, id: 3, kind: "grain", reed: 4, force: 0.58 }, { at: 40, id: 4, kind: "grain", reed: 4, force: 0.65 }, { at: 53, id: 4, kind: "grain", reed: 0, force: 0.58 }, { at: 66, id: 4, kind: "grain", reed: 1, force: 0.51 }, { at: 79, id: 4, kind: "grain", reed: 7, force: 0.45 }, { at: 131, id: 3, kind: "trait", reed: 0, force: 0.51 }, { at: 155, id: 3, kind: "trait", reed: 11, force: 0.46 }, { at: 209, id: 4, kind: "retient", reed: 2, force: 0.51 }, { at: 217, id: 4, kind: "retient", reed: 3, force: 0.46 }, { at: 225, id: 4, kind: "retient", reed: 4, force: 0.4 }, { at: 287, id: 3, kind: "peau", reed: 2, force: 0.65 }, { at: 295, id: 3, kind: "peau", reed: 3, force: 0.58 }, { at: 365, id: 4, kind: "trait", reed: 7, force: 0.65 }, { at: 378, id: 4, kind: "trait", reed: 8, force: 0.58 }, { at: 391, id: 4, kind: "trait", reed: 9, force: 0.51 }, { at: 357, id: 5, kind: "pince", reed: 10, force: 0.93 }, { at: 370, id: 5, kind: "pince", reed: 10, force: 0.93 }, { at: 383, id: 5, kind: "pince", reed: 9, force: 0.93 }, { at: 443, id: 3, kind: "peau", reed: 2, force: 0.65 }, { at: 451, id: 3, kind: "peau", reed: 3, force: 0.58 }, { at: 521, id: 4, kind: "peau", reed: 0, force: 0.51 }, { at: 526, id: 4, kind: "peau", reed: 1, force: 0.46 }, { at: 599, id: 3, kind: "peau", reed: 1, force: 0.79 }, { at: 604, id: 3, kind: "peau", reed: 3, force: 0.71 }, { at: 578, id: 0, away: true }, { at: 677, id: 4, kind: "trait", reed: 3, force: 0.65 }, { at: 690, id: 4, kind: "trait", reed: 4, force: 0.58 }, { at: 755, id: 3, kind: "peau", reed: 1, force: 0.65 }, { at: 758, id: 3, kind: "peau", reed: 4, force: 0.58 }, { at: 833, id: 4, kind: "retient", reed: 7, force: 0.51 }, { at: 838, id: 4, kind: "retient", reed: 8, force: 0.46 }, { at: 843, id: 4, kind: "retient", reed: 9, force: 0.4 }, { at: 911, id: 3, kind: "peau", reed: 1, force: 0.79 }, { at: 916, id: 3, kind: "peau", reed: 4, force: 0.71 }, { at: 989, id: 4, kind: "pince", reed: 2, force: 0.65 }, { at: 997, id: 4, kind: "pince", reed: 3, force: 0.58 }, { at: 1067, id: 3, kind: "peau", reed: 1, force: 0.65 }, { at: 1072, id: 3, kind: "peau", reed: 2, force: 0.58 }, { at: 1081, id: 5, kind: "halo", reed: 2, force: 0.85 }, { at: 1105, id: 5, kind: "halo", reed: 7, force: 0.85 }, { at: 1129, id: 5, kind: "halo", reed: 10, force: 0.85 }, { at: 1153, id: 5, kind: "halo", reed: 9, force: 0.85 }, { at: 1145, id: 4, kind: "halo", reed: 10, force: 0.51 }, { at: 1223, id: 3, kind: "peau", reed: 1, force: 0.79 }, { at: 1231, id: 3, kind: "peau", reed: 3, force: 0.71 }, { at: 1301, id: 4, kind: "pince", reed: 2, force: 0.65 }, { at: 1309, id: 4, kind: "pince", reed: 3, force: 0.58 }, { at: 1262, id: 1, away: true }, { at: 1281, id: 2, away: true }, { at: 1379, id: 3, kind: "peau", reed: 1, force: 0.79 }, { at: 1387, id: 3, kind: "peau", reed: 4, force: 0.71 }, { at: 1457, id: 4, kind: "retient", reed: 5, force: 0.51 }, { at: 1535, id: 3, kind: "trait", reed: 7, force: 0.65 }, { at: 1613, id: 4, kind: "trait", reed: 2, force: 0.65 }, { at: 1621, id: 4, kind: "trait", reed: 3, force: 0.58 }, { at: 1691, id: 3, kind: "trait", reed: 7, force: 0.79 }, { at: 1769, id: 4, kind: "retient", reed: 4, force: 0.51 }, { at: 1847, id: 3, kind: "retient", reed: 0, force: 0.65 }, { at: 1852, id: 3, kind: "retient", reed: 1, force: 0.58 }, { at: 1791, id: 5, kind: "grain", reed: 7, force: 0.77 }, { at: 1804, id: 5, kind: "grain", reed: 1, force: 0.77 }, { at: 1817, id: 5, kind: "grain", reed: 0, force: 0.77 }, { at: 1830, id: 5, kind: "grain", reed: 4, force: 0.77 }, { at: 1839, id: 1, away: false }, { at: 1925, id: 4, kind: "trait", reed: 2, force: 0.65 }, { at: 1938, id: 4, kind: "trait", reed: 3, force: 0.58 }, { at: 1906, id: 2, away: false }, { at: 1965, id: 0, away: false }, { at: 2003, id: 3, kind: "trait", reed: 0, force: 0.79 }, { at: 2016, id: 3, kind: "trait", reed: 1, force: 0.71 }, { at: 2029, id: 3, kind: "trait", reed: 2, force: 0.62 }, { at: 2081, id: 4, kind: "pince", reed: 7, force: 0.51 }, { at: 2159, id: 3, kind: "pince", reed: 3, force: 0.65 }, { at: 2164, id: 3, kind: "pince", reed: 4, force: 0.58 }, { at: 2169, id: 3, kind: "pince", reed: 5, force: 0.51 }, { at: 2176, id: 5, kind: "pince", reed: 10, force: 0.77 }, { at: 2189, id: 5, kind: "pince", reed: 10, force: 0.77 }, { at: 2202, id: 5, kind: "pince", reed: 9, force: 0.77 }, { at: 2215, id: 5, kind: "pince", reed: 0, force: 0.77 }, { at: 2237, id: 4, kind: "retient", reed: 3, force: 0.37 }, { at: 2242, id: 4, kind: "retient", reed: 5, force: 0.33 }, { at: 2315, id: 3, kind: "retient", reed: 0, force: 0.79 }, { at: 2320, id: 3, kind: "retient", reed: 2, force: 0.71 }, { at: 2325, id: 3, kind: "retient", reed: 4, force: 0.62 }, { at: 2330, id: 3, kind: "retient", reed: 6, force: 0.54 }, { at: 2393, id: 4, kind: "trait", reed: 10, force: 0.51 }, { at: 2471, id: 3, kind: "pince", reed: 0, force: 0.65 }, { at: 2474, id: 3, kind: "pince", reed: 3, force: 0.58 }, { at: 2447, id: 5, kind: "halo", reed: 9, force: 0.92 }, { at: 2455, id: 5, kind: "halo", reed: 10, force: 0.92 }, { at: 2463, id: 5, kind: "halo", reed: 9, force: 0.92 }, { at: 2549, id: 4, kind: "pince", reed: 2, force: 0.65 }, { at: 2557, id: 4, kind: "pince", reed: 4, force: 0.58 }, { at: 2627, id: 3, kind: "trait", reed: 7, force: 0.79 }, { at: 2705, id: 4, kind: "trait", reed: 10, force: 0.51 }, { at: 2718, id: 4, kind: "trait", reed: 11, force: 0.46 }, { at: 2783, id: 3, kind: "peau", reed: 7, force: 0.65 }, { at: 2861, id: 4, kind: "pince", reed: 1, force: 0.37 }, { at: 2866, id: 4, kind: "pince", reed: 2, force: 0.33 }, { at: 2939, id: 3, kind: "peau", reed: 7, force: 0.79 }] };
+
+  // <define:SPORE>
+  var define_SPORE_default = { format: "clinamen/spore-1", gestes: [{ at: 17, kind: "halo", reed: 3, force: 0.51 }] };
 
   // ../../src/hasard.js
   function hashChaine(...parties) {
@@ -611,7 +661,7 @@
       this.bend = this.r.entre(-4e-3, 4e-3);
       this.w = angles[reed];
       this.phase = this.r.entre(0.3, 1.7);
-      const pan = [-0.39, 0.58, 0.02, -0.75, 0.75, -0.09, 0.07][id] + 0.12 * Math.sin(reed * 3.1);
+      const pan = [-0.39, 0.58, 0.02, -0.75, 0.75, -0.09, 0.07, 0][id] + 0.12 * Math.sin(reed * 3.1);
       this.l = Math.sqrt((1 - pan) * 0.5);
       this.rg = Math.sqrt((1 + pan) * 0.5);
     }
@@ -706,11 +756,46 @@
     }
   };
 
-  // scene.mjs
+  // futurs.mjs
   var MAX_AHEAD = HZ * 16;
+  var format = "clinamen/spore-1";
+  var MAX_BYTES = 512 * 1024;
+  var GHOST = 7;
+  var empty = () => ({ format, gestes: [] });
+  var exact = (obj, keys) => obj && typeof obj === "object" && !Array.isArray(obj) && Object.keys(obj).length === keys.length && keys.every((k) => Object.hasOwn(obj, k));
+  var cmp = (a, b) => a.at - b.at || a.reed - b.reed || KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || a.force - b.force;
+  function contact(g) {
+    return KINDS.includes(g.kind) && Number.isInteger(g.reed) && g.reed >= 0 && g.reed < 12 && Number.isFinite(g.force) && g.force >= 0.05 && g.force <= 1;
+  }
+  function readSpore(raw) {
+    if (!exact(raw, ["format", "gestes"]) || raw.format !== format || !Array.isArray(raw.gestes) || raw.gestes.length > 4096)
+      throw Error("Spore illisible.");
+    const s = empty();
+    for (const g of raw.gestes) {
+      if (!exact(g, ["at", "kind", "reed", "force"]) || !Number.isInteger(g.at) || g.at < 0 || g.at > MAX_AHEAD || !contact(g) || g.kind === "vide")
+        throw Error("Geste de spore illisible.");
+      s.gestes.push({ at: g.at, kind: g.kind, reed: g.reed, force: g.force });
+    }
+    s.gestes.sort(cmp);
+    return s;
+  }
+  function remains(scene) {
+    const s = empty();
+    for (const queue of [scene.pending, scene.flight]) {
+      if (!queue) continue;
+      for (const list of queue.values())
+        for (const { at, id, kind, reed, force } of list) {
+          if ((queue === scene.flight || id >= 3) && kind && kind !== "vide")
+            s.gestes.push({ at: at - scene.at, kind, reed, force });
+        }
+    }
+    return readSpore(s);
+  }
+
+  // scene.mjs
   function valid(g) {
     return Boolean(
-      g && typeof g === "object" && Number.isSafeInteger(g.at) && g.at >= 0 && Number.isInteger(g.id) && g.id >= 0 && g.id < NAMES.length && (g.id < 3 ? typeof g.away === "boolean" : KINDS.includes(g.kind) && Number.isInteger(g.reed) && g.reed >= 0 && g.reed < 12 && Number.isFinite(g.force) && g.force >= 0.05 && g.force <= 1)
+      g && typeof g === "object" && Number.isSafeInteger(g.at) && g.at >= 0 && Number.isInteger(g.id) && g.id >= 0 && g.id < NAMES.length && (g.id < 3 ? typeof g.away === "boolean" : contact(g))
     );
   }
   var Scene = class {
@@ -723,6 +808,15 @@
       this.pending = /* @__PURE__ */ new Map();
       this.last = [0, 0, 0, 0, 0, 0];
       this.history = [];
+      if (options.spore !== void 0) {
+        this.flight = /* @__PURE__ */ new Map();
+        for (const g of readSpore(options.spore).gestes) this.commit({ ...g, id: GHOST });
+      }
+    }
+    commit(g) {
+      const list = this.flight.get(g.at) || [];
+      list.push(g);
+      this.flight.set(g.at, list);
     }
     offer(g) {
       if (!valid(g)) return "invalide";
@@ -737,13 +831,17 @@
     tick() {
       let t = this.at, ext = (this.pending.get(t) || []).sort((a, b) => a.id - b.id);
       this.pending.delete(t);
-      const gestures = [];
+      const gestures = this.flight?.get(t) || [];
+      this.flight?.delete(t);
       for (let e of ext)
         if (e.id < 3) this.away[e.id] = e.away;
         else gestures.push(e);
       let traces = this.residents.map((r, id) => {
         let { gesture, forecast, loss, prob } = r.listen(this.last);
-        if (gesture && !this.away[id]) gestures.push({ id, at: t, ...gesture });
+        if (gesture && !this.away[id]) {
+          if (this.flight) this.commit({ id, at: t + 6 * r.net.horizon, ...gesture });
+          else gestures.push({ id, at: t, ...gesture });
+        }
         return [forecast[id], loss, prob];
       });
       for (let e of gestures) this.board.excite(e, t);
@@ -752,7 +850,13 @@
       this.history.push(sensory);
       if (this.history.length > 100) this.history.shift();
       this.at++;
-      return { pcm, frame: { t, field, traces, ear: sensory, away: [...this.away], gestures } };
+      const frame = { t, field, traces, ear: sensory, away: [...this.away], gestures };
+      if (this.flight) {
+        frame.flight = Array.from(this.flight.values()).flat();
+        for (const list of this.pending.values())
+          for (const g of list) if (g.id === 6 && g.kind !== "vide") frame.flight.push(g);
+      }
+      return { pcm, frame };
     }
     observation() {
       const bars = [];
@@ -782,11 +886,82 @@
     };
   }
 
+  // coupe.mjs
+  function closeEdge(pcm) {
+    for (let k = 0; k < 96; k++)
+      for (let c = 0; c < 2; c++) {
+        const j = 2 * (SAMPLES - 1 - k) + c;
+        pcm[j] = Math.round(pcm[j] * k / 96);
+      }
+  }
+  function offsetFrame(frame, t) {
+    const offset = t - frame.t;
+    frame.t = t;
+    for (const g of frame.gestures) g.at += offset;
+    frame.flight = frame.flight.map((g) => ({ ...g, at: g.at + offset }));
+  }
+  function* branches(root2) {
+    let t = 0;
+    for (const branch of [0, 1]) {
+      let spore = root2;
+      for (const [night, [seed, length, rest]] of [
+        [17, 43 + branch, 19],
+        [31, 177, 19],
+        [53, 125, branch ? 0 : 33]
+      ].entries()) {
+        if (!spore.gestes.length) throw Error("Fin de lignée.");
+        const s = new Scene(seed, { spore });
+        for (let i = 0; i < length; i++) {
+          const { pcm, frame } = s.tick();
+          if (i === length - 1) closeEdge(pcm);
+          if (!i) frame.night = { branch, night };
+          offsetFrame(frame, t++);
+          yield { pcm, frame };
+        }
+        spore = remains(s);
+        for (let i = 0; i < rest; i++)
+          yield { pcm: new Int16Array(SAMPLES * 2), frame: { t: t++, curtain: true } };
+      }
+    }
+  }
+  function grow(spore, seed, n, options = {}) {
+    if (!spore.gestes.length) return spore;
+    const s = new Scene(seed, { spore, ...options });
+    for (let i = 0; i < n; i++) s.tick();
+    return remains(s);
+  }
+  function siblings(root2) {
+    const earlier = grow(root2, 17, 43), later = grow(root2, 17, 44);
+    const grain = earlier.gestes[0];
+    if (grain?.at !== 0 || grain.kind !== "grain") throw Error("Greffe réservée au tirage de Gemma.");
+    const graft2 = { ...later, gestes: [grain, ...later.gestes] };
+    return { earlier, later, graft: graft2 };
+  }
+  function* graftStudy(root2) {
+    const { earlier, later, graft: graft2 } = siblings(root2);
+    const spores = [earlier, later, graft2].map((z) => grow(z, 31, 177));
+    let t = 0;
+    for (const [i, spore] of spores.entries()) {
+      const s = new Scene(53, { spore });
+      s.away.fill(true);
+      for (let n = 0; n < 100; n++) {
+        const { pcm, frame } = s.tick();
+        if (!n) frame.night = { branch: i, night: 2 };
+        if (n === 99) closeEdge(pcm);
+        offsetFrame(frame, t++);
+        yield { pcm, frame };
+      }
+      if (i < 2)
+        for (let k = 0; k < 15; k++)
+          yield { pcm: new Int16Array(SAMPLES * 2), frame: { t: t++, curtain: true } };
+    }
+  }
+
   // pli.mjs
   function diptych(take2) {
     const size = 4 * HZ, rest = 14, outputs = [];
-    for (const cut of [false, true]) {
-      const scene = new Scene(take2.seed), play = partition(take2.events.filter((g) => !(cut && g.id === 3 && g.at === 21)));
+    for (const cut2 of [false, true]) {
+      const scene = new Scene(take2.seed), play = partition(take2.events.filter((g) => !(cut2 && g.id === 3 && g.at === 21)));
       for (let i = 0; i < size + rest; i++) {
         let { pcm, frame } = play(scene);
         if (i >= size - 2)
@@ -807,8 +982,9 @@
               [0, 0]
             ]
           };
+        for (const g of frame.gestures) g.at += outputs.length - i;
         frame.t = outputs.length;
-        if (!i) frame.turn = cut ? 2 : 1;
+        if (!i) frame.turn = cut2 ? 2 : 1;
         outputs.push({ pcm, frame });
       }
     }
@@ -816,7 +992,16 @@
   }
 
   // lumiere.mjs
-  var inks = ["#ff8b57", "#81e0d5", "#c1aeff", "#f4e58c", "#e984aa", "#f9f2dd", "#d6eFFF"];
+  var inks = [
+    "#ff8b57",
+    "#81e0d5",
+    "#c1aeff",
+    "#f4e58c",
+    "#e984aa",
+    "#f9f2dd",
+    "#d6eFFF",
+    "#fff6bd"
+  ];
   var tau2 = 2 * Math.PI;
   var Light = class {
     constructor(canvas) {
@@ -825,6 +1010,10 @@
       this.reset();
     }
     reset() {
+      this.clear();
+      this.draw();
+    }
+    clear() {
       this.history = [];
       this.energy = Array(12).fill(0);
       this.opacity = Array(3).fill(1);
@@ -833,9 +1022,13 @@
       this.pulses = [];
       this.phase = 0;
       this.frame = null;
-      this.draw();
     }
     add(f) {
+      if (f.night || f.curtain || f.turn) this.clear();
+      if (f.curtain) {
+        this.frame = f;
+        return;
+      }
       this.frame = f;
       this.history.push(f);
       if (this.history.length > 139) this.history.shift();
@@ -854,6 +1047,11 @@
       g.setTransform(w / 1280, 0, 0, h / 720, 0, 0);
       g.globalCompositeOperation = "source-over";
       g.globalAlpha = 1;
+      if (this.frame?.curtain) {
+        g.fillStyle = "#070814";
+        g.fillRect(0, 0, 1280, 720);
+        return;
+      }
       if (!this.sky) {
         this.sky = g.createRadialGradient(612, 337, 60, 612, 337, 720);
         this.sky.addColorStop(0, "#1c2432");
@@ -889,7 +1087,7 @@
           for (let n = 0; n <= 40; n++) {
             const u = n / 40, s = Math.sin(Math.PI * u), a = a0 + tau2 / 12 * (u + 0.045 * Math.sin(p * 7 + s));
             const z = energy * (0.35 + 0.65 * s), r = R + offset - 28 * Math.sin(3 * a + phi) - s * (50 + 108 * z + 26 * Math.cos(phi + a * 5 + p * 3)) + 13 * Math.sin(a * 7 - phi) * p;
-            const [x2, y2] = polar(a, r);
+            const x2 = Math.cos(a) * r * rx, y2 = Math.sin(a) * r;
             if (n) g.lineTo(x2, y2);
             else g.moveTo(x2, y2);
           }
@@ -908,7 +1106,7 @@
           g.beginPath();
           for (let j = 0; j <= 96; j++) {
             const p = j / 96, a = (i + p) * tau2 / 3 + phi * 0.12, r = 49 + exp * 78 + (0.37 + loss) * k * 4 + 10 * Math.cos(a * 4 - phi) + loss * 53 * Math.sin(18 * p + k * 0.12);
-            const [x, y] = polar(a, r);
+            const x = Math.cos(a) * r * rx, y = Math.sin(a) * r;
             if (j) g.lineTo(x, y);
             else g.moveTo(x, y);
           }
@@ -920,6 +1118,31 @@
       }
       g.globalAlpha = 0.6;
       dot2(0, 0, 1.6, "#f8ebc5");
+      for (const a of this.frame?.flight ?? []) {
+        const eta = a.at - now, angle = (a.reed + 0.5) * tau2 / 12 + phi * 0.12;
+        const ink = inks[a.id], span = 182 * (1 - Math.exp(-eta / 35));
+        g.strokeStyle = ink;
+        for (let k = -2; k <= 2; k++) {
+          g.beginPath();
+          for (let i = 0; i <= 24; i++) {
+            const u = i / 24, r = 129 + span * u;
+            const b = angle + (0.25 + 0.026 * k) * Math.sin(u * Math.PI) * span / 182;
+            const x2 = r * Math.cos(b) * rx, y2 = r * Math.sin(b);
+            if (i) g.lineTo(x2, y2);
+            else g.moveTo(x2, y2);
+          }
+          g.globalAlpha = (a.id === 7 ? 0.44 : 0.26) / (1 + Math.abs(k));
+          g.lineWidth = k ? 1 : 1.75;
+          g.stroke();
+        }
+        const [x, y] = polar(angle, 129 + span);
+        g.beginPath();
+        g.arc(x, y, 3.8 + 5.4 * a.force, 0, tau2);
+        g.lineWidth = 1.65;
+        g.globalAlpha = 0.91;
+        g.stroke();
+        if (a.id === 7) dot2(x, y, 2.1, ink);
+      }
       for (const a of this.pulses) {
         const age = (now - a.at) / 54, z = Math.sqrt(age), angle = (a.reed + 0.5) * tau2 / 12 + phi * 0.12;
         const [x, y] = polar(angle, a.kind === "retient" ? 216 * (1 - z) : 129 + 212 * z);
@@ -960,6 +1183,14 @@
   var $ = (q) => document.querySelector(q);
   var go = $("#go");
   var take = $("#take");
+  var graft = $("#graft");
+  var piece = $("#piece");
+  var grow2 = $("#grow");
+  var cut = $("#cut");
+  var save = $("#save");
+  var load = $("#load");
+  var file = $("#file");
+  var root = $("#root");
   var echo = $("#echo");
   var stop = $("#stop");
   var dark = $("#dark");
@@ -975,10 +1206,25 @@
   var active = null;
   var blind = false;
   var prem = define_PREMIERE_default;
+  var halo = define_SPORE_default;
+  var bud = halo;
+  $("#succession").hidden = direct;
+  piece.hidden = graft.hidden = $("#forkInfo").hidden = direct || !halo;
+  function buttons() {
+    const n = bud?.gestes.length;
+    $("#bud").textContent = !bud ? "En attente d’une spore" : bud === halo ? "Le halo de Gemma" : !n ? "Fin de lignée" : `${n} geste${n > 1 ? "s" : ""} en attente`;
+    grow2.hidden = !!active?.branch;
+    cut.hidden = !active?.branch;
+    cut.disabled = !!active?.cutting;
+    root.hidden = !halo || bud === halo;
+    root.disabled = load.disabled = piece.disabled = graft.disabled = !!active;
+    save.disabled = grow2.disabled = !!active || !n;
+  }
+  buttons();
   echo.hidden = take.hidden = direct || !prem;
   go.textContent = direct ? "Entrer dans le direct" : "Ouvrir la salle";
   $("#mode").textContent = direct ? "Plateau · en direct" : "Trois résidentes · hors ligne";
-  $("#explain").textContent = direct ? "Le Studio tient une seule scène. Tes gestes et les retraits de mains changent le son de tous les sièges. Silence ne ferme que le tien." : "Ouvrir la salle lance trois petits réseaux ici et maintenant, avec une graine neuve. La première nuit rejoue les gestes des invitées recueillis au Studio ; les trois résidentes recalculent leurs réponses. Aucun grand modèle ne tourne dans ce fichier.";
+  $("#explain").textContent = direct ? "Le Studio tient une seule scène. Tes gestes et les retraits de mains changent le son de tous les sièges. Silence ne ferme que le tien." : !prem ? "Salle vierge. Charge une spore reçue, puis fais pousser. Sans spore, seul le jeu libre est disponible. Aucune lettre de concert dans ce fichier." : "Ouvrir la salle lance trois petits réseaux ici et maintenant, avec une graine neuve. La première nuit rejoue les gestes des invitées recueillis au Studio ; les trois résidentes recalculent leurs réponses. Aucun grand modèle ne tourne dans ce fichier.";
   function enable(b) {
     for (let h of hands) h.disabled = !b;
   }
@@ -989,6 +1235,7 @@
   function hush(msg = "Silence.") {
     let a = active;
     active = null;
+    buttons();
     enable(false);
     flag([false, false, false]);
     if (a) {
@@ -1049,41 +1296,52 @@
     while (a.queue.length && a.queue[0].t <= due) {
       let f = a.queue.shift();
       if (f.turn) {
-        light.reset();
         say(f.turn === 1 ? "I　·　Les deux grains de Qwen." : "II　·　Sans le second grain.");
       }
+      if (f.night)
+        say(
+          a.graft ? ["I", "II", "III"][f.night.branch] : `${f.night.branch ? "II" : "I"}　·　Nuit ${f.night.night + 1} / 3`
+        );
       light.add(f);
       dirty = true;
-      flag(f.away);
+      if (f.away) flag(f.away);
+      for (const [id, { until }] of a.locks) if (f.t >= until) a.locks.delete(id);
       $("#clock").textContent = clock(f.t / HZ);
     }
     if (dirty && !blind && (!reduced || light.frame.t % 6 === 0)) light.draw();
     a.raf = requestAnimationFrame(() => paint(a));
   }
   function local(a, replay) {
+    const suite = a.graft ? graftStudy(halo) : replay === "coupe" ? branches(halo) : null;
     const pair = replay === "pair" ? diptych(prem) : null;
-    const seed = replay ? prem.seed : crypto.getRandomValues(new Uint32Array(1))[0], scene = new Scene(seed);
+    const seed = replay ? prem.seed : crypto.getRandomValues(new Uint32Array(1))[0], scene = suite ? { at: 0 } : new Scene(seed, { spore: a.branch ? bud : void 0 });
     a.scene = scene;
-    let step = replay ? partition(prem.events) : (s) => s.tick();
+    let step = replay && !suite && !pair ? partition(prem.events) : (s) => s.tick();
     say(
-      replay ? "La première nuit · reprise des gestes du Studio, réponses calculées ici." : "Trois réseaux dans cette salle. Tu peux te taire."
+      suite ? a.graft ? "Trois témoins, un seul changement." : "Deux branches, trois nuits chacune." : replay ? "La première nuit · reprise des gestes du Studio, réponses calculées ici." : "Trois réseaux dans cette salle. Tu peux te taire."
     );
+    if (a.branch)
+      say(
+        "Touche la table. Le trajet dure deux secondes. Coupe avant le contact pour le transmettre."
+      );
     function pump() {
-      if (a !== active) return;
+      if (a !== active || a.cutting) return;
       while (a.origin == null || a.origin + scene.at / HZ < context.currentTime + 0.135) {
-        if (replay && scene.at >= (pair ? pair.length : prem.ticks)) {
+        const next = suite?.next();
+        if (suite ? next.done : replay && scene.at >= (pair ? pair.length : prem.ticks)) {
           a.end = setTimeout(
             () => {
               if (a === active)
                 hush(
-                  pair ? "Sans le grain de Qwen, Éclisse pince à 1,04 s dans le second passage." : "Fin de la première nuit."
+                  a.graft ? "III : le grain de I greffé sur II, une nuit avant ces trois écoutes." : suite ? "Deux lignées. Entre les deux premières coupes : 40 millisecondes." : pair ? "Sans le grain de Qwen, Éclisse pince à 1,04 s dans le second passage." : "Fin de la première nuit."
                 );
             },
             Math.max(0, 1e3 * (a.origin + scene.at / HZ - context.currentTime))
           );
           return;
         }
-        let { frame, pcm } = pair ? pair[scene.at++] : step(scene);
+        let { frame, pcm } = suite ? next.value : pair ? pair[scene.at++] : step(scene);
+        if (suite) scene.at++;
         schedule(a, frame, pcm);
       }
       a.pump = setTimeout(pump, 20);
@@ -1096,9 +1354,13 @@
     bus.addEventListener("salle", (e) => {
       if (a !== active) return;
       let info = JSON.parse(e.data);
+      if (session !== info.session) a.locks.clear();
       session = info.session;
+      a.succession = info.succession;
       $("#invites").textContent = info.models.length ? `Invitées sollicitées : ${info.models.join(" et ")}. Une arrivée hors délai ne joue pas.` : "Aucun modèle de conversation invité.";
-      say("Tu viens d’entrer. Les autres fauteuils entendent la même scène.");
+      say(
+        info.succession ? "Les futurs empêchés · La régie recueillera les gestes en vol au rideau." : "Tu viens d’entrer. Les autres fauteuils entendent la même scène."
+      );
       enable(true);
     });
     bus.onmessage = (e) => {
@@ -1130,8 +1392,17 @@
     go.disabled = true;
     echo.disabled = take.disabled = true;
     stop.disabled = false;
-    let a = { queue: [], nodes: /* @__PURE__ */ new Set(), origin: null, recent: -1 };
+    let a = {
+      queue: [],
+      nodes: /* @__PURE__ */ new Set(),
+      origin: null,
+      recent: -1,
+      branch: replay === "bud",
+      graft: replay === "graft",
+      locks: /* @__PURE__ */ new Map()
+    };
     active = a;
+    buttons();
     try {
       context ||= new (window.AudioContext || window.webkitAudioContext)();
       a.master = context.createGain();
@@ -1141,8 +1412,8 @@
       if (a !== active) return;
       if (direct) live(a);
       else {
-        local(a, replay);
-        enable(!replay);
+        local(a, a.branch ? false : replay);
+        enable(!replay || a.branch);
       }
       paint(a);
     } catch (e) {
@@ -1152,7 +1423,8 @@
   async function offer(g) {
     const a = active;
     if (!a || hands[0].disabled || a.recent < 0) return;
-    g.at = direct ? a.recent + 6 : a.scene.at;
+    g.at = direct ? a.recent + 9 : a.scene.at;
+    if ((a.branch || a.succession) && g.id === 6) g.at += 2 * HZ;
     let status;
     try {
       if (direct) {
@@ -1167,6 +1439,10 @@
       status = "hors ligne";
     }
     if (a !== active) return;
+    if (g.id < 3) {
+      if (status === "reçu" && a.locks.has(g.id)) a.locks.get(g.id).until = g.at;
+      else a.locks.delete(g.id);
+    }
     if (status !== "reçu") say("Geste non joué : " + status + ".");
     else if (g.id < 3)
       say(
@@ -1174,6 +1450,8 @@
       );
   }
   function leave(i) {
+    if (!active || hands[i].disabled || active.recent < 0 || active.locks.has(i)) return;
+    active.locks.set(i, {});
     offer({ id: i, away: hands[i].getAttribute("aria-pressed") !== "true" });
   }
   var strike = (p = 0.44) => offer({ id: 6, kind: "pince", reed: Math.max(0, Math.min(11, Math.floor(p * 12))), force: 0.83 });
@@ -1194,6 +1472,74 @@
     echo.blur();
     start("pair");
   };
+  graft.onclick = () => {
+    graft.blur();
+    start("graft");
+  };
+  piece.onclick = () => {
+    piece.blur();
+    start("coupe");
+  };
+  grow2.onclick = () => {
+    grow2.blur();
+    start("bud");
+  };
+  cut.onclick = () => {
+    const a = active;
+    if (!a?.branch || a.cutting || !a.scene) return;
+    let next;
+    try {
+      next = remains(a.scene);
+    } catch {
+      say("Trop de gestes en vol. Laisse-en sonner avant de couper.");
+      return;
+    }
+    a.cutting = true;
+    clearTimeout(a.pump);
+    enable(false);
+    buttons();
+    const wait = Math.max(0, a.origin + a.scene.at / HZ - context.currentTime);
+    a.master.gain.setTargetAtTime(0, context.currentTime + Math.max(0, wait - 7e-3), 1e-3);
+    a.end = setTimeout(() => {
+      if (active !== a) return;
+      bud = next;
+      hush(
+        next.gestes.length ? "Coupe. Fais pousser la suite ici ou emporte la spore." : "Aucun geste en vol. La lignée s’arrête ici."
+      );
+    }, wait * 1e3);
+  };
+  root.onclick = () => {
+    bud = halo;
+    buttons();
+    say("Le halo prévu à 120,68 s.");
+  };
+  save.onclick = () => {
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify(bud) + "\n"], { type: "application/json" })
+    );
+    const link = document.createElement("a");
+    link.download = "spore.json";
+    link.href = url;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2e3);
+  };
+  load.onclick = () => file.click();
+  file.onchange = async () => {
+    const f = file.files[0];
+    file.value = "";
+    if (!f || active) return;
+    try {
+      if (f.size > MAX_BYTES) throw Error("Spore trop volumineuse.");
+      const next = readSpore(JSON.parse(await f.text()));
+      if (active) return;
+      if (!next.gestes.length) throw Error("Spore vide : fin de lignée.");
+      bud = next;
+      buttons();
+      say("Spore reçue. Fais pousser.");
+    } catch (e) {
+      if (!active) say("Fichier refusé. La spore précédente est intacte.");
+    }
+  };
   stop.onclick = () => hush();
   dark.onclick = () => {
     blind = !blind;
@@ -1204,6 +1550,7 @@
   addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
     if (e.key === "Escape") hush();
+    else if (e.key.toLowerCase() === "c" && active?.branch) cut.click();
     else if (e.key.toLowerCase() === "n") dark.click();
     else if (["Digit1", "Digit2", "Digit3"].includes(e.code)) leave(Number(e.code.slice(-1)) - 1);
     else if (e.code === "Space" && !e.target.closest("button,summary")) {

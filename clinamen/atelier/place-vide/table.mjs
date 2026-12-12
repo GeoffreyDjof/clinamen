@@ -32,7 +32,7 @@ class Excitation {
     this.bend = this.r.entre(-0.004, 0.004);
     this.w = angles[reed];
     this.phase = this.r.entre(0.3, 1.7);
-    const pan = [-0.39, 0.58, 0.02, -0.75, 0.75, -0.09, 0.07][id] + 0.12 * Math.sin(reed * 3.1);
+    const pan = [-0.39, 0.58, 0.02, -0.75, 0.75, -0.09, 0.07, 0][id] + 0.12 * Math.sin(reed * 3.1);
     this.l = Math.sqrt((1 - pan) * 0.5);
     this.rg = Math.sqrt((1 + pan) * 0.5);
   }

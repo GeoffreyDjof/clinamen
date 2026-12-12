@@ -1,17 +1,38 @@
 import { createServer } from 'node:http';
-import { randomUUID, createHash } from 'node:crypto';
-import { readFileSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { randomUUID, createHash, randomInt } from 'node:crypto';
+import { readFileSync, mkdirSync, writeFileSync, unlinkSync, statSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
+import { remains, readSpore, MAX_BYTES } from './futurs.mjs';
 import { Scene, valid, MAX_AHEAD } from './scene.mjs';
 import { MS, HZ } from './table.mjs';
 import { Invitations, prepare, MODELS, strokes } from './invites.mjs';
 
+const here = fileURLToPath(new URL('.', import.meta.url));
+function load(path) {
+  const file = resolve(here, path);
+  if (statSync(file).size > MAX_BYTES) throw Error('Spore trop volumineuse.');
+  return readSpore(JSON.parse(readFileSync(file, 'utf8')));
+}
+function reserve(dir) {
+  mkdirSync(dirname(dir), { recursive: true });
+  try {
+    mkdirSync(dir);
+  } catch (e) {
+    if (e.code === 'EEXIST') throw Error('Prise déjà enregistrée : choisir un autre dossier.');
+    throw e;
+  }
+  const probe = join(dir, '.reservation');
+  writeFileSync(probe, '', { flag: 'wx' });
+  unlinkSync(probe);
+}
 // A single owner of time, with no route from a slow client back to the clock.
 // Local rehearsal only: neither a public relay nor an Ollama proxy.
 export async function openRoom({
   port = 4163,
-  seed = 53,
+  seed,
+  spore,
   duration = 0,
   models = false,
   dir,
@@ -20,6 +41,14 @@ export async function openRoom({
   html,
   opening,
 } = {}) {
+  if (spore !== undefined) {
+    spore = readSpore(spore);
+    if (!spore.gestes.length) throw Error('Spore vide : fin de lignée.');
+    if (!dir || opening) throw Error('Une spore exige une prise et des loges fermées.');
+  }
+  if (dir) dir = resolve(here, dir);
+  if (opening) opening = resolve(here, opening);
+  if (seed === undefined) seed = spore ? randomInt(2 ** 32) : 53;
   if (
     !Number.isInteger(port) ||
     port < 0 ||
@@ -29,9 +58,7 @@ export async function openRoom({
     !Number.isSafeInteger(seed)
   )
     throw Error('port / durée / graine invalides');
-  if (dir && existsSync(join(dir, 'lettre.json')))
-    throw Error('Prise déjà enregistrée : choisir un autre dossier.');
-  const scene = new Scene(seed),
+  const scene = new Scene(seed, { spore }),
     session = randomUUID(),
     visitors = new Set(),
     actions = [],
@@ -60,7 +87,11 @@ export async function openRoom({
     for (let g of events) {
       if (!valid(g)) return 'invalide';
       if (g.at < scene.at) return 'tardif';
-      if (g.at >= limit || g.at > scene.at + MAX_AHEAD) return 'lointain';
+      if (
+        g.at > scene.at + MAX_AHEAD ||
+        (g.at >= limit && (!spore || g.id < 3 || g.kind === 'vide'))
+      )
+        return 'lointain';
       let key = `${g.id}:${g.at}`;
       if (unique.has(key) || scene.pending.get(g.at)?.some((h) => h.id === g.id)) return 'doublon';
       unique.add(key);
@@ -92,6 +123,7 @@ export async function openRoom({
     seed,
     hz: HZ,
     models: models ? MODELS : [],
+    succession: Boolean(spore),
     ...scene.observation(),
   });
   const server = createServer(async (req, res) => {
@@ -178,7 +210,8 @@ export async function openRoom({
     server.closeIdleConnections();
     setTimeout(() => server.closeAllConnections(), 1000).unref();
     const receipt = {
-      version: 1,
+      version: spore ? 2 : 1,
+      ...(spore ? { spore } : {}),
       seed,
       ticks: scene.at,
       hz: HZ,
@@ -196,10 +229,21 @@ export async function openRoom({
       },
     };
     if (dir) {
-      mkdirSync(dir, { recursive: true });
-      writeFileSync(join(dir, 'lettre.json'), JSON.stringify(receipt, null, 2) + '\n', {
-        flag: 'wx',
-      });
+      const save = (name, data) =>
+        writeFileSync(join(dir, name + '.json'), JSON.stringify(data, null, 2) + '\n', {
+          flag: 'wx',
+        });
+      try {
+        if (spore) {
+          receipt.suite = remains(scene);
+          save('spore', receipt.suite);
+        }
+        save('lettre', receipt);
+      } catch (e) {
+        // CLI prints the recoverable receipt, API still resolves `done`.
+        receipt.erreur = e.message;
+        log('Échec de la prise : ' + e.message);
+      }
     }
     log(`Fin · ${scene.at} fenêtres · ${receipt.sha256} · ${JSON.stringify(receipt.timing)}`);
     finish(receipt);
@@ -243,6 +287,12 @@ export async function openRoom({
     server.once('error', fail);
     server.listen(port, '127.0.0.1', ok);
   });
+  try {
+    if (dir) reserve(dir);
+  } catch (e) {
+    server.close();
+    throw e;
+  }
   origin = `http://127.0.0.1:${server.address().port}`;
   begin = epoch = performance.now();
   log(
@@ -253,7 +303,15 @@ export async function openRoom({
 }
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const args = process.argv.slice(2),
-    opt = (key, d) => (args.includes(key) ? args[args.indexOf(key) + 1] : d);
+    opt = (key, d) => {
+      if (!args.includes(key)) return d;
+      const v = args[args.indexOf(key) + 1];
+      if (!v || v.startsWith('--')) throw Error('Argument manquant : ' + key);
+      return v;
+    };
+  const spore = args.includes('--spore') ? load(opt('--spore')) : undefined;
+  if (spore && (!spore.gestes.length || !args.includes('--prise') || args.includes('--loges')))
+    throw Error('Indiquer une spore non vide et --prise, sans --loges.');
   let models = args.includes('--modeles');
   if (models) {
     console.log('Préparation des deux invitées déjà installées…');
@@ -266,7 +324,8 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     }
   }
   const room = await openRoom({
-    seed: Number(opt('--graine', 53)),
+    spore,
+    seed: args.includes('--graine') ? Number(opt('--graine')) : undefined,
     port: Number(opt('--port', 4163)),
     duration: Number(opt('--secondes', 0)),
     dir: opt('--prise', undefined),
@@ -275,5 +334,10 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   });
   process.once('SIGINT', room.stop);
   process.once('SIGTERM', room.stop);
-  await room.done;
+  const receipt = await room.done;
+  if (receipt.erreur) {
+    console.error(JSON.stringify(receipt));
+    process.exitCode = 1;
+  } else if (receipt.suite)
+    console.log(`${receipt.suite.gestes.length} geste(s) transmis · spore.json`);
 }

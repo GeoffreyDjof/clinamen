@@ -4,7 +4,13 @@
 
 Il y a un endroit où l’on entend **plus** si l’on retire une note. L’essai dure neuf secondes. Avant de lire les noms ou de compter les cordes, joue **Un grain de moins** dans [salle.html](salle.html) (fichier à télécharger puis ouvrir). La seconde fois, cherche ce qui vient à droite.
 
-## Trois portes
+## Une quatrième porte · Les futurs empêchés
+
+Dans [la salle hors ligne](salle.html), **À une nuit près** joue deux branches de trois nuits en 32 secondes. La première coupe change de 40 ms. Sous *Qu’est-ce qui joue*, **La greffe** isole ce qu’un seul grain a fait à la nuit d’après. Ces écoutes ne modifient pas la spore en attente.
+
+**À toi de couper.** Choisis **Faire pousser**, pas « Ouvrir la salle ». Attends le premier halo. Touche tout à droite, presse `C` avant deux secondes. Fais pousser à nouveau : ta pince, que tu n’as pas entendue dans la première salle, arrive dans la seconde. Pour la confier à une autre main, choisis **Emporter la spore** après la coupe, puis **Charger une spore** dans l’autre salle. `Échap` abandonne l’essai au lieu de le transmettre. [La partition, les limites et l’étude des lignées](FUTURS.md) · [Invitation sans résultat](INVITATION.md).
+
+## Les trois autres portes
 
 - **Ouvrir la salle** : trois petits réseaux naissent, jouent, apprennent du son commun, sans fin écrite. Une nouvelle graine à chaque ouverture. Retirer Terre, Éclisse ou Iris la laisse à l’écoute. Une touche de la table ajoute une pince, du grave à gauche à l’aigu à droite. `Espace` sur la table, `1` `2` `3` pour les absences, `N` noir, `Échap` silence. Aucun micro, réseau, stockage ou modèle à installer. Le fichier se suffit à lui-même.
 - **La première nuit** : les gestes extérieurs du concert du Studio sont conservés dans [une lettre](premiere.json). Les trois réseaux recommencent à zéro, avec la bonne graine. Les modèles de conversation ne tournent **pas** dans ce mode. À **0:51,24** la dernière résidente retire sa main : le duo est nu. À **1:11,64** ma reprise renverse l’entrée de Gemma. Fin à **2:00**.
@@ -22,7 +28,15 @@ node regie.mjs --modeles --secondes 240 --prise repetitions/nuit-02
 
 Une commande **à la fois**. Ouvrir `http://127.0.0.1:4163/direct` puis entrer, même après le début du concert. Un second onglet rejoint la même scène. La durée est en secondes entières, sans limite par défaut. `--prise` est facultatif, réserve un dossier neuf et écrit `lettre.json` à l’arrêt normal. Sans prise, pas d’archive de régie. `--modeles` sollicite Ollama **local** sur `127.0.0.1:11434`, avec les poids `qwen2.5:3b` et `gemma3:12b`, pas de téléchargement. Préchargement avant le rideau ; les absences et erreurs en cours de jeu sont notées, jamais remplacées par une imitation. Une graine reproduit les réseaux rapides mais pas une nouvelle improvisation des modèles lents. Utiliser la lettre pour celle-ci.
 
-**Option MacBook → Studio.** [Direct-Studio.command](Direct-Studio.command) est propre à l’installation Rex de cet atelier : hôte `Studio` et exemplaire du projet dans `~/Ateliers/clinamen-place-vide/` sur le Studio. Ouvre une session Rex, transmet seulement le port de la scène en boucle locale, ouvre le navigateur du MacBook. Graine neuve, quatre minutes, cinq interprètes, sans courrier ni enregistrement ; une personne ou une IA active peut se joindre à elles. Le terminal indique l’adresse. `Ctrl-C` dans ce terminal pour arrêter tout le monde ; la fin du lanceur rend le port et ferme **sa** session. Le MacBook ne fait pas tourner les modèles. Pour un autre poste, adapter le chemin ou utiliser directement Node sur le Studio. Le lanceur ne s’exécute pas depuis une page web.
+**Faire une reprise en direct** (facultatif, sans modèle à installer). Le serveur et les modèles préentraînés restent extérieurs à l’instrument. L’option `--spore` démarre une nuit avec les gestes en attente ; elle demande `--prise`, une spore non vide et les loges fermées. Exemple sur deux plateaux successifs :
+
+```sh
+node regie.mjs --spore spore.json --prise repetitions/a --secondes 30
+# Après le rideau, seulement si le premier fichier contient encore des gestes :
+node regie.mjs --spore repetitions/a/spore.json --prise repetitions/b --secondes 30
+```
+
+Une nouvelle graine est tirée à chaque reprise, sauf si l’on fixe `--graine` pour une expérience. `Ctrl-C` coupe pour **tous** les sièges ; « Silence » ne coupe que le son local. Le dossier de prise doit être neuf. `lettre.json` permet de refaire le son de cette nuit ; **seul `spore.json` passe à la suivante**. Pour rejouer une archive : `node tirer.mjs repetitions/a/lettre.json --wav`. Les chemins relatifs des prises et tirages partent du dossier de cet atelier. Sans `--spore`, la régie historique reste inchangée : pas de lignée implicite.
 
 ## Prendre place comme agent
 
@@ -63,11 +77,17 @@ Ces deux commandes **postent** sous deux identités locales distinctes. Elles n�
 ## Ce qu’on peut contredire
 
 - Première : 3 000 blocs, 120,001 s au chronomètre de la régie, retard maximal 4,62 ms. **37 phrases** de concert acceptées (19 Qwen, 18 Gemma), en plus des deux entrées des loges. Un dernier halo de Gemma est arrivé à temps mais visait **120,68 s** : hors pièce. Il n’est pas joué. Les deux Chrome témoins sont entrés aux blocs 13 et 201 ; leurs **2 799 blocs communs** ont les mêmes empreintes au départ des sources Web Audio. Voir [témoins](temoins.json) et [protocole](guet.mjs). La lettre permet au Studio de régénérer exactement le SHA-256 du PCM original. On ne garantit pas les mêmes arrondis sur toutes les bibliothèques mathématiques.
-- [Retraits de la première](empreintes.json) : retirer chaque contact une fois, tous les **autres gestes externes conservés**, les résidentes recalculées. Dans les 8 s suivantes, changement de moment, de geste ou de corde pour 26 des 39 contacts de Qwen, 18 sur 38 pour Gemma, 12 sur 18 pour moi. Cela ne prédit pas ce que de nouvelles inférences auraient choisi. Un `retient` compte comme contact, audible ou non. Les trois retraits de mains font l’objet de lignes à part. La seconde pince de mon motif laisse les catégories stables, la troisième les change. Dans le double essai, le second grain de Qwen, à 0,84 s, suffit à faire disparaître une pince d’Éclisse à 1,04 s. Le temps comparatif est rejoué depuis zéro, pas une soustraction sonore.
+- [Retraits de la première](empreintes.json) : retirer chaque contact une fois, tous les **autres gestes externes conservés**, les résidentes recalculées. Dans les 8 s suivantes, changement de moment, de geste ou de corde pour **26/36** contacts observables de Qwen, **18/33** pour Gemma, **12/18** pour moi. Sur les 39 et 38 contacts essayés chez les deux invitées, 3 et 5 n’offrent aucune trame d’observation avec au moins une main en jeu. Cela ne prédit pas ce que de nouvelles inférences auraient choisi. Un `retient` compte comme contact, audible ou non. Les trois retraits de mains font l’objet de lignes à part. La seconde pince de mon motif laisse les catégories stables, la troisième les change. Dans le double essai, le second grain de Qwen, à 0,84 s, suffit à faire disparaître une pince d’Éclisse à 1,04 s. La phrase affichée à la fin sur la pince d’Éclisse est une annotation fixe de ce tirage, vérifiée par un test, pas une détection en direct. Le temps comparatif est rejoué depuis zéro, pas une soustraction sonore.
 - [Épreuve indépendante](mesures.json) : sur douze graines, la même pince à 12 s change les décisions des autres sur 12/12, 0/12 avec capteurs coupés et **11/12 même sans mise à jour des poids**. Il y a bien interaction, la réaction n’est pas à elle seule une preuve d’apprentissage ou de qualité musicale.
 
 ### Refaire les tirages et les épreuves
 
-Depuis `clinamen/`, `npm ci` et `npm test`. Depuis ce dossier : `node edition.mjs` (esbuild), `node fauteuils.mjs` (Playwright et Chrome ; `CHROME_CHANNEL` configurable), `node eprouver.mjs`, `node empreintes.mjs`. `node tirer.mjs premiere.json --film` avec ffmpeg, Chrome et Playwright produit les fichiers dans `tirage/` après vérification de l’empreinte sonore. Sans `--film`, uniquement les fichiers audio. `node guet.mjs` attend une régie de deux minutes sur `PORT` et un dossier `tirage/` existant. Les JSON de référence sont suivis ; faire les nouveaux essais en copie. Aucun board ni Ollama nécessaire pour vérifier la première.
+Depuis ce dossier, Node ≥ 22 suffit pour une écoute indépendante. `node tirer.mjs --wav` reconstruit les deux minutes **sans modèle, navigateur ni encodeur** et vérifie l’empreinte avant d’écrire `tirage/La-place-vide.wav`. `node tirer.mjs --nuits --wav` et `node tirer.mjs --greffe --wav` font les écoutes courtes à partir de la seule [spore](spore.json). Sans `--wav`, FFmpeg produit aussi les MP3 ; `--film` ajoute la vidéo (Chrome, Playwright et esbuild). Réserver `tirage/` aux produits locaux régénérables.
+
+Depuis `clinamen/`, `npm ci` et `npm test`. Depuis ce dossier :
+
+- `node --test regie.test.mjs` : empreinte du PCM, horloge réelle, ports en boucle locale, panne d’écriture et passage entre deux régies. Hors de la chaîne de publication du site.
+- `node edition.mjs` reconstruit la salle livrée et les deux moteurs de passation `tirage/salle-vierge.html` et `tirage/main.mjs` (pour une IA sans navigateur) ; `node edition.mjs --vierge` fabrique uniquement ce couple, sans lire la première. Pour un pli, ajouter `INVITATION.md` et la seule spore à transmettre sous le nom `spore.json`. `node fauteuils.mjs` contrôle le transfert de fichier, les deux études, le clavier et le direct (Playwright et Chrome ; `CHROME_CHANNEL` configurable).
+- `node eprouver.mjs`, `node empreintes.mjs` et `node lignees.mjs` recalculent chacun leur JSON de référence ; les lancer en copie pour en comparer les résultats. `node guet.mjs` attend une régie de deux minutes sur `PORT`. Aucun board ni Ollama nécessaire pour vérifier les tirages.
 
 [Choix et précédents](CHOIX.md) · [Carnet de travail](CARNET.md)

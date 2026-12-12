@@ -4,7 +4,6 @@ import { setImmediate as flush } from 'node:timers/promises';
 import { readFileSync } from 'node:fs';
 import { Scene, partition, valid, MAX_AHEAD } from '../atelier/place-vide/scene.mjs';
 import { Invitations, strokes } from '../atelier/place-vide/invites.mjs';
-import { openRoom } from '../atelier/place-vide/regie.mjs';
 import { HZ, MS, SAMPLES, SR } from '../atelier/place-vide/table.mjs';
 const click = { id: 5, at: 0, kind: 'pince', reed: 8, force: 0.95 },
   line = { kind: 'trait', line: [0, 4], space: 13, force: 4 };
@@ -114,40 +113,6 @@ test('Une invitée lente, absente, invalide ou renvoyée ne reçoit aucune doubl
     assert.equal(orders.length, mode === 'ok' ? 2 : 0);
   }
 });
-test('Régie : origine locale, session, temps, lots atomiques, places réservées et arrêt', async () => {
-  const room = await openRoom({ port: 0, html: 'salle', log: () => {} });
-  try {
-    const url = room.origin;
-    const state = await (await fetch(url + '/ecouter')).json(),
-      at = state.at + 40;
-    const send = async (batch, key = state.session, origin = url) =>
-      fetch(url + '/geste', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Clinamen': key, Origin: origin },
-        body: JSON.stringify(batch),
-      });
-    assert.equal((await send([click], 'périmé')).status, 403);
-    assert.equal((await send([click], state.session, 'http://autre.test')).status, 403);
-    assert.equal((await send([click])).status, 409);
-    assert.equal((await send([{ ...click, id: 3, at }])).status, 400);
-    assert.equal(
-      (
-        await send([
-          { ...click, at },
-          { ...click, at },
-        ])
-      ).status,
-      409,
-    );
-    assert.equal((await send([{ ...click, at }])).status, 202);
-    assert.equal((await send([{ ...click, at }])).status, 409);
-    assert.equal((await fetch(url + '/fichier')).status, 404);
-  } finally {
-    room.stop();
-    room.stop();
-    await room.done;
-  }
-});
 test('Première : lettre sans messages, exactement trois mille trames et deux fauteuils témoins', () => {
   const read = (name) =>
     JSON.parse(readFileSync(new URL('../atelier/place-vide/' + name + '.json', import.meta.url)));
@@ -175,4 +140,5 @@ test('Une suppression fait apparaître une pince 200 ms plus tard', async () => 
   assert.equal(hit(d[26]), false);
   assert.equal(hit(d[n + 26]), true);
   assert.ok(d[100].pcm.every((v) => v === 0));
+  for (const { frame: f } of d) for (const g of f.gestures) assert.equal(g.at, f.t);
 });

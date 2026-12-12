@@ -1,8 +1,10 @@
 import { Scene, partition } from './scene.mjs';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { HZ } from './table.mjs';
 import assert from 'node:assert/strict';
+const path = process.argv[2] ?? new URL('./premiere.json', import.meta.url);
+const doc = JSON.parse(readFileSync(path));
 const seeds = [7, 11, 19, 23, 31, 43, 53, 71, 83, 97, 109, 127];
 const at = 300;
 const click = { id: 5, at, kind: 'pince', reed: 7, force: 0.87 };
@@ -43,18 +45,17 @@ function ablation(options) {
     rows,
   };
 }
-function receipt(dir) {
-  const doc = JSON.parse(readFileSync(dir));
+function receipt(doc) {
   const hash = createHash('sha256');
-  let a = new Scene(doc.seed),
-    b = new Scene(doc.seed),
+  let a = new Scene(doc.seed, { spore: doc.spore }),
+    b = new Scene(doc.seed, { spore: doc.spore }),
     same = partition(doc.events);
   let missed =
     doc.events.find((g) => g.id === 5 && g.kind !== 'vide') ?? doc.events.find((g) => g.id === 3);
   const less = partition(doc.events.filter((g) => g !== missed));
   let first = null,
     changed = 0,
-    counts = Array(7).fill(0),
+    counts = Array(doc.spore ? 8 : 7).fill(0),
     silences = 0,
     peak = 0,
     power = 0,
@@ -124,9 +125,9 @@ const result = {
   frozen: ablation({ plastic: false }),
 };
 assert.equal(result.deaf.react, 0);
-const path = process.argv[2] || 'premiere.json';
-if (existsSync(path)) result.premiere = receipt(path);
-writeFileSync('mesures.json', JSON.stringify(result, null, 2) + '\n');
+result.premiere = receipt(doc);
+if (!process.argv[2])
+  writeFileSync(new URL('./mesures.json', import.meta.url), JSON.stringify(result, null, 2) + '\n');
 console.log(
   'Modifications des mains rapides (hauteur / geste / frappe) après une pince :',
   Object.entries(result)

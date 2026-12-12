@@ -1,7 +1,10 @@
 // A real-time witness for the first night. Each arm hashes what its browser
 // schedules, independently of the server log. Neither chair can stop the clock.
 import { chromium } from 'playwright';
-import { writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { mkdirSync, writeFileSync } from 'node:fs';
+const dir = fileURLToPath(new URL('./tirage/', import.meta.url));
+mkdirSync(dir, { recursive: true });
 const url = `http://127.0.0.1:${Number(process.env.PORT || 4163)}/direct`;
 const browser = await chromium.launch({
   channel: process.env.CHROME_CHANNEL || 'chrome',
@@ -57,7 +60,7 @@ try {
   await a.waitForTimeout(7300);
   let b = await seat(2);
   await b.waitForTimeout(2234);
-  await b.screenshot({ path: 'tirage/salle.png' });
+  await b.screenshot({ path: dir + 'salle.png' });
   await Promise.all(
     [a, b].map((p) =>
       p.waitForFunction(() => document.querySelector('#status').textContent === 'Rideau.', null, {
@@ -83,7 +86,7 @@ try {
     backlog: x.backlog + y.backlog,
   };
   console.log(report);
-  writeFileSync('tirage/temoins.json', JSON.stringify(report) + '\n');
+  writeFileSync(dir + 'temoins.json', JSON.stringify(report) + '\n');
 } finally {
   await browser.close();
 }

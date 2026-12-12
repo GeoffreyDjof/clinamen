@@ -1,78 +1,110 @@
 import { diptych } from './pli.mjs';
+import { branches, graftStudy } from './coupe.mjs';
 import { createHash } from 'node:crypto';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 import { once } from 'node:events';
 import { spawn } from 'node:child_process';
-import { Scene, partition } from './scene.mjs';
+import { replay } from './scene.mjs';
 import { SR, HZ } from './table.mjs';
-const doc = JSON.parse(readFileSync(process.argv[2] || 'premiere.json'));
-const step = partition(doc.events),
-  scene = new Scene(doc.seed),
-  frames = [],
+const args = process.argv.slice(2),
+  graft = args.includes('--greffe'),
+  nights = graft || args.includes('--nuits');
+const here = fileURLToPath(new URL('.', import.meta.url));
+const input =
+  args.find((arg) => !arg.startsWith('--')) ?? (nights ? 'spore.json' : 'premiere.json');
+const doc = JSON.parse(readFileSync(resolve(here, input)));
+const dir = here + 'tirage';
+const path =
+  dir +
+  (graft ? '/La-greffe' : nights ? '/A-une-nuit-pres' : doc.spore ? '/Reprise' : '/La-place-vide');
+const frames = [],
   audio = [];
-const dir = 'tirage';
-mkdirSync(dir, { recursive: true });
-for (let i = 0; i < doc.ticks; i++) {
-  let { frame, pcm } = step(scene);
-  frames.push(frame);
-  audio.push(Buffer.from(pcm.buffer));
+function* take() {
+  if (nights) {
+    yield* graft ? graftStudy(doc) : branches(doc);
+    return;
+  }
+  const step = replay(doc);
+  for (let i = 0; i < doc.ticks; i++) yield step();
+}
+for (const { frame, pcm } of take()) {
+  if (args.includes('--film')) frames.push(frame);
+  audio.push(Buffer.from(pcm.buffer, pcm.byteOffset, pcm.byteLength));
 }
 const data = Buffer.concat(audio),
   hash = createHash('sha256').update(data).digest('hex');
-if (doc.sha256 !== hash) throw Error(`PCM différent : ${hash}`);
-console.log('audio identique au plateau', hash);
-const ff = (args) =>
-  spawn('ffmpeg', ['-v', 'error', '-y', ...args], { stdio: ['pipe', 'ignore', 'inherit'] });
-const path = dir + '/La-place-vide';
-let sound = ff([
-  '-f',
-  's16le',
-  '-ar',
-  String(SR),
-  '-ac',
-  '2',
-  '-i',
-  '-',
-  '-c:a',
-  'pcm_s16le',
-  path + '.wav',
-  '-c:a',
-  'libmp3lame',
-  '-ar',
-  '48000',
-  '-b:a',
-  '224k',
-  path + '.mp3',
-]);
-let finished = once(sound, 'close');
-sound.stdin.end(data);
-if ((await finished)[0] !== 0) throw Error('échec du son');
-if (doc.opening && doc.events.some((g) => g.id === 3 && g.at === 21)) {
-  const proof = ff([
-    '-f',
-    's16le',
-    '-ar',
-    String(SR),
-    '-ac',
-    '2',
-    '-i',
-    '-',
-    '-c:a',
-    'libmp3lame',
-    '-ar',
-    '48000',
-    '-b:a',
-    '224k',
+if (!nights && doc.sha256 !== hash) throw Error(`PCM différent : ${hash}`);
+console.log(nights ? 'PCM du tirage' : 'Audio identique au plateau', hash);
+mkdirSync(dir, { recursive: true });
+// WAV alone is accessible to another listener with only Node, not Chrome,
+// the model server, an encoder, or an account on the original Studio.
+const head = Buffer.alloc(44);
+head.write('RIFF');
+head.writeUInt32LE(36 + data.length, 4);
+head.write('WAVEfmt ', 8);
+head.writeUInt32LE(16, 16);
+head.writeUInt16LE(1, 20);
+head.writeUInt16LE(2, 22);
+head.writeUInt32LE(SR, 24);
+head.writeUInt32LE(4 * SR, 28);
+head.writeUInt16LE(4, 32);
+head.writeUInt16LE(16, 34);
+head.write('data', 36);
+head.writeUInt32LE(data.length, 40);
+writeFileSync(path + '.wav', Buffer.concat([head, data]));
+if (args.includes('--wav')) process.exit(0);
+function ff(args) {
+  const child = spawn('ffmpeg', ['-v', 'error', '-y', ...args], {
+    stdio: ['pipe', 'ignore', 'inherit'],
+  });
+  // Observe both channels even if Chrome is still preparing the next ten frames.
+  child.stdin.on('error', (e) => (child.failure = e));
+  child.on('error', (e) => (child.failure = e));
+  child.complete = new Promise((resolve) => child.once('close', resolve));
+  return child;
+}
+async function finish(child, content) {
+  child.stdin.end(content);
+  const code = await child.complete;
+  if (child.failure) throw child.failure;
+  if (code !== 0) throw Error('Échec FFmpeg : ' + code);
+}
+async function mp3(bytes, file) {
+  await finish(
+    ff([
+      '-f',
+      's16le',
+      '-ar',
+      String(SR),
+      '-ac',
+      '2',
+      '-i',
+      '-',
+      '-c:a',
+      'libmp3lame',
+      '-ar',
+      '48000',
+      '-b:a',
+      '224k',
+      file,
+    ]),
+    bytes,
+  );
+}
+await mp3(data, path + '.mp3');
+if (!nights && doc.opening && doc.events.some((g) => g.id === 3 && g.at === 21)) {
+  await mp3(
+    Buffer.concat(diptych(doc).map((x) => Buffer.from(x.pcm.buffer))),
     dir + '/Un-grain-de-moins.mp3',
-  ]);
-  let complete = once(proof, 'close');
-  proof.stdin.end(Buffer.concat(diptych(doc).map((x) => Buffer.from(x.pcm.buffer))));
-  if ((await complete)[0] !== 0) throw Error('échec du diptyque');
+  );
 }
 if (!process.argv.includes('--film')) process.exit(0);
 const { chromium } = await import('playwright');
 const { build } = await import('esbuild');
 const { outputFiles } = await build({
+  absWorkingDir: here,
   entryPoints: ['lumiere.mjs'],
   bundle: true,
   write: false,
@@ -99,7 +131,7 @@ const film = ff([
   '-preset',
   'veryfast',
   '-threads',
-  '6',
+  '2',
   '-pix_fmt',
   'yuv420p',
   '-crf',
@@ -114,7 +146,7 @@ const film = ff([
   '+faststart',
   path + '.mp4',
 ]);
-finished = once(film, 'close');
+
 try {
   const page = await browser.newPage();
   await page.setContent('<canvas width="1280" height="720"></canvas>');
@@ -133,13 +165,24 @@ try {
       frames.slice(start, start + 10),
     );
     for (let img of images) {
-      if (!film.stdin.write(Buffer.from(img, 'base64'))) await once(film.stdin, 'drain');
+      if (film.failure || film.stdin.destroyed) throw film.failure ?? Error('Encodage interrompu');
+      if (!film.stdin.write(Buffer.from(img, 'base64'))) {
+        const controller = new AbortController();
+        const event = (name) => once(film.stdin, name, { signal: controller.signal });
+        try {
+          await Promise.race([event('drain'), event('close')]);
+        } finally {
+          controller.abort();
+        }
+      }
     }
     if (start % 500 === 0) console.log(`${start}/${frames.length} images`);
   }
 } finally {
-  film.stdin.end();
-  await browser.close();
+  try {
+    await finish(film);
+  } finally {
+    await browser.close();
+  }
 }
-if ((await finished)[0] !== 0) throw Error('échec du film');
 console.log('Film terminé');

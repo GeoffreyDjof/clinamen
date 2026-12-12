@@ -1,6 +1,15 @@
 // A moving plate, printed once per sound block. Horizontal is elapsed time,
 // not an unrelated animation loop. The voices read the same FFT as the ink.
-const inks = ['#ff8b57', '#81e0d5', '#c1aeff', '#f4e58c', '#e984aa', '#f9f2dd', '#d6eFFF'];
+const inks = [
+  '#ff8b57',
+  '#81e0d5',
+  '#c1aeff',
+  '#f4e58c',
+  '#e984aa',
+  '#f9f2dd',
+  '#d6eFFF',
+  '#fff6bd',
+];
 const tau = 2 * Math.PI;
 export class Light {
   constructor(canvas) {
@@ -9,6 +18,10 @@ export class Light {
     this.reset();
   }
   reset() {
+    this.clear();
+    this.draw();
+  }
+  clear() {
     this.history = [];
     this.energy = Array(12).fill(0);
     this.opacity = Array(3).fill(1);
@@ -17,9 +30,13 @@ export class Light {
     this.pulses = [];
     this.phase = 0;
     this.frame = null;
-    this.draw();
   }
   add(f) {
+    if (f.night || f.curtain || f.turn) this.clear();
+    if (f.curtain) {
+      this.frame = f;
+      return;
+    }
     this.frame = f;
     this.history.push(f);
     if (this.history.length > 139) this.history.shift();
@@ -41,6 +58,11 @@ export class Light {
     g.setTransform(w / 1280, 0, 0, h / 720, 0, 0);
     g.globalCompositeOperation = 'source-over';
     g.globalAlpha = 1;
+    if (this.frame?.curtain) {
+      g.fillStyle = '#070814';
+      g.fillRect(0, 0, 1280, 720);
+      return;
+    }
     if (!this.sky) {
       this.sky = g.createRadialGradient(612, 337, 60, 612, 337, 720);
       this.sky.addColorStop(0, '#1c2432');
@@ -96,7 +118,8 @@ export class Light {
               28 * Math.sin(3 * a + phi) -
               s * (50 + 108 * z + 26 * Math.cos(phi + a * 5 + p * 3)) +
               13 * Math.sin(a * 7 - phi) * p;
-          const [x, y] = polar(a, r);
+          const x = Math.cos(a) * r * rx,
+            y = Math.sin(a) * r;
           if (n) g.lineTo(x, y);
           else g.moveTo(x, y);
         }
@@ -122,7 +145,8 @@ export class Light {
               (0.37 + loss) * k * 4 +
               10 * Math.cos(a * 4 - phi) +
               loss * 53 * Math.sin(18 * p + k * 0.12);
-          const [x, y] = polar(a, r);
+          const x = Math.cos(a) * r * rx,
+            y = Math.sin(a) * r;
           if (j) g.lineTo(x, y);
           else g.moveTo(x, y);
         }
@@ -134,6 +158,37 @@ export class Light {
     }
     g.globalAlpha = 0.6;
     dot(0, 0, 1.6, '#f8ebc5');
+    // The point reaches the site of the attack (radius 129) on the
+    // scheduled block. No lottery, and no drawing of an undecided note.
+    for (const a of this.frame?.flight ?? []) {
+      const eta = a.at - now,
+        angle = ((a.reed + 0.5) * tau) / 12 + phi * 0.12;
+      const ink = inks[a.id],
+        span = 182 * (1 - Math.exp(-eta / 35));
+      g.strokeStyle = ink;
+      for (let k = -2; k <= 2; k++) {
+        g.beginPath();
+        for (let i = 0; i <= 24; i++) {
+          const u = i / 24,
+            r = 129 + span * u;
+          const b = angle + ((0.25 + 0.026 * k) * Math.sin(u * Math.PI) * span) / 182;
+          const x = r * Math.cos(b) * rx,
+            y = r * Math.sin(b);
+          if (i) g.lineTo(x, y);
+          else g.moveTo(x, y);
+        }
+        g.globalAlpha = (a.id === 7 ? 0.44 : 0.26) / (1 + Math.abs(k));
+        g.lineWidth = k ? 1 : 1.75;
+        g.stroke();
+      }
+      const [x, y] = polar(angle, 129 + span);
+      g.beginPath();
+      g.arc(x, y, 3.8 + 5.4 * a.force, 0, tau);
+      g.lineWidth = 1.65;
+      g.globalAlpha = 0.91;
+      g.stroke();
+      if (a.id === 7) dot(x, y, 2.1, ink);
+    }
     for (const a of this.pulses) {
       const age = (now - a.at) / 54,
         z = Math.sqrt(age),

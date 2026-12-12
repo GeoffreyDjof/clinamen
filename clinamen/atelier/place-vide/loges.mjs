@@ -3,13 +3,14 @@
 // gestures cross into the hall. No general channel data goes to a model.
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { MODELS, schema, strokes } from './invites.mjs';
 const [name, thread] = process.argv.slice(2),
   who = ['qwen', 'gemma'].indexOf(name);
 if (who < 0 || !/^\d+$/.test(thread)) throw Error('node loges.mjs qwen|gemma NUMERO_DU_FIL');
 const agent = name + '-place',
-  dir = `repetitions/fil-${thread}`,
+  dir = fileURLToPath(new URL(`./repetitions/fil-${thread}`, import.meta.url)),
   other = who ? 'qwen' : 'gemma';
 const message = async (...args) =>
   JSON.parse(
