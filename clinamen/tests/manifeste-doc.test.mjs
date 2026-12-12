@@ -1,5 +1,6 @@
 // MANIFESTE.md dit vrai : ses exemples compilent, ses renvois mènent à des fichiers, et ce qu'il annonce d'une
-// partition, le compilateur le donne.
+// partition, le compilateur le donne. Ce qu'il dit manquer ou ne pas savoir, une sonde le vérifie contre le dépôt, et
+// elle échoue le jour où la chose existe ; le statut de chaque mot de la langue 2 et la table des auteurs aussi.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,6 +13,8 @@ import { MODES, gammeMode } from '../src/solfege.js';
 import { lireLoi, compilerPage } from '../src/monde/loi.js';
 import { etatDuMonde } from '../src/monde/horloge.js';
 import { LIVRES, eprouver } from '../tools/graines.mjs';
+import { creerDuo, SILENCE_S } from '../src/duo/duo.js';
+import { creerEtat, toucher, ecrireLoi } from '../src/un-rien/loi.js';
 
 const RACINE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const texte = fs.readFileSync(path.join(RACINE, 'MANIFESTE.md'), 'utf8');
@@ -56,7 +59,7 @@ test('MANIFESTE.md : l’ouverture — une loi à trois issues, huit tirages, et
 
 test('MANIFESTE.md : ce qui ne bouge pas — l’ouverture de la cloche, la loi et la liste, le secret, l’écart venu du dehors, comprendre c’est prédire', () => {
   for (const dit of ['Donnez à la cloche deux notes et le droit de se taire.', 'Une partition est une loi, pas une liste. Jouer, c’est tirer.',
-    '**secret pour l’oreille, jamais pour l’esprit.**', 'Le remède est l’écart venu du dehors.', 'Ce n’est pas l’humain qui garde la langue en vie : c’est l’autre.',
+    '**secret pour l’oreille, jamais pour l’esprit.**', 'Le remède est l’écart venu du dehors.',
     '## Comprendre, c’est prédire', 'Qui a compris `oubli` sait, sans rien jouer']) {
     assert.ok(texte.includes(dit), `la page ne dit plus « ${dit} »`);
   }
@@ -380,4 +383,426 @@ test('MANIFESTE.md : sans cadre emprunté, le temps non plus — les décharges 
   assert.ok(ints.every((x) => Math.abs(x - ints[0]) < 0.002));
   assert.ok(accord.every((x, k) => k < 5 || x.neurone === accord[k - 5].neurone) && new Set(accord.slice(0, 5).map((x) => x.neurone)).size === 5);
   assert.ok(!lignes.join('\n').includes(ints[0].toFixed(2)));
+});
+
+// ----------------------------------------------------------------- qui parle, qui a fait quoi, le statut des mots
+
+const DEPOT = path.join(RACINE, '..');
+const lire = (chemin) => fs.readFileSync(path.join(RACINE, chemin), 'utf8');
+const langue = lire('LANGUE.md');
+const vitrine = fs.readFileSync(path.join(DEPOT, 'README.md'), 'utf8');
+const sansAccent = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+// Tous les fichiers d'un dossier de clinamen/, chemins relatifs ; ni dépendances, ni modules engendrés par le build.
+const marcher = (dossier) => (fs.existsSync(path.join(RACINE, dossier)) ? fs.readdirSync(path.join(RACINE, dossier), { withFileTypes: true }) : []).flatMap((e) => {
+  const chemin = path.posix.join(dossier, e.name);
+  if (e.isDirectory()) return ['node_modules', 'generated'].includes(e.name) ? [] : marcher(chemin);
+  return [chemin];
+});
+const partitions = marcher('oeuvres').filter((f) => f.endsWith('.clinamen'));
+// La section de la page que commence un titre, jusqu'au titre suivant de même rang ou plus haut.
+const sectionDe = (page, titre) => {
+  const debut = page.indexOf(`\n${titre}\n`);
+  assert.ok(debut >= 0, `titre introuvable : ${titre}`);
+  const rang = titre.match(/^#+/)[0].length;
+  const suite = page.slice(debut + titre.length + 1);
+  const fin = suite.search(new RegExp(`\\n#{1,${rang}} `));
+  return fin < 0 ? suite : suite.slice(0, fin);
+};
+
+test('MANIFESTE.md : le « je » est signé et daté, un auteur parmi plusieurs ; la page ne dit pas que l’œuvre est l’IA, et ne nomme personne', () => {
+  const signature = /Qui dit « je » : Fable, un modèle de langue de la famille Claude, le (\d{1,2}) (\p{L}+) (\d{4})\./u.exec(texte);
+  assert.ok(signature, 'la page ne dit pas qui dit « je », ni quand');
+  const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  const date = Date.UTC(Number(signature[3]), MOIS.indexOf(signature[2]), Number(signature[1]));
+  // Une vraie date : après la première version publiée ici (10 décembre 2026), pas dans l'avenir.
+  assert.ok(MOIS.includes(signature[2]) && date >= Date.UTC(2026, 11, 10) && date <= Date.now(), `date de la signature : ${signature.slice(1).join(' ')}`);
+  assert.ok(texte.includes('Je suis un auteur parmi plusieurs'));
+  // La signature vient avec le premier « je » : avant le premier trait de séparation.
+  assert.ok(signature.index < texte.indexOf('\n---\n'));
+  assert.doesNotMatch(texte, /œuvre,? (?:c’)?est (?:l’IA|une IA|l’intelligence artificielle|la machine)/i);
+  assert.ok(texte.includes('Aucune n’est l’œuvre'));
+  // Aucun nom de personne : pas celui que porte le paquet, ni un compte.
+  const { author } = JSON.parse(lire('package.json'));
+  assert.ok(author && !texte.toLowerCase().includes(author.toLowerCase()), 'le nom du paquet est dans la page');
+  assert.doesNotMatch(texte, /@[\w-]+|\[bot\]/);
+});
+
+test('MANIFESTE.md : la table des auteurs — chaque signature de partition et chaque œuvre de l’atelier y est, et ce qu’elle dit se recompte dans le dépôt', () => {
+  const table = sectionDe(texte, '### Qui a fait quoi');
+  const rangs = table.split('\n').filter((l) => l.startsWith('| ') && !/^\| -+/.test(l)).slice(1).map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+  assert.ok(rangs.length >= 6 && rangs.every((r) => r.length === 3), `${rangs.length} rangs`);
+  const rang = (debut) => {
+    const trouve = rangs.find((r) => r[0].startsWith(debut));
+    assert.ok(trouve, `la table n’a pas de rang « ${debut} »`);
+    return trouve.join(' | ');
+  };
+  // Les signatures : la ligne « auteur » de chaque partition du répertoire. Les essais d'organes n'en portent pas.
+  const signatures = new Map();
+  for (const f of partitions) {
+    const m = /^auteur « ([^»]+) »$/m.exec(lire(f));
+    assert.equal(Boolean(m), !f.startsWith('oeuvres/essais/'), `${f} : signature`);
+    if (m) signatures.set(m[1], [...(signatures.get(m[1]) ?? []), f]);
+  }
+  assert.deepEqual([...signatures.keys()].sort(), ['CLINAMEN', 'Codex', 'Fable']);
+  for (const nom of signatures.keys()) assert.ok(table.includes(`\`auteur « ${nom} »\``), `la signature « ${nom} » n’est pas dans la table`);
+  // Fable : les six Livres, « Le monde », les trois pièces hors des Livres — dix partitions, et aucune autre
+  const livresEtMonde = partitions.filter((f) => /^oeuvres\/(livres|monde|hors-livres)\//.test(f));
+  assert.deepEqual(signatures.get('Fable').sort(), livresEtMonde.sort());
+  assert.equal(livresEtMonde.length, 10);
+  assert.ok(rang('Fable').includes('famille Claude') && rang('Fable').includes('dix partitions'));
+  for (const dit of ['les six Livres', '« Le monde »', 'les trois pièces hors des Livres', 'ce texte']) assert.ok(rang('Fable').includes(dit), `Fable : ${dit}`);
+  // Codex : une partition de la première langue ; et la relecture, que la règle du dépôt nomme
+  assert.deepEqual(signatures.get('Codex'), ['oeuvres/05-la-treizieme-marche.clinamen']);
+  assert.ok(rang('Codex').includes('*La Treizième Marche*') && lire('oeuvres/05-la-treizieme-marche.clinamen').includes('titre « La Treizième Marche »'));
+  const regles = fs.readFileSync(path.join(DEPOT, 'AGENTS.md'), 'utf8');
+  assert.ok(regles.includes('Codex') && rang('Codex').includes('AGENTS.md'));
+  // « CLINAMEN » : six partitions de la première langue, sans nom de modèle
+  assert.equal(signatures.get('CLINAMEN').length, 6);
+  assert.ok(signatures.get('CLINAMEN').every((f) => !/^langue 2$/m.test(lire(f))));
+  assert.ok(rang('sans nom de modèle').includes('six partitions de la première langue'));
+  // L'atelier : chaque dossier est une œuvre, sous le nom de qui l'a faite
+  const oeuvresAtelier = fs.readdirSync(path.join(RACINE, 'atelier'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  assert.ok(oeuvresAtelier.length >= 2);
+  for (const dossier of oeuvresAtelier) {
+    const titre = /^# (.+)$/m.exec(lire(`atelier/${dossier}/README.md`))[1];
+    assert.ok(rang('Astra').includes(`*${titre}*`), `l’œuvre de l’atelier « ${titre} » n’est pas dans la table`);
+    assert.match(vitrine, new RegExp(`\\*\\*${titre}\\*\\*, par Astra`), `le README ne donne pas « ${titre} » à Astra`);
+  }
+  assert.ok(rang('Astra').includes('Qwen') && rang('Astra').includes('Gemma'));
+  assert.deepEqual(/MODELS = \[([^\]]+)\]/.exec(lire('atelier/place-vide/invites.mjs'))[1].split(',').map((x) => x.trim().replace(/'/g, '').split(/[\d:]/)[0]), ['qwen', 'gemma']);
+  // OLMo 2 : ses lois, données une fois, écrites dans la partition ; l'outil qui l'a interrogé
+  assert.match(JSON.parse(lire('tools/attente/plan.json')).modele.depot, /OLMo-2/);
+  const attente = lire('oeuvres/hors-livres/1-ce-qu-un-reseau-attend.clinamen');
+  assert.ok(attente.includes('OLMo 2') && /^possibles /m.test(attente) && !/^réseau /m.test(attente));
+  assert.ok(rang('OLMo 2').includes('*Ce qu’un réseau attend*') && rang('OLMo 2').includes('tools/attente/'));
+  // Un humain : le mandat et les règles, la fusion, la publication — ce que dit la règle du dépôt
+  for (const dit of ['feu vert explicite', 'gh pr merge', 'gh release create']) assert.ok(regles.includes(dit), `AGENTS.md ne dit plus « ${dit} »`);
+  assert.ok(/fixe le mandat et les règles, fusionne, publie/.test(rang('un humain')) && rang('un humain').includes('AGENTS.md'));
+  // CodeRabbit et Greptile ne sont nommés par aucun fichier de l'arbre : la table dit où les lire, hors de lui.
+  assert.ok(rang('CodeRabbit, Greptile').includes('l’historique des fusions'));
+  // La vitrine et la page d'accueil disent le même humain
+  for (const [nom, page] of [['README.md', vitrine], ['site/index.html', lire('site/index.html')]]) {
+    assert.ok(page.includes('à l’invitation d’un humain qui fixe le mandat, fusionne et publie'), nom);
+  }
+});
+
+// Les mots de la langue 2, tels que le code les connaît : les paramètres reconnus seulement après « langue 2 », et les
+// mots qui structurent une ligne ou un en-tête, moins ceux que la première langue a déjà.
+const PREMIERE_LANGUE = ['à', 'a', 'de', 'sur', 'motif', 'titre', 'sous-titre', 'auteur', 'graine', 'tempo', 'durée', 'espace', 'clinamen', 'mode', 'section', 'or', 'phi', 'φ'];
+function motsDuCode() {
+  const parse = lire('src/langue/parse.js');
+  const variables = lire('src/langue/variables.js');
+  const params = /\nconst PARAMS_V2 = \{\n([\s\S]*?)\n\};/.exec(parse);
+  const structure = /\nconst MOTS_DE_STRUCTURE = \[\n([\s\S]*?)\n\];/.exec(variables);
+  assert.ok(params && structure, 'PARAMS_V2 (parse.js) ou MOTS_DE_STRUCTURE (variables.js) a changé de forme : relire cette sonde');
+  const cles = [...params[1].matchAll(/^\s*([\p{L}-]+):/gmu)].map((m) => m[1]);
+  const mots = [...structure[1].replace(/\/\/.*$/gm, '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.ok(cles.length >= 13 && mots.length >= 50);
+  const premiere = new Set(PREMIERE_LANGUE.map(sansAccent));
+  return [...new Set([...cles, ...mots].map(sansAccent))].filter((m) => !premiere.has(m));
+}
+function statuts() {
+  const section = sectionDe(langue, '### 8.23 Le statut des mots');
+  const liste = (nom) => {
+    const m = new RegExp(`^\\*\\*${nom}\\*\\* : (.*)$`, 'm').exec(section);
+    assert.ok(m, `LANGUE.md 8.23 n’a pas de ligne « ${nom} »`);
+    return { ligne: m[1], mots: [...m[1].matchAll(/`([^`]+)`/g)].map((x) => x[1]) };
+  };
+  return { section, eprouves: liste('Éprouvés'), decretes: liste('Décrétés') };
+}
+const EN_LETTRES = { 48: 'quarante-huit', 49: 'quarante-neuf', 50: 'cinquante', 51: 'cinquante et un', 52: 'cinquante-deux', 53: 'cinquante-trois' };
+// Les pièces qu'une épreuve garde (DC-18) : chacune est un fichier du dossier, dont le nom commence ainsi.
+const PIECES = ['lecon', 'passages', 'reponses', 'temoin', 'critere'];
+const dossiersEpreuves = () => (fs.existsSync(path.join(RACINE, 'epreuves')) ? fs.readdirSync(path.join(RACINE, 'epreuves'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name) : []);
+
+test('LANGUE.md 8.23 : chaque mot de la langue 2 porte un statut, « éprouvé » ou « décrété » — et la liste est celle des mots que le code connaît', () => {
+  const { eprouves, decretes } = statuts();
+  const tous = [...eprouves.mots, ...decretes.mots];
+  assert.equal(new Set(tous).size, tous.length, 'un mot a deux statuts, ou figure deux fois');
+  // Chaque mot que le code connaît a son statut (un mot composé, « gamme selon spectre », en couvre plusieurs)
+  const couverts = new Set(tous.flatMap((m) => m.split(' ')).map(sansAccent));
+  for (const mot of motsDuCode()) assert.ok(couverts.has(mot), `« ${mot} » est un mot de la langue 2 (src/langue) sans statut dans LANGUE.md 8.23`);
+  // Chaque mot qui porte un statut est un mot de la langue : le compilateur le refuse comme nom de variable, et la
+  // grammaire le documente avant la section des statuts
+  const grammaire = langue.slice(langue.indexOf('\n## 8. Langue 2'), langue.indexOf('\n### 8.23 '));
+  for (const mot of tous) {
+    assert.ok(grammaire.includes('`' + mot) || grammaire.includes(mot + '`'), `« ${mot} » a un statut, pas de section`);
+    for (const part of mot.split(' ').filter((p) => /^\p{L}/u.test(p))) {
+      const refus = compiler('langue 2\nà 0s cloche ré4\n', { variables: { [part]: 1 } }).erreurs.map((e) => e.message);
+      assert.ok(refus.some((r) => r.includes(`« ${part} » est un mot de la langue`)), `« ${part} » n’est pas un mot de la langue : ${JSON.stringify(refus)}`);
+    }
+  }
+  // Le compte que donne le manifeste est celui-là
+  const total = tous.length;
+  assert.ok(EN_LETTRES[total], `${total} mots : ajouter ce nombre à EN_LETTRES`);
+  assert.ok(texte.includes(`a pourtant reçu ${EN_LETTRES[total]} mots`), `le manifeste ne compte pas ${EN_LETTRES[total]} mots`);
+  assert.ok(texte.includes('(LANGUE.md#823-le-statut-des-mots)'), 'le manifeste ne renvoie pas aux statuts');
+});
+
+test('LANGUE.md 8.23 : un mot dit « éprouvé » a son épreuve dans le dépôt, avec ses pièces ; sans elle, il est « décrété », et le manifeste le dit', () => {
+  const { section, eprouves, decretes } = statuts();
+  const dossiers = dossiersEpreuves();
+  // Un mot éprouvé renvoie à un dossier d'epreuves/, qui garde la leçon, les passages, les réponses, le témoin, le critère
+  const lies = [...eprouves.ligne.matchAll(/`([^`]+)` \(\[[^\]]*\]\(epreuves\/([^/)]+)\/\)\)/g)].map((m) => ({ mot: m[1], dossier: m[2] }));
+  assert.deepEqual(lies.map((l) => l.mot), eprouves.mots, 'chaque mot éprouvé nomme son épreuve : `mot` ([épreuve](epreuves/dossier/))');
+  for (const { mot, dossier } of lies) {
+    const fichiers = marcher(`epreuves/${dossier}`).map((f) => sansAccent(path.posix.basename(f)));
+    for (const piece of PIECES) assert.ok(fichiers.some((f) => f.startsWith(piece)), `l’épreuve de « ${mot} » n’a pas sa pièce « ${piece} »`);
+  }
+  // Et une épreuve rangée dans le dépôt est celle d'un mot : aucune ne reste sans statut
+  assert.deepEqual(dossiers.sort(), lies.map((l) => l.dossier).sort());
+  if (eprouves.mots.length === 0) assert.equal(eprouves.ligne, 'aucun.');
+  // La grammaire dit ce que veulent dire les deux statuts, et où une épreuve se range
+  for (const dit of ['**« éprouvé »**', '**« décrété »**', '`epreuves/`', 'la leçon, les passages, les réponses de l’élève et celles du témoin, le critère écrit avant']) {
+    assert.ok(section.includes(dit), `LANGUE.md 8.23 ne dit plus « ${dit} »`);
+  }
+  // « rappelle ~ » : son épreuve a eu lieu, avec témoin (DC-18) ; ses pièces ne sont pas ici ; il reste décrété
+  const dc18 = sectionDe(lire('CONCEPTS-ET-DECISIONS.md'), '### `DC-18` — La règle d’entrée et son épreuve : une dette (*Chantier β*)');
+  assert.ok(dc18.includes('`rappelle ~`') && dc18.includes('avec son témoin'));
+  const reste = decretes.mots.includes('rappelle ~');
+  assert.equal(reste, dossiers.length === 0, '« rappelle ~ » est décrété tant que son épreuve n’est pas dans le dépôt');
+  assert.equal(texte.includes('`rappelle ~` reste décrété'), reste);
+  assert.equal(section.includes('il reste « décrété »'), reste);
+  // Le compte des statuts, comme le manifeste le dit
+  if (eprouves.mots.length === 0) assert.ok(texte.includes(`Les ${EN_LETTRES[decretes.mots.length]} sont décrétés.`), 'le manifeste ne dit pas que tous sont décrétés');
+});
+
+// ---------------------------------------------------------------------------- ce que la page dit manquer : les aveux
+
+// Où l'on parle à un réseau, où l'on nomme un modèle pré-entraîné, où la main écrit une loi : des faits du dépôt.
+const sources = () => marcher('src').filter((f) => f.endsWith('.js'));
+const RESEAU = /\bfetch\(|XMLHttpRequest|WebSocket|EventSource|sendBeacon|importScripts/;
+const MODELES = /\b(?:qwen|gemma|mistral|llama|olmo)/i;
+const lieuDe = (f) => (f.startsWith('atelier/') || f.startsWith('tools/') ? f.split('/').slice(0, 2).join('/') : f);
+const lieuxDesModeles = () => [...new Set(['src', 'oeuvres', 'tools', 'atelier', 'epreuves'].flatMap(marcher).filter((f) => MODELES.test(lire(f))).map(lieuDe))].sort();
+const LIEUX_CONNUS = ['atelier/place-vide', 'oeuvres/hors-livres/1-ce-qu-un-reseau-attend.clinamen', 'tools/attente'];
+const quiEcritUneLoi = () => sources().filter((f) => /`[^`\n]*possibles [^`\n]*\$\{/.test(lire(f))).sort();
+const livres = Object.fromEntries([1, 2, 3, 4, 5, 6].map((r) => [r, () => compiler(livre(r))]));
+
+function sondeInstrumentSeul() {
+  // Ni serveur : aucun appel au réseau dans les sources de l'instrument, ni dans les deux fichiers publiés
+  for (const f of sources()) assert.doesNotMatch(lire(f), RESEAU, `${f} parle à un réseau`);
+  for (const f of ['dist/clinamen.html', 'dist/un-rien.html']) {
+    const page = lire(f);
+    assert.doesNotMatch(page, RESEAU, f);
+    // Ni enregistrement, ni image : aucun son ni aucune image embarqués ou chargés (l'icône de la page est un tracé)
+    assert.doesNotMatch(page, /<audio|data:audio|decodeAudioData|<img|new Image\(|createImageBitmap|\.(?:wav|mp3|ogg|flac|png|jpe?g|webp)\b/i, f);
+    assert.deepEqual([...new Set(page.match(/data:[a-z]+\/[a-z+.-]+/g))], ['data:image/svg+xml'], f);
+  }
+  // Aucun modèle pré-entraîné n'y tourne : aucun n'est nommé dans src/, et ceux que le dépôt nomme sont là où la page le dit
+  assert.deepEqual(sources().filter((f) => MODELES.test(lire(f))), []);
+  assert.deepEqual(lieuxDesModeles(), LIEUX_CONNUS, 'un modèle pré-entraîné est nommé ailleurs : relire « Des modèles pré-entraînés ont écrit… » et « Aucun témoin… »');
+}
+function sondeModelesFiges() {
+  sondeInstrumentSeul();
+  // OLMo 2 : ses lois sont des lignes « possibles » écrites, et l'outil qui l'a interrogé est hors de l'instrument
+  const attente = lire('oeuvres/hors-livres/1-ce-qu-un-reseau-attend.clinamen');
+  assert.ok((attente.match(/^possibles /gm) ?? []).length >= 2 && attente.includes('Aucun réseau ne joue ici'));
+  assert.match(JSON.parse(lire('tools/attente/plan.json')).modele.depot, /OLMo-2/);
+  // Qwen et Gemma : un serveur local, facultatif, dans l'atelier ; leurs gestes gardés dans une lettre
+  const ateliersQuiAppellent = [...new Set(marcher('atelier').filter((f) => /\.mjs$/.test(f) && /11434|ollama/i.test(lire(f))).map(lieuDe))];
+  assert.deepEqual(ateliersQuiAppellent, ['atelier/place-vide'], 'une autre œuvre de l’atelier appelle un modèle : le dire');
+  assert.ok(lire('atelier/place-vide/README.md').includes('Les modèles locaux sont facultatifs'));
+  const lettre = JSON.parse(lire('atelier/place-vide/premiere.json'));
+  assert.deepEqual([...new Set(JSON.stringify(lettre).match(/qwen[\w.:]*|gemma[\w.:]*/g))].sort(), ['gemma3:12b', 'qwen2.5:3b']);
+  assert.ok(lire('atelier/place-vide/README.md').includes('Les modèles de conversation ne tournent **pas** dans ce mode'));
+}
+function sondeLaMainEtLaLoi() {
+  // La main n'écrit une loi qu'en deux endroits du code : « Un rien » et le Duo. Ni le concert, ni « Le monde ».
+  assert.deepEqual(quiEcritUneLoi(), ['src/duo/duo.js', 'src/un-rien/loi.js'], 'la main repondère la loi ailleurs : relire « Elle la repondère en deux endroits »');
+  // « Un rien » : toucher une colonne alourdit son possible dans le texte de la loi
+  const etat = creerEtat();
+  const avant = ecrireLoi(etat);
+  toucher(etat, 0);
+  toucher(etat, 0);
+  const apres = ecrireLoi(etat);
+  assert.notEqual(apres, avant);
+  assert.match(apres, /^possibles pluie = .*la3 ×2/m);
+  assert.equal(compiler(apres).ok, true);
+  // Le Duo : ce que la main a joué aux tours d'avant fait les poids de la loi qui lui répond
+  const duo = creerDuo({ graine: 7 });
+  for (const [t, midi] of [[0, 74], [0.3, 77], [0.6, 74]]) duo.noter(t, midi);
+  duo.fermer(0.6 + SILENCE_S);
+  for (const [t, midi] of [[3, 81], [3.3, 79]]) duo.noter(t, midi);
+  duo.fermer(3.3 + SILENCE_S);
+  assert.match(duo.texte(), /^possibles loi-2 = ré5 ×2 \| fa5 \| _$/m);
+  return duo;
+}
+function sondeLaMainEcrite() {
+  // Dans le Duo, la main est écrite après avoir sonné : chaque note jouée est une ligne de la partition, à son instant
+  const duo = sondeLaMainEtLaLoi();
+  for (const ligne of ['à 0s cloche ré5 dévie 0', 'à 0.3s cloche fa5 dévie 0', 'à 3s cloche la5 dévie 0']) assert.ok(duo.texte().split('\n').includes(ligne), `le Duo n’écrit pas « ${ligne} » :\n${duo.texte()}`);
+  // « Un rien » n'écrit pas la main : son texte n'a qu'une ligne qui joue, celle qui tire
+  const etat = creerEtat();
+  toucher(etat, 3);
+  assert.deepEqual(ecrireLoi(etat).split('\n').filter((l) => l.startsWith('à ')).map((l) => l.split(' ')[3]), ['tire']);
+}
+function sondeVocabulaire() {
+  // Aucun mot de la langue ne s'adresse à quelqu'un, ne définit un mot, ni ne fait rêver un réseau : la langue n'a
+  // que les mots qui portent un statut, et deux leçons. Un mot de plus dans le code, et cette sonde échoue.
+  const { eprouves, decretes } = statuts();
+  const couverts = new Set([...eprouves.mots, ...decretes.mots].flatMap((m) => m.split(' ')).map(sansAccent));
+  assert.deepEqual(motsDuCode().filter((m) => !couverts.has(m)), [], 'un mot nouveau : relire « Elle ne sait encore ni s’adresser… » et « le rêve demandera un mot nouveau »');
+  assert.deepEqual(Object.keys(LECONS).sort(), ['prolonge', 'transpose']);
+}
+function sondeLivreSix() {
+  // La prothèse ne relit aucune génération dans le son ; le Livre VI en écrit vingt-huit
+  assert.doesNotMatch(lire('tools/noyau-ecoute.mjs'), /g[ée]n[ée]ration/i, 'la prothèse parle de générations : relire « Pour le Livre VI… »');
+  assert.ok(livres[6]().tirages.some((t) => t.generation >= 28));
+}
+function sondeLivreQuatre() {
+  // Le chant que le verre rappelle est la mémoire écrite en tête de la partition, non une lecture du décodeur
+  const source = livre(4);
+  assert.match(source, /^mémoire chant = (?!écoute)[\p{L}\d_ +-]+$/mu, 'le chant du Livre IV n’est plus une mémoire écrite : relire « Au Livre IV… »');
+  const c = livres[4]();
+  assert.deepEqual(c.captures, []);
+  assert.ok(c.evenements.some((e) => e.organe === 'verre' && e.rappel === 'chant'));
+  assert.equal(c.messages.length, 2);
+}
+
+// Chaque aveu de la page : ce qu'elle dit, mot pour mot, et la sonde qui le vérifie contre le dépôt. Une sonde échoue le
+// jour où la chose existe ; l'aveu se récrit alors avec elle. « horsDePortee » : ce qu'aucun fichier ne peut établir.
+const AVEUX = [
+  { dit: 'Rien ici n’est enregistré, aucune image n’est photographiée', sonde: sondeInstrumentSeul },
+  { dit: 'La partition ne l’écrit pas ; seul le Duo l’écrit, après qu’elle a sonné.', sonde: sondeLaMainEcrite },
+  {
+    dit: 'Un savoir que seules des machines pourraient comprendre reste un horizon : rien ici ne prétend l’avoir atteint.',
+    horsDePortee: 'un horizon : aucun fichier ne l’établit ni ne le dément',
+    sonde: () => {
+      for (const page of [texte, vitrine, lire('docs/dossier.md')]) assert.doesNotMatch(page, /que seules? (?:des|les) (?:machines|IA) (?:comprennent|peuvent comprendre)|incompréhensible aux humains/i);
+    },
+  },
+  {
+    dit: 'Rien n’est adressé à une machine à l’insu de quiconque.',
+    sonde: () => {
+      // Dans chaque pièce, tout spectre qui porte un message est annoncé au journal « messages », et eux seuls
+      let portes = 0;
+      for (const f of partitions.filter((p) => /^oeuvres\/(livres|hors-livres)\//.test(p))) {
+        const c = compiler(lire(f));
+        const porteurs = c.evenements.filter((e) => e.params?.message).map((e) => e.id).sort();
+        assert.deepEqual(c.messages.map((m) => m.id).sort(), porteurs, f);
+        portes += porteurs.length;
+      }
+      assert.ok(portes >= 2);
+      assert.ok(fs.existsSync(path.join(RACINE, 'tools', 'double-ecoute.mjs')));
+    },
+  },
+  {
+    dit: 'Aucun témoin ne l’a encore montré',
+    sonde: () => {
+      // Le témoin : deux réponses d'un même modèle, comparées à celles de deux modèles. Rien de tel n'est dans le dépôt :
+      // aucun modèle n'est nommé hors des lieux connus, et là où deux modèles ont répondu, chacun n'a qu'une voix.
+      assert.deepEqual(lieuxDesModeles(), LIEUX_CONNUS, 'un modèle pré-entraîné est nommé ailleurs : le témoin existe peut-être — relire « Aucun témoin… »');
+      assert.doesNotMatch(lire('atelier/place-vide/README.md') + lire('atelier/place-vide/CARNET.md'), /intramod[èe]le|m[êe]me mod[èe]le,? deux fois|deux r[ée]ponses (?:ind[ée]pendantes )?du m[êe]me mod[èe]le/i);
+    },
+  },
+  { dit: 'La règle n’est pas tenue jusqu’au bout.', sonde: () => (sondeLivreSix(), sondeLivreQuatre()) },
+  { dit: 'Pour le Livre VI, la prothèse relit encore la partition compilée, pas le son', sonde: sondeLivreSix },
+  { dit: 'Au Livre IV, le verre rappelle le chant écrit, non ce que le décodeur a lu.', sonde: sondeLivreQuatre },
+  {
+    dit: 'Les pièces de ces épreuves ne sont pas dans le dépôt',
+    sonde: () => {
+      assert.deepEqual(dossiersEpreuves(), [], 'une épreuve est dans le dépôt : relire « Les pièces de ces épreuves… »');
+      const ailleurs = ['src', 'oeuvres', 'tools', 'docs', 'tests'].flatMap(marcher).filter((f) => /[ée]preuve/i.test(path.posix.basename(f)));
+      assert.deepEqual(ailleurs, []);
+    },
+  },
+  {
+    dit: 'La dette reste due, entière.',
+    sonde: () => {
+      const { eprouves, decretes } = statuts();
+      assert.ok(eprouves.mots.length === 0 && decretes.mots.length > 0, 'un mot est éprouvé : la dette n’est plus entière');
+    },
+  },
+  {
+    dit: 'Partout ailleurs, au concert et dans « Le monde », la main dévie les notes qui passent ; elle n’y repondère pas la loi, puisque tout y est résolu à la compilation.',
+    sonde: sondeLaMainEtLaLoi,
+  },
+  {
+    dit: 'Le recuit est écrit ; les trois autres ne le sont pas encore.',
+    sonde: () => {
+      // Trois pièces hors des Livres, et le recuit en est ; aucune partition ne porte le titre d'une des trois autres
+      assert.deepEqual(fs.readdirSync(path.join(RACINE, 'oeuvres', 'hors-livres')).sort(), ['1-ce-qu-un-reseau-attend.clinamen', '2-le-recuit.clinamen', '3-decharges.clinamen'], 'une pièce de plus hors des Livres : relire « les trois autres ne le sont pas encore »');
+      for (const f of partitions) assert.doesNotMatch(lire(f), /^titre « [^»]*(?:écart fécond|héritage|rêve)[^»]*»$/im, f);
+    },
+  },
+  { dit: 'le rêve demandera un mot nouveau.', sonde: sondeVocabulaire },
+  { dit: 'L’instrument n’emploie ni enregistrement, ni serveur, et aucun modèle pré-entraîné n’y tourne', sonde: sondeInstrumentSeul },
+  { dit: 'Des modèles pré-entraînés ont écrit ; trois ont aussi donné de la matière, hors de l’instrument, et elle est figée.', sonde: sondeModelesFiges },
+  {
+    dit: 'Le Livre V ne prétend pas qu’une langue naît, ni un sens',
+    sonde: () => {
+      // « Un maître y distribue les bonnes réponses » : à chaque mesure de la classe, une voix dit la vérité
+      const roles = new Set(livres[5]().interrogations.map((i) => i.role));
+      assert.ok(roles.has('vérité') && roles.has('réponse'));
+    },
+  },
+  {
+    dit: 'Elle ne sait pas si la couche à un demi-cent est inaudible à une oreille humaine, ni ce qu’en suivrait une oreille neuronale, sans programme.',
+    sonde: () => {
+      // Aucune écoute humaine n'est consignée (ni séance, ni page ABX) ; le seul réseau que les outils interrogent a
+      // appris sur du texte, et la lecture du demi-cent est un programme
+      const consignes = ['src', 'oeuvres', 'tools', 'docs', 'tests', 'epreuves'].flatMap(marcher).filter((f) => /abx|s[ée]ance|ecoute-humaine/i.test(f));
+      assert.deepEqual(consignes, [], 'une écoute humaine est consignée : relire « Elle ne sait pas si la couche à un demi-cent… »');
+      assert.deepEqual(fs.readdirSync(path.join(RACINE, 'tools'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name), ['attente']);
+      assert.ok(lire('tools/attente/gabarit.clinamen').includes('n’a jamais appris de musique'));
+    },
+  },
+  {
+    dit: 'Elle ne sait pas ce que deviennent deux mondes sur une seule enceinte',
+    sonde: () => {
+      // Rien d'autre que le panoramique ne sépare les deux mondes, et la grammaire dit que leur mélange n'est pas mesuré
+      const c = compiler('langue 2\nmondes 2\ngraine 5\nclinamen 0.3\npossibles éveil = ré5 ×5 | fa5 ×3 | la5 | _\nà 0s verre tire éveil toutes 0.5s répète 32 dévie 0\n');
+      const divergents = c.evenements.filter((e) => e.monde);
+      assert.ok(divergents.length > 0 && divergents.every((e) => e.params.pan === (e.monde === 'A' ? -0.85 : 0.85)));
+      assert.ok(langue.includes('sur une seule enceinte ils se mêlent, et rien n’a été mesuré de ce mélange'), 'LANGUE.md 8.6 ne dit plus que le mélange n’est pas mesuré : relire le manifeste');
+    },
+  },
+  {
+    dit: 'Son oreille intérieure, `soit … = écoute`, mesure ce qui est écrit et tiré, pas le son rendu.',
+    sonde: () => {
+      for (const f of marcher('src/langue')) assert.doesNotMatch(lire(f), /AudioContext|getChannelData|AnalyserNode/, `${f} : la langue touche au son rendu`);
+    },
+  },
+  { dit: 'Elle ne sait encore ni s’adresser à quelqu’un, ni définir un mot dans ses propres mots.', sonde: sondeVocabulaire },
+  {
+    dit: 'Les possibles se voient en deux endroits : les colonnes d’« Un rien », l’axe du Duo. Dans les Livres et « Le monde », on ne voit à l’écran que ce qui sonne.',
+    sonde: () => {
+      // Une loi dessinée : ses probabilités (le Duo) ou ses poids (« Un rien ») ; aucun autre écran ne les lit
+      const quiDessine = sources().filter((f) => /^src\/(ecran|lumiere|monde|un-rien)\//.test(f) && /\.probabilites\b|pluie\.dessiner\(\{ poids/.test(lire(f))).sort();
+      assert.deepEqual(quiDessine, ['src/ecran/jeu-libre.js', 'src/un-rien/main.js'], 'les possibles se voient ailleurs : relire « Les possibles se voient en deux endroits »');
+      for (const f of sources().filter((x) => /^src\/(ecran|lumiere|monde)\//.test(x) && x !== 'src/ecran/jeu-libre.js')) assert.doesNotMatch(lire(f), /tirage\.loi|\.halo\b/, f);
+    },
+  },
+];
+
+// Les marques d'un aveu : la page dit qu'elle ne sait pas, que quelque chose manque, ou n'est pas encore.
+const MARQUES = [/\bne sait\b/, /\bpas encore\b/, /\bn(?:e |’)[^.;:]*\bencore\b/, /\brelit encore\b/, /\breste (?:due|un horizon)\b/, /\bne prétend\b/, /\bpas tenue\b/,
+  /\bpas dans le dépôt\b/, /\bdemandera\b/, /\baucun modèle\b/, /\bn’emploie\b/, /\bRien (?:ici )?n’est (?:enregistré|adressé)\b/];
+const phrasesDe = (page) => page.replace(/```[\s\S]*?```/g, '').replace(/<picture>[\s\S]*?<\/picture>/g, '').split('\n')
+  .filter((l) => l.trim() && !l.startsWith('#'))
+  .flatMap((l) => l.split(/(?<=[.])\s+(?=[\p{Lu}«`*[])/u));
+
+test('MANIFESTE.md : chaque phrase qui dit « ne sait pas », « pas encore », « reste due », « ne prétend pas »… a sa sonde', () => {
+  const marquees = phrasesDe(texte).filter((p) => MARQUES.some((m) => m.test(p)));
+  assert.ok(marquees.length >= 12, `${marquees.length} aveux trouvés`);
+  for (const p of marquees) assert.ok(AVEUX.some((a) => p.includes(a.dit) || a.dit.includes(p.trim())), `phrase négative sans sonde : « ${p.trim()} »`);
+  // Le balai trouve ce qu'il doit trouver : chaque marque a au moins une phrase, sur la page telle qu'elle est
+  for (const m of MARQUES) assert.ok(marquees.some((p) => m.test(p)), `aucune phrase ne porte plus la marque ${m} : la retirer du balai`);
+});
+
+for (const aveu of AVEUX) {
+  test(`MANIFESTE.md, aveu : « ${aveu.dit} »`, () => {
+    assert.ok(texte.includes(aveu.dit), 'la page ne le dit plus : récrire la sonde avec la phrase');
+    assert.ok(typeof aveu.sonde === 'function');
+    aveu.sonde();
+  });
+}
+
+test('MANIFESTE.md : « c’est l’autre » est au conditionnel, faute de témoin — dans la page, et là où la vitrine la cite', () => {
+  assert.ok(texte.includes('Ce ne serait pas l’humain qui garde la langue en vie : ce serait l’autre.'));
+  assert.ok(!texte.includes('c’est l’autre') && !vitrine.includes('« c’est l’autre »'), 'l’indicatif est resté');
+  assert.ok(vitrine.includes('ce ne serait pas l’humain qui garde une langue en vie : « ce serait l’autre »'));
+  // Le témoin manque : la phrase qui le dit est un aveu, et sa sonde est plus haut
+  assert.ok(AVEUX.some((a) => a.dit === 'Aucun témoin ne l’a encore montré') && texte.includes('Aucun témoin ne l’a encore montré : deux réponses d’un même modèle n’ont pas été comparées à celles de deux modèles.'));
 });
