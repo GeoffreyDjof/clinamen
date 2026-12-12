@@ -53,7 +53,7 @@ export class JeuSansFin extends Ordonnanceur {
   }
 
   etat() {
-    return etatDuMonde(this.horloge(), this.loi);
+    return this.loi.etat ? this.loi.etat(this.horloge()) : etatDuMonde(this.horloge(), this.loi);
   }
 
   // L'instant audio d'un instant UTC, selon l'ancre.
