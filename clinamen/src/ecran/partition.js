@@ -1,4 +1,4 @@
-// Panneau latéral de la partition vivante (touche P en concert).
+// Panneau latéral de la partition vivante (touche P en concert ; en Jeu libre, la partition du duo qui s'écrit).
 // Surligne chaque ligne qui sonne dans la couleur synesthésique de ses notes et affiche son écart en marge.
 
 import { couleurEvenement } from '../lumiere/synesthesie.js';
@@ -7,25 +7,24 @@ function echapperHtml(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-export function creerPartitionVivante(conteneur, source, { onFermer } = {}) {
+export function creerPartitionVivante(conteneur, source, { onFermer, raccourci = 'P' } = {}) {
   const panneau = document.createElement('aside');
   panneau.className = 'partition-panneau';
   panneau.setAttribute('aria-label', 'Partition vivante');
   panneau.innerHTML = `
     <div class="partition-entete">
       <span>Partition vivante</span>
-      <button type="button" class="cmd-btn" data-fermer>Fermer (P)</button>
+      <button type="button" class="cmd-btn" data-fermer>Fermer (${raccourci})</button>
     </div>
     <div class="partition-corps"></div>
   `;
 
   const corps = panneau.querySelector('.partition-corps');
-  const lignesTexte = String(source || '').split('\n');
   const elementsLignes = new Map();
   const timers = new Map();
+  let lignesTexte = [];
 
-  lignesTexte.forEach((txt, idx) => {
-    const num = idx + 1;
+  function ajouterLigne(txt, num) {
     const row = document.createElement('div');
     const trim = txt.trim();
     let cls = 'part-ligne';
@@ -39,7 +38,10 @@ export function creerPartitionVivante(conteneur, source, { onFermer } = {}) {
     `;
     corps.appendChild(row);
     elementsLignes.set(num, row);
-  });
+  }
+
+  lignesTexte = String(source || '').split('\n');
+  lignesTexte.forEach((txt, idx) => ajouterLigne(txt, idx + 1));
 
   panneau.querySelector('[data-fermer]').addEventListener('click', () => {
     basculer(false);
@@ -90,6 +92,23 @@ export function creerPartitionVivante(conteneur, source, { onFermer } = {}) {
     );
   }
 
+  // Une partition qui grandit (le duo du Jeu libre) : les lignes déjà affichées restent, les nouvelles s'ajoutent
+  // en bas. Un texte qui ne prolonge pas le précédent est réécrit en entier.
+  function ecrire(nouvelleSource) {
+    const nouvelles = String(nouvelleSource || '').replace(/\n$/, '').split('\n');
+    const prolonge = nouvelles.length >= lignesTexte.length && lignesTexte.every((l, i) => l === nouvelles[i]);
+    if (!prolonge) {
+      for (const id of timers.values()) clearTimeout(id);
+      timers.clear();
+      elementsLignes.clear();
+      corps.replaceChildren();
+      lignesTexte = [];
+    }
+    for (let i = lignesTexte.length; i < nouvelles.length; i++) ajouterLigne(nouvelles[i], i + 1);
+    lignesTexte = nouvelles;
+    if (ouvert) corps.scrollTop = corps.scrollHeight;
+  }
+
   function detruire() {
     for (const id of timers.values()) clearTimeout(id);
     timers.clear();
@@ -99,6 +118,7 @@ export function creerPartitionVivante(conteneur, source, { onFermer } = {}) {
   return {
     basculer,
     illuminer,
+    ecrire,
     estOuvert: () => ouvert,
     detruire,
   };

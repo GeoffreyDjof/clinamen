@@ -1,0 +1,273 @@
+{
+  "tickMs": 40,
+  "intervention": {
+    "id": 5,
+    "at": 300,
+    "kind": "pince",
+    "reed": 7,
+    "force": 0.87
+  },
+  "window": "8 s",
+  "hearing": {
+    "react": 12,
+    "changed": 193,
+    "rows": [
+      {
+        "seed": 7,
+        "first": 14,
+        "changed": 23,
+        "total": 27
+      },
+      {
+        "seed": 11,
+        "first": 34,
+        "changed": 23,
+        "total": 26
+      },
+      {
+        "seed": 19,
+        "first": 1,
+        "changed": 16,
+        "total": 20
+      },
+      {
+        "seed": 23,
+        "first": 14,
+        "changed": 1,
+        "total": 16
+      },
+      {
+        "seed": 31,
+        "first": 88,
+        "changed": 4,
+        "total": 19
+      },
+      {
+        "seed": 43,
+        "first": 4,
+        "changed": 4,
+        "total": 14
+      },
+      {
+        "seed": 53,
+        "first": 2,
+        "changed": 23,
+        "total": 29
+      },
+      {
+        "seed": 71,
+        "first": 99,
+        "changed": 12,
+        "total": 21
+      },
+      {
+        "seed": 83,
+        "first": 8,
+        "changed": 22,
+        "total": 25
+      },
+      {
+        "seed": 97,
+        "first": 6,
+        "changed": 22,
+        "total": 26
+      },
+      {
+        "seed": 109,
+        "first": 19,
+        "changed": 24,
+        "total": 28
+      },
+      {
+        "seed": 127,
+        "first": 3,
+        "changed": 19,
+        "total": 23
+      }
+    ]
+  },
+  "deaf": {
+    "react": 0,
+    "changed": 0,
+    "rows": [
+      {
+        "seed": 7,
+        "first": null,
+        "changed": 0,
+        "total": 14
+      },
+      {
+        "seed": 11,
+        "first": null,
+        "changed": 0,
+        "total": 13
+      },
+      {
+        "seed": 19,
+        "first": null,
+        "changed": 0,
+        "total": 13
+      },
+      {
+        "seed": 23,
+        "first": null,
+        "changed": 0,
+        "total": 16
+      },
+      {
+        "seed": 31,
+        "first": null,
+        "changed": 0,
+        "total": 16
+      },
+      {
+        "seed": 43,
+        "first": null,
+        "changed": 0,
+        "total": 12
+      },
+      {
+        "seed": 53,
+        "first": null,
+        "changed": 0,
+        "total": 13
+      },
+      {
+        "seed": 71,
+        "first": null,
+        "changed": 0,
+        "total": 16
+      },
+      {
+        "seed": 83,
+        "first": null,
+        "changed": 0,
+        "total": 13
+      },
+      {
+        "seed": 97,
+        "first": null,
+        "changed": 0,
+        "total": 14
+      },
+      {
+        "seed": 109,
+        "first": null,
+        "changed": 0,
+        "total": 16
+      },
+      {
+        "seed": 127,
+        "first": null,
+        "changed": 0,
+        "total": 14
+      }
+    ]
+  },
+  "frozen": {
+    "react": 11,
+    "changed": 143,
+    "rows": [
+      {
+        "seed": 7,
+        "first": 40,
+        "changed": 19,
+        "total": 25
+      },
+      {
+        "seed": 11,
+        "first": 4,
+        "changed": 21,
+        "total": 26
+      },
+      {
+        "seed": 19,
+        "first": 2,
+        "changed": 15,
+        "total": 23
+      },
+      {
+        "seed": 23,
+        "first": 2,
+        "changed": 4,
+        "total": 20
+      },
+      {
+        "seed": 31,
+        "first": 8,
+        "changed": 11,
+        "total": 22
+      },
+      {
+        "seed": 43,
+        "first": 4,
+        "changed": 3,
+        "total": 15
+      },
+      {
+        "seed": 53,
+        "first": 3,
+        "changed": 26,
+        "total": 30
+      },
+      {
+        "seed": 71,
+        "first": 14,
+        "changed": 3,
+        "total": 18
+      },
+      {
+        "seed": 83,
+        "first": 4,
+        "changed": 21,
+        "total": 24
+      },
+      {
+        "seed": 97,
+        "first": 38,
+        "changed": 6,
+        "total": 15
+      },
+      {
+        "seed": 109,
+        "first": null,
+        "changed": 0,
+        "total": 17
+      },
+      {
+        "seed": 127,
+        "first": 14,
+        "changed": 14,
+        "total": 20
+      }
+    ]
+  },
+  "premiere": {
+    "counts": [
+      46,
+      73,
+      54,
+      39,
+      38,
+      18,
+      0
+    ],
+    "silences": 0,
+    "sha256": "9d69c774f6af83201d064151cdbd3444aa60fd50ba47302d298e9c7369447822",
+    "peak": 0.620819091796875,
+    "rms": 0.07985845413762023,
+    "accepted": 37,
+    "missed": {
+      "at": 357,
+      "id": 5,
+      "kind": "pince",
+      "reed": 10,
+      "force": 0.93
+    },
+    "first": null,
+    "changed": 0,
+    "awayFrames": 1387,
+    "loss": 0.07373512120153265,
+    "zeroBaseline": 0.13896010582382246
+  }
+}

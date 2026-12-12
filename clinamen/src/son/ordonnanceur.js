@@ -169,6 +169,15 @@ export class Ordonnanceur {
     return prets;
   }
 
+  // La pièce a tout joué : le tic s'arrête, et ce qui sonne encore sonne jusqu'au bout (« arreter », lui, coupe tout).
+  // Le temps de la pièce continue de courir ; « arreter » reste possible ensuite.
+  reposer() {
+    if (this.timer !== null) {
+      clearInterval(this.timer);
+      this.timer = null;
+    }
+  }
+
   arreter() {
     this.enCours = false;
     this.enPause = false;

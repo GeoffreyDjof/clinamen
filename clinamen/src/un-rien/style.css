@@ -1,0 +1,119 @@
+/* « Un rien » : la palette de la page d'accueil — ivoire sur noir, or pour l'écart. */
+:root {
+  color-scheme: dark;
+  --fond: #050508;
+  --ivoire: #ede6d6;
+  --doux: rgba(237, 230, 214, 0.7);
+  --faible: rgba(237, 230, 214, 0.42);
+  --ligne: rgba(237, 230, 214, 0.16);
+  --or: #e5c687;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--fond);
+  color: var(--ivoire);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+#pluie {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: crosshair;
+}
+/* Le texte se pose sur la pluie sans la prendre à la main : seules les deux portes se touchent. */
+.tete, .geste, .verso { position: fixed; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.tete {
+  top: max(1.1rem, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  padding: 0 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1.6rem;
+}
+h1 { margin: 0; font-weight: 400; font-size: 1rem; letter-spacing: 0.34em; text-transform: uppercase; color: var(--doux); white-space: nowrap; }
+.mot {
+  margin: 0;
+  min-width: 0;
+  font-size: 1rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--or);
+  overflow-wrap: anywhere;
+}
+.geste {
+  left: 0;
+  right: 0;
+  bottom: max(2.2rem, env(safe-area-inset-bottom));
+  margin: 0;
+  padding: 0 1.2rem;
+  text-align: center;
+  font-style: italic;
+  color: var(--doux);
+  text-shadow: 0 0 0.6rem var(--fond), 0 0 0.3rem var(--fond);
+  transition: opacity 0.8s;
+}
+.geste.passe { opacity: 0; }
+.verso {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.4rem 1.2rem max(1.2rem, env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgba(5, 5, 8, 0.94) 62%, rgba(5, 5, 8, 0));
+}
+.verso[hidden] { display: none; }
+.loi {
+  margin: 0 auto;
+  max-width: 46rem;
+  padding-left: 0.9rem;
+  border-left: 2px solid var(--or);
+  font-family: var(--mono);
+  font-size: clamp(0.68rem, 2.9vw, 0.86rem);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.portes {
+  margin: 1rem auto 0;
+  max-width: 46rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.8rem;
+}
+.portes > * {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--or);
+  background: var(--fond);
+  color: var(--or);
+  font: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.portes > *:hover, .portes > *:focus-visible { background: var(--or); color: var(--fond); outline: none; }
+.avis { margin: 0.8rem auto 0; max-width: 46rem; font-size: 0.9rem; font-style: italic; color: var(--doux); }
+.avis[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .geste, .portes > * { transition: none; }
+}

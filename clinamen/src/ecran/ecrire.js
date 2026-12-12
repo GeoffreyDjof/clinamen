@@ -10,11 +10,25 @@ import { HORS_LIVRES } from '../generated/hors-livres.js';
 import { CLOCHE } from './cloche.js';
 
 const CLE_STOCKAGE = 'clinamen.ecrire.source';
+// La partition qui était sauvegardée ici avant qu'une autre page (« Un rien ») n'y dépose la sienne.
+const CLE_PRECEDENTE = 'clinamen.ecrire.precedente';
+const ID_PRECEDENTE = 'precedente';
 
-// Ce que « Charger… » propose, par groupes : la cloche d'abord, puis les lois (langue 2), puis les listes (première langue).
-function groupesACharger(oeuvres) {
+function lirePrecedente() {
+  try {
+    return localStorage.getItem(CLE_PRECEDENTE) || null;
+  } catch {
+    return null;
+  }
+}
+
+// Ce que « Charger… » propose, par groupes : la cloche d'abord (et la partition précédente, s'il y en a une), puis
+// les lois (langue 2), puis les listes (première langue).
+function groupesACharger(oeuvres, precedente) {
+  const pourCommencer = [{ id: 'cloche', titre: 'La cloche — quatre lignes, huit tirages', source: CLOCHE }];
+  if (precedente) pourCommencer.push({ id: ID_PRECEDENTE, titre: 'La partition précédente', source: precedente });
   return [
-    { etiquette: 'Pour commencer', partitions: [{ id: 'cloche', titre: 'La cloche — quatre lignes, huit tirages', source: CLOCHE }] },
+    { etiquette: 'Pour commencer', partitions: pourCommencer },
     { etiquette: 'Les Six Livres', partitions: LIVRES.map((l) => ({ id: `livre:${l.id}`, titre: `Livre ${['I', 'II', 'III', 'IV', 'V', 'VI'][l.rang - 1] || l.rang} — ${l.titre}`, source: l.source })) },
     { etiquette: 'Hors des Livres', partitions: HORS_LIVRES.map((p) => ({ id: `hors:${p.id}`, titre: p.titre, source: p.source })) },
     { etiquette: 'Avant la loi — première langue', partitions: oeuvres.map((o) => ({ id: `oeuvre:${o.id}`, titre: o.titre, source: o.source })) },
@@ -64,7 +78,7 @@ export function monterEcrire(conteneur, app, { source: sourceInitiale = null } =
 
   textarea.value = depart;
   const aCharger = new Map();
-  for (const groupe of groupesACharger(app.oeuvres)) {
+  for (const groupe of groupesACharger(app.oeuvres, lirePrecedente())) {
     const og = document.createElement('optgroup');
     og.label = groupe.etiquette;
     for (const p of groupe.partitions) {
@@ -213,7 +227,24 @@ export function monterEcrire(conteneur, app, { source: sourceInitiale = null } =
     const o = aCharger.get(select.value);
     if (o) {
       arreterLecture();
-      textarea.value = o.source;
+      let source = o.source;
+      if (o.id === ID_PRECEDENTE) {
+        // La partition précédente revient, et celle qu'elle remplace prend sa place : rien ne se perd. Si celle-ci
+        // ne peut pas être mise de côté (stockage plein), la précédente n'est pas chargée : elle l'écraserait.
+        source = lirePrecedente() ?? o.source;
+        try {
+          if (textarea.value && textarea.value !== source) localStorage.setItem(CLE_PRECEDENTE, textarea.value);
+        } catch {
+          statutEl.textContent = '';
+          const d = document.createElement('div');
+          d.className = 'ecrire-avert';
+          d.textContent = 'La partition en cours n’a pas pu être mise de côté : la précédente n’est pas chargée. Téléchargez d’abord la partition en cours.';
+          statutEl.appendChild(d);
+          select.value = '';
+          return;
+        }
+      }
+      textarea.value = source;
       sauvegarder();
       afficherStatutOk(`Partition « ${o.titre} » chargée.`);
     }

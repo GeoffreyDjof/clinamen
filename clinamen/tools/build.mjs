@@ -153,6 +153,44 @@ async function genererReleves() {
   return compactes.length;
 }
 
+// Un fichier autonome : le gabarit HTML, où la feuille de style et le module d'entrée (chemins relatifs à la racine,
+// tels que le gabarit les nomme) sont remplacés par leur contenu. Un gabarit qui ne les nomme pas est une erreur :
+// la page publiée chargerait src/, qui n'est pas publié.
+async function construirePage({ entree, gabarit, style, idStyle, sortie, version }) {
+  const result = await esbuild.build({
+    entryPoints: [path.join(ROOT, entree)],
+    bundle: true,
+    format: 'iife',
+    minify: true,
+    target: ['es2022'],
+    write: false,
+    define: {
+      __CLINAMEN_VERSION__: JSON.stringify(version),
+    },
+  });
+
+  const jsCode = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+  const cssPath = path.join(ROOT, style);
+  const cssCode = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, 'utf8') : '';
+  const template = fs.readFileSync(path.join(ROOT, gabarit), 'utf8');
+  const enUrl = (chemin) => chemin.split(path.sep).join('/');
+  const litteral = (texte) => texte.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+  const lienStyle = new RegExp(`<link\\s+rel="stylesheet"\\s+href="${litteral(enUrl(style))}"\\s*\\/?>`);
+  const baliseScript = new RegExp(`<script\\s+type="module"\\s+src="${litteral(enUrl(entree))}"><\\/script>`);
+  for (const [quoi, motif] of [['sa feuille de style', lienStyle], ['son module d’entrée', baliseScript]]) {
+    if (!motif.test(template)) throw new Error(`${gabarit} ne nomme pas ${quoi} (${motif.source})`);
+  }
+
+  const html = template
+    .replace(lienStyle, () => `<style id="${idStyle}">\n${cssCode}\n</style>`)
+    .replace(baliseScript, () => `<script>\n${jsCode}\n</script>`);
+
+  fs.mkdirSync(DIST_DIR, { recursive: true });
+  const chemin = path.join(DIST_DIR, sortie);
+  fs.writeFileSync(chemin, html, 'utf8');
+  return { chemin, tailleKo: (Buffer.byteLength(html, 'utf8') / 1024).toFixed(1) };
+}
+
 async function build() {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const oeuvres = genererOeuvres();
@@ -161,39 +199,27 @@ async function build() {
   genererMonde();
   const reponses = await genererReleves();
 
-  const result = await esbuild.build({
-    entryPoints: [path.join(ROOT, 'src', 'main.js')],
-    bundle: true,
-    format: 'iife',
-    minify: true,
-    target: ['es2022'],
-    write: false,
-    define: {
-      __CLINAMEN_VERSION__: JSON.stringify(pkg.version),
-    },
+  // L'instrument, puis « Un rien » : deux points d'entrée du même src/, deux fichiers autonomes.
+  const instrument = await construirePage({
+    entree: path.join('src', 'main.js'),
+    gabarit: 'index.html',
+    style: path.join('src', 'ecran', 'style.css'),
+    idStyle: 'clinamen-style',
+    sortie: 'clinamen.html',
+    version: pkg.version,
   });
+  const distPath = instrument.chemin;
+  console.log(`Build OK : ${oeuvres.length} œuvre(s), ${livres.length} Livre(s), ${horsLivres.length} hors des Livres, ${reponses} réponse(s) des relèves → dist/clinamen.html (${instrument.tailleKo} Ko)`);
 
-  const jsCode = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
-  const cssPath = path.join(ROOT, 'src', 'ecran', 'style.css');
-  const cssCode = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, 'utf8') : '';
-  const template = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-
-  let html = template
-    .replace(
-      /<link\s+rel="stylesheet"\s+href="src\/ecran\/style\.css"\s*\/?>/,
-      () => `<style id="clinamen-style">\n${cssCode}\n</style>`
-    )
-    .replace(
-      /<script\s+type="module"\s+src="src\/main\.js"><\/script>/,
-      () => `<script>\n${jsCode}\n</script>`
-    );
-
-  fs.mkdirSync(DIST_DIR, { recursive: true });
-  const distPath = path.join(DIST_DIR, 'clinamen.html');
-  fs.writeFileSync(distPath, html, 'utf8');
-
-  const tailleKo = (Buffer.byteLength(html, 'utf8') / 1024).toFixed(1);
-  console.log(`Build OK : ${oeuvres.length} œuvre(s), ${livres.length} Livre(s), ${horsLivres.length} hors des Livres, ${reponses} réponse(s) des relèves → dist/clinamen.html (${tailleKo} Ko)`);
+  const unRien = await construirePage({
+    entree: path.join('src', 'un-rien', 'main.js'),
+    gabarit: 'un-rien.html',
+    style: path.join('src', 'un-rien', 'style.css'),
+    idStyle: 'un-rien-style',
+    sortie: 'un-rien.html',
+    version: pkg.version,
+  });
+  console.log(`Build OK : « Un rien » → dist/un-rien.html (${unRien.tailleKo} Ko)`);
 
   const editionIdx = process.argv.indexOf('--edition');
   if (editionIdx !== -1 && process.argv[editionIdx + 1]) {

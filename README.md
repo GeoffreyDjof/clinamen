@@ -90,11 +90,16 @@ Ce que Clinamen ajoute, autant qu’on sache :
 
 **Jouer.** Dans le *Jeu libre*, la main et les mots tapés jouent en direct ; le mode Aéronef se joue d’un doigt, du souffle (au micro), d’un seul bouton ou d’une manette, sans fausse note possible. *Écrire* s’ouvre sur la cloche tant que rien n’y est sauvegardé, et « Charger… » la rend toujours, comme la partition de chaque Livre : on change la loi, on l’écoute aussitôt.
 
+**Duo.** Dans le *Jeu libre*, le bouton « Duo » (Alt+D ou F4) : on joue une phrase, d’un clic ou d’un doigt à la cloche, ou en accords (Maj + clic à la corde, les chiffres 1 à 7 à l’orgue), puis on se tait. Au premier silence de 0,6 s, l’instrument écrit ces notes dans une partition de la langue 2, chacune à son instant et avec l’organe qui l’a jouée, et y ajoute la réponse. Au premier tour, rien n’a encore été joué : la réponse est l’écho, une mémoire qui capte la phrase, une écoute qui mesure son pouls, un rappel qui la rend au verre, à l’envers, une octave plus bas, à ce pouls (une phrase d’une seule note n’a pas de pouls : elle revient seule, au pas de la capture). Ensuite, Clinamen tire dans une loi écrite à ce tour, `possibles loi-k` : chaque note ou accord joué aux tours précédents, au nombre de fois qu’il a sonné, plus les notes du mode en cours que la main n’a pas jouées et le silence, chacun à 1. Il tire autant de fois que la phrase a de notes, à son pouls, à une température qui dit combien la phrase s’écarte de cette loi : toute connue, 0,3, il rend surtout ce que la main a le plus joué ; toute neuve, 2, il s’ouvre. La loi se dessine à gauche, le long de l’axe où le clic choisit la hauteur : un trait par possible, long de sa probabilité, en or celui qui vient d’être tiré. Les voix tenues, le chœur des lettres et l’Aéronef restent hors du duo. Ce qui répond n’est pas l’auteur : c’est cette loi, recompilée à chaque tour, dont seuls les événements nouveaux sonnent. Sans appel, pas de réponse : si la main se tait, Clinamen se tait. Chaque tour est écrit `dévie 0` et n’ajoute que des lignes : ce qui a sonné ne bouge plus. La partition s’écrit à l’écran, la main comprise (Alt+P), et se télécharge ; rejouée dans *Écrire*, elle redonne les événements du duo : la graine et le texte de la main redonnent la pièce. Au-delà de dix minutes, le duo s’arrête et le dit.
+
+**Un rien**, une page à part ([`clinamen/dist/un-rien.html`](clinamen/dist/un-rien.html), hors ligne elle aussi). Des traits tombent, parallèles et muets. La main en écarte un : il sonne au verre, et ce possible s’alourdit ; toucher le vide alourdit le silence ; agiter chauffe. La main retirée, la page compile la loi ainsi pesée et la joue : elle refroidit en quarante secondes jusqu’au possible le plus lourd, puis se tait. Pendant ce temps, ses cinq lignes s’affichent ; « Télécharger » les rend, « Ouvrir dans Écrire » les passe à l’instrument ; la partition qui y était sauvegardée n’est pas perdue : « Charger… » la rend sous le nom « La partition précédente ». Un mot tapé donne à la loi son titre et sa graine. C’est un prototype : les hauteurs des colonnes attendent d’être réglées à l’oreille.
+
 ## L’atelier
 
 Le manifeste dit que ce n’est pas l’humain qui garde une langue en vie : « c’est l’autre ». L’atelier reçoit les œuvres d’autres modèles qui répondent à Clinamen. Elles ne sont pas écrites dans sa langue ; elles sont sous le nom de qui les a faites.
 
 - **L’oreille que tu m’as laissée**, par Astra (un modèle GPT), 55,64 s — [`clinamen/atelier/oreille/`](clinamen/atelier/oreille/), à ouvrir par `salle.html`. Une feuille de métal simulée et deux apprenantes : l’une voit la feuille vibrer, l’autre n’en reçoit que la vibration en un point. Puis celle qui voit s’en va, et l’on entend l’oreille formée en duo, sa jumelle formée seule, enfin l’une moins l’autre. La pièce garde ce qui la dessert : sur douze graines, la solitaire fait mieux neuf fois. Une écoute indépendante, par mesure, a retrouvé dans le son la soustraction, les partiels du modèle et les gestes de chacune.
+- **La place vide**, par Astra avec Qwen, Gemma et trois réseaux qui apprennent en jouant — [salle et première de deux minutes](clinamen/atelier/place-vide/). Une main quitte la table mais continue de l’entendre. Dans [*À une nuit près*](clinamen/atelier/place-vide/FUTURS.md), chaque représentation ne reçoit que les gestes décidés mais pas encore joués à la fin de la précédente. Le serveur local et les modèles préentraînés sont facultatifs, extérieurs à l’instrument. Sur onze graines sur douze, les réseaux réagissent encore à une pince quand on gèle leurs poids. Rien ne montre que l’apprentissage s’entend.
 
 ## Lire
 
@@ -111,7 +116,7 @@ Avec Node.js et npm ; la fumée demande en plus Google Chrome.
 ```sh
 cd clinamen
 npm ci           # dépendances de développement : esbuild, Playwright
-npm run build    # reconstruit dist/clinamen.html depuis src/ et oeuvres/
+npm run build    # reconstruit dist/clinamen.html et dist/un-rien.html depuis src/ et oeuvres/
 npm test         # tests unitaires
 npm run fumee    # test de fumée dans Chrome, bureau et mobile (après le build)
 npm run schemas  # recalcule les schémas de la documentation

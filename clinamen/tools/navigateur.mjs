@@ -14,6 +14,8 @@ export async function ouvrirClinamen({
   exigerWebGL2 = false,
   viewport = { width: 1280, height: 720 },
   avantChargement = null,
+  // Le nom de l'objet que la page pose sur « window » une fois chargée (« Un rien » pose UN_RIEN).
+  api = 'CLINAMEN',
 } = {}) {
   // Playwright est une dépendance de développement (npm install) ; chargé seulement quand on ouvre Chrome.
   const { chromium } = require('playwright');
@@ -70,11 +72,11 @@ export async function ouvrirClinamen({
       }
 
       await page.goto(url, { waitUntil: 'load' });
-      const okApi = await page.evaluate(() => Boolean(window.CLINAMEN));
+      const okApi = await page.evaluate((nom) => Boolean(window[nom]), api);
       if (!okApi) {
         const msg = erreursConsole.length
-          ? `Erreur de chargement clinamen.html : ${erreursConsole.join(' | ')}`
-          : 'window.CLINAMEN absent après chargement';
+          ? `Erreur de chargement ${path.basename(fichierHtml)} : ${erreursConsole.join(' | ')}`
+          : `window.${api} absent après chargement`;
         await browser.close();
         throw new Error(msg);
       }

@@ -1,0 +1,1567 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0c15" />
+    <title>La place vide · Clinamen</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --paper: #f0e9da;
+        --ink: #0a0c15;
+        --line: #3e424b;
+        --sage: #91decf;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--paper);
+        background: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1180px;
+        padding: 22px 4vw;
+        margin: auto;
+      }
+      header,
+      .row,
+      .foot,
+      nav,
+      .hands {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      small,
+      .rubric,
+      time,
+      summary {
+        font:
+          12px/1.6 ui-monospace,
+          monospace;
+        letter-spacing: 0.08em;
+      }
+      h1 {
+        font:
+          italic 400 clamp(36px, 5vw, 63px)/1.12 Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        margin: 0.1em 0;
+      }
+      p {
+        margin: 0.65em 0;
+        max-width: 72ch;
+      }
+      header {
+        margin-bottom: 16px;
+      }
+      .rubric {
+        color: var(--sage);
+        text-transform: uppercase;
+      }
+      time {
+        font-size: 15px;
+      }
+      canvas {
+        display: block;
+        width: min(100%, 110.22svh);
+        height: auto;
+        margin: auto;
+        object-fit: contain;
+        touch-action: manipulation;
+        cursor: crosshair;
+      }
+      figure {
+        position: relative;
+        margin: 0;
+        background: #090a14;
+        overflow: hidden;
+      }
+      figure.blind {
+        background: black;
+      }
+      figure.blind canvas {
+        visibility: hidden;
+      }
+      .row,
+      nav {
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      nav {
+        margin: 17px 0 11px;
+      }
+      button {
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 10px 17px;
+        color: inherit;
+        font: inherit;
+        line-height: 1.25;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      button:enabled:hover,
+      button[aria-pressed='true'] {
+        border-color: var(--sage);
+        color: var(--sage);
+      }
+      button:focus-visible,
+      canvas:focus-visible {
+        outline: 2px solid var(--sage);
+        outline-offset: 3px;
+      }
+      button.primary,
+      button.primary:enabled:hover {
+        background: var(--paper);
+        color: #14131c;
+        border-color: var(--paper);
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: default;
+      }
+      #stop {
+        margin-left: auto;
+      }
+      #status {
+        color: #d8d5ce;
+        min-height: 1.6em;
+        margin: 8px 0 14px;
+      }
+      .hands {
+        gap: 7px;
+      }
+      .hands button {
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 4px 12px;
+        border-radius: 4px;
+        flex: 1;
+        white-space: nowrap;
+        min-width: 105px;
+      }
+      i {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        margin-right: 7px;
+        background: var(--c);
+      }
+      .hands [aria-pressed='true'] i {
+        background: none;
+        box-shadow: 0 0 0 1px var(--c);
+      }
+      .foot {
+        padding: 10px 0 8px;
+      }
+      details {
+        margin-top: 15px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        color: #bfc3cf;
+      }
+      summary {
+        cursor: pointer;
+      }
+      small {
+        color: #b6bcc8;
+      }
+      a {
+        color: inherit;
+      }
+      kbd {
+        font-size: 0.92em;
+      }
+      #succession {
+        margin-top: 14px;
+        padding-top: 15px;
+        border-top: 1px solid var(--line);
+      }
+      #succession .row {
+        margin-top: 9px;
+      }
+      #succession button {
+        font-size: 15px;
+      }
+      #cut,
+      #grow {
+        color: #fff6bd;
+        border-color: #aa9965;
+      }
+      #succession small {
+        display: block;
+        margin-top: 8px;
+        max-width: 76ch;
+      }
+      #piece {
+        color: #fff6bd;
+      }
+      [hidden] {
+        display: none;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 14px;
+        }
+        button {
+          font-size: 14px;
+          padding: 8px 11px;
+        }
+        nav {
+          gap: 6px;
+        }
+        #stop {
+          margin: 0;
+        }
+        header {
+          gap: 4px;
+        }
+        .foot small {
+          font-size: 11px;
+        }
+        .hands button {
+          min-width: 84px;
+          padding: 4px;
+        }
+        .row {
+          justify-content: flex-start;
+        }
+        #status {
+          font-size: 14px;
+        }
+        canvas {
+          width: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        canvas {
+          cursor: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="rubric">Clinamen　/　Astra　　 02</div>
+          <h1>La place vide</h1>
+        </div>
+        <div>
+          <div id="mode" class="rubric"></div>
+          <time id="clock">0:00</time>
+        </div>
+      </header>
+      <figure>
+        <canvas
+          id="stage"
+          width="1280"
+          height="720"
+          tabindex="0"
+          aria-label="Douze résonateurs. Toucher la surface ou appuyer sur Espace pour jouer."
+        ></canvas>
+      </figure>
+      <nav aria-label="Écoute">
+        <button id="go" class="primary">Ouvrir la salle</button>
+        <button id="piece" hidden>À une nuit près · 32 s</button>
+        <button id="take" hidden>La première nuit</button>
+        <button id="echo" hidden>Un grain de moins</button>
+        <button id="dark" aria-pressed="false">Noir</button>
+        <button id="stop" disabled>Silence</button>
+      </nav>
+      <div role="status" id="status">Entre. Les mains commenceront seules.</div>
+      <div class="hands" aria-label="Retirer ou rappeler une main">
+        <button data-id="0" aria-pressed="false">
+          <i style="--c: #ff8b57"></i>
+          Terre
+        </button>
+        <button data-id="1" aria-pressed="false">
+          <i style="--c: #81e0d5"></i>
+          Éclisse
+        </button>
+        <button data-id="2" aria-pressed="false">
+          <i style="--c: #c1aeff"></i>
+          Iris
+        </button>
+      </div>
+      <div class="foot">
+        <small>En jeu libre, retire une main, puis rappelle-la.</small>
+        <small>Touche la table · Espace</small>
+      </div>
+      <section id="succession" aria-label="Jouer la suite" hidden>
+        <div class="rubric">Les futurs empêchés　 /　 <span id="bud"></span></div>
+        <div class="row">
+          <button id="grow">Faire pousser</button>
+          <button id="cut" hidden>Couper ici · C</button>
+          <button id="save">Emporter la spore</button>
+          <button id="load">Charger une spore</button>
+          <input type="file" accept=".json,application/json" id="file" hidden />
+          <button id="root" hidden>Repartir du halo</button>
+        </div>
+        <small
+          >Fais pousser. Touche une corde, puis coupe avant qu’elle ne sonne : elle attendra la
+          prochaine nuit. Silence abandonne l’essai. Fermer la page oublie tout sauf la spore que tu
+          as emportée.</small
+        >
+      </section>
+      <details>
+        <summary>QU’EST-CE QUI JOUE ?</summary>
+        <p id="explain"></p>
+        <p>
+          Terre, Éclisse et Iris font une prévision à chaque battement de la table. Leurs réseaux
+          apprennent du mélange. Retirer une main empêche tout nouveau départ ; les gestes déjà
+          engagés vont au bout. La main écoute toujours. Une pression sur la table pince une corde,
+          du grave à gauche à l’aigu à droite. Essaie trois coups, attends le quatrième.
+        </p>
+        <p>
+          Au bord du disque, douze nervures mesurent le son des cordes. Au centre, les arcs se
+          déforment à la mesure de l’attente déçue. L’aile gauche garde les prévisions et leurs
+          manques ; à droite, le son qui est réellement arrivé. Aucun microphone.
+          <kbd>N</kbd>
+          noir,
+          <kbd>Échap</kbd>
+          silence,
+          <kbd>1</kbd>
+          à
+          <kbd>3</kbd>
+          départ ou retour.
+        </p>
+        <p id="forkInfo" hidden>
+          Dans « À une nuit près », deux lignées de trois nuits. Seule la toute première coupe
+          change, d’un battement de 40 ms. Les points évidés voyagent vers les cordes ; les perles
+          claires viennent d’une nuit antérieure. La pièce ne remplace jamais ta spore.
+        </p>
+        <button id="graft" hidden>La greffe · trois écoutes, 13 s</button>
+        <p id="invites"></p>
+      </details>
+    </main>
+    <script>
+      (() => {
+  // <define:PREMIERE>
+  var define_PREMIERE_default = { seed: 53, ticks: 3e3, events: [{ at: 8, id: 3, kind: "grain", reed: 0, force: 0.65 }, { at: 21, id: 3, kind: "grain", reed: 4, force: 0.58 }, { at: 40, id: 4, kind: "grain", reed: 4, force: 0.65 }, { at: 53, id: 4, kind: "grain", reed: 0, force: 0.58 }, { at: 66, id: 4, kind: "grain", reed: 1, force: 0.51 }, { at: 79, id: 4, kind: "grain", reed: 7, force: 0.45 }, { at: 131, id: 3, kind: "trait", reed: 0, force: 0.51 }, { at: 155, id: 3, kind: "trait", reed: 11, force: 0.46 }, { at: 209, id: 4, kind: "retient", reed: 2, force: 0.51 }, { at: 217, id: 4, kind: "retient", reed: 3, force: 0.46 }, { at: 225, id: 4, kind: "retient", reed: 4, force: 0.4 }, { at: 287, id: 3, kind: "peau", reed: 2, force: 0.65 }, { at: 295, id: 3, kind: "peau", reed: 3, force: 0.58 }, { at: 365, id: 4, kind: "trait", reed: 7, force: 0.65 }, { at: 378, id: 4, kind: "trait", reed: 8, force: 0.58 }, { at: 391, id: 4, kind: "trait", reed: 9, force: 0.51 }, { at: 357, id: 5, kind: "pince", reed: 10, force: 0.93 }, { at: 370, id: 5, kind: "pince", reed: 10, force: 0.93 }, { at: 383, id: 5, kind: "pince", reed: 9, force: 0.93 }, { at: 443, id: 3, kind: "peau", reed: 2, force: 0.65 }, { at: 451, id: 3, kind: "peau", reed: 3, force: 0.58 }, { at: 521, id: 4, kind: "peau", reed: 0, force: 0.51 }, { at: 526, id: 4, kind: "peau", reed: 1, force: 0.46 }, { at: 599, id: 3, kind: "peau", reed: 1, force: 0.79 }, { at: 604, id: 3, kind: "peau", reed: 3, force: 0.71 }, { at: 578, id: 0, away: true }, { at: 677, id: 4, kind: "trait", reed: 3, force: 0.65 }, { at: 690, id: 4, kind: "trait", reed: 4, force: 0.58 }, { at: 755, id: 3, kind: "peau", reed: 1, force: 0.65 }, { at: 758, id: 3, kind: "peau", reed: 4, force: 0.58 }, { at: 833, id: 4, kind: "retient", reed: 7, force: 0.51 }, { at: 838, id: 4, kind: "retient", reed: 8, force: 0.46 }, { at: 843, id: 4, kind: "retient", reed: 9, force: 0.4 }, { at: 911, id: 3, kind: "peau", reed: 1, force: 0.79 }, { at: 916, id: 3, kind: "peau", reed: 4, force: 0.71 }, { at: 989, id: 4, kind: "pince", reed: 2, force: 0.65 }, { at: 997, id: 4, kind: "pince", reed: 3, force: 0.58 }, { at: 1067, id: 3, kind: "peau", reed: 1, force: 0.65 }, { at: 1072, id: 3, kind: "peau", reed: 2, force: 0.58 }, { at: 1081, id: 5, kind: "halo", reed: 2, force: 0.85 }, { at: 1105, id: 5, kind: "halo", reed: 7, force: 0.85 }, { at: 1129, id: 5, kind: "halo", reed: 10, force: 0.85 }, { at: 1153, id: 5, kind: "halo", reed: 9, force: 0.85 }, { at: 1145, id: 4, kind: "halo", reed: 10, force: 0.51 }, { at: 1223, id: 3, kind: "peau", reed: 1, force: 0.79 }, { at: 1231, id: 3, kind: "peau", reed: 3, force: 0.71 }, { at: 1301, id: 4, kind: "pince", reed: 2, force: 0.65 }, { at: 1309, id: 4, kind: "pince", reed: 3, force: 0.58 }, { at: 1262, id: 1, away: true }, { at: 1281, id: 2, away: true }, { at: 1379, id: 3, kind: "peau", reed: 1, force: 0.79 }, { at: 1387, id: 3, kind: "peau", reed: 4, force: 0.71 }, { at: 1457, id: 4, kind: "retient", reed: 5, force: 0.51 }, { at: 1535, id: 3, kind: "trait", reed: 7, force: 0.65 }, { at: 1613, id: 4, kind: "trait", reed: 2, force: 0.65 }, { at: 1621, id: 4, kind: "trait", reed: 3, force: 0.58 }, { at: 1691, id: 3, kind: "trait", reed: 7, force: 0.79 }, { at: 1769, id: 4, kind: "retient", reed: 4, force: 0.51 }, { at: 1847, id: 3, kind: "retient", reed: 0, force: 0.65 }, { at: 1852, id: 3, kind: "retient", reed: 1, force: 0.58 }, { at: 1791, id: 5, kind: "grain", reed: 7, force: 0.77 }, { at: 1804, id: 5, kind: "grain", reed: 1, force: 0.77 }, { at: 1817, id: 5, kind: "grain", reed: 0, force: 0.77 }, { at: 1830, id: 5, kind: "grain", reed: 4, force: 0.77 }, { at: 1839, id: 1, away: false }, { at: 1925, id: 4, kind: "trait", reed: 2, force: 0.65 }, { at: 1938, id: 4, kind: "trait", reed: 3, force: 0.58 }, { at: 1906, id: 2, away: false }, { at: 1965, id: 0, away: false }, { at: 2003, id: 3, kind: "trait", reed: 0, force: 0.79 }, { at: 2016, id: 3, kind: "trait", reed: 1, force: 0.71 }, { at: 2029, id: 3, kind: "trait", reed: 2, force: 0.62 }, { at: 2081, id: 4, kind: "pince", reed: 7, force: 0.51 }, { at: 2159, id: 3, kind: "pince", reed: 3, force: 0.65 }, { at: 2164, id: 3, kind: "pince", reed: 4, force: 0.58 }, { at: 2169, id: 3, kind: "pince", reed: 5, force: 0.51 }, { at: 2176, id: 5, kind: "pince", reed: 10, force: 0.77 }, { at: 2189, id: 5, kind: "pince", reed: 10, force: 0.77 }, { at: 2202, id: 5, kind: "pince", reed: 9, force: 0.77 }, { at: 2215, id: 5, kind: "pince", reed: 0, force: 0.77 }, { at: 2237, id: 4, kind: "retient", reed: 3, force: 0.37 }, { at: 2242, id: 4, kind: "retient", reed: 5, force: 0.33 }, { at: 2315, id: 3, kind: "retient", reed: 0, force: 0.79 }, { at: 2320, id: 3, kind: "retient", reed: 2, force: 0.71 }, { at: 2325, id: 3, kind: "retient", reed: 4, force: 0.62 }, { at: 2330, id: 3, kind: "retient", reed: 6, force: 0.54 }, { at: 2393, id: 4, kind: "trait", reed: 10, force: 0.51 }, { at: 2471, id: 3, kind: "pince", reed: 0, force: 0.65 }, { at: 2474, id: 3, kind: "pince", reed: 3, force: 0.58 }, { at: 2447, id: 5, kind: "halo", reed: 9, force: 0.92 }, { at: 2455, id: 5, kind: "halo", reed: 10, force: 0.92 }, { at: 2463, id: 5, kind: "halo", reed: 9, force: 0.92 }, { at: 2549, id: 4, kind: "pince", reed: 2, force: 0.65 }, { at: 2557, id: 4, kind: "pince", reed: 4, force: 0.58 }, { at: 2627, id: 3, kind: "trait", reed: 7, force: 0.79 }, { at: 2705, id: 4, kind: "trait", reed: 10, force: 0.51 }, { at: 2718, id: 4, kind: "trait", reed: 11, force: 0.46 }, { at: 2783, id: 3, kind: "peau", reed: 7, force: 0.65 }, { at: 2861, id: 4, kind: "pince", reed: 1, force: 0.37 }, { at: 2866, id: 4, kind: "pince", reed: 2, force: 0.33 }, { at: 2939, id: 3, kind: "peau", reed: 7, force: 0.79 }] };
+
+  // <define:SPORE>
+  var define_SPORE_default = { format: "clinamen/spore-1", gestes: [{ at: 17, kind: "halo", reed: 3, force: 0.51 }] };
+
+  // ../../src/hasard.js
+  function hashChaine(...parties) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < parties.length; i++) {
+      const s = String(parties[i]);
+      for (let j = 0; j < s.length; j++) {
+        h ^= s.charCodeAt(j);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      h ^= 255;
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    h ^= h >>> 16;
+    h = Math.imul(h, 2246822507) >>> 0;
+    h ^= h >>> 13;
+    h = Math.imul(h, 3266489909) >>> 0;
+    h ^= h >>> 16;
+    return h >>> 0;
+  }
+  function creerPRNG(graine) {
+    let etat = (typeof graine === "number" ? graine : hashChaine(graine)) >>> 0;
+    function next() {
+      etat = etat + 1831565813 >>> 0;
+      let t = Math.imul(etat ^ etat >>> 15, 1 | etat);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    }
+    return {
+      next,
+      entre(min, max) {
+        return min + next() * (max - min);
+      },
+      entier(min, maxInclus) {
+        return min + Math.floor(next() * (maxInclus - min + 1));
+      },
+      choix(liste) {
+        return liste[Math.floor(next() * liste.length)];
+      },
+      gauss() {
+        const u1 = Math.max(1e-7, next());
+        const u2 = next();
+        return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+      }
+    };
+  }
+
+  // attente.mjs
+  var N = 14;
+  var D = 10;
+  var F = Float64Array;
+  var clamp = (x) => Math.max(0, Math.min(1, x));
+  function dot(a, b) {
+    let v = 0;
+    for (let i = 0; i < a.length; i++) v += a[i] * b[i];
+    return v;
+  }
+  function matrix(n, m, r, scale) {
+    return Array.from({ length: n }, () => F.from({ length: m }, () => r.entre(-scale, scale)));
+  }
+  function learn(layer, inputs, delta, rate) {
+    let back = new F(inputs.length);
+    for (let j = 0; j < layer.length; j++) {
+      let row = layer[j];
+      for (let i = 0; i < row.length; i++) {
+        back[i] += row[i] * delta[j];
+        row[i] += rate * delta[j] * inputs[i];
+      }
+    }
+    return back;
+  }
+  var Expectation = class {
+    constructor(seed, horizon, plastic = true) {
+      this.horizon = horizon;
+      this.plastic = plastic;
+      const r = creerPRNG(seed);
+      this.w1 = matrix(N, 1 + 6 + N, r, 0.21);
+      this.w2 = matrix(D, 1 + N + D, r, 0.23);
+      this.out = matrix(4, 1 + D, r, 0.09);
+      this.h = new F(N);
+      this.v = new F(D);
+      this.queue = [];
+      this.updates = 0;
+    }
+    observe(x) {
+      let old = this.queue.length === this.horizon ? this.queue.shift() : null;
+      let pred = old ? old.y : new F(4), err = F.from(pred, (y2, i) => x[i] - y2);
+      if (old && this.plastic) {
+        let dv = learn(this.out, old.b, err, 0.057);
+        let dz = F.from(old.v, (v2, i) => 0.42 * (1 - v2 * v2) * dv[i + 1]);
+        let dh = learn(this.w2, old.a, dz, 0.026);
+        let du = F.from(old.h, (h2, i) => 0.72 * (1 - h2 * h2) * dh[i + 1]);
+        learn(this.w1, old.x, du, 0.019);
+        this.updates++;
+      }
+      let feature = [1, ...x, ...this.h], h = this.w1.map((w) => Math.tanh(dot(feature, w)));
+      this.h = this.h.map((v2, i) => 0.28 * v2 + 0.72 * h[i]);
+      let a = [1, ...this.h, ...this.v], v = this.w2.map((w) => Math.tanh(dot(a, w)));
+      this.v = this.v.map((z, i) => 0.58 * z + 0.42 * v[i]);
+      let b = [1, ...this.v];
+      let y = this.out.map((w) => clamp(dot(b, w) + 0.09));
+      this.queue.push({ x: feature, a, b, h, v, y });
+      return { y, err, pred };
+    }
+  };
+  var Resident = class {
+    constructor(id, seed, { plastic = true, deaf = false } = {}) {
+      this.id = id;
+      this.net = new Expectation(seed, [11, 6, 16][id], plastic);
+      this.r = creerPRNG(seed ^ 3699988);
+      this.deaf = deaf;
+      this.ref = [0, 5, 14][id];
+      this.fatigue = 0;
+      this.surge = 0;
+      this.tension = 0;
+      this.last = [1, 4, 8][id];
+      this.ago = 80;
+      this.period = [22, 9, 16][id];
+      this.since = 99;
+      this.prev = 0;
+    }
+    listen(perception) {
+      const x = this.deaf ? [0, 0, 0, 0, 0, 0] : perception, i = this.id, { y, pred, err } = this.net.observe(x);
+      const high = x[2], level = x[3], flux = x[4];
+      const lost = Math.max(0, -err[(i + 1) % 3], -err[3]), arrived = Math.max(0, err[(i + 2) % 3], err[3]);
+      this.since++;
+      if (flux > 0.105 && flux > this.prev * 1.35 && this.since >= 4) {
+        if (this.since <= 34) this.period = 0.68 * this.period + 0.32 * this.since;
+        this.since = 0;
+      }
+      this.prev = flux;
+      this.surge = 0.74 * this.surge + [lost * 0.5 + arrived * 0.07, arrived * 0.29 + flux * 0.18, lost * 0.43 + high * 0.06][i];
+      this.fatigue *= 0.967;
+      this.tension = clamp(this.tension + 0.022 * (0.43 - level));
+      const pulse = Math.exp(-0.32 * (this.since - this.period) ** 2);
+      const want = [
+        0.02 + 0.22 * this.surge + 0.12 * lost,
+        0.016 + 0.29 * this.surge + 0.1 * arrived,
+        0.012 + 0.21 * this.surge + 0.09 * lost
+      ][i];
+      const prob = Math.min(
+        0.74,
+        (want + 0.24 * pulse + 0.035 * this.tension + [0.032, 0.018, 0.021][i] * (1 - level) ** 4) * Math.exp(-1.6 * this.fatigue - 1.6 * level)
+      );
+      let [coin, dice, color, shape, wait, pressure] = Array.from({ length: 6 }, () => this.r.next());
+      let fire = --this.ref <= 0 && (coin < prob || this.ago > [85, 99, 128][i]);
+      let gesture = null;
+      this.ago++;
+      if (fire) {
+        const val = [0, 1, 2].map(
+          (j) => [1.2 * (pred[j] - x[j]), 0.93 * err[j], 0.91 * (y[j] - x[j])][i] + (i === j ? 0.31 : 0)
+        );
+        const weights = val.map((v) => Math.exp(3 * v));
+        let pick = weights.reduce((a, b) => a + b) * dice;
+        const reg = pick < weights[0] ? 0 : pick < weights[0] + weights[1] ? 1 : 2;
+        let reed = reg * 4 + Math.floor(clamp(0.67 * color + 0.33 * (y[i] + x[5]) * 0.5) * 3.999);
+        if (color < 0.16) reed = this.last;
+        this.last = reed;
+        const kind = i === 0 ? shape < 0.65 ? "peau" : "trait" : i === 1 ? shape < 0.41 ? "grain" : shape < 0.8 ? "pince" : "retient" : shape < 0.68 ? "halo" : "pince";
+        const force = clamp(0.27 + 0.42 * pressure + 0.46 * this.surge + 0.22 * Math.max(...y));
+        gesture = { kind, reed, force: Math.round(force * 100) / 100 };
+        this.ref = Math.round([12, 4, 19][i] + wait * [14, 7, 22][i] + (kind === "trait" ? 9 : 0));
+        this.fatigue += 0.52;
+        this.tension *= 0.53;
+        this.ago = 0;
+      }
+      return { gesture, forecast: [...pred], loss: lost, prob, level };
+    }
+  };
+
+  // ../../src/son/perception.js
+  function fftRadix2(re, im) {
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) {
+      let bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j) {
+        let tmp = re[i];
+        re[i] = re[j];
+        re[j] = tmp;
+        tmp = im[i];
+        im[i] = im[j];
+        im[j] = tmp;
+      }
+    }
+    for (let len = 2; len <= n; len <<= 1) {
+      const ang = -2 * Math.PI / len;
+      const wRe = Math.cos(ang);
+      const wIm = Math.sin(ang);
+      for (let i = 0; i < n; i += len) {
+        let curRe = 1;
+        let curIm = 0;
+        const half = len >> 1;
+        for (let j = 0; j < half; j++) {
+          const uRe = re[i + j];
+          const uIm = im[i + j];
+          const vRe = re[i + j + half] * curRe - im[i + j + half] * curIm;
+          const vIm = re[i + j + half] * curIm + im[i + j + half] * curRe;
+          re[i + j] = uRe + vRe;
+          im[i + j] = uIm + vIm;
+          re[i + j + half] = uRe - vRe;
+          im[i + j + half] = uIm - vIm;
+          const nRe = curRe * wRe - curIm * wIm;
+          curIm = curRe * wIm + curIm * wRe;
+          curRe = nRe;
+        }
+      }
+    }
+  }
+  var BORNES_BANDES = [20, 80, 180, 400, 900, 2e3, 4500, 9e3, 18e3];
+  function creerPercepteurTampon(audioBuffer) {
+    const sr = audioBuffer.sampleRate;
+    const chL = audioBuffer.getChannelData(0);
+    const chR = audioBuffer.numberOfChannels > 1 ? audioBuffer.getChannelData(1) : chL;
+    const N2 = 1024;
+    const re = new Float64Array(N2);
+    const im = new Float64Array(N2);
+    const fenetre = new Float64Array(N2);
+    for (let i = 0; i < N2; i++) {
+      fenetre[i] = 0.5 * (1 - Math.cos(2 * Math.PI * i / (N2 - 1)));
+    }
+    const precMag = new Float64Array(N2 >> 1);
+    const binHz = sr / N2;
+    return {
+      evaluer(t) {
+        const i0 = Math.max(0, Math.min(chL.length - N2, Math.floor(t * sr) - (N2 >> 1)));
+        let sumSq = 0;
+        for (let i = 0; i < N2; i++) {
+          const x = 0.5 * ((chL[i0 + i] || 0) + (chR[i0 + i] || 0));
+          sumSq += x * x;
+          re[i] = x * fenetre[i];
+          im[i] = 0;
+        }
+        const rms = Math.sqrt(sumSq / N2);
+        fftRadix2(re, im);
+        const half = N2 >> 1;
+        let sumMag = 0;
+        let sumFreqMag = 0;
+        let flux = 0;
+        const bandes = new Float64Array(8);
+        const compte = new Uint16Array(8);
+        const norm = 2 / N2;
+        for (let k = 1; k < half; k++) {
+          const mag = Math.hypot(re[k], im[k]) * norm;
+          const f = k * binHz;
+          sumMag += mag;
+          sumFreqMag += f * mag;
+          const diff = mag - precMag[k];
+          if (diff > 0) flux += diff;
+          precMag[k] = mag;
+          for (let b = 0; b < 8; b++) {
+            if (f >= BORNES_BANDES[b] && f < BORNES_BANDES[b + 1]) {
+              bandes[b] += mag;
+              compte[b]++;
+              break;
+            }
+          }
+        }
+        for (let b = 0; b < 8; b++) {
+          bandes[b] = compte[b] > 0 ? Math.min(1, bandes[b] / compte[b] * 18) : 0;
+        }
+        return {
+          rms: Math.min(1, rms * 2.2),
+          centroide: sumMag > 1e-6 ? sumFreqMag / sumMag : 0,
+          bandes: Array.from(bandes),
+          flux: Math.min(1, flux * 1.4)
+        };
+      }
+    };
+  }
+
+  // ../../src/solfege.js
+  function midiVersHz(midi) {
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  // table.mjs
+  var SR = 25600;
+  var SAMPLES = 1024;
+  var HZ = 25;
+  var KINDS = ["peau", "pince", "grain", "trait", "halo", "retient", "vide"];
+  var NAMES = ["Terre", "Éclisse", "Iris", "Qwen", "Gemma", "Astra", "Salle"];
+  var DEGREES = [0, 22, 31, 44, 53, 62, 75, 84, 97, 106, 108, 137];
+  var angles = DEGREES.map((d) => 2 * Math.PI * midiVersHz(38) * 2 ** (d / 53) / SR);
+  var tau = 2 * Math.PI;
+  var params = {
+    // length, attack, fall, friction, detune through attack, modal colours.
+    peau: [0.91, 2e-3, 5.6, 0.18, 0.58, [1, 0.68, 0.23, 0.17, 0.22]],
+    pince: [1.49, 3e-3, 4.1, 0.08, 0.019, [0.63, 0.67, 0.34, 0.37, 0.31]],
+    grain: [0.39, 3e-3, 8.2, 0.88, 0.041, [0.22, 0.29, 0.35, 0.82, 0.39]],
+    trait: [1.63, 0.31, 2.4, 0.14, -0.095, [0.64, 0.42, 0.29, 0.18, 0.19]],
+    halo: [2.98, 0.83, 1.9, 0.042, 0.016, [0.31, 0.27, 0.25, 0.19, 0.13]]
+  };
+  var Excitation = class {
+    constructor({ kind, reed, force, id }, seed) {
+      this.kind = kind;
+      this.reed = reed;
+      this.force = force;
+      this.param = params[kind];
+      this.age = 0;
+      this.press = 1;
+      this.damping = 1;
+      this.r = creerPRNG(seed);
+      this.noise = 0;
+      this.bend = this.r.entre(-4e-3, 4e-3);
+      this.w = angles[reed];
+      this.phase = this.r.entre(0.3, 1.7);
+      const pan = [-0.39, 0.58, 0.02, -0.75, 0.75, -0.09, 0.07, 0][id] + 0.12 * Math.sin(reed * 3.1);
+      this.l = Math.sqrt((1 - pan) * 0.5);
+      this.rg = Math.sqrt((1 + pan) * 0.5);
+    }
+    block(l, r, field) {
+      const [dur, rise, fall, air, bend, modes] = this.param;
+      let ang = this.phase;
+      let pwr = 0;
+      const soft = this.kind === "halo", rub = this.kind === "trait", dust = this.kind === "grain";
+      let start2 = this.age / SR, amp = 0;
+      for (let k = 0; k < SAMPLES; k++) {
+        const t = start2 + k / SR;
+        if (t >= dur) break;
+        this.press *= this.damping;
+        const a = Math.min(1, t / rise) * Math.exp(-fall * Math.max(0, t - rise)) * Math.min(1, (dur - t) * 11);
+        const fil = dust ? 0.16 + 0.84 * Math.cos(88 * t + 75 * t * t) ** 10 : rub ? 0.74 + 0.26 * Math.cos(39 * t + 10 * t * t) : 1;
+        amp = a * fil * this.force * this.press;
+        const w = this.w * (1 + bend * Math.exp(-t * (rub ? 3 : 38)) + this.bend + 45e-4 * Math.sin(29 * t + this.reed) * Math.min(1, t * 3));
+        ang += w;
+        const n = this.r.entre(-1, 1);
+        this.noise += 0.31 * (n - this.noise);
+        const thin = Math.exp(-t * (soft ? 0.12 : 3.3));
+        let sig = modes[0] * Math.sin(ang) + modes[1] * Math.sin(ang * (soft ? 1.008 : 2.001)) + thin * (modes[2] * Math.sin(ang * 3.016) + modes[3] * Math.sin(ang * (dust ? 6.74 : 4.19)) + modes[4] * Math.sin(ang * 7.083));
+        sig = amp * (sig + air * (this.noise * 0.9 + n * 0.24) * (dust || rub ? 1 : Math.exp(-t * 18)));
+        pwr += sig * sig;
+        l[k] += sig * this.l;
+        r[k] += sig * this.rg;
+      }
+      this.phase = ang;
+      this.age += SAMPLES;
+      field[this.reed] += Math.sqrt(pwr / SAMPLES);
+      return this.age < dur * SR && this.press > 1e-4;
+    }
+  };
+  var Table = class {
+    constructor(seed) {
+      this.seed = seed;
+      this.strikes = [];
+      this.lines = [new Float32Array(2767), new Float32Array(3691)];
+      this.ptr = [0, 0];
+      this.lp = [0, 0];
+      this.channels = [new Float32Array(SAMPLES), new Float32Array(SAMPLES)];
+      this.ear = creerPercepteurTampon({
+        sampleRate: SR,
+        numberOfChannels: 2,
+        getChannelData: (i) => this.channels[i]
+      });
+    }
+    excite(g, t) {
+      if (g.kind === "vide") return;
+      if (g.kind === "retient") {
+        for (const v of this.strikes) {
+          if (Math.abs(v.reed - g.reed) <= 1) v.damping = 1 - (9e-4 + 4e-3 * g.force);
+        }
+        return;
+      }
+      this.strikes.push(new Excitation(g, hashChaine(this.seed, t, g.id, g.reed, g.kind)));
+      if (this.strikes.length > 32) this.strikes.shift();
+    }
+    render() {
+      let [l, r] = this.channels;
+      l.fill(0);
+      r.fill(0);
+      let field = new Float32Array(12);
+      this.strikes = this.strikes.filter((v) => v.block(l, r, field));
+      for (let k = 0; k < SAMPLES; k++) {
+        const a = this.lines[0][this.ptr[0]], b2 = this.lines[1][this.ptr[1]];
+        this.lp[0] += 0.56 * (b2 - this.lp[0]);
+        this.lp[1] += 0.56 * (a - this.lp[1]);
+        this.lines[0][this.ptr[0]] = l[k] + this.lp[0] * 0.59;
+        this.lines[1][this.ptr[1]] = r[k] + this.lp[1] * 0.61;
+        this.ptr[0] = (this.ptr[0] + 1) % 2767;
+        this.ptr[1] = (this.ptr[1] + 1) % 3691;
+        l[k] = 0.8 * Math.tanh(0.53 * (l[k] + 0.31 * a));
+        r[k] = 0.8 * Math.tanh(0.53 * (r[k] + 0.31 * b2));
+      }
+      const { rms, bandes: b, centroide, flux } = this.ear.evaluer(0);
+      const clip = (v) => Math.min(1, v), compress = (v) => Math.tanh(v);
+      const sensory = [
+        compress(1.7 * (b[0] + b[1])),
+        compress(2.4 * (b[2] + b[3])),
+        compress(9 * (b[4] + b[5] + b[6])),
+        compress(3.2 * rms),
+        clip(flux * 2.7),
+        clip(centroide / 2300)
+      ];
+      const pcm = new Int16Array(SAMPLES * 2);
+      for (let k = 0; k < SAMPLES; k++) {
+        pcm[k * 2] = Math.round(l[k] * 32767);
+        pcm[2 * k + 1] = Math.round(r[k] * 32767);
+      }
+      return { pcm, sensory, field: Array.from(field) };
+    }
+  };
+
+  // futurs.mjs
+  var MAX_AHEAD = HZ * 16;
+  var format = "clinamen/spore-1";
+  var MAX_BYTES = 512 * 1024;
+  var GHOST = 7;
+  var empty = () => ({ format, gestes: [] });
+  var exact = (obj, keys) => obj && typeof obj === "object" && !Array.isArray(obj) && Object.keys(obj).length === keys.length && keys.every((k) => Object.hasOwn(obj, k));
+  var cmp = (a, b) => a.at - b.at || a.reed - b.reed || KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind) || a.force - b.force;
+  function contact(g) {
+    return KINDS.includes(g.kind) && Number.isInteger(g.reed) && g.reed >= 0 && g.reed < 12 && Number.isFinite(g.force) && g.force >= 0.05 && g.force <= 1;
+  }
+  function readSpore(raw) {
+    if (!exact(raw, ["format", "gestes"]) || raw.format !== format || !Array.isArray(raw.gestes) || raw.gestes.length > 4096)
+      throw Error("Spore illisible.");
+    const s = empty();
+    for (const g of raw.gestes) {
+      if (!exact(g, ["at", "kind", "reed", "force"]) || !Number.isInteger(g.at) || g.at < 0 || g.at > MAX_AHEAD || !contact(g) || g.kind === "vide")
+        throw Error("Geste de spore illisible.");
+      s.gestes.push({ at: g.at, kind: g.kind, reed: g.reed, force: g.force });
+    }
+    s.gestes.sort(cmp);
+    return s;
+  }
+  function remains(scene) {
+    const s = empty();
+    for (const queue of [scene.pending, scene.flight]) {
+      if (!queue) continue;
+      for (const list of queue.values())
+        for (const { at, id, kind, reed, force } of list) {
+          if ((queue === scene.flight || id >= 3) && kind && kind !== "vide")
+            s.gestes.push({ at: at - scene.at, kind, reed, force });
+        }
+    }
+    return readSpore(s);
+  }
+
+  // scene.mjs
+  function valid(g) {
+    return Boolean(
+      g && typeof g === "object" && Number.isSafeInteger(g.at) && g.at >= 0 && Number.isInteger(g.id) && g.id >= 0 && g.id < NAMES.length && (g.id < 3 ? typeof g.away === "boolean" : contact(g))
+    );
+  }
+  var Scene = class {
+    constructor(seed = 53, options = {}) {
+      this.seed = seed;
+      this.at = 0;
+      this.board = new Table(seed);
+      this.residents = [0, 1, 2].map((i) => new Resident(i, hashChaine(seed, i), options));
+      this.away = [false, false, false];
+      this.pending = /* @__PURE__ */ new Map();
+      this.last = [0, 0, 0, 0, 0, 0];
+      this.history = [];
+      if (options.spore !== void 0) {
+        this.flight = /* @__PURE__ */ new Map();
+        for (const g of readSpore(options.spore).gestes) this.commit({ ...g, id: GHOST });
+      }
+    }
+    commit(g) {
+      const list = this.flight.get(g.at) || [];
+      list.push(g);
+      this.flight.set(g.at, list);
+    }
+    offer(g) {
+      if (!valid(g)) return "invalide";
+      if (g.at < this.at) return "tardif";
+      if (g.at > this.at + MAX_AHEAD) return "lointain";
+      const list = this.pending.get(g.at) || [];
+      if (list.some((v) => v.id === g.id)) return "doublon";
+      list.push({ ...g });
+      this.pending.set(g.at, list);
+      return "reçu";
+    }
+    tick() {
+      let t = this.at, ext = (this.pending.get(t) || []).sort((a, b) => a.id - b.id);
+      this.pending.delete(t);
+      const gestures = this.flight?.get(t) || [];
+      this.flight?.delete(t);
+      for (let e of ext)
+        if (e.id < 3) this.away[e.id] = e.away;
+        else gestures.push(e);
+      let traces = this.residents.map((r, id) => {
+        let { gesture, forecast, loss, prob } = r.listen(this.last);
+        if (gesture && !this.away[id]) {
+          if (this.flight) this.commit({ id, at: t + 6 * r.net.horizon, ...gesture });
+          else gestures.push({ id, at: t, ...gesture });
+        }
+        return [forecast[id], loss, prob];
+      });
+      for (let e of gestures) this.board.excite(e, t);
+      let { pcm, field, sensory } = this.board.render();
+      this.last = sensory;
+      this.history.push(sensory);
+      if (this.history.length > 100) this.history.shift();
+      this.at++;
+      const frame = { t, field, traces, ear: sensory, away: [...this.away], gestures };
+      if (this.flight) {
+        frame.flight = Array.from(this.flight.values()).flat();
+        for (const list of this.pending.values())
+          for (const g of list) if (g.id === 6 && g.kind !== "vide") frame.flight.push(g);
+      }
+      return { pcm, frame };
+    }
+    observation() {
+      const bars = [];
+      for (let i = Math.max(0, this.history.length - 100); i < this.history.length; i += 10) {
+        const w = this.history.slice(i, i + 10);
+        bars.push(
+          [0, 1, 2, 3, 4].map((k) => Math.round(9 * w.reduce((s, v) => s + v[k], 0) / w.length))
+        );
+      }
+      return { at: this.at, bars };
+    }
+  };
+  function partition(letters) {
+    let by = /* @__PURE__ */ new Map();
+    for (let g of letters) {
+      if (!valid(g)) throw Error("geste illisible");
+      let list = by.get(g.at) || [];
+      list.push(g);
+      by.set(g.at, list);
+    }
+    return (scene) => {
+      for (let g of by.get(scene.at) || []) {
+        let status = scene.offer(g);
+        if (status !== "reçu") throw Error(status);
+      }
+      return scene.tick();
+    };
+  }
+
+  // coupe.mjs
+  function closeEdge(pcm) {
+    for (let k = 0; k < 96; k++)
+      for (let c = 0; c < 2; c++) {
+        const j = 2 * (SAMPLES - 1 - k) + c;
+        pcm[j] = Math.round(pcm[j] * k / 96);
+      }
+  }
+  function offsetFrame(frame, t) {
+    const offset = t - frame.t;
+    frame.t = t;
+    for (const g of frame.gestures) g.at += offset;
+    frame.flight = frame.flight.map((g) => ({ ...g, at: g.at + offset }));
+  }
+  function* branches(root2) {
+    let t = 0;
+    for (const branch of [0, 1]) {
+      let spore = root2;
+      for (const [night, [seed, length, rest]] of [
+        [17, 43 + branch, 19],
+        [31, 177, 19],
+        [53, 125, branch ? 0 : 33]
+      ].entries()) {
+        if (!spore.gestes.length) throw Error("Fin de lignée.");
+        const s = new Scene(seed, { spore });
+        for (let i = 0; i < length; i++) {
+          const { pcm, frame } = s.tick();
+          if (i === length - 1) closeEdge(pcm);
+          if (!i) frame.night = { branch, night };
+          offsetFrame(frame, t++);
+          yield { pcm, frame };
+        }
+        spore = remains(s);
+        for (let i = 0; i < rest; i++)
+          yield { pcm: new Int16Array(SAMPLES * 2), frame: { t: t++, curtain: true } };
+      }
+    }
+  }
+  function grow(spore, seed, n, options = {}) {
+    if (!spore.gestes.length) return spore;
+    const s = new Scene(seed, { spore, ...options });
+    for (let i = 0; i < n; i++) s.tick();
+    return remains(s);
+  }
+  function siblings(root2) {
+    const earlier = grow(root2, 17, 43), later = grow(root2, 17, 44);
+    const grain = earlier.gestes[0];
+    if (grain?.at !== 0 || grain.kind !== "grain") throw Error("Greffe réservée au tirage de Gemma.");
+    const graft2 = { ...later, gestes: [grain, ...later.gestes] };
+    return { earlier, later, graft: graft2 };
+  }
+  function* graftStudy(root2) {
+    const { earlier, later, graft: graft2 } = siblings(root2);
+    const spores = [earlier, later, graft2].map((z) => grow(z, 31, 177));
+    let t = 0;
+    for (const [i, spore] of spores.entries()) {
+      const s = new Scene(53, { spore });
+      s.away.fill(true);
+      for (let n = 0; n < 100; n++) {
+        const { pcm, frame } = s.tick();
+        if (!n) frame.night = { branch: i, night: 2 };
+        if (n === 99) closeEdge(pcm);
+        offsetFrame(frame, t++);
+        yield { pcm, frame };
+      }
+      if (i < 2)
+        for (let k = 0; k < 15; k++)
+          yield { pcm: new Int16Array(SAMPLES * 2), frame: { t: t++, curtain: true } };
+    }
+  }
+
+  // pli.mjs
+  function diptych(take2) {
+    const size = 4 * HZ, rest = 14, outputs = [];
+    for (const cut2 of [false, true]) {
+      const scene = new Scene(take2.seed), play = partition(take2.events.filter((g) => !(cut2 && g.id === 3 && g.at === 21)));
+      for (let i = 0; i < size + rest; i++) {
+        let { pcm, frame } = play(scene);
+        if (i >= size - 2)
+          for (let k = 0; k < SAMPLES; k++) {
+            const gain = Math.max(0, (size - i - k / SAMPLES) / 2);
+            pcm[2 * k] = Math.round(pcm[2 * k] * gain);
+            pcm[2 * k + 1] = Math.round(pcm[2 * k + 1] * gain);
+          }
+        if (i >= size)
+          frame = {
+            ...frame,
+            field: Array(12).fill(0),
+            ear: Array(6).fill(0),
+            gestures: [],
+            traces: [
+              [0, 0],
+              [0, 0],
+              [0, 0]
+            ]
+          };
+        for (const g of frame.gestures) g.at += outputs.length - i;
+        frame.t = outputs.length;
+        if (!i) frame.turn = cut2 ? 2 : 1;
+        outputs.push({ pcm, frame });
+      }
+    }
+    return outputs;
+  }
+
+  // lumiere.mjs
+  var inks = [
+    "#ff8b57",
+    "#81e0d5",
+    "#c1aeff",
+    "#f4e58c",
+    "#e984aa",
+    "#f9f2dd",
+    "#d6eFFF",
+    "#fff6bd"
+  ];
+  var tau2 = 2 * Math.PI;
+  var Light = class {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.g = canvas.getContext("2d", { alpha: false });
+      this.reset();
+    }
+    reset() {
+      this.clear();
+      this.draw();
+    }
+    clear() {
+      this.history = [];
+      this.energy = Array(12).fill(0);
+      this.opacity = Array(3).fill(1);
+      this.owners = Array(12).fill(0);
+      this.focus = 0;
+      this.pulses = [];
+      this.phase = 0;
+      this.frame = null;
+    }
+    add(f) {
+      if (f.night || f.curtain || f.turn) this.clear();
+      if (f.curtain) {
+        this.frame = f;
+        return;
+      }
+      this.frame = f;
+      this.history.push(f);
+      if (this.history.length > 139) this.history.shift();
+      this.energy = this.energy.map((v, i) => 0.76 * v + 0.24 * Math.min(1, f.field[i] * 2.15));
+      this.opacity = this.opacity.map((v, i) => v + 0.077 * ((f.away[i] ? 0 : 1) - v));
+      this.phase += 9e-3 + 0.046 * f.ear[3];
+      this.focus = 0.84 * this.focus + 0.16 * f.ear[5];
+      for (const a of f.gestures) {
+        this.pulses.push(a);
+        if (!["vide", "retient"].includes(a.kind)) this.owners[a.reed] = a.id;
+      }
+      this.pulses = this.pulses.filter((a) => f.t - a.at < 54);
+    }
+    draw() {
+      const g = this.g, w = this.canvas.width, h = this.canvas.height, now = this.frame?.t ?? 0;
+      g.setTransform(w / 1280, 0, 0, h / 720, 0, 0);
+      g.globalCompositeOperation = "source-over";
+      g.globalAlpha = 1;
+      if (this.frame?.curtain) {
+        g.fillStyle = "#070814";
+        g.fillRect(0, 0, 1280, 720);
+        return;
+      }
+      if (!this.sky) {
+        this.sky = g.createRadialGradient(612, 337, 60, 612, 337, 720);
+        this.sky.addColorStop(0, "#1c2432");
+        this.sky.addColorStop(0.6, "#0e1220");
+        this.sky.addColorStop(1, "#070814");
+      }
+      g.fillStyle = this.sky;
+      g.fillRect(0, 0, 1280, 720);
+      const phi = this.phase, lo = this.frame?.ear[0] ?? 0.22, hi = this.focus;
+      function dot2(x, y, r, ink) {
+        g.beginPath();
+        g.arc(x, y, r, 0, tau2);
+        g.fillStyle = ink;
+        g.fill();
+      }
+      g.save();
+      g.translate(640, 350);
+      g.rotate(-0.08 + 0.085 * Math.sin(phi * 0.5));
+      const R = 232 + 24 * lo, rx = 1.49 - 0.18 * hi;
+      const polar = (a, r) => [Math.cos(a) * r * rx, Math.sin(a) * r];
+      for (let j = 0; j < 133; j++) {
+        let a = tau2 * (j / 133) + phi * 0.051, r = 291 + 2 * Math.cos(j * 143), [x, y] = polar(a, r);
+        g.globalAlpha = j % 7 ? 0.15 : 0.49;
+        dot2(x, y, j % 7 ? 0.8 : 1.55, "#c9cdc8");
+      }
+      g.globalCompositeOperation = "lighter";
+      for (let j = 0; j < 12; j++) {
+        let energy = this.energy[j], a0 = j * tau2 / 12 + phi * 0.12, ink = inks[this.owners[j] ?? 0];
+        let dx = 0.1 + 0.68 * energy;
+        for (let k = 0; k < 16; k++) {
+          const p = k / 15, offset = (p - 0.5) * (55 + 133 * energy);
+          g.beginPath();
+          for (let n = 0; n <= 40; n++) {
+            const u = n / 40, s = Math.sin(Math.PI * u), a = a0 + tau2 / 12 * (u + 0.045 * Math.sin(p * 7 + s));
+            const z = energy * (0.35 + 0.65 * s), r = R + offset - 28 * Math.sin(3 * a + phi) - s * (50 + 108 * z + 26 * Math.cos(phi + a * 5 + p * 3)) + 13 * Math.sin(a * 7 - phi) * p;
+            const x2 = Math.cos(a) * r * rx, y2 = Math.sin(a) * r;
+            if (n) g.lineTo(x2, y2);
+            else g.moveTo(x2, y2);
+          }
+          g.strokeStyle = energy > 0.01 ? ink : "#827a9a";
+          g.globalAlpha = (0.075 + dx * 0.48) * Math.sin(0.21 + k * 0.17);
+          g.lineWidth = 1.05 + 1.65 * energy;
+          g.stroke();
+        }
+        let [x, y] = polar(a0, R - 28 * Math.sin(3 * a0 + phi));
+        g.globalAlpha = 0.35 + energy * 0.55;
+        dot2(x, y, 1.3 + 4 * energy, ink);
+      }
+      for (let i = 0; i < 3; i++) {
+        const [exp, loss] = this.frame?.traces[i] ?? [0.14, 0];
+        for (let k = 0; k < 15; k++) {
+          g.beginPath();
+          for (let j = 0; j <= 96; j++) {
+            const p = j / 96, a = (i + p) * tau2 / 3 + phi * 0.12, r = 49 + exp * 78 + (0.37 + loss) * k * 4 + 10 * Math.cos(a * 4 - phi) + loss * 53 * Math.sin(18 * p + k * 0.12);
+            const x = Math.cos(a) * r * rx, y = Math.sin(a) * r;
+            if (j) g.lineTo(x, y);
+            else g.moveTo(x, y);
+          }
+          g.strokeStyle = inks[i];
+          g.lineWidth = k === 0 ? 2 : 1;
+          g.globalAlpha = (0.16 + loss * 0.41) * this.opacity[i];
+          g.stroke();
+        }
+      }
+      g.globalAlpha = 0.6;
+      dot2(0, 0, 1.6, "#f8ebc5");
+      for (const a of this.frame?.flight ?? []) {
+        const eta = a.at - now, angle = (a.reed + 0.5) * tau2 / 12 + phi * 0.12;
+        const ink = inks[a.id], span = 182 * (1 - Math.exp(-eta / 35));
+        g.strokeStyle = ink;
+        for (let k = -2; k <= 2; k++) {
+          g.beginPath();
+          for (let i = 0; i <= 24; i++) {
+            const u = i / 24, r = 129 + span * u;
+            const b = angle + (0.25 + 0.026 * k) * Math.sin(u * Math.PI) * span / 182;
+            const x2 = r * Math.cos(b) * rx, y2 = r * Math.sin(b);
+            if (i) g.lineTo(x2, y2);
+            else g.moveTo(x2, y2);
+          }
+          g.globalAlpha = (a.id === 7 ? 0.44 : 0.26) / (1 + Math.abs(k));
+          g.lineWidth = k ? 1 : 1.75;
+          g.stroke();
+        }
+        const [x, y] = polar(angle, 129 + span);
+        g.beginPath();
+        g.arc(x, y, 3.8 + 5.4 * a.force, 0, tau2);
+        g.lineWidth = 1.65;
+        g.globalAlpha = 0.91;
+        g.stroke();
+        if (a.id === 7) dot2(x, y, 2.1, ink);
+      }
+      for (const a of this.pulses) {
+        const age = (now - a.at) / 54, z = Math.sqrt(age), angle = (a.reed + 0.5) * tau2 / 12 + phi * 0.12;
+        const [x, y] = polar(angle, a.kind === "retient" ? 216 * (1 - z) : 129 + 212 * z);
+        g.strokeStyle = inks[a.id];
+        g.globalAlpha = 0.72 * (1 - age) ** 2;
+        g.lineWidth = 1.4;
+        g.beginPath();
+        g.ellipse(x, y, (5 + 64 * z) * rx, 5 + 64 * z, -0.1, 0, tau2);
+        g.stroke();
+        if (a.kind !== "vide") dot2(x, y, (2 + 5 * a.force) * (1 - age), inks[a.id]);
+      }
+      g.restore();
+      const row = this.history;
+      g.lineWidth = 1.25;
+      for (let off = 0; off < row.length; off++) {
+        let f = row[row.length - 1 - off];
+        let u = off / 139;
+        for (let i = 0; i < 3; i++) {
+          const x = 17 + u * 177, y = 191 + i * 156 + 27 * Math.sin(3 * u + i);
+          let [pred, loss] = f.traces[i];
+          g.globalAlpha = (0.15 + 0.66 * (1 - u)) * (f.away[i] ? 0.16 : 1);
+          g.strokeStyle = inks[i];
+          g.beginPath();
+          g.moveTo(x, y - 38 * pred);
+          g.lineTo(x, y + loss * 79 + 1.6);
+          g.stroke();
+          g.beginPath();
+          g.moveTo(1280 - x, 720 - y - 69 * f.ear[i]);
+          g.lineTo(1280 - x, 720 - y + 1.2);
+          g.stroke();
+        }
+      }
+      g.globalAlpha = 1;
+    }
+  };
+
+  // salle.mjs
+  var $ = (q) => document.querySelector(q);
+  var go = $("#go");
+  var take = $("#take");
+  var graft = $("#graft");
+  var piece = $("#piece");
+  var grow2 = $("#grow");
+  var cut = $("#cut");
+  var save = $("#save");
+  var load = $("#load");
+  var file = $("#file");
+  var root = $("#root");
+  var echo = $("#echo");
+  var stop = $("#stop");
+  var dark = $("#dark");
+  var hands = [...document.querySelectorAll("[data-id]")];
+  var sheet = $("#stage");
+  var light = new Light(sheet);
+  var direct = location.protocol === "http:" && location.pathname === "/direct";
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var say = (s) => $("#status").textContent = s;
+  var clock = (n) => `${Math.floor(n / 60)}:${("0" + Math.floor(n % 60)).slice(-2)}`;
+  var context;
+  var session = null;
+  var active = null;
+  var blind = false;
+  var prem = define_PREMIERE_default;
+  var halo = define_SPORE_default;
+  var bud = halo;
+  $("#succession").hidden = direct;
+  piece.hidden = graft.hidden = $("#forkInfo").hidden = direct || !halo;
+  function buttons() {
+    const n = bud?.gestes.length;
+    $("#bud").textContent = !bud ? "En attente d’une spore" : bud === halo ? "Le halo de Gemma" : !n ? "Fin de lignée" : `${n} geste${n > 1 ? "s" : ""} en attente`;
+    grow2.hidden = !!active?.branch;
+    cut.hidden = !active?.branch;
+    cut.disabled = !!active?.cutting;
+    root.hidden = !halo || bud === halo;
+    root.disabled = load.disabled = piece.disabled = graft.disabled = !!active;
+    save.disabled = grow2.disabled = !!active || !n;
+  }
+  buttons();
+  echo.hidden = take.hidden = direct || !prem;
+  go.textContent = direct ? "Entrer dans le direct" : "Ouvrir la salle";
+  $("#mode").textContent = direct ? "Plateau · en direct" : "Trois résidentes · hors ligne";
+  $("#explain").textContent = direct ? "Le Studio tient une seule scène. Tes gestes et les retraits de mains changent le son de tous les sièges. Silence ne ferme que le tien." : !prem ? "Salle vierge. Charge une spore reçue, puis fais pousser. Sans spore, seul le jeu libre est disponible. Aucune lettre de concert dans ce fichier." : "Ouvrir la salle lance trois petits réseaux ici et maintenant, avec une graine neuve. La première nuit rejoue les gestes des invitées recueillis au Studio ; les trois résidentes recalculent leurs réponses. Aucun grand modèle ne tourne dans ce fichier.";
+  function enable(b) {
+    for (let h of hands) h.disabled = !b;
+  }
+  enable(false);
+  function flag(state) {
+    for (let i = 0; i < 3; i++) hands[i].setAttribute("aria-pressed", String(state[i]));
+  }
+  function hush(msg = "Silence.") {
+    let a = active;
+    active = null;
+    buttons();
+    enable(false);
+    flag([false, false, false]);
+    if (a) {
+      clearTimeout(a.pump);
+      clearTimeout(a.end);
+      cancelAnimationFrame(a.raf);
+      a.bus?.close();
+      for (let node of a.nodes) {
+        node.stop();
+        node.disconnect();
+      }
+      a.master?.disconnect();
+    }
+    light.reset();
+    $("#clock").textContent = "0:00";
+    stop.disabled = true;
+    go.disabled = false;
+    echo.disabled = take.disabled = false;
+    say(msg);
+  }
+  function schedule(a, frame, pcm) {
+    let now = context.currentTime;
+    if (a.origin == null || a.origin + frame.t / HZ < now + 8e-3 || a.origin + frame.t / HZ > now + 1.25) {
+      if (a.origin != null) {
+        for (let node2 of a.nodes) {
+          node2.stop();
+          node2.disconnect();
+        }
+        a.nodes.clear();
+        a.queue.length = 0;
+        light.reset();
+        say("Le fauteuil a repris le temps de la salle.");
+      }
+      a.origin = now + (direct ? 0.26 : 0.08) - frame.t / HZ;
+    }
+    let buf = context.createBuffer(2, SAMPLES, SR);
+    for (let c = 0; c < 2; c++) {
+      let channel = buf.getChannelData(c);
+      for (let k = 0; k < SAMPLES; k++) channel[k] = pcm[2 * k + c] / 32768;
+    }
+    const node = context.createBufferSource();
+    node.buffer = buf;
+    node.connect(a.master);
+    a.nodes.add(node);
+    node.onended = () => {
+      a.nodes.delete(node);
+      node.disconnect();
+    };
+    node.start(a.origin + frame.t / HZ);
+    a.queue.push(frame);
+    if (a.queue.length > 150) a.queue.shift();
+    a.recent = frame.t;
+  }
+  function paint(a) {
+    if (a !== active) return;
+    let dirty = false;
+    let due = (context.currentTime - a.origin) * HZ;
+    while (a.queue.length && a.queue[0].t <= due) {
+      let f = a.queue.shift();
+      if (f.turn) {
+        say(f.turn === 1 ? "I　·　Les deux grains de Qwen." : "II　·　Sans le second grain.");
+      }
+      if (f.night)
+        say(
+          a.graft ? ["I", "II", "III"][f.night.branch] : `${f.night.branch ? "II" : "I"}　·　Nuit ${f.night.night + 1} / 3`
+        );
+      light.add(f);
+      dirty = true;
+      if (f.away) flag(f.away);
+      for (const [id, { until }] of a.locks) if (f.t >= until) a.locks.delete(id);
+      $("#clock").textContent = clock(f.t / HZ);
+    }
+    if (dirty && !blind && (!reduced || light.frame.t % 6 === 0)) light.draw();
+    a.raf = requestAnimationFrame(() => paint(a));
+  }
+  function local(a, replay) {
+    const suite = a.graft ? graftStudy(halo) : replay === "coupe" ? branches(halo) : null;
+    const pair = replay === "pair" ? diptych(prem) : null;
+    const seed = replay ? prem.seed : crypto.getRandomValues(new Uint32Array(1))[0], scene = suite ? { at: 0 } : new Scene(seed, { spore: a.branch ? bud : void 0 });
+    a.scene = scene;
+    let step = replay && !suite && !pair ? partition(prem.events) : (s) => s.tick();
+    say(
+      suite ? a.graft ? "Trois témoins, un seul changement." : "Deux branches, trois nuits chacune." : replay ? "La première nuit · reprise des gestes du Studio, réponses calculées ici." : "Trois réseaux dans cette salle. Tu peux te taire."
+    );
+    if (a.branch)
+      say(
+        "Touche la table. Le trajet dure deux secondes. Coupe avant le contact pour le transmettre."
+      );
+    function pump() {
+      if (a !== active || a.cutting) return;
+      while (a.origin == null || a.origin + scene.at / HZ < context.currentTime + 0.135) {
+        const next = suite?.next();
+        if (suite ? next.done : replay && scene.at >= (pair ? pair.length : prem.ticks)) {
+          a.end = setTimeout(
+            () => {
+              if (a === active)
+                hush(
+                  a.graft ? "III : le grain de I greffé sur II, une nuit avant ces trois écoutes." : suite ? "Deux lignées. Entre les deux premières coupes : 40 millisecondes." : pair ? "Sans le grain de Qwen, Éclisse pince à 1,04 s dans le second passage." : "Fin de la première nuit."
+                );
+            },
+            Math.max(0, 1e3 * (a.origin + scene.at / HZ - context.currentTime))
+          );
+          return;
+        }
+        let { frame, pcm } = suite ? next.value : pair ? pair[scene.at++] : step(scene);
+        if (suite) scene.at++;
+        schedule(a, frame, pcm);
+      }
+      a.pump = setTimeout(pump, 20);
+    }
+    pump();
+  }
+  function live(a) {
+    const bus = new EventSource("/plateau");
+    a.bus = bus;
+    bus.addEventListener("salle", (e) => {
+      if (a !== active) return;
+      let info = JSON.parse(e.data);
+      if (session !== info.session) a.locks.clear();
+      session = info.session;
+      a.succession = info.succession;
+      $("#invites").textContent = info.models.length ? `Invitées sollicitées : ${info.models.join(" et ")}. Une arrivée hors délai ne joue pas.` : "Aucun modèle de conversation invité.";
+      say(
+        info.succession ? "Les futurs empêchés · La régie recueillera les gestes en vol au rideau." : "Tu viens d’entrer. Les autres fauteuils entendent la même scène."
+      );
+      enable(true);
+    });
+    bus.onmessage = (e) => {
+      if (a !== active) return;
+      const { frame, audio } = JSON.parse(e.data), bytes = Uint8Array.from(atob(audio), (c) => c.charCodeAt(0));
+      schedule(a, frame, new Int16Array(bytes.buffer));
+    };
+    bus.addEventListener("fin", () => {
+      bus.close();
+      if (a === active) {
+        enable(false);
+        a.end = setTimeout(
+          () => {
+            if (a === active) hush("Rideau.");
+          },
+          Math.max(0, 1e3 * (a.origin + (a.recent + 1) / HZ - context.currentTime))
+        );
+      }
+    });
+    bus.onerror = () => {
+      if (a === active) {
+        enable(false);
+        say("Le plateau ne répond pas. Reconnexion…");
+      }
+    };
+  }
+  async function start(replay) {
+    hush("Ouverture…");
+    go.disabled = true;
+    echo.disabled = take.disabled = true;
+    stop.disabled = false;
+    let a = {
+      queue: [],
+      nodes: /* @__PURE__ */ new Set(),
+      origin: null,
+      recent: -1,
+      branch: replay === "bud",
+      graft: replay === "graft",
+      locks: /* @__PURE__ */ new Map()
+    };
+    active = a;
+    buttons();
+    try {
+      context ||= new (window.AudioContext || window.webkitAudioContext)();
+      a.master = context.createGain();
+      a.master.gain.value = 0.78;
+      a.master.connect(context.destination);
+      await context.resume();
+      if (a !== active) return;
+      if (direct) live(a);
+      else {
+        local(a, a.branch ? false : replay);
+        enable(!replay || a.branch);
+      }
+      paint(a);
+    } catch (e) {
+      if (active === a) hush("La salle n’a pas pu ouvrir le son. " + e.message);
+    }
+  }
+  async function offer(g) {
+    const a = active;
+    if (!a || hands[0].disabled || a.recent < 0) return;
+    g.at = direct ? a.recent + 9 : a.scene.at;
+    if ((a.branch || a.succession) && g.id === 6) g.at += 2 * HZ;
+    let status;
+    try {
+      if (direct) {
+        const r = await fetch("/geste", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Clinamen": session },
+          body: JSON.stringify([g])
+        });
+        status = (await r.json()).status;
+      } else status = a.scene.offer(g);
+    } catch {
+      status = "hors ligne";
+    }
+    if (a !== active) return;
+    if (g.id < 3) {
+      if (status === "reçu" && a.locks.has(g.id)) a.locks.get(g.id).until = g.at;
+      else a.locks.delete(g.id);
+    }
+    if (status !== "reçu") say("Geste non joué : " + status + ".");
+    else if (g.id < 3)
+      say(
+        `${NAMES[g.id]} ${g.away ? "retire sa main, mais reste à l’écoute." : "reprend sa place."}`
+      );
+  }
+  function leave(i) {
+    if (!active || hands[i].disabled || active.recent < 0 || active.locks.has(i)) return;
+    active.locks.set(i, {});
+    offer({ id: i, away: hands[i].getAttribute("aria-pressed") !== "true" });
+  }
+  var strike = (p = 0.44) => offer({ id: 6, kind: "pince", reed: Math.max(0, Math.min(11, Math.floor(p * 12))), force: 0.83 });
+  hands.forEach((b, i) => b.onclick = () => leave(i));
+  sheet.onpointerdown = (e) => {
+    const box = sheet.getBoundingClientRect();
+    strike((e.clientX - box.left) / box.width);
+  };
+  go.onclick = () => {
+    go.blur();
+    start(false);
+  };
+  take.onclick = () => {
+    take.blur();
+    start(true);
+  };
+  echo.onclick = () => {
+    echo.blur();
+    start("pair");
+  };
+  graft.onclick = () => {
+    graft.blur();
+    start("graft");
+  };
+  piece.onclick = () => {
+    piece.blur();
+    start("coupe");
+  };
+  grow2.onclick = () => {
+    grow2.blur();
+    start("bud");
+  };
+  cut.onclick = () => {
+    const a = active;
+    if (!a?.branch || a.cutting || !a.scene) return;
+    let next;
+    try {
+      next = remains(a.scene);
+    } catch {
+      say("Trop de gestes en vol. Laisse-en sonner avant de couper.");
+      return;
+    }
+    a.cutting = true;
+    clearTimeout(a.pump);
+    enable(false);
+    buttons();
+    const wait = Math.max(0, a.origin + a.scene.at / HZ - context.currentTime);
+    a.master.gain.setTargetAtTime(0, context.currentTime + Math.max(0, wait - 7e-3), 1e-3);
+    a.end = setTimeout(() => {
+      if (active !== a) return;
+      bud = next;
+      hush(
+        next.gestes.length ? "Coupe. Fais pousser la suite ici ou emporte la spore." : "Aucun geste en vol. La lignée s’arrête ici."
+      );
+    }, wait * 1e3);
+  };
+  root.onclick = () => {
+    bud = halo;
+    buttons();
+    say("Le halo prévu à 120,68 s.");
+  };
+  save.onclick = () => {
+    const url = URL.createObjectURL(
+      new Blob([JSON.stringify(bud) + "\n"], { type: "application/json" })
+    );
+    const link = document.createElement("a");
+    link.download = "spore.json";
+    link.href = url;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2e3);
+  };
+  load.onclick = () => file.click();
+  file.onchange = async () => {
+    const f = file.files[0];
+    file.value = "";
+    if (!f || active) return;
+    try {
+      if (f.size > MAX_BYTES) throw Error("Spore trop volumineuse.");
+      const next = readSpore(JSON.parse(await f.text()));
+      if (active) return;
+      if (!next.gestes.length) throw Error("Spore vide : fin de lignée.");
+      bud = next;
+      buttons();
+      say("Spore reçue. Fais pousser.");
+    } catch (e) {
+      if (!active) say("Fichier refusé. La spore précédente est intacte.");
+    }
+  };
+  stop.onclick = () => hush();
+  dark.onclick = () => {
+    blind = !blind;
+    dark.setAttribute("aria-pressed", String(blind));
+    $("figure").classList.toggle("blind", blind);
+    if (!blind) light.draw();
+  };
+  addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+    if (e.key === "Escape") hush();
+    else if (e.key.toLowerCase() === "c" && active?.branch) cut.click();
+    else if (e.key.toLowerCase() === "n") dark.click();
+    else if (["Digit1", "Digit2", "Digit3"].includes(e.code)) leave(Number(e.code.slice(-1)) - 1);
+    else if (e.code === "Space" && !e.target.closest("button,summary")) {
+      e.preventDefault();
+      if (active) strike();
+      else go.click();
+    }
+  });
+  addEventListener("pagehide", () => hush());
+})();
+
+    </script>
+  </body>
+</html>

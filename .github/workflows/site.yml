@@ -1,6 +1,6 @@
 # Le site : l'instrument en ligne, sur GitHub Pages.
-# À chaque poussée sur main, la langue est testée, le fichier autonome reconstruit depuis les sources
-# (il doit être identique au fichier suivi), puis publié comme page d'accueil du site.
+# À chaque poussée sur main, la langue est testée, les fichiers autonomes reconstruits depuis les sources
+# (ils doivent être identiques aux fichiers suivis), puis publiés : l'accueil, l'instrument, « Un rien ».
 name: Site
 
 on:
@@ -38,16 +38,17 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
       - name: Tests de la langue
         run: npm test
-      - name: Construction du fichier autonome
+      - name: Construction des fichiers autonomes
         run: npm run build
-      - name: Le fichier publié est celui des sources
-        run: git diff --exit-code -- dist/clinamen.html
-      - name: Assembler le site — l’accueil à la racine, l’instrument dans instrument/
+      - name: Les fichiers publiés sont ceux des sources
+        run: git diff --exit-code -- dist/clinamen.html dist/un-rien.html
+      - name: Assembler le site — l’accueil à la racine, l’instrument dans instrument/, « Un rien » dans un-rien/
         run: |
-          mkdir -p ../_site/instrument
+          mkdir -p ../_site/instrument ../_site/un-rien
           cp site/index.html ../_site/index.html
           cp docs/schemas/cloche.svg ../_site/cloche.svg
           cp dist/clinamen.html ../_site/instrument/index.html
+          cp dist/un-rien.html ../_site/un-rien/index.html
           touch ../_site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

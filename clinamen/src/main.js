@@ -169,6 +169,7 @@ function demarrerApplication() {
         <kbd>Lettres</kbd><span>En Jeu libre, le chœur chante les mots tapés qui se dissolvent en atomes</span>
         <kbd>Alt+A / F2</kbd><span>Mode Aéronef en Jeu libre (1 doigt, souffle micro, 1 bouton, manette · zéro fausse note)</span>
         <kbd>Alt+G / F3</kbd><span>Corail vivant Gray-Scott en Jeu libre (morphogenèse couplée au spectre)</span>
+        <kbd>Alt+D / F4</kbd><span>Duo en Jeu libre : vous jouez une phrase (la cloche au clic, les accords de Maj + clic et des chiffres) ; au premier silence, une loi écrite répond au verre. Au premier tour, elle rend la phrase à l’envers, une octave plus bas, à votre pouls ; ensuite, elle tire, autant de fois que vous avez joué de notes, dans ce que vous avez joué aux tours d’avant, les notes du mode que vous n’avez pas jouées et le silence : plus votre phrase s’en écarte, plus elle s’ouvre. Cette loi se dessine à gauche, le long de la hauteur du clic ; en or, ce qu’elle vient de tirer. Les voix tenues, le chœur des lettres et l’Aéronef restent hors du duo. Sans appel, pas de réponse. La partition s’écrit à mesure (Alt+P) et se télécharge.</span>
         <kbd>2 doigts / Molette</kbd><span>Dilater le spectre α (0,65 → φ → 1,95) en Jeu libre</span>
         <kbd>P</kbd><span>Ouvrir ou fermer la partition vivante pendant un concert</span>
         <kbd>Espace</kbd><span>Mettre le concert en pause ou reprendre</span>
@@ -351,6 +352,10 @@ function demarrerApplication() {
   const demarrerAeronef = paramsUrl.has('aeronef') || window.location.hash === '#aeronef';
   if (demarrerAeronef) {
     app.naviguer('jeu-libre', { aeronef: true, corail: true });
+  } else if (window.location.hash === '#ecrire') {
+    // « Écrire » relit la partition sauvegardée (clé « clinamen.ecrire.source ») : une autre page du site, « Un rien »,
+    // y dépose sa loi avant de mener ici.
+    app.naviguer('ecrire');
   } else {
     app.naviguer('ouverture');
   }
@@ -368,6 +373,7 @@ function demarrerApplication() {
       canalAeronef: jl ? jl.canalAeronef : null,
       corail: jl ? jl.corail : false,
       geste: jl ? jl.geste : 'repos',
+      duo: jl ? jl.duo : null,
     };
   };
 
@@ -389,6 +395,9 @@ function demarrerApplication() {
     },
     deposerCatalyseur(nx, ny, rayon, dose) {
       if (controleurJeuLibre) controleurJeuLibre.deposerCatalyseur(nx, ny, rayon, dose);
+    },
+    activerDuo(v) {
+      return controleurJeuLibre ? controleurJeuLibre.activerDuo(v) : false;
     },
   };
 }

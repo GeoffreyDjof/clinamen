@@ -604,6 +604,43 @@ button:focus-visible, select:focus-visible, textarea:focus-visible {
   color: var(--ivoire-faible);
 }
 
+/* Duo : la partition qui s'écrit, à droite ; le bandeau lui laisse la place. */
+.jeu-duo-statut {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ivoire);
+}
+
+.jeu-libre.avec-partition .jeu-bandeau {
+  right: calc(min(440px, 90vw) + 1rem);
+}
+
+/* Duo : la loi du prochain tirage, le long de l'axe où le clic choisit la hauteur. Un trait par possible, long de sa
+   probabilité ; en or, le dernier tiré. Rien à toucher, rien à lire : la main passe au travers. */
+.duo-loi {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(32vw, 280px);
+  pointer-events: none;
+}
+
+.duo-loi-trait {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  margin-top: -1px;
+  min-width: 2px;
+  background: var(--ivoire-doux);
+}
+
+.duo-loi-trait.tire {
+  background: #d8b45c;
+  height: 3px;
+  margin-top: -1.5px;
+}
+
 .jeu-mobile-outils {
   display: flex;
   flex-wrap: wrap;
@@ -990,6 +1027,20 @@ button:focus-visible, select:focus-visible, textarea:focus-visible {
   }
   .partition-panneau {
     width: 100vw;
+  }
+  /* En Jeu libre, la partition du duo tient le haut de l'écran : la main garde le bas pour jouer. */
+  .jeu-libre .partition-panneau {
+    bottom: auto;
+    height: 38vh;
+    border-left: none;
+    border-bottom: 1px solid var(--ivoire-ligne);
+    transform: translateY(-100%);
+  }
+  .jeu-libre .partition-panneau.ouvert {
+    transform: translateY(0);
+  }
+  .jeu-libre.avec-partition .jeu-bandeau {
+    right: 0.75rem;
   }
   .concert-hud {
     right: 1rem;
