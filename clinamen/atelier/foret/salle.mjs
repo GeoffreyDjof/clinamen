@@ -76,6 +76,16 @@ function outils() {
   if (b.places.some((p) => String(p.id) === ancien)) sel.value = ancien;
   for (const id of ['choix', 'reveil', 'prendre']) $(id).disabled = !sel.value;
 }
+// Garder seulement l’enveloppe du dernier bloc déjà confié à Web Audio.
+// Ne pas altérer le PCM de la chambre ni utiliser le bouton Silence pour la coupe.
+let dernierBloc;
+function relacher() {
+  if (!dernierBloc || !audio || prochain <= audio.currentTime) return;
+  const debut = Math.max(audio.currentTime, prochain - 256 / SR);
+  dernierBloc.gain.setValueAtTime(1, debut);
+  dernierBloc.gain.linearRampToValueAtTime(0, prochain);
+  dernierBloc = null;
+}
 function son({ frame, pcm }) {
   const t = audio.currentTime;
   if (prochain < t + 0.004) prochain = t + (direct ? 0.22 : 0.045);
@@ -87,7 +97,8 @@ function son({ frame, pcm }) {
   }
   const voix = audio.createBufferSource();
   voix.buffer = buf;
-  voix.connect(gain);
+  dernierBloc = audio.createGain();
+  voix.connect(dernierBloc).connect(gain);
   voix.start(prochain);
   file.push({ frame, temps: prochain });
   prochain += SAMPLES / SR;
@@ -102,6 +113,7 @@ function dessiner() {
 }
 let pompe, animation;
 function arret(message) {
+  if (direct) relacher();
   version++;
   actif = false;
   source?.close();
@@ -197,6 +209,7 @@ $('immobile').onchange = () => peindre(image, true);
 function couper() {
   const l = b.couper();
   if (!l) return;
+  relacher();
   avis(
     l.enfants.length
       ? `${l.gestes} geste(s) et ${l.courants} courant(s) passent à ${l.enfants.length} fruit(s).`
@@ -250,7 +263,7 @@ function telecharger(nom, f) {
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 }
 $('reveil').onclick = () => {
-  if (b.reveiller(Number($('choix').value))) avis('Le fruit rejoint les prochaines naissances.');
+  if (b.reveiller(Number($('choix').value))) avis('Fruit disponible après le repos. Il peut encore attendre.');
 };
 $('prendre').onclick = () => {
   const p = b.places.find((p) => p.id === Number($('choix').value));
@@ -258,7 +271,7 @@ $('prendre').onclick = () => {
 };
 $('hiver').onclick = () => {
   couper();
-  arret('Le sol est en hiver. Garde le fichier pour rouvrir cette clairière.');
+  arret('Copie du sol en hiver. Tu peux reprendre ici ou ouvrir la copie ailleurs.');
   telecharger('hiver-' + b.nuit, b.sauver());
 };
 function remplacer(n, texte) {

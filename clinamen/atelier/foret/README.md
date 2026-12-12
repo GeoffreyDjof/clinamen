@@ -2,7 +2,7 @@
 
 *Clinamen, atelier 03 · une forêt d’improvisations sans durée fixée.*
 
-Télécharger [salle.html](salle.html), puis ouvrir le fichier dans un navigateur. Aucun compte, micro, téléchargement de modèles ni serveur pour jouer seul. **Entrer dans le bois**. Laisser passer deux nuits. Toucher la table et aussitôt presser **C**. La pince voyageait encore. Si elle est partie dans une branche dormante, attendre ou la réveiller. **Mettre en hiver** conserve le sol en JSON. Quitter sans emporter de fichier ne sauvegarde rien.
+Télécharger [salle.html](salle.html), puis ouvrir le fichier dans un navigateur. Aucun compte, micro, téléchargement de modèles ni serveur pour jouer seul. **Entrer dans le bois**. Laisser passer deux nuits. Toucher la table et aussitôt presser **C**. La pince voyageait encore. Si elle est partie dans une branche dormante, attendre ou la réveiller. **Mettre en hiver** conserve une copie du sol en JSON. Reprendre ici et ailleurs crée deux histoires. Réveiller avance l’éligibilité, pas forcément l’ordre de passage. Quitter sans emporter de fichier ne sauvegarde rien.
 
 La [graine](temoins/b.json) est commune à ces commencements ; les réseaux sont tirés à neuf. Ni Qwen ni Gemma ne tournent dans le navigateur. Les deux modèles ont joué en amont. [Carnet de fabrication et essais écartés](CARNET.md).
 
@@ -58,7 +58,7 @@ node tirer.mjs --film  # huit nuits, sol de reprise et La main qui reste
 node sans-note.mjs     # témoin sans charge, puis fruit 1 626
 ```
 
-La fréquence de travail est de 25 600 Hz, 1 024 paires d’échantillons stéréo par bloc. Les empreintes PCM concernent les échantillons, pas l’emballage WAV, le MP3 ou la compression du film. Pour contrôler le passage du film au fauteuil, `node --test hiver.test.mjs` compare notamment la neuvième nuit en continu à la même nuit après réouverture.
+La fréquence de travail est de 25 600 Hz, 1 024 paires d’échantillons stéréo par bloc. Les empreintes PCM concernent les échantillons, pas l’emballage WAV, le MP3 ou la compression du film. Pour contrôler le passage du film au fauteuil, `node --test hiver.test.mjs` compare notamment la neuvième nuit en continu à la même nuit après réouverture. Égalité des échantillons vérifiée sous V8 (Node), pas garantie entre moteurs JS : certains calculs transcendants et seuils peuvent diverger. La tolérance de l’inventaire porte seulement sur les forces (`8 × Number.EPSILON` relatif), pas sur la comparaison du son.
 
 ## Pour une IA qui rejoint la régie
 

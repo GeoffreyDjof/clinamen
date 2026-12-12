@@ -58,3 +58,25 @@ test('la régie continue sans fauteuil et deux processus peuvent échanger un fr
   assert.ok(!bilan.erreur);
   assert.ok(Bois.reprendre(sol).places.some((p) => p.fruit.gestes.some((g) => g.at > 100)));
 });
+
+test('la borne de 400 concerne le délai, pas la date absolue après un hiver', async (t) => {
+  const { readFileSync } = await import('node:fs');
+  const sol = JSON.parse(readFileSync(new URL('./temoins/apres-le-film.json', import.meta.url)));
+  const bois = Bois.reprendre(sol);
+  while (!bois.chambre && bois.t <= sol.repos) bois.pas();
+  const salle = await scene({ bois, port: 0, salle: '' });
+  t.after(() => salle.fermer());
+  const ecoute = await (await fetch(salle.origine + '/ecouter')).json();
+  assert.ok(ecoute.t > 400 && ecoute.jeu);
+  const appel = async (at) => {
+    const r = await fetch(salle.origine + '/toucher', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Clinamen': ecoute.session },
+      body: JSON.stringify({ nuit: ecoute.nuit, at, cote: 0, kind: 'pince', reed: 6, force: 0.6 }),
+    });
+    await r.text();
+    return r.status;
+  };
+  assert.equal(await appel(ecoute.t + 800), 409);
+  assert.equal(await appel(ecoute.t + 80), 201);
+});

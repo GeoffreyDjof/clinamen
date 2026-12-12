@@ -79,7 +79,7 @@ test('la bouture 1626 joue sans aucune note enregistrée et déplace la premièr
   assert.equal(attaques[0] - attaques[1], 10240);
 });
 
-test('témoins : tolérer le dernier bit de force, pas une substitution de geste ou de courant', () => {
+test('témoins : tolérer les derniers bits de force, pas une substitution de geste ou de courant', () => {
   const sol = lire('apres-le-film');
   const copie = structuredClone(sol);
   const f = copie.places.find((p) => p.fruit.gestes.length && p.fruit.traces.length).fruit;
@@ -90,7 +90,7 @@ test('témoins : tolérer le dernier bit de force, pas une substitution de geste
   assert.equal(geste.force, avant);
   for (const champ of ['at', 'reed', 'force']) {
     const valeur = geste[champ];
-    geste[champ] += champ === 'force' ? 1e-8 : 1;
+    geste[champ] += champ === 'force' ? 1e-13 : 1;
     assert.throws(() => verifierTemoin(copie, sol), assert.AssertionError);
     geste[champ] = valeur;
   }
