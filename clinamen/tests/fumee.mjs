@@ -315,14 +315,14 @@ async function main() {
 
     // 5 ter. Le monde : l'entrée existe au répertoire, on y entre à une heure imposée (la veille d'une relève, où
     // les deux lignées tiennent toute la page), il sonne, son HUD dit l'heure ; Échap revient au répertoire.
-    assert.equal(await page.locator('.rep-btn', { hasText: 'Le monde' }).count(), 1, 'Le répertoire doit offrir « Le monde »');
+    assert.equal(await page.locator('.rep-btn', { has: page.locator('.rep-nom', { hasText: /^Le monde$/ }) }).count(), 1, 'Le répertoire doit offrir « Le monde »');
     await page.evaluate((heure) => {
       window.__heureVraie = Date.now;
       const vraie = Date.now.bind(Date);
       const decalage = heure - vraie();
       Date.now = () => vraie() + decalage;
     }, Date.UTC(2027, 0, 1, 5, 59, 5));
-    await page.locator('.rep-btn', { hasText: 'Le monde' }).click();
+    await page.locator('.rep-btn', { has: page.locator('.rep-nom', { hasText: /^Le monde$/ }) }).click();
     await page.waitForSelector('.monde.actif', { timeout: 5000 });
     await page.waitForSelector('.monde .concert-accord.cache', { timeout: 30000 });
     const perfsMonde = await mesurerConcertEtPerfs(page, 6000);
@@ -340,14 +340,14 @@ async function main() {
     // 5 quater. Les relèves : on y entre la veille de la troisième relève de 2027 (le 2 janvier, 5 h 59), où vivent les
     // deux premières lignées écrites ; il sonne, le HUD dit qu'elles sont écrites, R ouvre le registre : l'en-tête et
     // une entrée par relève passée (deux), la plus récente d'abord ; R le referme, Échap revient au répertoire.
-    assert.equal(await page.locator('.rep-btn', { hasText: 'Les relèves' }).count(), 1, 'Le répertoire doit offrir « Les relèves »');
+    assert.equal(await page.locator('.rep-btn', { has: page.locator('.rep-nom', { hasText: /^Les relèves$/ }) }).count(), 1, 'Le répertoire doit offrir « Les relèves »');
     await page.evaluate((heure) => {
       window.__heureVraie = Date.now;
       const vraie = Date.now.bind(Date);
       const decalage = heure - vraie();
       Date.now = () => vraie() + decalage;
     }, Date.UTC(2027, 0, 2, 5, 59, 5));
-    await page.locator('.rep-btn', { hasText: 'Les relèves' }).click();
+    await page.locator('.rep-btn', { has: page.locator('.rep-nom', { hasText: /^Les relèves$/ }) }).click();
     await page.waitForSelector('.monde.releves.actif', { timeout: 5000 });
     await page.waitForSelector('.releves .concert-accord.cache', { timeout: 30000 });
     const perfsReleves = await mesurerConcertEtPerfs(page, 6000);
