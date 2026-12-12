@@ -523,6 +523,8 @@ function statuts() {
 const EN_LETTRES = { 48: 'quarante-huit', 49: 'quarante-neuf', 50: 'cinquante', 51: 'cinquante et un', 52: 'cinquante-deux', 53: 'cinquante-trois' };
 // Les pièces qu'une épreuve garde (DC-18) : chacune est un fichier du dossier, dont le nom commence ainsi.
 const PIECES = ['lecon', 'passages', 'reponses', 'temoin', 'critere'];
+// Les mots éprouvés et le dossier de leur épreuve, tels que la grammaire les lie : `mot` ([épreuve](epreuves/dossier/)).
+const epreuvesLiees = (ligne) => [...ligne.matchAll(/`([^`]+)` \(\[[^\]]*\]\(epreuves\/([^/)]+)\/\)\)/g)].map((m) => ({ mot: m[1], dossier: m[2] }));
 const dossiersEpreuves = () => (fs.existsSync(path.join(RACINE, 'epreuves')) ? fs.readdirSync(path.join(RACINE, 'epreuves'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name) : []);
 
 test('LANGUE.md 8.23 : chaque mot de la langue 2 porte un statut, « éprouvé » ou « décrété » — et la liste est celle des mots que le code connaît', () => {
@@ -553,7 +555,7 @@ test('LANGUE.md 8.23 : un mot dit « éprouvé » a son épreuve dans le dépôt
   const { section, eprouves, decretes } = statuts();
   const dossiers = dossiersEpreuves();
   // Un mot éprouvé renvoie à un dossier d'epreuves/, qui garde la leçon, les passages, les réponses, le témoin, le critère
-  const lies = [...eprouves.ligne.matchAll(/`([^`]+)` \(\[[^\]]*\]\(epreuves\/([^/)]+)\/\)\)/g)].map((m) => ({ mot: m[1], dossier: m[2] }));
+  const lies = epreuvesLiees(eprouves.ligne);
   assert.deepEqual(lies.map((l) => l.mot), eprouves.mots, 'chaque mot éprouvé nomme son épreuve : `mot` ([épreuve](epreuves/dossier/))');
   for (const { mot, dossier } of lies) {
     const fichiers = marcher(`epreuves/${dossier}`).map((f) => sansAccent(path.posix.basename(f)));
@@ -569,11 +571,14 @@ test('LANGUE.md 8.23 : un mot dit « éprouvé » a son épreuve dans le dépôt
   // « rappelle ~ » : son épreuve a eu lieu, avec témoin (DC-18) ; ses pièces ne sont pas ici ; il reste décrété
   const dc18 = sectionDe(lire('CONCEPTS-ET-DECISIONS.md'), '### `DC-18` — La règle d’entrée et son épreuve : une dette (*Chantier β*)');
   assert.ok(dc18.includes('`rappelle ~`') && dc18.includes('avec son témoin'));
+  // Son statut ne tient qu'à sa propre épreuve : celle d'un autre mot ne le change pas. (Une épreuve rangée sans mot
+  // éprouvé échoue plus haut.)
   const reste = decretes.mots.includes('rappelle ~');
-  assert.equal(reste, dossiers.length === 0, '« rappelle ~ » est décrété tant que son épreuve n’est pas dans le dépôt');
+  assert.equal(reste, !lies.some((l) => l.mot === 'rappelle ~'), '« rappelle ~ » est décrété tant que son épreuve n’est pas dans le dépôt');
   assert.equal(texte.includes('`rappelle ~` reste décrété'), reste);
   assert.equal(section.includes('il reste « décrété »'), reste);
   // Le compte des statuts, comme le manifeste le dit
+  assert.equal(/Les [\p{L} -]+ sont décrétés\./u.test(texte), eprouves.mots.length === 0, 'le manifeste dit tous les mots décrétés si, et seulement si, aucun n’est éprouvé');
   if (eprouves.mots.length === 0) assert.ok(texte.includes(`Les ${EN_LETTRES[decretes.mots.length]} sont décrétés.`), 'le manifeste ne dit pas que tous sont décrétés');
 });
 
@@ -705,7 +710,10 @@ const AVEUX = [
   {
     dit: 'Les pièces de ces épreuves ne sont pas dans le dépôt',
     sonde: () => {
-      assert.deepEqual(dossiersEpreuves(), [], 'une épreuve est dans le dépôt : relire « Les pièces de ces épreuves… »');
+      // Ces épreuves : celle de l'addition des degrés, celle de « rappelle ~ ». L'épreuve d'un autre mot n'y change rien.
+      const { eprouves } = statuts();
+      assert.ok(!epreuvesLiees(eprouves.ligne).some((l) => l.mot === 'rappelle ~'), '« rappelle ~ » a son épreuve dans le dépôt : relire « Les pièces de ces épreuves… »');
+      assert.deepEqual(dossiersEpreuves().filter((d) => /rappel|degr|addition/i.test(d)), [], 'une de ces épreuves est dans le dépôt : relire « Les pièces de ces épreuves… »');
       const ailleurs = ['src', 'oeuvres', 'tools', 'docs', 'tests'].flatMap(marcher).filter((f) => /[ée]preuve/i.test(path.posix.basename(f)));
       assert.deepEqual(ailleurs, []);
     },
