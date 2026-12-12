@@ -237,3 +237,27 @@ test('Duo, la loi : en La lydien, les altérations s’écrivent et se relisent 
   assert.ok(r.ok);
   assert.deepEqual(r.avertissements, []);
 });
+
+test('Duo, la loi : un appel de plus de 256 notes (un chiffre tenu) est coupé ; chaque tour tire autant que son appel a de notes', () => {
+  const duo = creerDuo({ graine: 17, gamme: () => DORIEN });
+  phrase(duo, [[0, 'ré5'], [0.3, 'fa5']]);
+  // La répétition du clavier : un accord toutes les 30 ms, 300 fois (9 s, moins de 64 pas).
+  const tours = [];
+  let nb = 0;
+  for (let k = 0; k < 300; k++) {
+    const ferme = duo.noter(Math.round((2 + k * 0.03) * 100) / 100, midis('ré4 fa4 la4 ré5'), 'orgue');
+    nb++;
+    if (ferme) tours.push(ferme);
+  }
+  tours.push(duo.fermer(2 + 299 * 0.03 + SILENCE_S));
+  assert.ok(tours.length >= 2, `${tours.length} tours`);
+  let total = 0;
+  for (const tour of tours) {
+    assert.ok(tour.resultat.ok, JSON.stringify(tour.resultat.erreurs));
+    assert.deepEqual(tour.resultat.avertissements, []);
+    assert.ok(tour.loi.n <= 256, `répète ${tour.loi.n}`);
+    assert.equal(tour.resultat.tirages.filter((x) => x.nom === tour.loi.nom).length, tour.loi.n, 'chaque note de l’appel a son tirage');
+    total += tour.loi.n;
+  }
+  assert.equal(total, nb);
+});

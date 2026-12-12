@@ -30,6 +30,9 @@ export const PAS_S = 0.25;
 export const PAS_MAX = 64;
 // Le temps d'écrire, de compiler et de programmer la réponse, entre le silence et son premier son.
 export const MARGE_S = 0.15;
+// Une ligne de la langue tire 256 fois au plus : un appel plus nombreux (un chiffre tenu, que le clavier répète) est
+// coupé à sa 256e note, comme un appel trop long l'est à son 64e pas.
+export const NOTES_MAX = 256;
 // Au-delà, le duo s'arrête et le dit (mesuré : voir RAPPORT, la compilation reste sous ~25 ms à dix minutes).
 export const DUREE_MAX_S = 600;
 // Un appel plus long est coupé : la note qui tomberait au-delà du 64e pas ferme le tour et ouvre le suivant.
@@ -205,7 +208,9 @@ export function creerDuo({ graine = 7, gamme = () => [] } = {}) {
     // Au-delà de dix minutes, la note n'est plus écrite : elle n'entre dans aucune fenêtre.
     if (tc > DUREE_MAX_S) return terminer(tc);
     let ferme = null;
-    if (phrase.length > 0 && Math.round((tc - phrase[0].t) / PAS_S) >= PAS_MAX) ferme = clore(tc, { parLeSilence: false });
+    if (phrase.length > 0 && (Math.round((tc - phrase[0].t) / PAS_S) >= PAS_MAX || phrase.length >= NOTES_MAX)) {
+      ferme = clore(tc, { parLeSilence: false });
+    }
     const midis = (Array.isArray(midi) ? [...midi] : [midi]).sort((x, y) => x - y);
     phrase.push({ t: tc, organe: organe || 'cloche', midis });
     return ferme;

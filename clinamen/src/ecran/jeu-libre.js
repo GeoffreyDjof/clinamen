@@ -682,7 +682,8 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     });
   }
 
-  // En mouvement réduit, l'or ne saute pas de trait en trait au pouls : la loi reste, immobile.
+  // En mouvement réduit, l'or ne saute pas de trait en trait au pouls : la loi reste, immobile. Un silence tiré n'a pas
+  // de trait : l'or s'éteint.
   function dorerTirage(choisi) {
     if (app.mouvementReduit) return;
     traitsLoi[traitDore]?.classList.remove('tire');
@@ -711,10 +712,18 @@ export function monterJeuLibre(conteneur, app, options = {}) {
         reponsesJouees++;
         programmerDuo(quand, () => {
           partitionDuo?.illuminer(e);
-          if (e.tirage && tour.loi && loiDuo === tour.loi) dorerTirage(e.tirage.choisi);
           app.scene.particules.injecterEvenement(e, app.tempsScene());
         });
       });
+    }
+    // L'or suit chaque tirage à son instant, silence compris : un silence tiré n'a pas de trait, il éteint l'or.
+    if (tour.loi) {
+      for (const x of tour.resultat.tirages) {
+        if (x.nom !== tour.loi.nom) continue;
+        programmerDuo(duoOrigine + x.t, () => {
+          if (loiDuo === tour.loi) dorerTirage(x.choisi);
+        });
+      }
     }
     annoncerDuo(tour.loi ? `Duo · tour ${tour.tour} · le verre tire dans la loi de vos tours` : `Duo · tour ${tour.tour} · le verre répond`);
     majBoutonsDuo();

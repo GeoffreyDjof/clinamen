@@ -82,6 +82,15 @@ async function energieDb(page, dureeMs) {
 // L'écart d'énergie exigé quand la réponse est tirée (troisième tour), comme pour l'écho.
 const SEUIL_TIRAGE_DB = 3;
 
+// L'or est sur le possible du dernier tirage de la loi, ou éteint si ce tirage est un silence.
+async function orSurLeDernierTirage(page, resultat, loi, nom) {
+  const dernier = resultat.tirages.filter((x) => x.nom === loi).at(-1);
+  const attendu = dernier.valeur === '_' ? -1 : dernier.choisi;
+  await page.waitForFunction((a) => window.CLINAMEN._etat().duo.axe.dore === a, attendu, { timeout: 8000 }).catch(() => {});
+  const dore = (await page.evaluate(() => window.CLINAMEN._etat().duo.axe.dore));
+  assert.equal(dore, attendu, `${nom} : l'or suit le dernier tirage de ${loi} (${dernier.valeur})`);
+}
+
 const etatDuo = (page) => page.evaluate(() => window.CLINAMEN._etat().duo);
 
 // Quatre notes à la cloche : un clic ou un toucher sur la scène (à gauche de la partition sur le bureau, sous elle
@@ -196,28 +205,37 @@ async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
   await page.waitForTimeout(400);
   etat = await etatDuo(page);
   assert.equal(etat.reponsesJouees - avant.reponsesJouees, etat.dernier.aJouer.length, `${nom} : chaque tirage sonore est joué`);
-  if (etat.dernier.aJouer.length) assert.ok(etat.axe.dore >= 0, `${nom} : le dernier tiré est en or`);
+  await orSurLeDernierTirage(page, r2, 'loi-2', nom);
   const tirages2 = etat.dernier.aJouer.length;
 
   // Troisième tour, trois cloches : la réponse tirée s'entend. Par-dessus la queue des cloches, la même fenêtre porte
-  // plus d'énergie que le témoin (les mêmes trois cloches, sans duo).
-  await page.waitForTimeout(6000);
-  const avant3 = await etatDuo(page);
-  const avecDuo3 = await troisGestesPuisEcouter(page, { toucher, largeur, hauteur, accord: false });
-  await page.waitForFunction(() => {
-    const d = window.CLINAMEN._etat().duo;
-    return d.tours === 3 && d.reponsesJouees === d.reponsesProgrammees;
-  }, null, { timeout: 10000 });
-  etat = await etatDuo(page);
-  assert.equal(etat.dernier.loi?.nom, 'loi-3');
-  assert.ok(etat.dernier.aJouer.every((e) => e.tirage), `${nom} : la réponse du troisième tour est tirée`);
-  assert.equal(etat.reponsesJouees - avant3.reponsesJouees, etat.dernier.aJouer.length);
-  assert.ok(etat.dernier.aJouer.length >= 1, `${nom} : au moins un tirage sonne`);
+  // plus d'énergie que le témoin (les mêmes trois cloches, sans duo). La graine du duo est tirée au hasard, et
+  // l'instant écrit sur la ligne « tire » varie d'une exécution à l'autre : la loi peut tirer le silence. On ne mesure
+  // donc qu'un tour dont au moins deux tirages sonnent ; sinon la main rejoue l'appel (trois fois au plus).
+  let avecDuo3 = null;
+  let r3 = null;
+  for (let essai = 0; essai < 3 && avecDuo3 === null; essai++) {
+    await page.waitForTimeout(6000);
+    const avant3 = await etatDuo(page);
+    const energie = await troisGestesPuisEcouter(page, { toucher, largeur, hauteur, accord: false });
+    await page.waitForFunction((n) => {
+      const d = window.CLINAMEN._etat().duo;
+      return d.tours === n && d.reponsesJouees === d.reponsesProgrammees;
+    }, avant3.tours + 1, { timeout: 10000 });
+    etat = await etatDuo(page);
+    assert.equal(etat.dernier.loi?.nom, `loi-${avant3.tours + 1}`);
+    assert.ok(etat.dernier.aJouer.every((e) => e.tirage), `${nom} : la réponse est tirée`);
+    assert.equal(etat.reponsesJouees - avant3.reponsesJouees, etat.dernier.aJouer.length);
+    r3 = compiler(etat.texte);
+    assert.ok(r3.ok, JSON.stringify(r3.erreurs));
+    assert.deepEqual(r3.avertissements, []);
+    await orSurLeDernierTirage(page, r3, etat.dernier.loi.nom, nom);
+    if (etat.dernier.aJouer.length >= 2) avecDuo3 = energie;
+    else console.log(`${nom} : ${etat.dernier.loi.nom} n'a tiré que ${etat.dernier.aJouer.length} note(s) sonore(s) : la main rejoue l'appel`);
+  }
+  assert.ok(avecDuo3 !== null, `${nom} : en trois appels, aucun tour n'a tiré deux notes sonores`);
   assert.ok(avecDuo3 - temoin3 > SEUIL_TIRAGE_DB, `${nom} : la réponse tirée doit s’entendre au-dessus de la queue des cloches (témoin ${temoin3.toFixed(1)} dB, duo ${avecDuo3.toFixed(1)} dB)`);
-  const r3 = compiler(etat.texte);
-  assert.ok(r3.ok, JSON.stringify(r3.erreurs));
-  assert.deepEqual(r3.avertissements, []);
-  console.log(`${nom} : tour 2 (accord) — ${tirages2} tirage(s) sonore(s) sur 3 ; tour 3 — ${etat.dernier.aJouer.length} sur 3, température ${etat.dernier.loi.temperature}, énergie témoin ${temoin3.toFixed(1)} dB, duo ${avecDuo3.toFixed(1)} dB`);
+  console.log(`${nom} : tour 2 (accord) — ${tirages2} tirage(s) sonore(s) sur 3 ; ${etat.dernier.loi.nom} — ${etat.dernier.aJouer.length} sur 3, température ${etat.dernier.loi.temperature}, énergie témoin ${temoin3.toFixed(1)} dB, duo ${avecDuo3.toFixed(1)} dB`);
   await page.screenshot({ path: path.join(OUT, `duo-loi-${nom}.png`) });
 
   // « Télécharger » rend le texte du duo, tel quel.
