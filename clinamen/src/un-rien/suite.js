@@ -17,7 +17,13 @@ export async function jouerSuite({ ctx, moteur, texte, poursuivre = () => true, 
   await moteur.preparer(compile.evenements, { ceder: true });
   if (!poursuivre()) return { compile, ordonnanceur: null };
 
-  const ordonnanceur = new Ordonnanceur(ctx, moteur, compile, { onFin: () => onFin?.() });
+  // La suite finie, plus rien ne tourne : le tic s'arrête, sans couper la résonance de la dernière note.
+  const ordonnanceur = new Ordonnanceur(ctx, moteur, compile, {
+    onFin: () => {
+      ordonnanceur.reposer();
+      onFin?.();
+    },
+  });
   ordonnanceur.demarrer();
   return { compile, ordonnanceur };
 }

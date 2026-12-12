@@ -76,7 +76,7 @@ async function unRienJoue(texte) {
   try {
     assert.ok(suite.ordonnanceur, 'la suite est lancée');
     const depart = derouler(suite.ordonnanceur, ctx, suite.compile.duree);
-    return { journal, joues: aLHeure(journal, depart), suite, fini };
+    return { journal, joues: aLHeure(journal, depart), suite, fini, minuterie: suite.ordonnanceur.timer, coupes: journal.coupes };
   } finally {
     suite.ordonnanceur?.arreter();
   }
@@ -132,4 +132,33 @@ test('Un rien : si la main revient pendant l’accordage, la suite ne part pas',
   assert.equal(suite.ordonnanceur, null);
   assert.equal(suite.compile.ok, true, 'le texte est compilé : c’est lui que la page affiche');
   assert.deepEqual(journal.joues, []);
+});
+
+test('Un rien : la suite finie, plus rien ne tourne — le tic s’arrête, et le son qui reste n’est pas coupé', async () => {
+  const { minuterie, coupes, fini, suite } = await unRienJoue(ecrireLoi(creerEtat()));
+  assert.equal(fini, 1);
+  assert.equal(minuterie, null, 'l’ordonnanceur ne tique plus une fois la suite finie');
+  assert.equal(coupes, 0, 'la résonance de la dernière note va jusqu’au bout');
+  assert.equal(suite.ordonnanceur.cursor, suite.compile.evenements.length, 'tout a été joué');
+});
+
+test('ordonnanceur : « reposer » arrête le tic sans couper le son ; « arreter » reste possible ensuite', async () => {
+  const { Ordonnanceur } = await import('../src/son/ordonnanceur.js');
+  const { ctx, moteur, journal } = fauxAudio();
+  const c = compiler('à 0s cloche ré4\nà 1s cloche la4');
+  const ordonnanceur = new Ordonnanceur(ctx, moteur, c);
+  ordonnanceur.demarrer();
+  try {
+    assert.notEqual(ordonnanceur.timer, null);
+    ordonnanceur.reposer();
+    assert.equal(ordonnanceur.timer, null);
+    assert.equal(journal.coupes, 0);
+    assert.equal(ordonnanceur.enCours, true, 'la pièce n’est pas arrêtée : son temps court encore');
+    ordonnanceur.reposer();
+  } finally {
+    // Quoi qu'il arrive, le tic de l'essai ne survit pas à l'essai.
+    ordonnanceur.arreter();
+  }
+  assert.equal(journal.coupes, 1);
+  assert.equal(ordonnanceur.enCours, false);
 });
