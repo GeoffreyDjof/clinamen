@@ -3,6 +3,7 @@ import { creerPercepteurTampon } from '../../src/son/perception.js';
 import { Table, SR, SAMPLES } from '../place-vide/table.mjs';
 import { GHOST, MAX_AHEAD, contact } from '../place-vide/futurs.mjs';
 import { Pousse } from './nerf.mjs';
+import { Pousse as Membrane } from './membrane.mjs';
 import { CAPACITE, fruit, suspendre } from './fruit.mjs';
 
 // A duet has two physical tables. A third voice has no score, strings or
@@ -52,7 +53,7 @@ class Bouche {
 // The chamber knows nothing about the trees, the calendar, or the end of
 // its night. Actors hear the stereo they made together on the PREVIOUS tick.
 export class Chambre {
-  constructor(seed, sources, { plastic = true, deaf = false } = {}) {
+  constructor(seed, sources, { plastic = true, deaf = false, souche = false } = {}) {
     const fruits = sources.map(fruit);
     if (fruits.length < 1 || fruits.length > 2) throw Error('Une ou deux entrées.');
     this.tables = fruits.map((_, i) => new Table(hashChaine(seed, 'bois', i)));
@@ -64,9 +65,16 @@ export class Chambre {
     this.droite = 0;
     this.ear = [0, 0, 0, 0, 0, 0];
     const traces = fruits.flatMap((f) => f.traces);
-    this.mains = [0, 1, 2].map(
-      (voix) => new Pousse(hashChaine(seed, 'nerf', voix), { voix, traces, plastic, deaf }),
-    );
+    // Two forms of prediction. The sign of a PAIR of unfinished currents,
+    // not a family ID, changes which learning rule a fresh voice receives.
+    // Zero cancels to the default. The older relay remains reproducible.
+    this.mains = [0, 1, 2].map((voix) => {
+      const charge = traces.reduce((n, v) => n + v[voix] + v[voix + 3], 0);
+      const pore = !souche && (charge === 0 ? voix === 1 : charge < 0);
+      const Main = pore ? Membrane : Pousse;
+      return new Main(hashChaine(seed, 'nerf', voix), { voix, traces, plastic, deaf });
+    });
+    this.peaux = this.mains.map((m) => Number(m instanceof Membrane));
     this.tensions = [0, 0, 0];
   }
   // Untrusted players can only choose a contact, never a clock or a seat.

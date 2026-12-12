@@ -38,3 +38,24 @@ test('couper les capteurs est distinct de figer les poids', () => {
   assert.equal(c.net.updates, 0);
   assert.deepEqual(c.reste(), c.reste());
 });
+import { Pousse as Membrane } from './membrane.mjs';
+import { Chambre } from './chambre.mjs';
+test('la porosité survit à la compensation de deux tensions opposées', () => {
+  const a = new Membrane(45, { traces: [charge, charge.map((x) => -x)] });
+  const b = new Membrane(45);
+  assert.deepEqual(a.reste(), b.reste());
+  assert.ok(a.porosite > b.porosite);
+  assert.deepEqual(a.w, b.w);
+});
+test('un signe suffit à changer la loi d’apprentissage ; pas de parent conservé', () => {
+  const f = (t) => ({ format: 'clinamen/spore-2', gestes: [], traces: [t] });
+  const a = new Chambre(90, [f(charge)]),
+    b = new Chambre(90, [f(charge.map((n) => -n))]);
+  assert.deepEqual(a.peaux, [0, 1, 1]);
+  assert.deepEqual(b.peaux, [1, 0, 0]);
+  for (let i = 0; i < 190; i++) {
+    a.pas();
+    b.pas();
+  }
+  assert.notDeepEqual(a.couper(), b.couper());
+});

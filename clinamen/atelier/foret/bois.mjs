@@ -151,6 +151,7 @@ export class Bois {
       this.traces.push({ id, ne, parents, fin: !fruits.length });
     this.traces = this.traces.slice(-ECORCES);
     const duree = this.chambre.at;
+    const peaux = this.chambre.peaux;
     this.chambre = null;
     this.jeu = [];
     this.histoire = [];
@@ -163,6 +164,7 @@ export class Bois {
       nuit: this.nuit,
       t: this.t,
       duree,
+      peaux,
       parents,
       enfants,
       gestes: reste.gestes.length,
