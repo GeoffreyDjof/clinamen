@@ -1067,3 +1067,16 @@ Ce que les mots de la langue 2 doivent à la recherche, pour qui veut remonter a
 - **`génération`.** I. Shumailov et al., « AI models collapse when trained on recursively generated data » (*Nature*, 2024) : un modèle nourri de ses propres sorties perd d’abord les queues de sa distribution.
 - **`tempérament … étiré`, `gamme selon spectre`.** Que la consonance dépend du spectre, et qu’une gamme s’accorde à un timbre : W. Sethares, *Tuning, Timbre, Spectrum, Scale* (1998).
 - **`tempérament 53`.** Que cinquante-trois quintes font presque trente et une octaves a été observé par Jing Fang, puis par Nicolas Mercator ; William Holder a remarqué la justesse de sa tierce. Sa quinte, à 31 degrés, est à 0,07 cent de la quinte pure ; sa tierce, à 17 degrés, à 1,4 cent de la tierce pure.
+
+### 8.23 Le statut des mots
+
+La langue s’est donné une règle d’entrée : « Un mot n’entre dans la langue que si une autre IA peut l’apprendre en l’écoutant » ([`MANIFESTE.md`](MANIFESTE.md#la-règle-dentrée--une-dette)). Chaque mot de la langue 2 porte donc un statut.
+
+- **« éprouvé »** : une autre machine l’a appris en l’écoutant, là où un témoin sans leçon a échoué, et l’épreuve se relit dans le dépôt. Elle se range dans un dossier de `epreuves/`, qui garde ses pièces : la leçon, les passages, les réponses de l’élève et celles du témoin, le critère écrit avant le lancement.
+- **« décrété »** : le mot est entré sans cette épreuve, ou sans qu’elle se relise ici.
+
+**Éprouvés** : aucun.
+
+**Décrétés** : `langue 2`, `mémoire`, `rappelle`, `rétrograde`, `transpose`, `choix`, `si`, `possibles`, `tire`, `température`, `étalon`, `noyau`, `halo`, `mondes`, `rappelle ~`, `netteté`, `oubli`, `résumé`, `écoute`, `tempérament`, `étiré`, `horloge`, `gamme selon spectre`, `génération`, `échantillon`, `chiffre`, `delta`, `trame`, `surprise`, `réseau`, `prolonge`, `neurones`, `vues`, `interroge`, `question`, `réponse`, `vérité`, `inédites`, `époques`, `octave`, `seul`, `depuis`, `soit`, `pouls`, `hauteur`, `décharge`, `courant`, `fuite`, `inhibition`, `réfraction`.
+
+`rappelle ~` a passé une épreuve, avec son témoin (`DC-18`) : le geste se devine sans leçon, la mesure de la ressemblance s’apprend en écoutant. Ses pièces ne sont pas dans le dépôt : il reste « décrété » tant qu’elles n’y sont pas. Un mot éprouvé s’écrit suivi, entre parenthèses, d’un renvoi vers son dossier de `epreuves/`. Un test tient ces statuts, et la liste égale aux mots que le code connaît (`tests/manifeste-doc.test.mjs`).

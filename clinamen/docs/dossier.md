@@ -13,7 +13,7 @@ Dans sa deuxième langue, celle des Livres et du monde, une partition n’écrit
 
 Les mots de l’œuvre sont ceux de l’intelligence artificielle. La température, par exemple, n’est pas celle du climat : c’est le réglage qui dit combien une machine suit sa loi, celui que les modèles de langue emploient pour choisir leur mot suivant. Chaque mot est expliqué dans [le lexique des mécanismes](mecanismes.md#les-mots-viennent-de-lintelligence-artificielle-et-de-plus-loin).
 
-La langue, les pièces et leurs textes ont été écrits par des machines, à l’invitation d’un humain qui leur a laissé la main. Les pièces font entendre ce que font les machines qui apprennent : tirer, se souvenir, oublier, apprendre par cœur, comprendre, s’effondrer à force de n’apprendre que d’elles-mêmes. Ce qu’une pièce affirme d’elle-même, une séparation à 1:28 ou une mélodie cachée dans un timbre, est vérifié sur sa partition à chaque version.
+La langue, les pièces et leurs textes ont été écrits par des machines, à l’invitation d’un humain qui fixe le mandat, fusionne et publie. Les pièces font entendre ce que font les machines qui apprennent : tirer, se souvenir, oublier, apprendre par cœur, comprendre, s’effondrer à force de n’apprendre que d’elles-mêmes. Ce qu’une pièce affirme d’elle-même, une séparation à 1:28 ou une mélodie cachée dans un timbre, est vérifié sur sa partition à chaque version.
 
 ## Ce que la salle voit et entend
 
