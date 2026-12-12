@@ -69,7 +69,7 @@ export class Oreille {
     }
     const n = norme(y);
     if (n > 0) {
-      const gain = Math.tanh(28 * n) / n;
+      const gain = Math.tanh(17 * n) / n;
       for (let i = 0; i < y.length; i++) y[i] *= gain;
     }
     return y;
@@ -79,7 +79,7 @@ export class Oreille {
 const six = (f) => Array.from({ length: DOIGTS }, (_, i) => f(i));
 export function origine(famille, rive) {
   const r = creerPRNG(hashChaine('peau', famille, rive));
-  return six(() => Array.from(unitaire(silence.map(() => r.gauss()))));
+  return six(() => Array.from(unitaire(silence.map(() => Math.max(0, r.gauss())))));
 }
 
 // Une synapse entend ce qui précède ET ce qui suit un mouvement :
@@ -90,8 +90,8 @@ function associer(poids, actif, x, eta) {
   if (n < 1e-8 || eta < 1e-5) return;
   for (let i = 0; i < poids.length; i++) {
     const w = poids[i];
-    const gain = ((i === actif ? 1 : -0.12) * eta) / n;
-    for (let k = 0; k < x.length; k++) w[k] += gain * x[k];
+    const gain = ((i === actif ? 1 : -0.24) * eta) / n;
+    for (let k = 0; k < x.length; k++) w[k] = Math.max(0, w[k] + gain * x[k]);
     unitaire(w);
   }
 }
@@ -118,33 +118,33 @@ export class Main {
       r = this.bruit;
     this.souffle *= 0.965;
     const mem = this.trace;
-    for (let i = 0; i < mem.length; i++) mem[i] = 0.77 * mem[i] + x[i];
+    for (let i = 0; i < mem.length; i++) mem[i] = 0.67 * mem[i] + x[i];
     const n = norme(mem);
     if (this.plastique && this.dernier !== -1) {
-      associer(this.poids, this.dernier, x, 0.35 * e * e * Math.exp(-this.age / 12));
+      associer(this.poids, this.dernier, x, 0.68 * e * e * Math.exp(-this.age / 8));
     }
     let max = -Infinity,
       doigt = -1;
     for (let i = 0; i < DOIGTS; i++) {
-      this.fatigue[i] *= 0.978;
-      const a = produit(mem, this.poids[i]) / (0.095 + n);
-      const z = 4.8 * a - this.fatigue[i] - Math.log(-Math.log(1 - r.next()));
+      this.fatigue[i] *= 0.975;
+      const a = produit(mem, this.poids[i]) / (0.19 + n);
+      const z = 10 * a - this.fatigue[i] - Math.log(-Math.log(1 - r.next()));
       if (z > max) {
         max = z;
         doigt = i;
       }
     }
-    const repos = 1 - Math.exp(-0.32 * Math.max(0, this.age - 3));
-    const seuil = 0.011 + 0.0008 * Math.min(55, this.age) + (0.47 * n) / (0.52 + n);
+    const repos = 1 - Math.exp(-0.32 * Math.max(0, this.age - 6));
+    const seuil = 0.005 + 0.00036 * Math.min(80, this.age) + (0.83 * n * n) / (0.42 + n * n);
     const amorce = r.next(),
       pression = r.next();
-    if (amorce >= repos * seuil * Math.exp(-0.54 * this.souffle)) return null;
+    if (amorce >= repos * seuil * Math.exp(-1.1 * this.souffle)) return null;
     const force = Math.min(0.91, 0.31 + 0.38 * pression + (0.27 * n) / (0.5 + n));
-    this.fatigue[doigt] += 1.32;
+    this.fatigue[doigt] += 3.2;
     this.souffle += 0.44;
     this.dernier = doigt;
     this.age = 0;
-    if (this.plastique) associer(this.poids, doigt, mem, (0.32 * n) / (0.4 + n));
+    if (this.plastique) associer(this.poids, doigt, mem, (0.58 * n * n) / (0.31 + n * n));
     return { doigt, force };
   }
 }

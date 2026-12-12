@@ -21,3 +21,7 @@ Par famille, `D = (S00 + S11 − S01 − S10) / 2`, natives moins croisées. Deu
 2. D du direct moins D sur bandes strictement positif dans au moins **10 sur 12** et sa moyenne ≥ **0,04**.
 
 Tolérance numérique pour les signes 1e-10. 10/12 donne 79/4096 sous un nul de signes indépendants et équiprobables, une convention de décision pour ce banc, pas une inférence à d’autres architectures. Une bande à nouveaux tirages diffère aussi par l’alignement bruit–écoute ; il s’agit d’une comparaison appariée de trajectoires, pas d’une preuve d’intention. Si un seuil manque, le dire. Garder les matrices, le code et tout écart au protocole. Séparer explicitement toute sélection d’écoute des décisions portant sur les douze familles.
+
+### Précisions de facture avant ouverture
+
+`rives.mjs` fixe toutes les constantes. Pour le sondage du doigt i, la prise k utilise la même graine de table, pression et bruit de décision qu’aux autres doigts pour k. Le bruit et la phase internes de la corde dépendent aussi du contact, comme dans la table publique. `mesurer.mjs` fait écouter à deux autres mains **pendant** l’échange les mêmes entrées d’oreille, sans jamais rendre leurs sons aux interprètes du direct. C’est la bande, sans compression et sans montage ; seules les nouvelles mains changent de tirages. Le témoin à tirages identiques vérifie chaque geste et tous les poids à la fin. `initial` utilise les poids de départ au sondage, `sourd` les poids adultes avec l’entrée coupée au sondage. Le score n’est lu ni par le circuit, ni pour décider quand interrompre un entraînement.
