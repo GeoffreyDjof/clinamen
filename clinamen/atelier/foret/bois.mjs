@@ -212,6 +212,7 @@ export class Bois {
       links,
       gestes: this.histoire,
       pending,
+      amande: this.t < 45 && this.numero === 1 ? (this.jeu[0] ?? this.places[0])?.fruit : undefined,
       field: son.field ?? Array(12).fill(0),
       ear: son.sensory ?? Array(6).fill(0),
       pulsions: c ? [...c.tensions] : [0, 0, 0],
