@@ -2,8 +2,8 @@
 // Fumée du Duo dans Chrome, sur dist/clinamen.html : bureau 1440×900, puis mobile tactile 390×844.
 // Dans le Jeu libre, le bouton « Duo » ; quatre notes à la cloche ; le silence ; la réponse au verre (le contrôleur
 // dit qu'elle est programmée, la partition l'écrit, et la sortie n'est pas muette après le silence) ; la partition
-// ouverte, son texte recompilé sans erreur ; « Télécharger » ; 0 erreur de console, 0 requête réseau, aucun
-// débordement sur mobile.
+// ouverte, son texte recompilé sans erreur ; « Télécharger », puis le fichier ouvert et joué dans « Écrire » ;
+// 0 erreur de console, 0 requête réseau, aucun débordement sur mobile.
 
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -79,7 +79,7 @@ async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
   await page.waitForFunction(() => window.CLINAMEN._etat().duo.tours === 1, null, { timeout: 4000 });
   const rmsReponse = await mesurerRmsDb(page, 1500);
   etat = await etatDuo(page);
-  assert.ok(etat.reponsesJouees >= 1, `${nom} : la réponse est programmée (${etat.reponsesJouees})`);
+  assert.ok(etat.reponsesJouees >= 1, `${nom} : la réponse est remise au moteur (${etat.reponsesJouees})`);
   assert.ok(rmsReponse > -60, `${nom} : RMS après le silence trop faible : ${rmsReponse.toFixed(1)} dBFS`);
   assert.match(etat.texte, /^à 0\.00s cloche \S+ dévie 0$/m, `${nom} : la première note de la main est écrite à 0 s`);
   assert.equal((etat.texte.match(/ cloche \S+ dévie 0$/gm) || []).length, 4, `${nom} : les quatre notes de la main sont écrites`);
@@ -87,7 +87,7 @@ async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
   const r = compiler(etat.texte);
   assert.ok(r.ok, JSON.stringify(r.erreurs));
   assert.deepEqual(r.avertissements, []);
-  assert.equal(r.evenements.filter((e) => e.organe === 'verre').length, etat.reponsesJouees, `${nom} : sonne ce que la partition écrit`);
+  assert.equal(r.evenements.filter((e) => e.organe === 'verre').length, etat.reponsesProgrammees, `${nom} : sonne ce que la partition écrit`);
 
   // La partition est à l'écran, ses lignes comprises ; on la ferme et la rouvre.
   const lignes = await page.locator('.jeu-libre .partition-panneau .part-code').allTextContents();
@@ -107,6 +107,7 @@ async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
   // Sans appel, pas de réponse : un silence de plus ne fait pas un tour.
   await page.waitForTimeout(1000);
   assert.equal((await etatDuo(page)).tours, 1, `${nom} : sans appel, Clinamen se tait`);
+  return { texte: etat.texte, fichier };
 }
 
 async function main() {
@@ -123,7 +124,7 @@ async function main() {
     await page.locator('.rep-btn', { hasText: 'Jeu libre' }).click();
     await page.waitForSelector('.jeu-libre.actif', { timeout: 5000 });
     await page.waitForTimeout(450);
-    await jouerUnDuo(page, { toucher: false, largeur: 1440, hauteur: 900, nom: 'bureau' });
+    const { texte, fichier } = await jouerUnDuo(page, { toucher: false, largeur: 1440, hauteur: 900, nom: 'bureau' });
 
     // Le raccourci sans lettre seule : Alt+P ferme la partition, Alt+D arrête le duo ; aucune lettre n'est chantée.
     await page.keyboard.press('Alt+KeyP');
@@ -134,6 +135,20 @@ async function main() {
     await page.keyboard.press('F4');
     assert.equal((await etatDuo(page)).actif, true, 'F4 relance un duo');
     assert.equal((await etatDuo(page)).tours, 0, 'un nouveau duo commence vide');
+    assert.equal((await etatDuo(page)).reponsesProgrammees, 0, 'un nouveau duo n’hérite d’aucune réponse');
+
+    // Le fichier téléchargé, ouvert dans « Écrire » et joué : il compile et sonne.
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('.repertoire.actif', { timeout: 5000 });
+    await page.locator('.rep-btn', { hasText: 'Écrire' }).click();
+    await page.waitForSelector('.ecrire.actif', { timeout: 5000 });
+    await page.setInputFiles('.ecrire input[type="file"]', fichier);
+    await page.waitForFunction((t) => document.querySelector('.ecrire-zone').value === t, texte, { timeout: 3000 });
+    await page.click('[data-act="jouer"]');
+    const rmsEcrire = await mesurerRmsDb(page, 2500);
+    assert.equal(await page.locator('.ecrire-erreur').count(), 0, 'la partition du duo joue dans Écrire sans erreur');
+    assert.ok(rmsEcrire > -60, `RMS du duo rejoué dans Écrire trop faible : ${rmsEcrire.toFixed(1)} dBFS`);
+    await page.click('[data-act="arreter"]');
 
     // Mobile tactile 390×844.
     const mobCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, offline: true, acceptDownloads: true });

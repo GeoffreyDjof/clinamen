@@ -133,6 +133,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
   let timerDuo = null;
   let derniereCompilationMs = 0;
   let reponsesJouees = 0;
+  let reponsesProgrammees = 0;
   let partitionDuo = null;
   const timersDuo = new Set();
 
@@ -639,21 +640,39 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     }
     partitionDuo?.ecrire(duo.texte());
     for (const e of tour.main) partitionDuo?.illuminer(e);
-    // Ne sonne que ce qui est nouveau : la réponse. La main a déjà sonné sous la main.
+    // Ne sonne que ce qui est nouveau : la réponse. La main a déjà sonné sous la main. Une réponse peut durer
+    // longtemps (ses pas × le pouls) : chaque note n'est remise au moteur qu'un quart de seconde avant son instant,
+    // comme le fait l'ordonnanceur, et tout ce qui n'est pas encore remis s'annule avec le duo ou l'écran.
+    if (moteur && tour.aJouer.length) moteur.preparer(tour.aJouer, { ceder: true }).catch(() => {});
     for (const e of tour.aJouer) {
       const quand = duoOrigine + e.t;
-      if (moteur && ctx) moteur.jouer(e, Math.max(ctx.currentTime + 0.005, quand));
-      reponsesJouees++;
-      const id = setTimeout(() => {
-        timersDuo.delete(id);
-        if (demonte) return;
-        partitionDuo?.illuminer(e);
-        app.scene.particules.injecterEvenement(e, app.tempsScene());
-      }, Math.max(0, (quand - (ctx?.currentTime ?? quand)) * 1000));
-      timersDuo.add(id);
+      reponsesProgrammees++;
+      programmerDuo(quand - 0.25, () => {
+        if (!moteur || !ctx) return;
+        moteur.jouer(e, Math.max(ctx.currentTime + 0.005, quand));
+        reponsesJouees++;
+        programmerDuo(quand, () => {
+          partitionDuo?.illuminer(e);
+          app.scene.particules.injecterEvenement(e, app.tempsScene());
+        });
+      });
     }
     annoncerDuo(`Duo · tour ${tour.tour} · le verre répond`);
     majBoutonsDuo();
+  }
+
+  // Un geste du duo à l'instant `quand` de l'horloge du son.
+  function programmerDuo(quand, geste) {
+    const id = setTimeout(() => {
+      timersDuo.delete(id);
+      if (!demonte) geste();
+    }, Math.max(0, (quand - (ctx?.currentTime ?? quand)) * 1000));
+    timersDuo.add(id);
+  }
+
+  function annulerReponsesDuo() {
+    for (const id of timersDuo) clearTimeout(id);
+    timersDuo.clear();
   }
 
   function finirDuo(message) {
@@ -669,8 +688,10 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     if (cible) {
       assurerMoteurAudio();
       duo = creerDuo({ graine: 1 + Math.floor(Math.random() * 9999) });
+      annulerReponsesDuo();
       duoOrigine = null;
       reponsesJouees = 0;
+      reponsesProgrammees = 0;
       derniereCompilationMs = 0;
       if (!partitionDuo) {
         partitionDuo = creerPartitionVivante(el, duo.texte(), { raccourci: 'Alt+P', onFermer: majBoutonsDuo });
@@ -1190,6 +1211,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
           tours: duo?.tours() ?? 0,
           termine: duo?.termine() ?? false,
           reponsesJouees,
+          reponsesProgrammees,
           partitionOuverte: Boolean(partitionDuo?.estOuvert()),
           texte: duo?.texte() ?? '',
         },
@@ -1245,8 +1267,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     clearTimeout(timerTexte);
     clearTimeout(timerDissout);
     clearTimeout(timerDuo);
-    for (const id of timersDuo) clearTimeout(id);
-    timersDuo.clear();
+    annulerReponsesDuo();
     partitionDuo?.detruire();
     arreterVoixTenue();
     detruireMoteurAeronef();
