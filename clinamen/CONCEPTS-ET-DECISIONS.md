@@ -27,7 +27,7 @@
 
 ---
 
-## II. Registre des décisions conceptuelles et architecturales (`DC-01` à `DC-25`)
+## II. Registre des décisions conceptuelles et architecturales (`DC-01` à `DC-26`)
 
 ### `DC-01` — Autonomie absolue : zéro échantillon, zéro photo, zéro réseau
 - **Contexte** : L’instrument doit traverser le temps et fonctionner chez n’importe qui en double-cliquant sur un fichier unique (`file://`), en salle de concert hors-ligne comme sur un ordinateur familial.
@@ -125,6 +125,7 @@
 - **Contexte** : En concert, la main du spectateur dévie les notes qui passent : c’est le geste de `DC-04` et de `DC-11`. Certaines lignes portent pourtant une structure qu’un écart détruit : un degré sur cinquante-trois, un spectre chiffré au demi-cent, la réponse d’un réseau.
 - **Décision** : En langue 2, une ligne écrite `dévie 0` échappe au clinamen et à la main du spectateur. C’est le mot par lequel une partition dit « ceci est loi ». Une ligne `interroge` l’impose, et les fantômes d’un halo sont compilés ainsi. La première langue garde son comportement.
 - **Limite** : La main dévie des notes déjà tirées ; elle ne repondère pas la loi, puisque tout est résolu à la compilation (`DC-13`).
+- **Annotation (`DC-26`)** : vrai au concert et dans « Le monde ». La main repondère la loi dans « Un rien » (`DC-23`) et dans le Duo (`DC-25`).
 - **Fichiers** : `src/son/ordonnanceur.js` ; `LANGUE.md` 8.14 et 8.16 ; `tests/ordonnanceur.test.mjs`.
 
 ### `DC-17` — Secret pour l’oreille, jamais pour l’esprit (*Chantier β*)
@@ -139,6 +140,7 @@
 - **État** : Deux épreuves ont eu lieu. La première, avant que la règle soit formulée, éprouvait une transmission par le son : une convention, l’addition des degrés, entre modèles d’une même famille ; des auditeurs l’ont apprise d’une leçon, un témoin sans leçon l’a manquée et a supposé une autre règle, prolonger l’intervalle. La seconde a appliqué la règle, avec son témoin, à un mot de la langue, `rappelle ~` : elle l’a refusé pour ce qu’il a de naturel — le geste se devine sans leçon — et retenu pour ce qu’il a de convenu — la mesure de la ressemblance s’apprend en écoutant —, sur une reprise conçue après coup. La règle n’a donc été appliquée qu’une fois ; la dette reste entière pour tous les autres mots.
 - **Raison** : Sans témoin, on aurait conclu « appris ». La règle a besoin de savoir ce qui se devine avant de dire ce qui s’apprend.
 - **Fichiers** : [`MANIFESTE.md`](MANIFESTE.md), « La règle d’entrée : une dette ». Les pièces des deux épreuves ne sont pas dans le dépôt.
+- **Annotation (`DC-26`)** : chaque mot porte son statut dans `LANGUE.md` 8.23. `rappelle ~` y reste « décrété » tant que les pièces de son épreuve ne sont pas dans le dépôt.
 
 ### `DC-19` — Composer par la graine (*Chantier β*)
 - **Contexte** : Une loi permet autant de pièces qu’il y a de graines. Publier un Livre, c’est en retenir une.
@@ -192,3 +194,15 @@
 - **Limite** : Le mode pèse : un mode de sept notes donne une vingtaine de possibles à 1 ; au pacte tenu (T = 0,3) après un seul tour, la note la plus jouée (trois fois) ne revient qu’environ deux fois sur trois (`tests/duo-loi.test.mjs`). Un accord tiré sonne au verre, entier ; un accord de l’écho n’y laisse que sa première note. Hors de l’axe, un accord est dessiné à la hauteur de sa note la plus grave ramenée d’octave en octave ; le silence n’a pas de trait. L’axe montre la loi du tour qui vient de se fermer, non celle du tirage à venir, qui n’a pas de température avant que l’appel soit joué : il retarde d’un tour. Les voix tenues, le chœur des lettres et l’Aéronef restent hors du duo.
 - **Alternatives écartées** : compter chaque hauteur d’un accord à part (l’accord ne reviendrait jamais en accord) ; `tire … surprise`, qui relit tout ce qui précède la ligne ; une loi qui compte aussi ses propres tirages (`génération`), laissée à plus tard.
 - **Fichiers** : `src/duo/duo.js`, `src/ecran/jeu-libre.js`, `src/ecran/style.css`, `src/main.js` (le guide) ; `LANGUE.md` 8.14 ; `tests/duo-loi.test.mjs`, `tests/duo.test.mjs`, `tests/duo-fumee.mjs`.
+
+### `DC-26` — Manifeste vrai : les aveux liés au dépôt, le statut des mots, qui a fait quoi
+- **Contexte** : « Un rien » (`DC-23`), le Duo (`DC-24`, `DC-25`) et l’atelier ont rendu fausses trois phrases du manifeste : la main ne repondère pas la loi ; l’œuvre ne sait pas rendre visibles les possibles ; un seul modèle pré-entraîné, entendu une fois. Le test du manifeste tenait ses affirmations, non ses négations : une phrase qui dit qu’une chose manque lui restait vraie après que la chose fut faite.
+- **Décision** :
+  1. Chaque aveu du manifeste (« ne sait pas », « pas encore », « reste due », « ne prétend pas »…) a une sonde sur le dépôt, qui échoue le jour où la chose existe ; un balai refuse l’aveu sans sonde.
+  2. Chaque mot de la langue 2 porte un statut dans la grammaire (`LANGUE.md` 8.23) : « éprouvé » si son épreuve se relit dans `epreuves/`, avec ses pièces ; sinon « décrété ». La liste est tenue égale aux mots que le code connaît.
+  3. Le « je » du manifeste est signé et daté, un auteur parmi plusieurs ; une table dit qui a fait quoi, d’après ce que le dépôt atteste, sans nom de personne. Aucun texte ne dit que l’œuvre est l’IA.
+  4. « C’est l’autre » passe au conditionnel tant qu’aucun témoin n’a comparé deux réponses d’un même modèle à celles de deux modèles.
+- **État** : Cinquante mots, tous décrétés. `rappelle ~` a passé une épreuve (`DC-18`), dont les pièces ne sont pas dans le dépôt : il reste décrété. La dette d’entrée reste due.
+- **Limite** : Une sonde ne voit que l’arbre du dépôt. Les robots de revue autres que Codex n’y sont nommés par aucun fichier ; les « trois laboratoires » du README n’y sont pas attestés, les signatures n’en montrant que deux familles. Plusieurs sondes tiennent à un lieu ou à un nom (un dossier `epreuves/`, un fichier « abx » ou « séance », un modèle nommé hors de `atelier/` et de `tools/attente/`) : une chose rangée ailleurs leur échappe.
+- **Alternatives écartées** : dire `rappelle ~` « éprouvé » sur la foi de `DC-18`, sans épreuve qui se relise ; reconstituer les pièces de l’épreuve.
+- **Fichiers** : `MANIFESTE.md`, `LANGUE.md` 8.23, `README.md` à la racine, `site/index.html` ; `tests/manifeste-doc.test.mjs`.

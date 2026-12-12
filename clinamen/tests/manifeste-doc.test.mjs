@@ -576,7 +576,8 @@ const MODELES = /\b(?:qwen|gemma|mistral|llama|olmo)/i;
 const lieuDe = (f) => (f.startsWith('atelier/') || f.startsWith('tools/') ? f.split('/').slice(0, 2).join('/') : f);
 const lieuxDesModeles = () => [...new Set(['src', 'oeuvres', 'tools', 'atelier', 'epreuves'].flatMap(marcher).filter((f) => MODELES.test(lire(f))).map(lieuDe))].sort();
 const LIEUX_CONNUS = ['atelier/place-vide', 'oeuvres/hors-livres/1-ce-qu-un-reseau-attend.clinamen', 'tools/attente'];
-const quiEcritUneLoi = () => sources().filter((f) => /`[^`\n]*possibles [^`\n]*\$\{/.test(lire(f))).sort();
+// Une ligne « possibles nom = … » composée par le code : la loi y vient d'un état, non d'un texte écrit d'avance.
+const quiEcritUneLoi = () => sources().filter((f) => /`possibles [^`\n]*= \$\{/.test(lire(f))).sort();
 const livres = Object.fromEntries([1, 2, 3, 4, 5, 6].map((r) => [r, () => compiler(livre(r))]));
 
 function sondeInstrumentSeul() {
@@ -631,7 +632,7 @@ function sondeLaMainEtLaLoi() {
 function sondeLaMainEcrite() {
   // Dans le Duo, la main est écrite après avoir sonné : chaque note jouée est une ligne de la partition, à son instant
   const duo = sondeLaMainEtLaLoi();
-  for (const ligne of ['à 0s cloche ré5 dévie 0', 'à 0.3s cloche fa5 dévie 0', 'à 3s cloche la5 dévie 0']) assert.ok(duo.texte().split('\n').includes(ligne), `le Duo n’écrit pas « ${ligne} » :\n${duo.texte()}`);
+  for (const ligne of ['à 0.00s cloche ré5 dévie 0', 'à 0.30s cloche fa5 dévie 0', 'à 3.00s cloche la5 dévie 0']) assert.ok(duo.texte().split('\n').includes(ligne), `le Duo n’écrit pas « ${ligne} » :\n${duo.texte()}`);
   // « Un rien » n'écrit pas la main : son texte n'a qu'une ligne qui joue, celle qui tire
   const etat = creerEtat();
   toucher(etat, 3);
@@ -778,7 +779,7 @@ const AVEUX = [
 
 // Les marques d'un aveu : la page dit qu'elle ne sait pas, que quelque chose manque, ou n'est pas encore.
 const MARQUES = [/\bne sait\b/, /\bpas encore\b/, /\bn(?:e |’)[^.;:]*\bencore\b/, /\brelit encore\b/, /\breste (?:due|un horizon)\b/, /\bne prétend\b/, /\bpas tenue\b/,
-  /\bpas dans le dépôt\b/, /\bdemandera\b/, /\baucun modèle\b/, /\bn’emploie\b/, /\bRien (?:ici )?n’est (?:enregistré|adressé)\b/];
+  /\bpas dans le dépôt\b/, /\bdemandera\b/, /\baucun modèle\b/, /\bn’emploie\b/, /\bRien (?:ici )?n’est (?:enregistré|adressé)/];
 const phrasesDe = (page) => page.replace(/```[\s\S]*?```/g, '').replace(/<picture>[\s\S]*?<\/picture>/g, '').split('\n')
   .filter((l) => l.trim() && !l.startsWith('#'))
   .flatMap((l) => l.split(/(?<=[.])\s+(?=[\p{Lu}«`*[])/u));
