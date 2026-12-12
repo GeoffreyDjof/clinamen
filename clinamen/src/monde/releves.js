@@ -62,7 +62,10 @@ Dans une pièce sans fin, deux lignées se relaient. À chaque relève, l'une me
 // Les versions de la consigne ne diffèrent que par leur dernière phrase. La v1 est celle de la conception ; sa
 // répétition (48 relèves) a tenu les naissances (45 sur 48) mais pas la variété : l'usure réduit en douze heures la loi
 // d'une lignée à un geste, le modèle suivant le recopie (« X ×95 | _ ×5 »), et la chaîne s'y tient. La v2 demande trois
-// possibles au moins, dont aucun ne pèse plus que tous les autres réunis ; elle ne dit rien de l'héritage.
+// possibles au moins, dont aucun ne pèse plus que tous les autres réunis ; elle ne dit rien de l'héritage. Elle a tenu
+// les médianes, mais pas les naissances : l'année, arrêtée au rang 124, en était à 99 sur 119 (83,2 %), et 69 des 74
+// « notes inconnues » nommaient une mémoire de la loi entendue, que la consigne montre « plus haut ». La v3 dit que ces
+// mémoires ne sont pas données.
 export const PIEDS = {
   1: `
 
@@ -70,8 +73,11 @@ export const PIEDS = {
   2: `
 
 Écris la loi du nouveau-né : trois possibles au moins, et aucun ne pèse plus que tous les autres réunis. Réponds seulement par un bloc de code : au plus deux lignes « mémoire », puis la ligne « possibles naissance = … ».`,
+  3: `
+
+Écris la loi du nouveau-né : trois possibles au moins, et aucun ne pèse plus que tous les autres réunis. Les mémoires de la loi entendue ne lui sont pas données : déclare dans ton bloc chaque mémoire que ta loi nomme. Réponds seulement par un bloc de code : au plus deux lignes « mémoire », puis la ligne « possibles naissance = … ».`,
 };
-export const VERSION_DE_LA_CONSIGNE = 2;
+export const VERSION_DE_LA_CONSIGNE = 3;
 
 // La consigne : la même pour toutes les familles ; seule change la loi entendue (null : rien n'a sonné).
 export function consigne(entendue, version = VERSION_DE_LA_CONSIGNE) {

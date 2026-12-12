@@ -189,14 +189,21 @@ test('la loi entendue : la cadette compte les gestes de l’aînée pendant ses 
 
 const ALOUETTE = 'mémoire alouette = do5 do5 do5 _ do5 _ _ _\npossibles loi-alouette = alouette ×40 | alouette transpose -7 ×36 | alouette transpose -5 ×23 | alouette transpose -8 ×1';
 
+test('la consigne v3 : la v2, plus une phrase — les mémoires de la loi entendue ne sont pas données — et rien d’autre', () => {
+  assert.equal(VERSION_DE_LA_CONSIGNE, 3);
+  const phrase = ' Les mémoires de la loi entendue ne lui sont pas données : déclare dans ton bloc chaque mémoire que ta loi nomme.';
+  for (const entendue of [ALOUETTE, null]) {
+    assert.equal(consigne(entendue), consigne(entendue, 2).replace('tous les autres réunis.', `tous les autres réunis.${phrase}`));
+  }
+});
+
 test('la consigne v2 : celle de la conception, plus une exigence dans la dernière phrase, et rien d’autre', () => {
-  assert.equal(VERSION_DE_LA_CONSIGNE, 2);
-  assert.equal(consigne(ALOUETTE), consigne(ALOUETTE, 1).replace(
+  assert.equal(consigne(ALOUETTE, 2), consigne(ALOUETTE, 1).replace(
     'Écris la loi du nouveau-né. Réponds',
     'Écris la loi du nouveau-né : trois possibles au moins, et aucun ne pèse plus que tous les autres réunis. Réponds',
   ));
-  assert.notEqual(consigne(ALOUETTE), consigne(ALOUETTE, 1));
-  assert.equal(consigne(null), consigne(null, 1).replace('nouveau-né. Réponds', 'nouveau-né : trois possibles au moins, et aucun ne pèse plus que tous les autres réunis. Réponds'));
+  assert.notEqual(consigne(ALOUETTE, 2), consigne(ALOUETTE, 1));
+  assert.equal(consigne(null, 2), consigne(null, 1).replace('nouveau-né. Réponds', 'nouveau-né : trois possibles au moins, et aucun ne pèse plus que tous les autres réunis. Réponds'));
 });
 
 test('la consigne de la conception (v1), mot pour mot', () => {
