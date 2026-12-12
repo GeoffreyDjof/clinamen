@@ -209,10 +209,20 @@ async function main() {
     await page.mouse.move(900, 600);
     assert.equal((await etat(page)).phase, 'tu', 'un mouvement en biais, un aller et retour : pas une agitation');
 
-    // 10. « Ouvrir dans Écrire » : la loi passe à l'instrument, qui s'ouvre sur elle
+    // 10. « Ouvrir dans Écrire » : la loi passe à l'instrument, qui s'ouvre sur elle. Une partition y était
+    // sauvegardée : la loi ne l'efface pas sans trace, « Charger… » la propose sous « La partition précédente ».
+    const aMoi = 'titre « à moi »\nà 0s cloche ré4\n';
+    await page.evaluate((texte) => localStorage.setItem('clinamen.ecrire.source', texte), aMoi);
     await Promise.all([page.waitForURL(/clinamen\.html#ecrire$/), page.locator('[data-act="ecrire"]').click()]);
     await page.waitForSelector('.ecrire.actif', { timeout: 6000 });
     assert.equal(await page.inputValue('.ecrire-zone'), derniere, '« Écrire » s’ouvre sur le texte de la loi');
+    const pourCommencer = await page.locator('.ecrire-select optgroup').first().evaluate((og) => ({ etiquette: og.label, titres: [...og.querySelectorAll('option')].map((o) => o.textContent) }));
+    assert.deepEqual(pourCommencer, { etiquette: 'Pour commencer', titres: ['La cloche — quatre lignes, huit tirages', 'La partition précédente'] });
+    await page.selectOption('.ecrire-select', { label: 'La partition précédente' });
+    assert.equal(await page.inputValue('.ecrire-zone'), aMoi, 'la partition d’avant revient');
+    assert.deepEqual(await page.evaluate(() => [localStorage.getItem('clinamen.ecrire.source'), localStorage.getItem('clinamen.ecrire.precedente')]), [aMoi, derniere], 'et la loi prend sa place : rien ne se perd');
+    await page.selectOption('.ecrire-select', { label: 'La partition précédente' });
+    assert.equal(await page.inputValue('.ecrire-zone'), derniere, 'la loi revient à son tour');
     await page.locator('[data-act="jouer"]').click();
     await page.waitForFunction(() => /^En lecture : « lucrèce »/.test(document.querySelector('.ecrire-ok')?.textContent || ''), null, { timeout: 15000 });
     const rmsEcrire = await mesurerRmsDb(page, 1500);

@@ -9,7 +9,7 @@ import { MoteurSon } from '../son/moteur.js';
 import { HAUTEURS, creerEtat, toucher, toucherVide, chauffer, refroidir, taper, temperatureDe, ecrireLoi, viser } from './loi.js';
 import { jouerSuite } from './suite.js';
 import { creerPluie } from './pluie.js';
-import { CLE_ECRIRE, adresseEcrire, nomFichier } from './portes.js';
+import { adresseEcrire, deposerDansEcrire, nomFichier } from './portes.js';
 
 // La construction écrit la version ; sans elle, la page est le gabarit, servi tel quel par le studio.
 const CONSTRUITE = typeof __CLINAMEN_VERSION__ !== 'undefined';
@@ -222,7 +222,7 @@ function demarrer() {
 
   porteEcrire.addEventListener('click', (e) => {
     try {
-      localStorage.setItem(CLE_ECRIRE, texteCourant());
+      deposerDansEcrire(localStorage, texteCourant());
     } catch {
       // Le navigateur ne garde rien d'une page à l'autre : mieux vaut le dire que d'ouvrir « Écrire » sur autre chose.
       e.preventDefault();
