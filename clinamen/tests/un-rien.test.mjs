@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { compiler } from '../src/langue/compile.js';
 import { creerPRNG, hashChaine } from '../src/hasard.js';
 import { gammeMode, parserNote, parserTonique } from '../src/solfege.js';
-import { HAUTEURS, creerEtat, toucher, toucherVide, chauffer, refroidir, taper, colonneDeLettre, colonneLaPlusLourde, temperatureDe, ecrireLoi } from '../src/un-rien/loi.js';
+import { HAUTEURS, creerEtat, toucher, toucherVide, chauffer, refroidir, taper, colonneDeLettre, colonneLaPlusLourde, temperatureDe, ecrireLoi, viser } from '../src/un-rien/loi.js';
 
 const RACINE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const manifeste = fs.readFileSync(path.join(RACINE, 'MANIFESTE.md'), 'utf8');
@@ -145,5 +145,22 @@ test('Un rien : la loi de tout état que la main peut atteindre compile telle qu
     const attendu = etat.silence > etat.poids[lourde] ? '_' : HAUTEURS[lourde];
     assert.equal(c.tirages.at(-1).valeur, attendu, texte);
     assert.ok(c.evenements.every((e) => e.organe === 'verre'), 'la suite sonne au verre, comme la main');
+  }
+});
+
+test('Un rien : viser — le doigt sur une colonne la touche, le doigt entre deux colonnes touche le vide', () => {
+  for (const largeur of [390, 1440]) {
+    const pas = largeur / HAUTEURS.length;
+    for (let i = 0; i < HAUTEURS.length; i++) {
+      assert.equal(viser((i + 0.5) * pas, largeur), i, `le milieu de la colonne ${i}`);
+      assert.equal(viser((i + 0.5) * pas + 0.25 * pas, largeur), i, 'un doigt un peu à côté la touche encore');
+      assert.equal(viser((i + 1) * pas, largeur), -1, `le vide après la colonne ${i}`);
+    }
+    assert.equal(viser(0, largeur), -1, 'le bord est du vide');
+    assert.equal(viser(-5, largeur), -1);
+    assert.equal(viser(largeur + 5, largeur), -1);
+    // La part du vide : assez large pour un doigt, même sur un téléphone
+    const vide = [...Array(Math.floor(pas))].filter((_, k) => viser(pas + k - Math.floor(pas / 2), largeur) === -1).length;
+    assert.ok(vide >= 8, `le vide fait ${vide} px sur ${largeur}`);
   }
 });

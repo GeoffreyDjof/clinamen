@@ -107,3 +107,14 @@ export function ecrireLoi(etat) {
     `à 0s verre tire pluie toutes ${PAS} répète ${TIRAGES} température ${temperatureDe(etat)}→0 halo ${HALO}`,
   ].join('\n');
 }
+
+// Où tombe le doigt, sur un écran de cette largeur : la colonne touchée, ou -1 pour le vide. Les colonnes se
+// partagent la largeur ; autour de chacune, trois dixièmes du pas de chaque côté sont à elle, le reste est du vide.
+const PART_DE_LA_COLONNE = 0.3;
+
+export function viser(x, largeur) {
+  const pas = largeur / HAUTEURS.length;
+  const colonne = Math.floor(x / pas);
+  if (colonne < 0 || colonne >= HAUTEURS.length) return -1;
+  return Math.abs(x - (colonne + 0.5) * pas) <= PART_DE_LA_COLONNE * pas ? colonne : -1;
+}

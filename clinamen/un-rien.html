@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 GeoffreyDjof — Tous droits réservés / All Rights Reserved.
+     Usage strictement personnel et privé. Toute représentation publique (concert, exposition,
+     installation, streaming), exploitation commerciale ou redistribution est interdite sans
+     autorisation écrite préalable. Voir LICENSE : https://github.com/GeoffreyDjof/clinamen -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Un rien — CLINAMEN</title>
+  <meta name="description" content="Des traits tombent, parallèles et muets. On en écarte un : il sonne, et pèse. La main retirée, la loi ainsi pesée joue seule, refroidit et s’écrit.">
+  <meta name="theme-color" content="#050508">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050508'/%3E%3Cline x1='12' y1='4' x2='12' y2='18' stroke='%23ede6d6' stroke-width='2'/%3E%3Cline x1='12' y1='18' x2='20' y2='28' stroke='%23e5c687' stroke-width='2'/%3E%3Ccircle cx='20' cy='28' r='2.5' fill='%23e5c687'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/un-rien/style.css">
+</head>
+<body>
+  <canvas id="pluie" role="img" aria-label="Quinze colonnes de traits qui tombent. Toucher une colonne l’écarte : elle sonne et s’épaissit."></canvas>
+  <header class="tete">
+    <h1>Un rien</h1>
+    <p class="mot" aria-live="polite"></p>
+  </header>
+  <p class="geste">Écartez un trait, puis retirez la main.</p>
+  <section class="verso" aria-label="La loi que la main a pesée" hidden>
+    <pre class="loi" aria-live="polite"></pre>
+    <p class="portes">
+      <button type="button" data-act="telecharger">Télécharger</button>
+      <a data-act="ecrire" href="clinamen.html#ecrire">Ouvrir dans Écrire</a>
+    </p>
+    <p class="avis" role="status" hidden></p>
+  </section>
+  <script type="module" src="src/un-rien/main.js"></script>
+</body>
+</html>
