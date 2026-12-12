@@ -2,7 +2,8 @@
 // aux 5 gestes tactiles abstraits, à la morphogenèse Gray-Scott (Corail) et au Mode Aéronef.
 // Glisser = courber la pluie ; clic = collision cloche ; maintien = voix/spectre ;
 // 2 doigts ou molette = dilater α ; balayage vif = mitose ; arrêt long + relâche = puits & fronde ;
-// Alt+G / F3 = Corail Gray-Scott ; Alt+A / F2 = Mode Aéronef (1 doigt, souffle, 1 bouton, manette).
+// Alt+G / F3 = Corail Gray-Scott ; Alt+A / F2 = Mode Aéronef (1 doigt, souffle, 1 bouton, manette) ;
+// Alt+D / F4 = Duo : la main joue la cloche, une loi répond au verre (src/duo/duo.js) ; Alt+P = sa partition.
 
 import { gammeMode, accordDegre, midiVersHz, hzVersMidi, midiVersNom } from '../solfege.js';
 import { phonetiser } from '../langue/phonetique.js';
@@ -11,6 +12,8 @@ import { preparerModalNote } from '../son/organes/cloche.js';
 import { couleurNote } from '../lumiere/synesthesie.js';
 import { SystemeTactile, GrilleTuringSpectrale } from '../lumiere/tactile.js';
 import { MoteurAeronef, CANAUX_AERONEF } from '../son/aeronef.js';
+import { creerDuo, SILENCE_S, MARGE_S, DUREE_MAX_S } from '../duo/duo.js';
+import { creerPartitionVivante } from './partition.js';
 
 const VOYELLES_CONTINUUM = ['ou', 'o', 'a', 'è', 'é', 'i'];
 const MODES_LIBRES = [
@@ -59,12 +62,16 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     <div class="jeu-bandeau">
       <div class="jeu-guides">
         <div><strong>Jeu libre</strong> · <span class="jeu-mode">Ré dorien</span></div>
-        <div class="mono">Clic : collision · Maintien : voix · 2 doigts/Molette : α · Balayage : mitose · Lettres : chanter · 1–7 : orgue</div>
+        <div class="mono">Clic : collision · Maintien : voix · 2 doigts/Molette : α · Balayage : mitose · Lettres : chanter · 1–7 : orgue · Alt+D : duo</div>
+        <div class="jeu-duo-statut" hidden aria-live="polite"></div>
       </div>
       <div class="jeu-mobile-outils">
         <input type="text" class="champ-voix-mobile" placeholder="Chanter un mot…" aria-label="Taper un mot à chanter">
         <button type="button" class="cmd-btn" data-cmd="corail" aria-pressed="false">Corail (Alt+G)</button>
         <button type="button" class="cmd-btn" data-cmd="aeronef" aria-pressed="false">Aéronef (Alt+A)</button>
+        <button type="button" class="cmd-btn" data-cmd="duo" aria-pressed="false">Duo (Alt+D)</button>
+        <button type="button" class="cmd-btn" data-cmd="duo-partition" aria-pressed="false" hidden>Partition (Alt+P)</button>
+        <button type="button" class="cmd-btn" data-cmd="duo-telecharger" hidden>Télécharger</button>
         <button type="button" class="cmd-btn" data-cmd="mode">Mode</button>
         <button type="button" class="cmd-btn" data-cmd="retour">Répertoire (Échap)</button>
       </div>
@@ -83,6 +90,10 @@ export function monterJeuLibre(conteneur, app, options = {}) {
   const btnCorail = el.querySelector('[data-cmd="corail"]');
   const btnAeronef = el.querySelector('[data-cmd="aeronef"]');
   const btnsCanaux = [...el.querySelectorAll('.aeronef-pill')];
+  const btnDuo = el.querySelector('[data-cmd="duo"]');
+  const btnDuoPartition = el.querySelector('[data-cmd="duo-partition"]');
+  const btnDuoTelecharger = el.querySelector('[data-cmd="duo-telecharger"]');
+  const duoStatutEl = el.querySelector('.jeu-duo-statut');
 
   let demonte = false;
   let idxMode = 0;
@@ -114,6 +125,18 @@ export function monterJeuLibre(conteneur, app, options = {}) {
   let rafId = 0;
   let accumCatalyseur = 0;
   let accumHaloAero = 0;
+
+  // Duo : la partition qui grandit. L'horloge du duo est celle du son ; son zéro, la première note de la main.
+  let duo = null;
+  let duoActif = false;
+  let duoOrigine = null;
+  let timerDuo = null;
+  let timerFinDuo = null;
+  let derniereCompilationMs = 0;
+  let reponsesJouees = 0;
+  let reponsesProgrammees = 0;
+  let partitionDuo = null;
+  const timersDuo = new Set();
 
   app.scene.reinitialiser(7);
   app.scene.particules.etat.clinamen = 0.28;
@@ -549,7 +572,163 @@ export function monterJeuLibre(conteneur, app, options = {}) {
       };
       moteur.jouer(evt, t);
       app.scene.particules.injecterEvenement(evt, app.tempsScene());
+      if (duoActif) noterDuo(t, note.midi);
     }
+  }
+
+  // --- Duo : la main joue la cloche ; au premier silence de 0,6 s, une loi écrite répond au verre ---
+  function annoncerDuo(texte) {
+    duoStatutEl.textContent = texte;
+    duoStatutEl.hidden = !texte;
+  }
+
+  function majBoutonsDuo() {
+    btnDuo.classList.toggle('actif', duoActif);
+    btnDuo.setAttribute('aria-pressed', String(duoActif));
+    btnDuoPartition.hidden = !partitionDuo;
+    const ouverte = Boolean(partitionDuo?.estOuvert());
+    btnDuoPartition.classList.toggle('actif', ouverte);
+    btnDuoPartition.setAttribute('aria-pressed', String(ouverte));
+    el.classList.toggle('avec-partition', ouverte);
+    btnDuoTelecharger.hidden = !(duo && duo.tours() > 0);
+  }
+
+  function basculerPartitionDuo(etat) {
+    if (!partitionDuo) return false;
+    const o = partitionDuo.basculer(etat);
+    majBoutonsDuo();
+    return o;
+  }
+
+  function telechargerDuo() {
+    if (!duo) return;
+    const url = URL.createObjectURL(new Blob([duo.texte()], { type: 'text/plain;charset=utf-8' }));
+    const lien = document.createElement('a');
+    lien.href = url;
+    lien.download = 'duo.clinamen';
+    lien.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function noterDuo(tAudio, midi) {
+    if (!duo || duo.termine()) return;
+    if (duoOrigine === null) {
+      duoOrigine = tAudio;
+      // Dix minutes après la première note, le duo s'arrête, que la main joue encore ou non.
+      timerFinDuo = setTimeout(finirDixMinutes, DUREE_MAX_S * 1000);
+    }
+    clearTimeout(timerDuo);
+    const ferme = duo.noter(tAudio - duoOrigine, midi);
+    if (ferme) jouerTourDuo(ferme);
+    if (duo.termine()) {
+      finirDuo(MESSAGE_DIX_MINUTES);
+      return;
+    }
+    timerDuo = setTimeout(fermerTourDuo, SILENCE_S * 1000);
+  }
+
+  function fermerTourDuo() {
+    if (!duo || !ctx || duoOrigine === null) return;
+    const maintenant = ctx.currentTime - duoOrigine;
+    // La réponse est écrite assez loin pour que l'écrire, la compiler et la programmer tienne avant son premier son.
+    const marge = Math.max(MARGE_S, (2 * derniereCompilationMs) / 1000 + 0.05);
+    const debut = performance.now();
+    const tour = duo.fermer(maintenant, { tReponse: maintenant + marge });
+    derniereCompilationMs = performance.now() - debut;
+    if (tour) jouerTourDuo(tour);
+  }
+
+  function jouerTourDuo(tour) {
+    if (!tour.resultat.ok) {
+      finirDuo('Le duo s’arrête : sa partition ne compile plus.');
+      return;
+    }
+    partitionDuo?.ecrire(duo.texte());
+    for (const e of tour.main) partitionDuo?.illuminer(e);
+    // Ne sonne que ce qui est nouveau : la réponse. La main a déjà sonné sous la main. Une réponse peut durer
+    // longtemps (ses pas × le pouls) : chaque note n'est remise au moteur qu'un quart de seconde avant son instant,
+    // comme le fait l'ordonnanceur, et tout ce qui n'est pas encore remis s'annule avec le duo ou l'écran.
+    if (moteur && tour.aJouer.length) moteur.preparer(tour.aJouer, { ceder: true }).catch(() => {});
+    for (const e of tour.aJouer) {
+      const quand = duoOrigine + e.t;
+      reponsesProgrammees++;
+      programmerDuo(quand - 0.25, () => {
+        if (!moteur || !ctx) return;
+        moteur.jouer(e, Math.max(ctx.currentTime + 0.005, quand));
+        reponsesJouees++;
+        programmerDuo(quand, () => {
+          partitionDuo?.illuminer(e);
+          app.scene.particules.injecterEvenement(e, app.tempsScene());
+        });
+      });
+    }
+    annoncerDuo(`Duo · tour ${tour.tour} · le verre répond`);
+    majBoutonsDuo();
+  }
+
+  // Un geste du duo à l'instant `quand` de l'horloge du son.
+  function programmerDuo(quand, geste) {
+    const id = setTimeout(() => {
+      timersDuo.delete(id);
+      if (!demonte) geste();
+    }, Math.max(0, (quand - (ctx?.currentTime ?? quand)) * 1000));
+    timersDuo.add(id);
+  }
+
+  function annulerReponsesDuo() {
+    for (const id of timersDuo) clearTimeout(id);
+    timersDuo.clear();
+  }
+
+  const MESSAGE_DIX_MINUTES = 'Dix minutes : le duo s’arrête ici. Sa partition reste à lire et à télécharger.';
+
+  function finirDixMinutes() {
+    if (!duo || duo.termine() || !ctx || duoOrigine === null) return;
+    clearTimeout(timerDuo);
+    const tour = duo.terminer(ctx.currentTime - duoOrigine);
+    if (tour) jouerTourDuo(tour);
+    finirDuo(MESSAGE_DIX_MINUTES);
+  }
+
+  function finirDuo(message) {
+    clearTimeout(timerDuo);
+    clearTimeout(timerFinDuo);
+    duoActif = false;
+    annoncerDuo(message);
+    majBoutonsDuo();
+  }
+
+  function basculerDuo(forceEtat) {
+    const cible = forceEtat !== undefined ? Boolean(forceEtat) : !duoActif;
+    if (cible === duoActif) return duoActif;
+    if (cible) {
+      assurerMoteurAudio();
+      duo = creerDuo({ graine: 1 + Math.floor(Math.random() * 9999) });
+      annulerReponsesDuo();
+      clearTimeout(timerFinDuo);
+      duoOrigine = null;
+      reponsesJouees = 0;
+      reponsesProgrammees = 0;
+      derniereCompilationMs = 0;
+      if (!partitionDuo) {
+        partitionDuo = creerPartitionVivante(el, duo.texte(), { raccourci: 'Alt+P', onFermer: majBoutonsDuo });
+      } else {
+        partitionDuo.ecrire(duo.texte());
+      }
+      duoActif = true;
+      basculerPartitionDuo(true);
+      annoncerDuo('Duo · jouez une phrase à la cloche, puis taisez-vous : le verre répond.');
+    } else {
+      // L'appel en cours, s'il y en a un, reçoit encore sa réponse : sans appel seulement, Clinamen se tait.
+      clearTimeout(timerDuo);
+      if (duo?.enAttente()) fermerTourDuo();
+      clearTimeout(timerFinDuo);
+      duoActif = false;
+      annoncerDuo('');
+      basculerPartitionDuo(false);
+    }
+    majBoutonsDuo();
+    return duoActif;
   }
 
   // --- Chanter le texte tapé et dissoudre les lettres en atomes colorés ---
@@ -766,7 +945,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
   // --- Événements pointeur multi-touch, molette & clavier ---
 
   function estZoneInterface(target) {
-    return Boolean(target?.closest?.('.jeu-bandeau, .aeronef-barre, .aeronef-contacteur'));
+    return Boolean(target?.closest?.('.jeu-bandeau, .aeronef-barre, .aeronef-contacteur, .partition-panneau'));
   }
 
   function onPointerDown(e) {
@@ -923,6 +1102,16 @@ export function monterJeuLibre(conteneur, app, options = {}) {
       basculerCorail(undefined, true);
       return;
     }
+    if ((e.altKey && (e.code === 'KeyD' || e.key.toLowerCase() === 'd')) || e.key === 'F4') {
+      e.preventDefault();
+      basculerDuo();
+      return;
+    }
+    if (e.altKey && (e.code === 'KeyP' || e.key.toLowerCase() === 'p')) {
+      e.preventDefault();
+      basculerPartitionDuo();
+      return;
+    }
 
     if (e.key === 'Escape') {
       e.preventDefault();
@@ -1011,6 +1200,9 @@ export function monterJeuLibre(conteneur, app, options = {}) {
   for (const b of btnsCanaux) {
     b.addEventListener('click', () => definirCanalAeronef(b.dataset.canal));
   }
+  btnDuo.addEventListener('click', () => basculerDuo());
+  btnDuoPartition.addEventListener('click', () => basculerPartitionDuo());
+  btnDuoTelecharger.addEventListener('click', telechargerDuo);
   el.querySelector('[data-cmd="mode"]').addEventListener('click', changerMode);
   el.querySelector('[data-cmd="retour"]').addEventListener('click', () => app.naviguer('repertoire'));
 
@@ -1032,7 +1224,19 @@ export function monterJeuLibre(conteneur, app, options = {}) {
         corail: corailActif,
         geste: gesteCourant,
         alpha: +tactile.alpha.toFixed(3),
+        duo: {
+          actif: duoActif,
+          tours: duo?.tours() ?? 0,
+          termine: duo?.termine() ?? false,
+          reponsesJouees,
+          reponsesProgrammees,
+          partitionOuverte: Boolean(partitionDuo?.estOuvert()),
+          texte: duo?.texte() ?? '',
+        },
       };
+    },
+    activerDuo(v) {
+      return basculerDuo(v);
     },
     activerCorail(v) {
       return basculerCorail(v, false);
@@ -1080,6 +1284,10 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     clearTimeout(timerMaintien);
     clearTimeout(timerTexte);
     clearTimeout(timerDissout);
+    clearTimeout(timerDuo);
+    clearTimeout(timerFinDuo);
+    annulerReponsesDuo();
+    partitionDuo?.detruire();
     arreterVoixTenue();
     detruireMoteurAeronef();
     app.definirControleurJeuLibre?.(null);

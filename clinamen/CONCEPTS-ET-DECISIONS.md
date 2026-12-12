@@ -27,7 +27,7 @@
 
 ---
 
-## II. Registre des décisions conceptuelles et architecturales (`DC-01` à `DC-23`)
+## II. Registre des décisions conceptuelles et architecturales (`DC-01` à `DC-24`)
 
 ### `DC-01` — Autonomie absolue : zéro échantillon, zéro photo, zéro réseau
 - **Contexte** : L’instrument doit traverser le temps et fonctionner chez n’importe qui en double-cliquant sur un fichier unique (`file://`), en salle de concert hors-ligne comme sur un ordinateur familial.
@@ -176,3 +176,11 @@
 - **Limite** : L’égalité est tenue sur les événements remis au moteur, non sur le son mesuré. La main reste le seul hasard que la partition n’écrit pas : la note qui sonne sous le doigt n’est pas dans le texte. Les hauteurs des colonnes (le mode de la pluie de fond du Livre I, par défaut) n’ont été entendues par personne : elles se règlent en un seul endroit, `HAUTEURS`. Hors ligne, le passage de la clé d’un fichier à l’autre n’est vérifié que dans Chrome. Une seule partition précédente est gardée : deux lois ouvertes de suite dans « Écrire », sans y reprendre la sienne entre-temps, et c’est la première loi qui est gardée, non la partition d’origine.
 - **Alternatives écartées** : une entrée de plus au Répertoire, ou un mode du Jeu libre, qui parle la première langue ; la scène WebGL de l’instrument, où l’on ne peut pas compter les colonnes ; des réglages à l’écran (grille, pas, boucle, tempo), qui en feraient une boîte à rythmes.
 - **Fichiers** : `un-rien.html`, `src/un-rien/loi.js`, `src/un-rien/suite.js`, `src/un-rien/pluie.js`, `src/un-rien/portes.js`, `src/un-rien/main.js`, `tools/build.mjs`, `src/main.js` (`#ecrire`), `src/ecran/ecrire.js` (la partition précédente), `site/index.html` ; `tests/un-rien.test.mjs`, `tests/un-rien-suite.test.mjs`, `tests/un-rien-page.test.mjs`, `tests/un-rien-fumee.mjs`, `tests/site.test.mjs`.
+
+### `DC-24` — Le Duo : la partition qui grandit (*Jeu libre*)
+- **Contexte** : `DC-22` et `DC-23` laissent la main hors de la partition : elle dévie ou pèse, elle n’y est pas écrite. Dans « Le monde », la cadette répond à son aînée ; personne ne répondait à la main.
+- **Décision** : Un mode « Duo » du Jeu libre (Alt+D ou F4). La main joue la cloche ; au premier silence de 0,6 s, l’instrument écrit ses notes dans une partition de langue 2 (`à T cloche <note> dévie 0`), y ajoute `mémoire appel-k = écoute cloche …`, `soit pouls-k = écoute pouls cloche …` et `à … verre rappelle appel-k rétrograde transpose -12 toutes pouls-k dévie 0`, recompile et ne joue que les événements nouveaux, par identifiant. La fenêtre de capture finit au pas qui suit la dernière note, jamais après l’instant où le tour se ferme. Une phrase d’une seule attaque, qui n’a pas de pouls, est rendue au pas de la capture (0,25 s) ; un appel de plus de seize secondes (64 pas) est coupé en tours. Seule la cloche entre au journal.
+- **Raison** : Ce qui répond n’est pas l’auteur, c’est une loi qu’il a écrite. Aucun mot nouveau ; la trace du duo est sa cause, recompilable, et un test la recompte.
+- **Limite** : La garantie 8.14 tient à l’échelle du tour, non de la pièce. La partition rend les événements, non la force ni le panoramique du jeu en direct ; deux notes dans le même pas de 0,25 s n’en laissent qu’une à la réponse. Mesuré sous Node, une recompilation coûte moins de 7 ms à dix minutes pour un tour toutes les six secondes, 33 ms au pire (huit notes par seconde) : le duo s’arrête à dix minutes et le dit, sans Worker.
+- **Alternatives écartées** : un Worker pour compiler au-delà de dix minutes ; `rappelle ~`, `tire … surprise` et les autres formes de réponse de la conception, laissées aux propositions suivantes.
+- **Fichiers** : `src/duo/duo.js`, `src/ecran/jeu-libre.js`, `src/ecran/partition.js`, `src/main.js` (le guide) ; `LANGUE.md` 8.14 ; `tests/duo.test.mjs`, `tests/duo-fumee.mjs`.
