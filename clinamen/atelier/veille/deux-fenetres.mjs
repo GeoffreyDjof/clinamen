@@ -33,6 +33,7 @@ try {
       const debut = AudioBufferSourceNode.prototype.start;
       window.hashes = [];
       AudioBufferSourceNode.prototype.start = function (t) {
+        window.fluxAudio = this.context;
         let h = 0;
         for (let d = 0; d < 2; d++)
           for (const n of this.buffer.getChannelData(d))
@@ -62,6 +63,14 @@ try {
   await b.waitForFunction((n) => window.hashes.length > n + 6, t);
   await a.click('#entrer');
   await a.waitForFunction(() => document.querySelector('#avis').textContent.includes('même nuit'));
+  await b.evaluate(() => window.fluxAudio.suspend());
+  await b.waitForFunction(() =>
+    document.getElementById('avis').textContent.includes('Son interrompu'),
+  );
+  const silence = (await empreintes(b)).length;
+  await b.click('#entrer');
+  await b.waitForFunction((n) => window.hashes.length > n + 5, silence);
+  console.log('Interruption du son et nouvelle entrée du fauteuil mobile : OK.');
   assert.deepEqual(erreurs, []);
 } finally {
   console.log({ erreurs });

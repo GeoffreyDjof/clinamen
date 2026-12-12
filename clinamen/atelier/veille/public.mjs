@@ -71,7 +71,8 @@ function retirer(message, eteint = false) {
   bouton.disabled = fin;
   bouton.textContent = fin ? 'Forêt éteinte' : 'Écouter le direct';
   if (!fin) {
-    gain?.gain.setTargetAtTime(0, son.currentTime, 0.012);
+    if (son?.state === 'running') gain?.gain.setTargetAtTime(0, son.currentTime, 0.012);
+    else gain?.disconnect();
     file = [];
     temps = 0;
   }
@@ -125,7 +126,15 @@ bouton.onclick = async () => {
   bouton.classList.add('actif');
   avis('Le fauteuil rejoint la nuit…');
   try {
-    son ??= new AudioContext();
+    if (!son || son.state === 'closed') {
+      son = new AudioContext();
+      son.addEventListener('statechange', (e) => {
+        if (e.target !== son || son.state === 'running' || !volonte) return;
+        // Après un appel téléphonique, libérer la place et permettre à un vrai
+        // geste de reprendre le contexte, sans jouer les blocs manqués.
+        retirer('Son interrompu. Touche « Écouter le direct » pour rejoindre la nuit en cours.');
+      });
+    }
     await son.resume();
     if (clef !== essai) return;
     gain = son.createGain();
