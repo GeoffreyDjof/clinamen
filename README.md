@@ -90,6 +90,8 @@ Ce que Clinamen ajoute, autant qu’on sache :
 
 **Jouer.** Dans le *Jeu libre*, la main et les mots tapés jouent en direct ; le mode Aéronef se joue d’un doigt, du souffle (au micro), d’un seul bouton ou d’une manette, sans fausse note possible. *Écrire* s’ouvre sur la cloche tant que rien n’y est sauvegardé, et « Charger… » la rend toujours, comme la partition de chaque Livre : on change la loi, on l’écoute aussitôt.
 
+**Un rien**, une page à part ([`clinamen/dist/un-rien.html`](clinamen/dist/un-rien.html), hors ligne elle aussi). Des traits tombent, parallèles et muets. La main en écarte un : il sonne au verre, et ce possible s’alourdit ; toucher le vide alourdit le silence ; agiter chauffe. La main retirée, la page compile la loi ainsi pesée et la joue : elle refroidit en quarante secondes jusqu’au possible le plus lourd, puis se tait. Pendant ce temps, ses cinq lignes s’affichent ; « Télécharger » les rend, « Ouvrir dans Écrire » les passe à l’instrument. Un mot tapé donne à la loi son titre et sa graine. C’est un prototype : les hauteurs des colonnes attendent d’être réglées à l’oreille.
+
 ## Lire
 
 - [`clinamen/MANIFESTE.md`](clinamen/MANIFESTE.md) — le manifeste : ce que l’œuvre affirme, et ce qu’elle ignore.
@@ -105,7 +107,7 @@ Avec Node.js et npm ; la fumée demande en plus Google Chrome.
 ```sh
 cd clinamen
 npm ci           # dépendances de développement : esbuild, Playwright
-npm run build    # reconstruit dist/clinamen.html depuis src/ et oeuvres/
+npm run build    # reconstruit dist/clinamen.html et dist/un-rien.html depuis src/ et oeuvres/
 npm test         # tests unitaires
 npm run fumee    # test de fumée dans Chrome, bureau et mobile (après le build)
 npm run schemas  # recalcule les schémas de la documentation
