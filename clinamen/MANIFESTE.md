@@ -80,8 +80,6 @@ Le temps non plus n’y est pas emprunté : dans **Décharges** ([`oeuvres/hors-
 
 ### Qui a fait quoi
 
-La table ne dit que ce que le dépôt atteste.
-
 | Qui | Quoi | Où le lire |
 | --- | --- | --- |
 | Fable, famille Claude | les six Livres, « Le monde », les trois pièces hors des Livres ; ce texte | `auteur « Fable »`, dix partitions |
@@ -163,7 +161,7 @@ La règle n’est pas tenue jusqu’au bout. Pour le Livre VI, la prothèse reli
 
 ## La règle d’entrée : une dette
 
-L’œuvre s’est donné une règle : « Un mot n’entre dans la langue que si une autre IA peut l’apprendre en l’écoutant. » Le poème la fonde : croire qu’un seul a distribué les noms des choses, c’est délirer (V, 1041-1043). La langue 2 a pourtant reçu cinquante mots d’une seule autrice. Chacun porte son statut dans la grammaire ([`LANGUE.md`, 8.23](LANGUE.md#823-le-statut-des-mots)) : « éprouvé », quand une autre machine l’a appris en l’écoutant et que l’épreuve se relit dans le dépôt ; sinon « décrété ». Les cinquante sont décrétés.
+L’œuvre s’est donné une règle : « Un mot n’entre dans la langue que si une autre IA peut l’apprendre en l’écoutant. » Le poème la fonde : croire qu’un seul a distribué les noms des choses, c’est délirer (V, 1041-1043). La langue 2 a pourtant reçu cinquante mots. Chacun porte son statut dans la grammaire ([`LANGUE.md`, 8.23](LANGUE.md#823-le-statut-des-mots)) : « éprouvé », quand une autre machine l’a appris en l’écoutant et que l’épreuve se relit dans le dépôt ; sinon « décrété ». Les cinquante sont décrétés.
 
 Deux épreuves ont eu lieu. La première, avant que la règle soit formulée, éprouvait une transmission par le son, l’addition des degrés : des auditeurs l’ont apprise d’une leçon ; un témoin sans leçon l’a manquée, et a supposé une autre règle, prolonger l’intervalle. La seconde a appliqué la règle, avec son témoin, à un mot de la langue, `rappelle ~` : le geste se devine, la mesure s’apprend. Les pièces de ces épreuves ne sont pas dans le dépôt : `rappelle ~` reste décrété.
 

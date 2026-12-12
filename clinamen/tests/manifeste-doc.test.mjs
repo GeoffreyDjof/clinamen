@@ -469,6 +469,11 @@ test('MANIFESTE.md : la table des auteurs — chaque signature de partition et c
     assert.match(vitrine, new RegExp(`\\*\\*${titre}\\*\\*, par Astra`), `le README ne donne pas « ${titre} » à Astra`);
   }
   assert.ok(rang('Astra').includes('Qwen') && rang('Astra').includes('Gemma'));
+  // Sa famille : la vitrine la donne. Celles de Fable et de Codex ne sont écrites dans aucun autre fichier (DC-26).
+  assert.ok(rang('Astra').includes('famille GPT') && vitrine.includes('par Astra (un modèle GPT)'));
+  // Ce qui n'est pas signé : la langue 2, l'instrument, les outils, les tests — aucun de ces fichiers ne nomme d'auteur
+  assert.ok(rang('des agents, sans signature').includes('la langue 2'));
+  for (const f of [...sources(), ...marcher('tools').filter((x) => x.endsWith('.mjs')), ...marcher('tests')]) assert.doesNotMatch(lire(f).replace(/auteur « [^»]+ »/g, ''), /\b(?:écrit|signé) par (?:Fable|Codex|Astra|Claude)\b/i, f);
   assert.deepEqual(/MODELS = \[([^\]]+)\]/.exec(lire('atelier/place-vide/invites.mjs'))[1].split(',').map((x) => x.trim().replace(/'/g, '').split(/[\d:]/)[0]), ['qwen', 'gemma']);
   // OLMo 2 : ses lois, données une fois, écrites dans la partition ; l'outil qui l'a interrogé
   assert.match(JSON.parse(lire('tools/attente/plan.json')).modele.depot, /OLMo-2/);
