@@ -2,6 +2,9 @@ import { Bois } from './bois.mjs';
 import { Gravure } from './gravure.mjs';
 import { SR, SAMPLES } from '../place-vide/table.mjs';
 import graine from './temoins/b.json';
+import apresFilm from './temoins/apres-le-film.json';
+import hiverLong from './temoins/hiver-long.json';
+import sansNote from './temoins/fruit-1626.json';
 
 const $ = (id) => document.getElementById(id);
 const direct = document.documentElement.hasAttribute('data-direct');
@@ -260,12 +263,22 @@ $('hiver').onclick = () => {
 };
 function remplacer(n, texte) {
   if ((b.t || b.places.length > 1) && !confirm('Remplacer le bois actuel sans le conserver ?'))
-    return;
+    return false;
   b = n;
   file = [];
   arret(texte);
   peindre(b.image(), true);
+  return true;
 }
+function entrer(etat, indication) {
+  if (!remplacer(etat, indication)) return;
+  $('jouer').click();
+  $('jouer').focus({ preventScroll: true });
+}
+$('suite').onclick = () => entrer(Bois.reprendre(apresFilm), 'La nuit qui manquait au film.');
+$('mille').onclick = () => entrer(Bois.reprendre(hiverLong), 'Le millième hiver vient de finir.');
+$('seule').onclick = () =>
+  entrer(new Bois(53, [sansNote]), 'Sans note : six courants et pas un geste.');
 $('neuf').onclick = () => remplacer(nouveau(), 'Nouvelles mains, même premier fruit.');
 for (const cle of ['planter', 'ouvrir'])
   $(cle).onclick = () => {
@@ -293,6 +306,7 @@ $('fichier').onchange = async (e) => {
   }
 };
 if (direct) {
+  $('seuils').hidden = true;
   $('jardin').hidden = $('couper').hidden = $('raccourcis').hidden = true;
   $('source').textContent = 'Clairière · direct';
   avis('Les interprètes jouent, même sans nous.');

@@ -18,6 +18,7 @@
 <figcaption class="ligne"><small><span class="pastille"></span><span id="etat">La graine</span></small><small id="dormantes"></small></figcaption></figure>
 <div class="ligne partie"><div class="boutons"><button id="jouer">Entrer dans le bois</button><button id="couper" disabled>Couper la nuit</button></div><div class="outils"><button class="mince" id="noir" aria-pressed="false">Noir</button><button class="mince" id="plein">Plein écran</button><button class="mince" id="son" aria-pressed="false">Silence</button></div></div>
 <p id="avis" role="status">Laisse-les d’abord jouer seules. Puis touche le bois.</p>
+<div class="pied" id="seuils"><div class="boutons"><button id="suite">Après le film · nuit 9</button><button id="mille">Nuit 1 001</button><button id="seule">Un fruit sans note</button></div></div>
 <details class="pied" id="jardin"><summary>Réveiller, emporter ou planter</summary>
 <div class="atelier"><label>Fruit <select id="choix" aria-label="Fruit en sommeil"></select></label><button id="reveil">Réveiller</button><button id="prendre">Emporter ce fruit</button><button id="planter">Planter un fruit</button></div>
 <p>Une bouture est une copie. <b>Réveiller</b> avance sa rencontre, sans interrompre la nuit. Pour rouvrir le bois sur une autre machine, <b>mettre en hiver</b> coupe la nuit et télécharge la terre avec toutes les dormantes. La reprise oublie les dessins des ancêtres. Le navigateur n’enregistre rien d’autre.</p>
@@ -1245,6 +1246,15 @@
   // temoins/b.json
   var b_default = { format: "clinamen/spore-2", gestes: [{ at: 1, kind: "trait", reed: 2, force: 0.4671466505029571 }, { at: 7, kind: "retient", reed: 1, force: 0.46 }, { at: 20, kind: "retient", reed: 7, force: 0.4 }, { at: 33, kind: "retient", reed: 11, force: 0.35 }], traces: [[54, 105, 74, 22, -51, -16]] };
 
+  // temoins/apres-le-film.json
+  var apres_le_film_default = { format: "clinamen/sol-1", t: 1876, nuit: 8, numero: 15, seed: 53, repos: 1887, places: [{ id: 8, ne: 892, reveil: 1887, fruit: { format: "clinamen/spore-2", gestes: [{ at: 21, kind: "halo", reed: 7, force: 0.5697229362846643 }], traces: [] } }, { id: 12, ne: 1436, reveil: 1887, fruit: { format: "clinamen/spore-2", gestes: [{ at: 11, kind: "trait", reed: 0, force: 0.665988795553606 }], traces: [] } }, { id: 13, ne: 1595, reveil: 1887, fruit: { format: "clinamen/spore-2", gestes: [{ at: 1, kind: "pince", reed: 3, force: 0.7453161155793434 }], traces: [[66, -46, 32, -37, 74, 3]] } }, { id: 14, ne: 1595, reveil: 1887, fruit: { format: "clinamen/spore-2", gestes: [], traces: [[-5, 26, 12, 77, 29, 45]] } }, { id: 15, ne: 1876, reveil: 1887, fruit: { format: "clinamen/spore-2", gestes: [{ at: 13, kind: "halo", reed: 10, force: 0.5803854265970466 }], traces: [[47, 84, 46, 32, 47, 40], [54, 78, 64, 52, 6, 14]] } }] };
+
+  // temoins/hiver-long.json
+  var hiver_long_default = { format: "clinamen/sol-1", t: 209043, nuit: 1e3, numero: 1630, seed: 53, repos: 209057, places: [{ id: 1626, ne: 208391, reveil: 209180, fruit: { format: "clinamen/spore-2", gestes: [], traces: [[58, 93, 23, 70, 79, 97]] } }, { id: 1628, ne: 208665, reveil: 209057, fruit: { format: "clinamen/spore-2", gestes: [{ at: 5, kind: "trait", reed: 7, force: 0.5526634862839047 }], traces: [] } }, { id: 1629, ne: 208904, reveil: 209057, fruit: { format: "clinamen/spore-2", gestes: [{ at: 14, kind: "trait", reed: 6, force: 0.5845165651199188 }], traces: [[120, 94, 84, -60, -54, -39]] } }, { id: 1630, ne: 209043, reveil: 209057, fruit: { format: "clinamen/spore-2", gestes: [{ at: 11, kind: "trait", reed: 6, force: 0.4877032100159222 }], traces: [[74, 94, 103, 75, 24, 9]] } }] };
+
+  // temoins/fruit-1626.json
+  var fruit_1626_default = { format: "clinamen/spore-2", gestes: [], traces: [[58, 93, 23, 70, 79, 97]] };
+
   // salle.mjs
   var $ = (id) => document.getElementById(id);
   var direct = document.documentElement.hasAttribute("data-direct");
@@ -1471,12 +1481,21 @@
   };
   function remplacer(n, texte) {
     if ((b.t || b.places.length > 1) && !confirm("Remplacer le bois actuel sans le conserver ?"))
-      return;
+      return false;
     b = n;
     file = [];
     arret(texte);
     peindre(b.image(), true);
+    return true;
   }
+  function entrer(etat, indication) {
+    if (!remplacer(etat, indication)) return;
+    $("jouer").click();
+    $("jouer").focus({ preventScroll: true });
+  }
+  $("suite").onclick = () => entrer(Bois.reprendre(apres_le_film_default), "La nuit qui manquait au film.");
+  $("mille").onclick = () => entrer(Bois.reprendre(hiver_long_default), "Le millième hiver vient de finir.");
+  $("seule").onclick = () => entrer(new Bois(53, [fruit_1626_default]), "Sans note : six courants et pas un geste.");
   $("neuf").onclick = () => remplacer(nouveau(), "Nouvelles mains, même premier fruit.");
   for (const cle of ["planter", "ouvrir"])
     $(cle).onclick = () => {
@@ -1504,6 +1523,7 @@
     }
   };
   if (direct) {
+    $("seuils").hidden = true;
     $("jardin").hidden = $("couper").hidden = $("raccourcis").hidden = true;
     $("source").textContent = "Clairière · direct";
     avis("Les interprètes jouent, même sans nous.");

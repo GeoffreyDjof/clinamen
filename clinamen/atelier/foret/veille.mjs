@@ -109,6 +109,22 @@ try {
   }
   await p.close();
   console.log('Hors ligne, toucher → coupe, réveil sur mobile, bouture, son, noir : OK.');
+  for (const [id, nuit] of [
+    ['suite', 9],
+    ['mille', 1001],
+    ['seule', 1],
+  ]) {
+    const s = await ouvrir();
+    await s.click('#' + id);
+    await s.waitForFunction(
+      (n) =>
+        document.querySelector('#nuit').textContent === 'Nuit ' + n &&
+        window.blocs.some((v) => v[2] > 0),
+      nuit,
+    );
+    await s.close();
+  }
+  console.log('Reprises du film, du millième hiver et du fruit sans geste : OK.');
   const bois = new Bois(53, [
     JSON.parse(readFileSync(new URL('./temoins/b.json', import.meta.url))),
   ]);
