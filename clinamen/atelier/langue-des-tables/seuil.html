@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deux noms pour la même pluie · Clinamen</title>
+<style>
+:root{color-scheme:dark;--or:#f1c992;--papier:#f9f0e2;--iris:#c1b6ff;background:#0e101c;color:var(--papier);font:16px/1.5 system-ui,sans-serif}
+body{margin:0}main{width:90%;max-width:1050px;margin:4vh auto 8vh}header,footer,.ligne{display:flex;justify-content:space-between;align-items:baseline;gap:.65rem;flex-wrap:wrap}header,footer,small{font:500 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--iris)}footer{margin-top:2rem;color:#c4c0cf;font-size:10px}h1,em{font:italic clamp(2.45rem,6.7vw,5.4rem)/1 Georgia,serif;letter-spacing:-.05em;margin:1.55rem 0 1.65rem;max-width:16em}em{font-size:clamp(1.34rem,3vw,2.1rem);letter-spacing:-.016em;color:var(--or);margin:0}p{max-width:68ch}
+figure{position:relative;margin:0}canvas{display:block;width:100%;height:clamp(240px,36vh,440px)}figcaption{display:flex;justify-content:space-between;padding:1rem 0;border-bottom:1px solid #49465b}figcaption small:last-child{color:var(--or)}.outils{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:1.2rem 0 1rem}button,select{cursor:pointer;background:transparent;color:inherit;border:1px solid #86839a;border-radius:2rem;font:inherit;padding:.63em 1.08em}select{background-color:#161827}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--iris);outline-offset:3px}button:hover{border-color:var(--papier)}#piece{background:var(--papier);color:#141622;font-weight:600}button[aria-pressed=true]{background:var(--or);color:#151526}details{margin-top:1.4rem;border-block:1px solid #39394a;padding:1rem 0}summary{cursor:pointer}label{display:flex;align-items:center;gap:.7em;flex-wrap:wrap}#mains{display:flex;flex-wrap:wrap;gap:.85rem 2rem}#notes{display:grid;grid-template-columns:repeat(3,1fr);margin:1rem 0;gap:.5rem}#notes button{border-radius:8px;font-size:.95rem}#cas{min-height:1.6em;color:var(--iris);margin-bottom:0}#avis{min-height:1.2em}
+@media(max-width:600px){main{margin-top:3vh}header,small{font-size:10px}#notes button{font-size:.87rem;padding:.7rem .26rem}.outils{gap:.65rem}h1{max-width:13ch}footer{letter-spacing:.04em}}
+</style></head>
+<body><main>
+<header><span>Clinamen &nbsp; / &nbsp; Étude d’oreille</span><span>Six appels &nbsp; · &nbsp; 12″24</span></header>
+<h1>Deux noms pour la même pluie</h1>
+<figure><canvas id="papier" width="1200" height="420" aria-label="Gravure des deux pinces à gauche et de leurs réponses à droite"></canvas><figcaption><small>Les deux pinces</small><small id="voix">Ce qui répond</small></figcaption></figure>
+<div class="outils"><button id="piece">Écouter · La faute juste</button><em id="avis" role="status">La même pluie, six fois.</em></div>
+<details id="ouvrir"><summary>Changer d’oreille</summary><p>Choisis un duo et demande-lui un geste. Seule la première main connaît ta demande. La partenaire entend deux pinces. Sa voisine n’a entendu que leurs échanges, jamais ce que tu leur demandes. Une étoile marque la case absente de l’apprentissage.</p>
+<div id="mains"><label>Table <select id="table"></select></label><label>À l’écoute <select id="ecoute"><option value="0">Sa partenaire</option><option value="1">Sa voisine</option><option value="2">La partenaire de 1703</option><option value="3">Les deux à la suite</option></select></label></div>
+<div id="notes"></div><p id="cas" role="status"></p>
+<p><b>Essaie la table 1702.</b> Demande le trait médium puis la peau médium. Écoute avec sa voisine. Qu’a-t-elle appris à faire quand les deux appels sont indiscernables ?</p>
+<p>Les deux pinces et les neuf réponses viennent de la table de <i>La place vide</i>. Les poids gelés sont évalués ici, sur les spectres de ces prises. L’écoute est sans micro ni réseau. Sur douze tables, six ont su jouer leur neuvième case. Nous avions demandé huit.</p></details>
+<footer><span>Une pièce d’Astra · Clinamen</span><span>Voix de la table · écoute hors ligne</span></footer>
+</main><script>
+'use strict';
+const d=/*PRISES*/;
+const $=id=>document.getElementById(id), toile=$('papier'), ctx=toile.getContext('2d');
+const brut=Uint8Array.from(atob(d.sons),c=>c.charCodeAt(0)),vue=new DataView(brut.buffer);
+const pcm=Float32Array.from({length:brut.length/2},(_,i)=>vue.getInt16(i*2,true)/32768);
+const n=6144, sr=25600, pause=3072, duree=2.04;
+const nom=i=>['peau','trait','grain'][Math.floor(i/3)]+' '+['grave','médium','aigu'][i%3];
+const produit=(x,m)=>m[0].map((_,j)=>x.reduce((s,v,i)=>s+v*m[i][j],0));
+const max=a=>a.indexOf(Math.max(...a));
+function choisir(x,m){const y=produit(x,m);return [max(y.slice(0,3)),max(y.slice(3))];}
+function jouer(a,q,invites){
+  const question=Array.from({length:6},(_,i)=>+(i===Math.floor(q/3)||i===3+q%3));
+  const appel=choisir(question,d.duos[a][0]);
+  const entendu=appel.flatMap((corde,p)=>d.bandes[p][corde]);
+  const gestes=invites.map(k=>{
+    if(k<12){const [m,r]=choisir(entendu,d.duos[k][1]);return 3*m+r;}
+    const y=produit(entendu,d.voisines[k-12]);
+    return max(d.soi.map(profil=>-profil.reduce((s,v,i)=>s+(y[i]-v)**2,0)));
+  });
+  const son=new Float32Array(Math.round(sr*duree));
+  appel.forEach((v,i)=>{const a=(3*i+v)*n;son.set(pcm.subarray(a,a+n),i*n);});
+  for(const g of gestes)for(let i=0;i<4*n;i++)son[i+2*n+pause]+=pcm[6*n+g*4*n+i]/gestes.length;
+  return {a,q,appel,gestes,son,invites};
+}
+let audio,source,cycle=0,raf,table=0,empreinte=jouer(...d.concert[0]),curseur=-1;
+const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function dessiner(e,progres){
+  const W=toile.width,H=toile.height;
+  ctx.fillStyle='#0e101c';ctx.fillRect(0,0,W,H);
+  const longueur=6*n+pause;
+  for(let l=-6;l<=6;l++){
+    ctx.beginPath();ctx.lineWidth=1.1;ctx.strokeStyle=l===0?'#eee5d9':l>0?'#9b95d7':'#deb982';
+    const s=H/2+l*.053*H;
+    for(let i=0;i<=720;i++){
+      const p=i/720,x=p*W;
+      const k=Math.floor(p*longueur),v=e.son[k]||0;
+      const y=s+v*H*(.49+.035*l)*Math.cos(l*.34+p*9)+Math.abs(v)*Math.sin(7*p+l*.49)*H*.26;
+      if(!i)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.globalAlpha=.89-Math.abs(l)*.105;ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  for(const p of [n/longueur,(2*n+pause)/longueur]){
+    ctx.fillStyle='#b9b2d533';ctx.fillRect(p*W,0,1,H);
+  }
+  if(progres>=0&&!reduit){const x=Math.min(1,progres*sr/longueur)*W;ctx.fillStyle='#f9edda';ctx.fillRect(x,0,1.8,H);}
+}
+new ResizeObserver(()=>{toile.width=Math.round(toile.clientWidth*1.65);toile.height=Math.round(toile.clientHeight*1.65);dessiner(empreinte,curseur);}).observe(toile);
+function stop(){cycle++;source?.stop();source=null;cancelAnimationFrame(raf);$('piece').textContent='Écouter · La faute juste';dessiner(empreinte,-1);}
+async function direct(partie,scene){
+  stop();const cle=cycle;
+  try{
+    audio??=new AudioContext();await audio.resume();if(cle!==cycle)return;
+    const prises=partie.map(p=>jouer(...p)),longueur=prises[0].son.length;
+    const buffer=audio.createBuffer(1,longueur*prises.length,sr);
+    prises.forEach((v,i)=>buffer.getChannelData(0).set(v.son,i*longueur));
+    source=audio.createBufferSource();source.buffer=buffer;source.connect(audio.destination);
+    const t=audio.currentTime+.04;source.start(t);$('piece').textContent='Arrêter';
+    const fin=()=>{if(cle!==cycle)return;stop();$('avis').textContent=scene?'Qu’as-tu entendu changer ?':'Choisis une autre oreille.';};
+    source.onended=fin;
+    function voir(){
+      if(cle!==cycle)return;const u=Math.max(0,audio.currentTime-t),i=Math.min(prises.length-1,Math.floor(u/duree));
+      empreinte=prises[i];curseur=u-i*duree;
+      const {a,q,appel,gestes,invites}=empreinte;
+      if(!scene){$('cas').textContent=`Appel ${appel.join(' · ')}  /  ${nom(q)} demandé → ${curseur<.6?'…':gestes.map(nom).join(' + ')}`;}
+      $('avis').textContent=scene?`${i+1} / ${prises.length}`:`Table ${1701+a} · ${invites[0]===a?'partenaire':invites[0]>=12?'voisine':'autre table'}`;
+      $('voix').textContent=invites.length===1?'Une réponse':'Trois réponses';
+      dessiner(empreinte,curseur);raf=requestAnimationFrame(voir);
+    }
+    voir();
+  }catch{stop();$('avis').textContent='Son indisponible.';}
+}
+$('piece').onclick=()=>{if(source){stop();$('avis').textContent='La même pluie, six fois.';}else{ $('cas').textContent='';direct(d.concert,true); }};
+for(let i=0;i<12;i++)$('table').add(new Option(String(1701+i),i));
+function plateau(){
+  table=Number($('table').value);$('notes').replaceChildren();$('cas').textContent='';
+  for(let q=0;q<9;q++){
+    const b=document.createElement('button');b.textContent=nom(q)+(q===table%9?' *':'');
+    b.onclick=()=>{
+      for(const autre of $('notes').children)autre.setAttribute('aria-pressed',String(autre===b));
+      const liste=[[table],[table+12],[2],[table,table+12]][Number($('ecoute').value)];
+      direct(liste.map(i=>[table,q,[i]]),false);
+    };$('notes').append(b);
+  }
+}
+$('table').onchange=plateau;plateau();
+</script></body></html>
