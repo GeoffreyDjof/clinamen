@@ -90,6 +90,23 @@ try {
   await mobile.click('#noir');
   assert.ok(await mobile.isVisible('#voile'));
   await mobile.close();
+  if (await p.isVisible('#plein')) {
+    await p.click('#plein');
+    await p.waitForFunction(() => document.fullscreenElement?.id === 'planche');
+    await p.keyboard.press('n');
+    assert.ok(
+      await p.evaluate(() => {
+        const a = document.querySelector('#bois').getBoundingClientRect();
+        const b = document.querySelector('#voile').getBoundingClientRect();
+        return (
+          document.fullscreenElement.contains(document.querySelector('#voile')) &&
+          b.width >= a.width &&
+          b.height >= a.height
+        );
+      }),
+    );
+    await p.evaluate(() => document.exitFullscreen());
+  }
   await p.close();
   console.log('Hors ligne, toucher → coupe, réveil sur mobile, bouture, son, noir : OK.');
   const bois = new Bois(53, [

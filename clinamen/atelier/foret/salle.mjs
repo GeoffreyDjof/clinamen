@@ -110,7 +110,10 @@ function arret(message) {
 }
 function jouer() {
   if (audio.state !== 'running') return;
-  while (prochain < audio.currentTime + 0.115) {
+  // A slow table must still let the audience press Stop. Never chase
+  // a moving target, and leave the browser after at most three blocks.
+  const seuil = audio.currentTime + 0.115;
+  for (let i = 0; i < 3 && prochain < seuil; i++) {
     const bloc = b.pas();
     if (!bloc) {
       arret('Plus de courant, plus de geste. La forêt s’est éteinte.');
@@ -180,10 +183,12 @@ $('noir').onclick = () => {
   $('noir').textContent = $('voile').hidden ? 'Noir' : 'Lumière';
   if ($('voile').hidden) peindre(image, true);
 };
-if (!toile.requestFullscreen) $('plein').hidden = true;
+if (!$('planche').requestFullscreen) $('plein').hidden = true;
 $('plein').onclick = () => {
   if (!$('voile').hidden) $('noir').click();
-  toile.requestFullscreen().catch(() => avis('Plein écran indisponible.'));
+  $('planche')
+    .requestFullscreen()
+    .catch(() => avis('Plein écran indisponible.'));
 };
 $('immobile').onchange = () => peindre(image, true);
 function couper() {
