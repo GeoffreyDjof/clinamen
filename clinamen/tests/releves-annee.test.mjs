@@ -1,6 +1,10 @@
-// Les relèves : la vraie année, figée (oeuvres/monde/releves/2027.jsonl). Aucun modèle n'est rappelé : tout se
-// recalcule depuis le journal. Chaque test affirme d'abord que l'année est entière — un journal vide ou coupé
-// ne passe pas.
+// Les relèves : la vraie année. Aucun modèle n'est rappelé : tout se recalcule depuis le journal. Chaque test
+// affirme d'abord que l'année est entière — un journal vide ou coupé ne passe pas.
+//
+// L'année ne se fige qu'après relecture (chaque relève relue dans l'écrit, dans la voix seule de la mourante et dans
+// le mélange). Jusque-là, le journal calculé attend dans oeuvres/monde/releves/a-relire/, que la construction ne
+// lit pas : les tests 1 à 4 l'éprouvent là, et le test 7 vérifie que rien n'en est passé dans la page. Figée, l'année
+// est oeuvres/monde/releves/2027.jsonl : les mêmes tests l'éprouvent, et le test 7 recalcule ce que la page en dit.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,7 +21,10 @@ import { entendre } from '../tools/releves/entendre.mjs';
 
 const RACINE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCE = fs.readFileSync(path.join(RACINE, 'oeuvres', 'monde', 'releves.clinamen'), 'utf8');
-const FICHIER = path.join(RACINE, 'oeuvres', 'monde', 'releves', '2027.jsonl');
+const FIGEE = path.join(RACINE, 'oeuvres', 'monde', 'releves', '2027.jsonl');
+const A_RELIRE = path.join(RACINE, 'oeuvres', 'monde', 'releves', 'a-relire', '2027.jsonl');
+const ANNEE_FIGEE = fs.existsSync(FIGEE);
+const FICHIER = ANNEE_FIGEE ? FIGEE : A_RELIRE;
 const LIGNES = fs.existsSync(FICHIER) ? lireJsonl(fs.readFileSync(FICHIER, 'utf8')) : [];
 const LOI = lireReleves(SOURCE, LIGNES);
 const pageDe = (ms) => Math.floor(ms / 60000);
@@ -89,9 +96,15 @@ test('4. les 730 veilles, relèves et pages suivantes compilent sans avertisseme
   }
 });
 
-test('7. chaque nombre écrit dans la pièce est recalculé : le bilan que la construction a figé, le registre, la phrase', async () => {
+test('7. avant relecture, rien de l’année n’est dans la page ; figée, chaque nombre que la pièce écrit est recalculé : le bilan, le registre, la phrase', async () => {
   exigerLAnnee();
   const { RELEVES: GENERE } = await import('../src/generated/releves.js');
+  if (!ANNEE_FIGEE) {
+    assert.deepEqual(GENERE.lignes, [], 'une année non relue est passée dans la page : reconstruire (npm run build)');
+    assert.equal(GENERE.reglages, null);
+    assert.equal(GENERE.bilan.total.releves, 0);
+    return;
+  }
   const { bilan, FAMILLES, PHRASES, SEUIL_DE_PERMUTATION } = await import('../src/monde/releves.js');
   const { teteDuRegistre } = await import('../src/ecran/registre.js');
   // Le bilan de la construction est celui du journal, et la page lit bien le journal figé.

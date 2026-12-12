@@ -340,6 +340,8 @@ async function main() {
     // 5 quater. Les relèves : on y entre la veille de la troisième relève de 2027 (le 2 janvier, 5 h 59), où vivent les
     // deux premières lignées écrites ; il sonne, le HUD dit qu'elles sont écrites, R ouvre le registre : l'en-tête et
     // une entrée par relève passée (deux), la plus récente d'abord ; R le referme, Échap revient au répertoire.
+    // Tant que l'année n'est pas relue et figée, la page n'en a rien : le HUD ne dit aucune lignée écrite, le registre
+    // n'a que son en-tête et « 0 relève sur 730 ».
     assert.equal(await page.locator('.rep-btn', { has: page.locator('.rep-nom', { hasText: /^Les relèves$/ }) }).count(), 1, 'Le répertoire doit offrir « Les relèves »');
     await page.evaluate((heure) => {
       window.__heureVraie = Date.now;
@@ -353,12 +355,14 @@ async function main() {
     const perfsReleves = await mesurerConcertEtPerfs(page, 6000);
     assert.ok(perfsReleves.rmsDb > -50, `RMS des relèves trop faible : ${perfsReleves.rmsDb.toFixed(1)} dBFS`);
     const hudReleves = (await page.locator('.releves [data-monde]').allTextContents()).join(' | ');
-    // Ce que le HUD doit dire se lit dans le journal figé (n0000 le matin, n0001 le soir), pas dans une supposition.
+    // Ce que le HUD doit dire se lit dans le journal que la page porte (n0000 le matin, n0001 le soir), pas dans une
+    // supposition.
     const { RELEVES: GENERE } = await import(pathToFileURL(path.join(ROOT, 'src/generated/releves.js')).href);
     const { lireReleves } = await import(pathToFileURL(path.join(ROOT, 'src/monde/releves.js')).href);
     const loiReleves = lireReleves(GENERE.source, GENERE.lignes);
-    const dit = (rang) => (loiReleves.ecrite(rang).nee ? 'écrite' : 'place vide');
-    assert.match(hudReleves, new RegExp(`Aînée \\(matin, ${dit(0)}\\) \\d+ h \\d\\d · cadette \\(soir, ${dit(1)}\\)`), `HUD des relèves inattendu : ${hudReleves}`);
+    const figee = loiReleves.releves > 0;
+    const dit = (rang) => (!figee ? '' : loiReleves.ecrite(rang).nee ? ', écrite' : ', place vide');
+    assert.match(hudReleves, new RegExp(`Aînée \\(matin${dit(0)}\\) \\d+ h \\d\\d · cadette \\(soir${dit(1)}\\)`), `HUD des relèves inattendu : ${hudReleves}`);
     assert.equal(await page.locator('.releves .registre').isVisible(), false, 'le registre est fermé à l’entrée');
     await page.keyboard.press('r');
     await page.waitForSelector('.releves .registre:not([hidden])', { timeout: 3000 });
@@ -366,9 +370,9 @@ async function main() {
     assert.deepEqual(titresRegistre, ['La consigne', 'Les réglages', 'Le planning', 'Les familles', 'Ce que la pièce en dit', 'Passées']);
     const entrees = await page.locator('.registre-liste li').allTextContents();
     const passees = await page.locator('.registre-tete pre').last().textContent();
-    assert.match(passees, /^[23] relèves sur 730$/, `relèves passées : ${passees}`);
+    assert.match(passees, figee ? /^[23] relèves sur 730$/ : /^0 relève sur 730$/, `relèves passées : ${passees}`);
     assert.equal(entrees.length, Number(passees.split(' ')[0]), 'une entrée par relève passée');
-    assert.match(entrees.at(-1), /^1er janvier 2027, 6 h UTC · matin · n0000\nentendu : mémoire alouette = /, `première entrée : ${entrees.at(-1)}`);
+    if (figee) assert.match(entrees.at(-1), /^1er janvier 2027, 6 h UTC · matin · n0000\nentendu : mémoire alouette = /, `première entrée : ${entrees.at(-1)}`);
     await page.screenshot({ path: path.join(OUT, '05-releves-registre.png') });
     await page.keyboard.press('R');
     await page.waitForSelector('.releves .registre[hidden]', { state: 'attached', timeout: 3000 });
