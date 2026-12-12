@@ -44,7 +44,14 @@ function lit(sol) {
     ids.add(id);
     return { id, ne, reveil, fruit: f, parents: [] };
   });
-  return { t, nuit, numero, seed: nombre(sol.seed, 0xffffffff), places };
+  return {
+    t,
+    nuit,
+    numero,
+    seed: nombre(sol.seed, 0xffffffff),
+    repos: nombre(sol.repos, t + 14),
+    places,
+  };
 }
 export class Bois {
   constructor(seed, sources = [], options = {}) {
@@ -79,7 +86,7 @@ export class Bois {
       reveil: Math.max(reveil, this.repos),
       fruit: fruit(f),
     }));
-    return { format, t, nuit, numero, seed, places };
+    return { format, t, nuit, numero, seed, repos: this.repos, places };
   }
   planter(source) {
     const f = fruit(source);

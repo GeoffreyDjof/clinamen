@@ -94,3 +94,19 @@ test('même graine, même entrée, pas de canal de retour par le numéro de parc
   for (let t = 0; t < 100; t++) assert.deepEqual(x.pas().pcm, y.pas().pcm);
   assert.deepEqual(x.chambre.couper(), y.chambre.couper());
 });
+
+test('la reprise ne court-circuite pas le repos, même si on réveille ou plante', () => {
+  const a = new Bois(12, [lettre(1, 8)]);
+  a.pas();
+  a.couper();
+  const sol = a.sauver();
+  const b = Bois.reprendre(sol);
+  assert.throws(() => Bois.reprendre({ ...sol, repos: 10000 }));
+  for (const c of [a, b]) {
+    assert.ok(c.reveiller(c.places[0].id));
+    c.planter(lettre(2, 5));
+    while (c.t < sol.repos) assert.equal(c.pas().debut, false);
+    assert.equal(c.pas().debut, true);
+  }
+  assert.deepEqual(a.chambre.couper(), b.chambre.couper());
+});
