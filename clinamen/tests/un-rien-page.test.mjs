@@ -20,6 +20,10 @@ test('Un rien → Écrire : la loi passe par la clé qu’« Écrire » relit, �
   assert.equal(adresseEcrire('/clinamen/un-rien/'), '../instrument/#ecrire');
   assert.equal(adresseEcrire('/clinamen/un-rien/index.html'), '../instrument/#ecrire');
   assert.equal(adresseEcrire('/quelque/part/dist/un-rien.html'), 'clinamen.html#ecrire');
+  // En studio (« npm run studio »), la page n'est pas construite : son voisin est index.html, l'instrument non construit.
+  assert.equal(adresseEcrire('/un-rien.html', { construite: false }), 'index.html#ecrire');
+  assert.equal(adresseEcrire('/un-rien.html', { construite: true }), 'clinamen.html#ecrire');
+  for (const voisin of ['index.html', 'un-rien.html']) assert.ok(fs.existsSync(path.join(RACINE, voisin)), voisin);
   const pipeline = lire('..', '.github', 'workflows', 'site.yml');
   assert.match(pipeline, /cp dist\/clinamen\.html \.\.\/_site\/instrument\/index\.html/);
   assert.match(pipeline, /cp dist\/un-rien\.html \.\.\/_site\/un-rien\/index\.html/);
@@ -40,6 +44,8 @@ test('Un rien : le gabarit de la page n’a aucun réglage — ni champ, ni list
   assert.deepEqual(commandes, ['Télécharger', 'Ouvrir dans Écrire']);
   assert.match(gabarit, /<html lang="fr">/);
   assert.match(gabarit, /<title>Un rien — CLINAMEN<\/title>/);
+  // Le nombre des colonnes se règle en un seul endroit (HAUTEURS) : le gabarit ne le redit pas.
+  assert.doesNotMatch(gabarit, /quinze|\b15\b/i);
 });
 
 test('Un rien : la lumière est celle de la page d’accueil — ivoire sur noir, or pour l’écart', () => {

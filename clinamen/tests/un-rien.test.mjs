@@ -74,12 +74,14 @@ test('Un rien : le mot tapé devient le titre, son hachage la graine ; chaque le
   assert.equal(ligne(texte, 'graine'), 'graine 2720761993', 'la graine que donne la conception pour « lucrèce »');
   assert.equal(hashChaine('lucrèce'), 2720761993);
   // Vingt-six lettres sur quinze colonnes : la lettre fait le tour. « è » dévie la colonne de « e ».
-  assert.deepEqual(deviees, [11, 5, 2, 2, 4, 2, 4]);
+  assert.deepEqual(deviees, [11, 20, 2, 17, 4, 2, 4].map((rang) => rang % HAUTEURS.length), 'l, u, c, r, e, c, e');
   assert.equal(colonneDeLettre('è'), colonneDeLettre('e'));
   assert.equal(colonneDeLettre('Z'), 25 % HAUTEURS.length);
   const gagne = etat.poids.map((p, i) => p - avant[i]);
-  assert.equal(gagne[colonneDeLettre('c')], 3, 'c deux fois, et r, qui tombe sur la même colonne');
-  assert.equal(gagne[colonneDeLettre('e')], 2, 'è et e');
+  const frappes = (lettre) => [...'lucrece'].filter((l) => colonneDeLettre(l) === colonneDeLettre(lettre)).length;
+  assert.ok(frappes('c') >= 2 && frappes('e') >= 2);
+  assert.equal(gagne[colonneDeLettre('c')], frappes('c'), 'c deux fois (et toute lettre qui tombe sur la même colonne)');
+  assert.equal(gagne[colonneDeLettre('e')], frappes('e'), 'è et e');
   assert.equal(gagne.reduce((a, b) => a + b, 0), 7, 'sept lettres, sept écarts');
 });
 
@@ -162,5 +164,26 @@ test('Un rien : viser — le doigt sur une colonne la touche, le doigt entre deu
     // La part du vide : assez large pour un doigt, même sur un téléphone
     const vide = [...Array(Math.floor(pas))].filter((_, k) => viser(pas + k - Math.floor(pas / 2), largeur) === -1).length;
     assert.ok(vide >= 8, `le vide fait ${vide} px sur ${largeur}`);
+  }
+});
+
+test('Un rien : dix minutes de jeu — une colonne touchée des milliers de fois écrit encore une loi qui compile et gèle sur elle', () => {
+  for (const [touchers, silences] of [[5000, 0], [200000, 0], [3, 80000], [40000, 40000]]) {
+    const etat = creerEtat();
+    etat.poids[4] += touchers;
+    etat.silence += silences;
+    chauffer(etat, 1);
+    const texte = ecrireLoi(etat);
+    const c = compiler(texte);
+    assert.equal(c.ok, true, `${texte}\n${JSON.stringify(c.erreurs)}`);
+    assert.deepEqual(c.avertissements, []);
+    assert.equal(c.tirages.length, 100);
+    for (const t of c.tirages) assert.ok(Number.isFinite(t.entropie) && t.entropie >= 0, `entropie ${t.entropie} à ${t.t} s`);
+    for (const e of c.evenements.filter((evt) => evt.tirage)) {
+      assert.ok(e.tirage.loi.every((p) => Number.isFinite(p) && p >= 0 && p <= 1), `loi à ${e.t} s : ${e.tirage.loi}`);
+      assert.ok(Math.abs(e.tirage.loi.reduce((a, b) => a + b, 0) - 1) < 1e-9, `la loi fait un à ${e.t} s`);
+    }
+    const lourde = colonneLaPlusLourde(etat);
+    assert.equal(c.tirages.at(-1).valeur, etat.silence > etat.poids[lourde] ? '_' : HAUTEURS[lourde], texte);
   }
 });

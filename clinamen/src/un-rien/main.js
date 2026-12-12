@@ -11,7 +11,9 @@ import { jouerSuite } from './suite.js';
 import { creerPluie } from './pluie.js';
 import { CLE_ECRIRE, adresseEcrire, nomFichier } from './portes.js';
 
-const VERSION = typeof __CLINAMEN_VERSION__ !== 'undefined' ? __CLINAMEN_VERSION__ : 'dev';
+// La construction écrit la version ; sans elle, la page est le gabarit, servi tel quel par le studio.
+const CONSTRUITE = typeof __CLINAMEN_VERSION__ !== 'undefined';
+const VERSION = CONSTRUITE ? __CLINAMEN_VERSION__ : 'dev';
 
 // La main s'est retirée quand elle n'a rien fait depuis ce temps.
 const REPOS_MS = 2600;
@@ -52,7 +54,7 @@ function demarrer() {
   let minuterie = null;
   let silencesVus = 0;
 
-  porteEcrire.href = adresseEcrire(window.location.pathname);
+  porteEcrire.href = adresseEcrire(window.location.pathname, { construite: CONSTRUITE });
 
   function assurerAudio() {
     if (!audio) {
