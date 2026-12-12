@@ -233,6 +233,12 @@ async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
     if (etat.dernier.aJouer.length >= 2) avecDuo3 = energie;
     else console.log(`${nom} : ${etat.dernier.loi.nom} n'a tiré que ${etat.dernier.aJouer.length} note(s) sonore(s) : la main rejoue l'appel`);
   }
+  // Changer de mode redessine la loi sur le nouvel axe : le dernier tiré y reste en or.
+  const doreAvant = (await etatDuo(page)).axe.dore;
+  await (toucher ? page.tap('[data-cmd="mode"]') : page.click('[data-cmd="mode"]'));
+  const apresMode = (await etatDuo(page)).axe;
+  assert.equal(apresMode.dore, doreAvant, `${nom} : le changement de mode garde l'or`);
+  assert.equal(apresMode.visible, true);
   assert.ok(avecDuo3 !== null, `${nom} : en trois appels, aucun tour n'a tiré deux notes sonores`);
   assert.ok(avecDuo3 - temoin3 > SEUIL_TIRAGE_DB, `${nom} : la réponse tirée doit s’entendre au-dessus de la queue des cloches (témoin ${temoin3.toFixed(1)} dB, duo ${avecDuo3.toFixed(1)} dB)`);
   console.log(`${nom} : tour 2 (accord) — ${tirages2} tirage(s) sonore(s) sur 3 ; ${etat.dernier.loi.nom} — ${etat.dernier.aJouer.length} sur 3, température ${etat.dernier.loi.temperature}, énergie témoin ${temoin3.toFixed(1)} dB, duo ${avecDuo3.toFixed(1)} dB`);
