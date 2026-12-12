@@ -12,7 +12,7 @@ import { preparerModalNote } from '../son/organes/cloche.js';
 import { couleurNote } from '../lumiere/synesthesie.js';
 import { SystemeTactile, GrilleTuringSpectrale } from '../lumiere/tactile.js';
 import { MoteurAeronef, CANAUX_AERONEF } from '../son/aeronef.js';
-import { creerDuo, SILENCE_S, MARGE_S } from '../duo/duo.js';
+import { creerDuo, SILENCE_S, MARGE_S, DUREE_MAX_S } from '../duo/duo.js';
 import { creerPartitionVivante } from './partition.js';
 
 const VOYELLES_CONTINUUM = ['ou', 'o', 'a', 'è', 'é', 'i'];
@@ -131,6 +131,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
   let duoActif = false;
   let duoOrigine = null;
   let timerDuo = null;
+  let timerFinDuo = null;
   let derniereCompilationMs = 0;
   let reponsesJouees = 0;
   let reponsesProgrammees = 0;
@@ -611,12 +612,16 @@ export function monterJeuLibre(conteneur, app, options = {}) {
 
   function noterDuo(tAudio, midi) {
     if (!duo || duo.termine()) return;
-    if (duoOrigine === null) duoOrigine = tAudio;
+    if (duoOrigine === null) {
+      duoOrigine = tAudio;
+      // Dix minutes après la première note, le duo s'arrête, que la main joue encore ou non.
+      timerFinDuo = setTimeout(finirDixMinutes, DUREE_MAX_S * 1000);
+    }
     clearTimeout(timerDuo);
     const ferme = duo.noter(tAudio - duoOrigine, midi);
     if (ferme) jouerTourDuo(ferme);
     if (duo.termine()) {
-      finirDuo('Dix minutes : le duo s’arrête ici. Sa partition reste à lire et à télécharger.');
+      finirDuo(MESSAGE_DIX_MINUTES);
       return;
     }
     timerDuo = setTimeout(fermerTourDuo, SILENCE_S * 1000);
@@ -675,8 +680,19 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     timersDuo.clear();
   }
 
+  const MESSAGE_DIX_MINUTES = 'Dix minutes : le duo s’arrête ici. Sa partition reste à lire et à télécharger.';
+
+  function finirDixMinutes() {
+    if (!duo || duo.termine() || !ctx || duoOrigine === null) return;
+    clearTimeout(timerDuo);
+    const tour = duo.terminer(ctx.currentTime - duoOrigine);
+    if (tour) jouerTourDuo(tour);
+    finirDuo(MESSAGE_DIX_MINUTES);
+  }
+
   function finirDuo(message) {
     clearTimeout(timerDuo);
+    clearTimeout(timerFinDuo);
     duoActif = false;
     annoncerDuo(message);
     majBoutonsDuo();
@@ -689,6 +705,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
       assurerMoteurAudio();
       duo = creerDuo({ graine: 1 + Math.floor(Math.random() * 9999) });
       annulerReponsesDuo();
+      clearTimeout(timerFinDuo);
       duoOrigine = null;
       reponsesJouees = 0;
       reponsesProgrammees = 0;
@@ -705,6 +722,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
       // L'appel en cours, s'il y en a un, reçoit encore sa réponse : sans appel seulement, Clinamen se tait.
       clearTimeout(timerDuo);
       if (duo?.enAttente()) fermerTourDuo();
+      clearTimeout(timerFinDuo);
       duoActif = false;
       annoncerDuo('');
       basculerPartitionDuo(false);
@@ -1267,6 +1285,7 @@ export function monterJeuLibre(conteneur, app, options = {}) {
     clearTimeout(timerTexte);
     clearTimeout(timerDissout);
     clearTimeout(timerDuo);
+    clearTimeout(timerFinDuo);
     annulerReponsesDuo();
     partitionDuo?.detruire();
     arreterVoixTenue();

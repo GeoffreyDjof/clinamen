@@ -22,8 +22,7 @@ export const PAS_MAX = 64;
 export const MARGE_S = 0.15;
 // Au-delà, le duo s'arrête et le dit (mesuré : voir RAPPORT, la compilation reste sous ~25 ms à dix minutes).
 export const DUREE_MAX_S = 600;
-// Un appel plus long est coupé : la note qui le dépasserait ferme le tour et ouvre le suivant.
-const APPEL_MAX_S = (PAS_MAX - 1) * PAS_S;
+// Un appel plus long est coupé : la note qui tomberait au-delà du 64e pas ferme le tour et ouvre le suivant.
 // Deux attaques à moins de 30 ms n'en font qu'une, pour la langue (src/langue/ecoute.js) comme ici.
 const FUSION_S = 0.03;
 const EPS = 1e-9;
@@ -62,10 +61,14 @@ export function creerDuo({ graine = 7 } = {}) {
     const t1 = phrase[0].t;
     const derniere = phrase[phrase.length - 1].t;
     // La fenêtre finit au pas qui suit celui de la dernière note : la réponse commence par elle, sans silence devant.
-    // Elle ne dépasse jamais l'instant où le tour se ferme : aucune note à venir n'y entre. Fermée par le silence,
-    // elle passe toujours la dernière note d'un demi-pas, même si l'horloge s'est figée (son coupé, onglet caché).
+    // Elle ne dépasse jamais l'instant où le tour se ferme : aucune note à venir n'y entre. Mais elle compte toujours
+    // le pas de la dernière note (la langue arrondit la fenêtre au pas le plus proche) : fermée par le silence, elle
+    // va au moins jusqu'au milieu de ce pas, même si l'horloge s'est figée (son coupé, onglet caché) ou si le duo
+    // s'arrête aussitôt. Fermée par une note qui déborde, celle-ci tombe au-delà du 64e pas (voir noter) : la
+    // fenêtre coupée à cette note compte encore ses 64 pas.
     const pas = Math.round((derniere - t1) / PAS_S) + 1;
-    const fermeture = parLeSilence ? Math.max(tFermeture, derniere + PAS_S / 2 + 0.005) : tFermeture;
+    const plancher = t1 + (pas - 0.5) * PAS_S + 0.005;
+    const fermeture = parLeSilence ? Math.max(tFermeture, plancher) : tFermeture;
     const t2 = centiemes(Math.min(t1 + pas * PAS_S, fermeture));
     const debut = Math.max(t2, auCentiemeSuperieur(tReponse ?? tFermeture + MARGE_S));
     const k = nbTours + 1;
@@ -103,24 +106,32 @@ export function creerDuo({ graine = 7 } = {}) {
   }
 
   // Une note de la main, à l'instant `t` (secondes depuis la première note du duo). Rend le tour fermé si cette note
-  // ferme l'appel précédent (trop long pour une capture, ou au-delà de dix minutes), sinon null.
+  // ferme l'appel en cours (trop long pour une capture, ou au-delà de dix minutes), sinon null.
   function noter(t, midi) {
     if (fini) return null;
     const tc = Math.max(centiemes(t), finFenetre);
-    if (tc > DUREE_MAX_S) {
-      fini = true;
-      return clore(tc, { parLeSilence: false });
-    }
+    // Au-delà de dix minutes, la note n'est plus écrite : elle n'entre dans aucune fenêtre.
+    if (tc > DUREE_MAX_S) return terminer(tc);
     let ferme = null;
-    if (phrase.length > 0 && tc - phrase[0].t > APPEL_MAX_S + EPS) ferme = clore(tc, { parLeSilence: false });
+    if (phrase.length > 0 && Math.round((tc - phrase[0].t) / PAS_S) >= PAS_MAX) ferme = clore(tc, { parLeSilence: false });
     phrase.push({ t: tc, midi });
     return ferme;
   }
 
+  // Le duo s'arrête (dix minutes passées, avec ou sans nouvelle note) : l'appel en cours reçoit encore sa réponse,
+  // puis plus rien ne s'écrit. Aucune note ne vient après : la fenêtre se ferme comme par le silence.
+  function terminer(t) {
+    if (fini) return null;
+    const tour = clore(Math.max(centiemes(t), finFenetre), { parLeSilence: true });
+    fini = true;
+    return tour;
+  }
+
   return {
     noter,
+    terminer,
     // Le silence ferme le tour : `fermer(t)`, à l'instant `t` où il est constaté.
-    fermer: (tFermeture, options = {}) => clore(tFermeture, { ...options, parLeSilence: true }),
+    fermer: (tFermeture, options = {}) => (fini ? null : clore(tFermeture, { ...options, parLeSilence: true })),
     texte,
     tours: () => nbTours,
     termine: () => fini,

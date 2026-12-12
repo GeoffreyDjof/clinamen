@@ -230,15 +230,50 @@ test('Duo : une horloge figée (tour fermé à l’instant même de la dernière
   // Une note frappée au même centième que la fermeture forcée s'écrit après la fenêtre, jamais dedans.
   const long = creerDuo({ graine: 9 });
   for (let k = 0; k <= 63; k++) long.noter(k * 0.25, midi('ré5'));
-  const ferme = long.noter(15.76, midi('la5'));
+  assert.equal(long.noter(15.87, midi('sol5')), null, 'au pas 63, la note tient encore dans l’appel');
+  const ferme = long.noter(15.9, midi('la5'));
   assert.ok(ferme, 'la note qui déborde ferme le tour');
   const r = compiler(long.texte());
   assert.ok(r.ok);
-  assert.match(long.texte(), /^mémoire appel-1 = écoute cloche de 0\.00s à 15\.76s toutes 0\.25s$/m);
+  assert.match(long.texte(), /^mémoire appel-1 = écoute cloche de 0\.00s à 15\.90s toutes 0\.25s$/m);
   long.fermer(20);
   const fin = compiler(long.texte());
   assert.ok(fin.ok, JSON.stringify(fin.erreurs));
   assert.deepEqual(fin.avertissements, []);
-  assert.equal(fin.evenements.filter((e) => e.organe === 'cloche').length, 65);
-  assert.match(long.texte(), /^à 15\.76s cloche la5 dévie 0$/m, 'la note qui déborde est écrite à l’instant où elle a sonné, après la fenêtre');
+  assert.equal(fin.evenements.filter((e) => e.organe === 'cloche').length, 66);
+  assert.match(long.texte(), /^à 15\.90s cloche la5 dévie 0$/m, 'la note qui déborde est écrite à l’instant où elle a sonné, après la fenêtre');
+});
+
+test('Duo : la fenêtre raccourcie garde toujours le pas de la dernière note — la réponse commence par elle', () => {
+  // Fermé à l'instant même de la dernière note (horloge figée, ou duo arrêté aussitôt) : 0, 0,25, 0,40 s.
+  const duo = creerDuo({ graine: 4 });
+  duo.noter(0, midi('ré5'));
+  duo.noter(0.25, midi('fa5'));
+  duo.noter(0.4, midi('la5'));
+  const tour = duo.fermer(0.4);
+  assert.deepEqual(tour.resultat.avertissements, []);
+  assert.deepEqual(nomsDe(tour.aJouer), ['la4', 'fa4', 'ré4']);
+  // Un appel coupé à 64 pas : la note du dernier pas (15,75 s) est la première de la réponse, sans perte.
+  const long = creerDuo({ graine: 4 });
+  for (let k = 0; k <= 63; k++) long.noter(k * 0.25, k === 63 ? midi('do6') : midi(k % 2 ? 'la4' : 'ré5'));
+  const coupe = long.noter(15.9, midi('mi5'));
+  assert.ok(coupe, 'la note du pas 64 ferme l’appel');
+  assert.equal(coupe.resultat.captures[0].pas, 64);
+  assert.equal(coupe.aJouer.length, 64);
+  assert.equal(nomsDe(coupe.aJouer)[0], 'do5');
+});
+
+test('Duo : à dix minutes, même sans nouvelle note, le duo se termine ; l’appel en cours reçoit encore sa réponse', () => {
+  const duo = creerDuo({ graine: 6 });
+  duo.noter(DUREE_MAX_S - 0.5, midi('ré5'));
+  duo.noter(DUREE_MAX_S - 0.1, midi('fa5'));
+  const tour = duo.terminer(DUREE_MAX_S);
+  assert.ok(tour, 'l’appel en cours est rendu');
+  assert.deepEqual(nomsDe(tour.aJouer), ['fa4', 'ré4']);
+  assert.equal(duo.termine(), true);
+  assert.equal(duo.noter(DUREE_MAX_S + 2, midi('la5')), null);
+  assert.equal(duo.fermer(DUREE_MAX_S + 3), null);
+  const vide = creerDuo({ graine: 6 });
+  assert.equal(vide.terminer(DUREE_MAX_S), null);
+  assert.equal(vide.termine(), true);
 });

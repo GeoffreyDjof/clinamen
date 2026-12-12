@@ -53,10 +53,52 @@ async function mesurerRmsDb(page, dureeMs) {
   }, dureeMs);
 }
 
+// L'énergie moyenne de la sortie (dB) sur une fenêtre : la queue des cloches y est la même avec ou sans duo ;
+// avec, la réponse du verre s'y ajoute.
+async function energieDb(page, dureeMs) {
+  return await page.evaluate(async (ms) => {
+    const fin = performance.now() + ms;
+    let somme = 0;
+    let n = 0;
+    const buf = new Float32Array(2048);
+    while (performance.now() < fin) {
+      const m = window.__testMeter;
+      if (m) {
+        m.getFloatTimeDomainData(buf);
+        let s = 0;
+        for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+        somme += s / buf.length;
+        n++;
+      }
+      await new Promise((r) => setTimeout(r, 40));
+    }
+    const moyenne = n ? somme / n : 0;
+    return moyenne > 1e-16 ? 10 * Math.log10(moyenne) : -160;
+  }, dureeMs);
+}
+
 const etatDuo = (page) => page.evaluate(() => window.CLINAMEN._etat().duo);
 
-// Quatre notes à la cloche (un clic ou un toucher sur la scène, du grave à l'aigu), puis le silence.
+// Quatre notes à la cloche : un clic ou un toucher sur la scène (à gauche de la partition sur le bureau, sous elle
+// sur mobile), puis le silence ; rend l'énergie de la sortie entre 0,75 s et 2,25 s après la dernière note.
+async function quatreNotesPuisEcouter(page, { toucher, largeur, hauteur, pendant = null }) {
+  const x = toucher ? largeur * 0.5 : largeur * 0.3;
+  const ys = toucher ? [0.75, 0.65, 0.55, 0.6] : [0.7, 0.55, 0.4, 0.5];
+  for (const [i, fy] of ys.entries()) {
+    if (toucher) await page.touchscreen.tap(x, hauteur * fy);
+    else await page.mouse.click(x, hauteur * fy);
+    if (i < ys.length - 1) await page.waitForTimeout(300);
+  }
+  if (pendant) await pendant();
+  await page.waitForTimeout(750);
+  return await energieDb(page, 1500);
+}
+
 async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
+  // Le témoin : les mêmes quatre notes, sans duo. Rien ne leur répond ; puis on laisse la cloche s'éteindre.
+  const temoin = await quatreNotesPuisEcouter(page, { toucher, largeur, hauteur });
+  await page.waitForTimeout(7000);
+
   if (toucher) await page.tap('[data-cmd="duo"]');
   else await page.click('[data-cmd="duo"]');
   await page.waitForSelector('.jeu-libre .partition-panneau.ouvert', { timeout: 3000 });
@@ -64,23 +106,19 @@ async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
   assert.equal(etat.actif, true, `${nom} : le bouton Duo active le duo`);
   assert.equal(etat.tours, 0);
 
-  // La scène : à gauche de la partition sur le bureau, sous elle sur mobile.
-  const x = toucher ? largeur * 0.5 : largeur * 0.3;
-  const ys = toucher ? [0.75, 0.65, 0.55, 0.6] : [0.7, 0.55, 0.4, 0.5];
-  for (const fy of ys) {
-    if (toucher) await page.touchscreen.tap(x, hauteur * fy);
-    else await page.mouse.click(x, hauteur * fy);
-    await page.waitForTimeout(300);
-  }
+  // Les mêmes quatre notes, en duo : le silence de 0,6 s ferme le tour, et la réponse vient au verre. Elle s'entend
+  // par-dessus la queue des cloches : la même fenêtre, avec duo, porte nettement plus d'énergie que le témoin.
+  const avecDuo = await quatreNotesPuisEcouter(page, {
+    toucher,
+    largeur,
+    hauteur,
+    pendant: async () => assert.equal((await etatDuo(page)).tours, 0, `${nom} : tant que la main joue, rien ne répond`),
+  });
   etat = await etatDuo(page);
-  assert.equal(etat.tours, 0, `${nom} : tant que la main joue, rien ne répond`);
-
-  // Le silence de 0,6 s ferme le tour ; la réponse vient au verre.
-  await page.waitForFunction(() => window.CLINAMEN._etat().duo.tours === 1, null, { timeout: 4000 });
-  const rmsReponse = await mesurerRmsDb(page, 1500);
-  etat = await etatDuo(page);
+  assert.equal(etat.tours, 1, `${nom} : un appel, un tour`);
   assert.ok(etat.reponsesJouees >= 1, `${nom} : la réponse est remise au moteur (${etat.reponsesJouees})`);
-  assert.ok(rmsReponse > -60, `${nom} : RMS après le silence trop faible : ${rmsReponse.toFixed(1)} dBFS`);
+  assert.ok(avecDuo - temoin > 3, `${nom} : la réponse doit s’entendre au-dessus de la queue des cloches (témoin ${temoin.toFixed(1)} dB, duo ${avecDuo.toFixed(1)} dB)`);
+  console.log(`${nom} : énergie après le silence — témoin ${temoin.toFixed(1)} dB, duo ${avecDuo.toFixed(1)} dB`);
   assert.match(etat.texte, /^à 0\.00s cloche \S+ dévie 0$/m, `${nom} : la première note de la main est écrite à 0 s`);
   assert.equal((etat.texte.match(/ cloche \S+ dévie 0$/gm) || []).length, 4, `${nom} : les quatre notes de la main sont écrites`);
   assert.match(etat.texte, /^à \S+ verre rappelle appel-1 rétrograde transpose -12 toutes (pouls-1|0\.25s) dévie 0$/m);
