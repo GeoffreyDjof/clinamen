@@ -615,6 +615,32 @@ button:focus-visible, select:focus-visible, textarea:focus-visible {
   right: calc(min(440px, 90vw) + 1rem);
 }
 
+/* Duo : la loi du prochain tirage, le long de l'axe où le clic choisit la hauteur. Un trait par possible, long de sa
+   probabilité ; en or, le dernier tiré. Rien à toucher, rien à lire : la main passe au travers. */
+.duo-loi {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(32vw, 280px);
+  pointer-events: none;
+}
+
+.duo-loi-trait {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  margin-top: -1px;
+  min-width: 2px;
+  background: var(--ivoire-doux);
+}
+
+.duo-loi-trait.tire {
+  background: #d8b45c;
+  height: 3px;
+  margin-top: -1.5px;
+}
+
 .jeu-mobile-outils {
   display: flex;
   flex-wrap: wrap;

@@ -30,7 +30,7 @@ La fumée, l’écoute, le film et le monde ouvrent Chrome par Playwright et lis
 | `src/lumiere/` | scène WebGL2, particules, shaders, synesthésie, toucher |
 | `src/ecran/` | ouverture, répertoire, concert, partition vivante, jeu libre, écrire, les six Livres, le monde |
 | `src/monde/` | « Le monde » : horloge, loi, tissage des pages, jeu sans fin |
-| `src/duo/` | le Duo du Jeu libre : la partition qui grandit, tour après tour (`duo.js`) — la main écrite à la cloche, la réponse au verre, en langue 2, sans mot nouveau |
+| `src/duo/` | le Duo du Jeu libre : la partition qui grandit, tour après tour (`duo.js`) — la main écrite (cloche, accords), l’écho puis le tirage dans la loi des tours précédents, au verre, en langue 2, sans mot nouveau |
 | `src/un-rien/` | « Un rien », la page à côté de l’instrument : la loi que la main pèse et le texte qu’elle écrit (`loi.js` ; les hauteurs des colonnes s’y règlent, dans `HAUTEURS`), la suite (`suite.js`), la pluie en canevas 2D (`pluie.js`), les deux portes vers « Écrire » (`portes.js`) ; son gabarit est `un-rien.html` |
 | `src/generated/` | partitions embarquées, produites par `npm run build` |
 | `src/main.js` | l’application et l’API `window.CLINAMEN` |

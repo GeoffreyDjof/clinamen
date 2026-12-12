@@ -110,8 +110,9 @@ test('Duo : une seule note est un appel ; elle reçoit sa réponse sans avertiss
   assert.ok(tour.resultat.ok, JSON.stringify(tour.resultat.erreurs));
   assert.deepEqual(tour.resultat.avertissements, []);
   assert.deepEqual(nomsDe(tour.aJouer), ['mi4']);
-  // Deux frappes à moins de 30 ms ne font qu'une attaque : même règle.
-  const t2 = phrase(duo, [[4, 'sol5'], [4.02, 'do6']]);
+  // Deux frappes à moins de 30 ms ne font qu'une attaque : même règle (sur un premier tour : à partir du deuxième, la
+  // réponse est tirée dans une loi, voir tests/duo-loi.test.mjs).
+  const t2 = phrase(creerDuo({ graine: 3 }), [[4, 'sol5'], [4.02, 'do6']]);
   assert.deepEqual(t2.resultat.avertissements, []);
   assert.equal(t2.aJouer.length, 1);
 });
@@ -222,9 +223,11 @@ test('Duo : une horloge figée (tour fermé à l’instant même de la dernière
   assert.ok(seul.resultat.ok, JSON.stringify(seul.resultat.erreurs));
   assert.deepEqual(seul.resultat.avertissements, []);
   assert.deepEqual(nomsDe(seul.aJouer), ['mi4']);
-  duo.noter(5, midi('ré5'));
-  duo.noter(5.4, midi('la5'));
-  const deux = duo.fermer(5.4);
+  // Deux notes, sur un premier tour (à partir du deuxième, la réponse est tirée dans une loi) : même horloge figée.
+  const second = creerDuo({ graine: 9 });
+  second.noter(5, midi('ré5'));
+  second.noter(5.4, midi('la5'));
+  const deux = second.fermer(5.4);
   assert.deepEqual(deux.resultat.avertissements, []);
   assert.deepEqual(nomsDe(deux.aJouer), ['la4', 'ré4']);
   // Une note frappée au même centième que la fermeture forcée s'écrit après la fenêtre, jamais dedans.
