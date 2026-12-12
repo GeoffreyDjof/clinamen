@@ -353,7 +353,12 @@ async function main() {
     const perfsReleves = await mesurerConcertEtPerfs(page, 6000);
     assert.ok(perfsReleves.rmsDb > -50, `RMS des relèves trop faible : ${perfsReleves.rmsDb.toFixed(1)} dBFS`);
     const hudReleves = (await page.locator('.releves [data-monde]').allTextContents()).join(' | ');
-    assert.match(hudReleves, /Aînée \(matin, écrite\) \d+ h \d\d · cadette \(soir, (?:écrite|place vide)\)/, `HUD des relèves inattendu : ${hudReleves}`);
+    // Ce que le HUD doit dire se lit dans le journal figé (n0000 le matin, n0001 le soir), pas dans une supposition.
+    const { RELEVES: GENERE } = await import(pathToFileURL(path.join(ROOT, 'src/generated/releves.js')).href);
+    const { lireReleves } = await import(pathToFileURL(path.join(ROOT, 'src/monde/releves.js')).href);
+    const loiReleves = lireReleves(GENERE.source, GENERE.lignes);
+    const dit = (rang) => (loiReleves.ecrite(rang).nee ? 'écrite' : 'place vide');
+    assert.match(hudReleves, new RegExp(`Aînée \\(matin, ${dit(0)}\\) \\d+ h \\d\\d · cadette \\(soir, ${dit(1)}\\)`), `HUD des relèves inattendu : ${hudReleves}`);
     assert.equal(await page.locator('.releves .registre').isVisible(), false, 'le registre est fermé à l’entrée');
     await page.keyboard.press('r');
     await page.waitForSelector('.releves .registre:not([hidden])', { timeout: 3000 });
