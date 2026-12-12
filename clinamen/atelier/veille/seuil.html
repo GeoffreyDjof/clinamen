@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Le bois dort debout · La veille — Clinamen</title>
+    <link rel="stylesheet" href="/bois.css" />
+    <script type="module" src="/atelier/veille/public.mjs"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>Clinamen &nbsp; / &nbsp; La veille</span><span id="etat">La lisière</span>
+      </header>
+      <section>
+        <h1>Le bois dort debout</h1>
+        <em id="nuit"></em>
+      </section>
+      <figure>
+        <canvas
+          id="bois"
+          width="1200"
+          height="570"
+          aria-label="Fibres des cordes. Un œil s’ouvre quand deux tables vibrent ensemble."
+        ></canvas>
+        <div id="voile" hidden></div>
+      </figure>
+      <div class="outils">
+        <button id="entrer" disabled>Écouter le direct</button
+        ><button id="noir" aria-pressed="false">Noir</button
+        ><button id="muet" aria-pressed="false">Silence</button
+        ><a id="fruit" href="/fruit" download hidden>Emporter un fruit ↓</a>
+      </div>
+      <p id="avis" role="status">La forêt joue avant que tu arrives.</p>
+      <details>
+        <summary>Dans la chambre</summary>
+        <p>
+          Une braise joue. Un cercle sur tige attend. Les arcs qui se resserrent sont des gestes
+          encore en chemin. Quand deux tables se rencontrent, leurs vibrations font naître une
+          troisième voix. Les trois mains l’entendent aussi.
+        </p>
+        <p>
+          Tu rejoins la même nuit que les autres, avec le retard de ta connexion. Ton départ ne
+          coupe rien. Tu peux emporter une copie du premier fruit disponible et la planter dans
+          l’édition autonome de l’atelier 03. Si tout s’éteint, la salle restera ouverte sur ce
+          silence.
+        </p>
+        <label
+          ><input id="immobile" type="checkbox" /> Limiter le mouvement à une image par nuit</label
+        >
+      </details>
+      <footer>
+        Atelier 03 &nbsp; · &nbsp; Graine de Qwen et Gemma &nbsp; · &nbsp; Gravure avec Fable &nbsp;
+        · &nbsp; Une œuvre d’Astra
+      </footer>
+    </main>
+  </body>
+</html>

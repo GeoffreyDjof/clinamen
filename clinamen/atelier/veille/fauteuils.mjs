@@ -10,7 +10,7 @@ export class Fauteuils {
     return this.#clients.size;
   }
 
-  rejoindre(res) {
+  rejoindre(res, premier) {
     if (this.taille >= this.#limite || this.#clients.has(res)) return false;
     if (res.destroyed || res.writableEnded || res.headersSent) return false;
 
@@ -27,7 +27,10 @@ export class Fauteuils {
         Connection: 'keep-alive',
         'X-Accel-Buffering': 'no',
       });
-      return this.#ecrire(res, ': bienvenue\n\n');
+      const accueil = premier
+        ? `id: ${premier.t}\ndata: ${JSON.stringify(premier)}\n\n`
+        : ': bienvenue\n\n';
+      return this.#ecrire(res, accueil);
     } catch {
       this.#couper(res);
       return false;
@@ -57,11 +60,11 @@ export class Fauteuils {
     for (const res of this.#clients) this.#ecrire(res, trame);
   }
 
-  finir() {
+  finir(extinction = false) {
     for (const res of this.#clients) {
       this.#clients.delete(res);
       try {
-        res.end('event: fin\ndata: {}\n\n');
+        res.end(extinction ? 'event: fin\ndata: {}\n\n' : 'event: reprise\ndata: {}\n\n');
       } catch {
         this.#couper(res);
       }

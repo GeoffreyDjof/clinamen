@@ -1,0 +1,156 @@
+:root {
+  color-scheme: dark;
+  background: #090d12;
+  color: #f4ecd8;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  --mer: #87d8c6;
+  --os: #f4ecd8;
+  --cuivre: #efa77c;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1120px;
+  width: 90%;
+  margin: clamp(20px, 4vh, 46px) auto;
+}
+header,
+section,
+.outils {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+header,
+footer {
+  font:
+    500 clamp(10px, 1vw, 13px)/1.5 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--mer);
+}
+section {
+  margin: 0.8rem 0 1.4rem;
+}
+h1,
+em,
+p#avis {
+  font:
+    italic 3.8rem/1.12 Georgia,
+    serif;
+  letter-spacing: -0.043em;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2rem, 6.6vw, 5rem);
+}
+em {
+  color: var(--cuivre);
+  font-size: clamp(1.3rem, 3vw, 2.1rem);
+  letter-spacing: -0.02em;
+}
+figure {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  height: clamp(245px, 44vw, 55vh);
+  border-block: 1px solid #293238;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#voile {
+  position: absolute;
+  inset: 0;
+  background: #010203;
+}
+.outils {
+  justify-content: flex-start;
+  margin: 22px 0;
+  gap: 0.45rem;
+}
+button,
+a {
+  padding: 0.69em 1.15em;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  border: 1px solid #626362;
+  border-radius: 2rem;
+  background: none;
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#entrer {
+  background: var(--os);
+  color: #10121a;
+  font-weight: 600;
+}
+button[aria-pressed='true'],
+#entrer.actif {
+  background: var(--mer);
+  color: #111820;
+}
+a {
+  margin-left: auto;
+  border: 0;
+  text-underline-offset: 0.36rem;
+  color: var(--mer);
+}
+a:hover {
+  color: var(--os);
+}
+:focus-visible {
+  outline: 2px solid var(--cuivre);
+  outline-offset: 3px;
+}
+p#avis {
+  font-size: clamp(1.23rem, 2.1vw, 1.58rem);
+  letter-spacing: 0;
+  line-height: 1.32;
+}
+details {
+  margin-top: 24px;
+  padding: 1rem 0;
+  border-block: 1px solid #333b3d;
+  color: #ced6d2;
+}
+details p {
+  max-width: 65ch;
+}
+summary {
+  cursor: pointer;
+}
+footer {
+  margin-top: 26px;
+  color: #a6b0b2;
+}
+@media (max-width: 600px) {
+  .outils {
+    font-size: 0.87rem;
+  }
+  button {
+    padding: 0.7em 0.86em;
+  }
+  a {
+    margin: 0;
+    padding-left: 0.2em;
+  }
+  section {
+    gap: 0.38rem;
+    margin-bottom: 0.75rem;
+  }
+  figure {
+    height: 36vh;
+  }
+}
