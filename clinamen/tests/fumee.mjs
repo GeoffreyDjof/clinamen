@@ -120,18 +120,18 @@ async function main() {
     await page.waitForTimeout(450);
     await page.screenshot({ path: path.join(OUT, '01-ouverture.png') });
 
-    // 2. Clic d'ouverture → transition vers Répertoire : les lois d'abord (Livres, monde), puis les mains (Jeu libre,
+    // 2. Clic d'ouverture → transition vers Répertoire : les lois d'abord (Livres, monde, relèves), puis les mains (Jeu libre,
     // Écrire), puis, sous l'intertitre « Avant la loi », les six œuvres de la première langue
     await page.mouse.click(720, 420);
     await page.waitForSelector('.repertoire.actif', { timeout: 6000 });
     await page.waitForTimeout(550);
     const ordre = await page.evaluate(() => [...document.querySelectorAll('.rep-liste > li')].map((li) =>
       li.classList.contains('rep-intertitre') ? `— ${li.textContent}` : li.querySelector('.rep-nom')?.textContent));
-    assert.deepEqual(ordre.slice(0, 5), ['Les Six Livres', 'Le monde', 'Jeu libre', 'Écrire', '— Avant la loi — la première langue, qui écrit la suite des notes'], `ordre du répertoire : ${ordre.join(' | ')}`);
-    assert.equal(ordre.length, 11, `quatre entrées, l’intertitre et six œuvres : ${ordre.join(' | ')}`);
+    assert.deepEqual(ordre.slice(0, 6), ['Les Six Livres', 'Le monde', 'Les relèves', 'Jeu libre', 'Écrire', '— Avant la loi — la première langue, qui écrit la suite des notes'], `ordre du répertoire : ${ordre.join(' | ')}`);
+    assert.equal(ordre.length, 12, `cinq entrées, l’intertitre et six œuvres : ${ordre.join(' | ')}`);
     assert.equal(await page.locator('.rep-devise').textContent(), 'Une partition est une loi, pas une liste. Jouer, c’est tirer.');
-    const nomAccessible = await page.locator('.rep-liste > li:not(.rep-intertitre) .rep-btn').nth(4).getAttribute('aria-label');
-    assert.match(nomAccessible || '', /^Avant la loi — V\. .+ — .+ \(\d+:\d\d\)$/, `nom accessible de la première œuvre d’avant la loi : ${nomAccessible}`);
+    const nomAccessible = await page.locator('.rep-liste > li:not(.rep-intertitre) .rep-btn').nth(5).getAttribute('aria-label');
+    assert.match(nomAccessible || '', /^Avant la loi — VI\. .+ — .+ \(\d+:\d\d\)$/, `nom accessible de la première œuvre d’avant la loi : ${nomAccessible}`);
     await page.screenshot({ path: path.join(OUT, '02-repertoire.png') });
 
     // Test accessibilité : touche M (mouvement réduit)
@@ -142,8 +142,8 @@ async function main() {
     const reduitRetabli = await page.evaluate(() => window.CLINAMEN._etat().mouvementReduit);
     assert.equal(reduitRetabli, false, 'Une seconde pression sur M doit rétablir le mouvement');
 
-    // 3. Concert (la première œuvre d'avant la loi, touche 5) + mesure RMS & perfs temps réel + partition vivante (P)
-    await page.keyboard.press('5');
+    // 3. Concert (la première œuvre d'avant la loi, touche 6) + mesure RMS & perfs temps réel + partition vivante (P)
+    await page.keyboard.press('6');
     await page.waitForSelector('.concert.actif', { timeout: 5000 });
     await page.waitForSelector('.concert-accord.cache', { timeout: 25000 });
     const perfsConcert = await mesurerConcertEtPerfs(page, 3400);
@@ -315,14 +315,14 @@ async function main() {
 
     // 5 ter. Le monde : l'entrée existe au répertoire, on y entre à une heure imposée (la veille d'une relève, où
     // les deux lignées tiennent toute la page), il sonne, son HUD dit l'heure ; Échap revient au répertoire.
-    assert.equal(await page.locator('.rep-btn', { hasText: 'Le monde' }).count(), 1, 'Le répertoire doit offrir « Le monde »');
+    assert.equal(await page.locator('.rep-btn', { has: page.locator('.rep-nom', { hasText: /^Le monde$/ }) }).count(), 1, 'Le répertoire doit offrir « Le monde »');
     await page.evaluate((heure) => {
       window.__heureVraie = Date.now;
       const vraie = Date.now.bind(Date);
       const decalage = heure - vraie();
       Date.now = () => vraie() + decalage;
     }, Date.UTC(2027, 0, 1, 5, 59, 5));
-    await page.locator('.rep-btn', { hasText: 'Le monde' }).click();
+    await page.locator('.rep-btn', { has: page.locator('.rep-nom', { hasText: /^Le monde$/ }) }).click();
     await page.waitForSelector('.monde.actif', { timeout: 5000 });
     await page.waitForSelector('.monde .concert-accord.cache', { timeout: 30000 });
     const perfsMonde = await mesurerConcertEtPerfs(page, 6000);
@@ -331,6 +331,51 @@ async function main() {
     // L'heure imposée avance en temps réel : passé 55 s d'entrée, d'accordage et de mesure, le HUD est à la relève de
     // 6 h — tout y change (moment, places, âges). On accepte le HUD exact de l'une ou l'autre minute, rien d'autre.
     assert.match(hudMonde.join(' | '), /Région : clinamen — (?:veille \| 05:59:\d\d UTC \| Aînée \(matin\) 23 h 59 · cadette \(soir\) 11 h 59|relève \| 06:00:\d\d UTC \| Aînée \(soir\) 12 h 00 · cadette \(matin\) 0 h 00) \| monde:/, `HUD du monde inattendu : ${hudMonde.join(' | ')}`);
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('.repertoire.actif', { timeout: 5000 });
+    await page.evaluate(() => {
+      Date.now = window.__heureVraie;
+    });
+
+    // 5 quater. Les relèves : on y entre la veille de la troisième relève de 2027 (le 2 janvier, 5 h 59), où vivent les
+    // deux premières lignées écrites ; il sonne, le HUD dit qu'elles sont écrites, R ouvre le registre : l'en-tête et
+    // une entrée par relève passée (deux), la plus récente d'abord ; R le referme, Échap revient au répertoire.
+    // Tant que l'année n'est pas relue et figée, la page n'en a rien : le HUD ne dit aucune lignée écrite, le registre
+    // n'a que son en-tête et « 0 relève sur 730 ».
+    assert.equal(await page.locator('.rep-btn', { has: page.locator('.rep-nom', { hasText: /^Les relèves$/ }) }).count(), 1, 'Le répertoire doit offrir « Les relèves »');
+    await page.evaluate((heure) => {
+      window.__heureVraie = Date.now;
+      const vraie = Date.now.bind(Date);
+      const decalage = heure - vraie();
+      Date.now = () => vraie() + decalage;
+    }, Date.UTC(2027, 0, 2, 5, 59, 5));
+    await page.locator('.rep-btn', { has: page.locator('.rep-nom', { hasText: /^Les relèves$/ }) }).click();
+    await page.waitForSelector('.monde.releves.actif', { timeout: 5000 });
+    await page.waitForSelector('.releves .concert-accord.cache', { timeout: 30000 });
+    const perfsReleves = await mesurerConcertEtPerfs(page, 6000);
+    assert.ok(perfsReleves.rmsDb > -50, `RMS des relèves trop faible : ${perfsReleves.rmsDb.toFixed(1)} dBFS`);
+    const hudReleves = (await page.locator('.releves [data-monde]').allTextContents()).join(' | ');
+    // Ce que le HUD doit dire se lit dans le journal que la page porte (n0000 le matin, n0001 le soir), pas dans une
+    // supposition.
+    const { RELEVES: GENERE } = await import(pathToFileURL(path.join(ROOT, 'src/generated/releves.js')).href);
+    const { lireReleves } = await import(pathToFileURL(path.join(ROOT, 'src/monde/releves.js')).href);
+    const loiReleves = lireReleves(GENERE.source, GENERE.lignes);
+    const figee = loiReleves.releves > 0;
+    const dit = (rang) => (!figee ? '' : loiReleves.ecrite(rang).nee ? ', écrite' : ', place vide');
+    assert.match(hudReleves, new RegExp(`Aînée \\(matin${dit(0)}\\) \\d+ h \\d\\d · cadette \\(soir${dit(1)}\\)`), `HUD des relèves inattendu : ${hudReleves}`);
+    assert.equal(await page.locator('.releves .registre').isVisible(), false, 'le registre est fermé à l’entrée');
+    await page.keyboard.press('r');
+    await page.waitForSelector('.releves .registre:not([hidden])', { timeout: 3000 });
+    const titresRegistre = await page.locator('.registre-tete h3').allTextContents();
+    assert.deepEqual(titresRegistre, ['La consigne', 'Les réglages', 'Le planning', 'Les familles', 'Ce que la pièce en dit', 'Passées']);
+    const entrees = await page.locator('.registre-liste li').allTextContents();
+    const passees = await page.locator('.registre-tete pre').last().textContent();
+    assert.match(passees, figee ? /^[23] relèves sur 730$/ : /^0 relève sur 730$/, `relèves passées : ${passees}`);
+    assert.equal(entrees.length, Number(passees.split(' ')[0]), 'une entrée par relève passée');
+    if (figee) assert.match(entrees.at(-1), /^1er janvier 2027, 6 h UTC · matin · n0000\nentendu : mémoire alouette = /, `première entrée : ${entrees.at(-1)}`);
+    await page.screenshot({ path: path.join(OUT, '05-releves-registre.png') });
+    await page.keyboard.press('R');
+    await page.waitForSelector('.releves .registre[hidden]', { state: 'attached', timeout: 3000 });
     await page.keyboard.press('Escape');
     await page.waitForSelector('.repertoire.actif', { timeout: 5000 });
     await page.evaluate(() => {
@@ -441,6 +486,7 @@ async function main() {
             maxLongTaskMs: perfsHorsLivres.maxLongTaskMs,
           },
           monde: { rmsDb: +perfsMonde.rmsDb.toFixed(1), fpsMoyen: perfsMonde.fpsMoyen, nbLongTasks: perfsMonde.nbLongTasks, maxLongTaskMs: perfsMonde.maxLongTaskMs },
+          releves: { rmsDb: +perfsReleves.rmsDb.toFixed(1), fpsMoyen: perfsReleves.fpsMoyen, nbLongTasks: perfsReleves.nbLongTasks, maxLongTaskMs: perfsReleves.maxLongTaskMs },
           rmsClicDb: +rmsClicDb.toFixed(1),
           rmsLibreDb: +rmsLibre.toFixed(1),
           aeronef: {
@@ -460,6 +506,7 @@ async function main() {
             '04-jeu-libre.png',
             '05-ecrire-cloche.png',
             '05-ecrire-erreur.png',
+            '05-releves-registre.png',
             '06-mobile.png',
             '07-aeronef-corail.png',
             '08-mobile-aeronef.png',

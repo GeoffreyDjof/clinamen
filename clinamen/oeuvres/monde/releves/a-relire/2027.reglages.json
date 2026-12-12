@@ -1,0 +1,19 @@
+{
+ "ollama": "0.33.2",
+ "modeles": {
+  "qwen3:32b": "030ee887880fc378860c2dd35101da424377520441ae4bfe7be6deff8ade7840",
+  "gemma3:27b": "6be2e2ba6843b9255820e2de2cbbe75cfdef0294ac7a531572e654d6e0eefe7d",
+  "mistral-small3.2:24b": "5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b",
+  "llama3.3:70b": "a6eb4748fd2990ad2952b2335a95a7f952d1a06119a0aa6a2df6cd052a93a3fa"
+ },
+ "options": {
+  "temperature": 0.7,
+  "num_ctx": 8192,
+  "num_predict": 1024
+ },
+ "think": {
+  "qwen3:32b": false
+ },
+ "graine": "empreinte(graine du monde, « relève », rang, essai) — src/monde/releves.js, graineDeLAppel",
+ "consigne": 3
+}

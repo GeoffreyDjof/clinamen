@@ -126,6 +126,33 @@ function genererMonde() {
   fs.writeFileSync(path.join(GENERATED_DIR, 'monde.js'), contenu, 'utf8');
 }
 
+// Les relèves : leur partition (la page du monde, plus les écrites), le journal figé de l'année réduit à ce que la
+// page lit (pour chaque réponse : rang, essai, famille, texte ; la loi entendue une fois par relève), les réglages du
+// calcul et le bilan que le registre cite (recalculé par tests/releves-annee.test.mjs).
+async function genererReleves() {
+  fs.mkdirSync(GENERATED_DIR, { recursive: true });
+  const dossier = path.join(OEUVRES_DIR, 'monde');
+  const source = fs.readFileSync(path.join(dossier, 'releves.clinamen'), 'utf8');
+  const fichier = path.join(dossier, 'releves', '2027.jsonl');
+  const reglages = path.join(dossier, 'releves', '2027.reglages.json');
+  const { lireJsonl, lireReleves, bilan } = await import('../src/monde/releves.js');
+  const lignes = fs.existsSync(fichier) ? lireJsonl(fs.readFileSync(fichier, 'utf8')) : [];
+  const compactes = lignes.map((l) => ({ rang: l.rang, essai: l.essai, famille: l.famille, ...(l.essai === 0 && { entendue: l.entendue }), texte: l.texte }));
+  const b = bilan(lireReleves(source, compactes));
+  const meta = extraireMeta(source, 'releves');
+  const donnees = {
+    ...meta,
+    fichier: 'monde/releves.clinamen',
+    source,
+    reglages: fs.existsSync(reglages) ? JSON.parse(fs.readFileSync(reglages, 'utf8')) : null,
+    bilan: b,
+    lignes: compactes,
+  };
+  const contenu = `// Généré automatiquement par tools/build.mjs — ne pas éditer à la main.\nexport const RELEVES = ${JSON.stringify(donnees)};\n`;
+  fs.writeFileSync(path.join(GENERATED_DIR, 'releves.js'), contenu, 'utf8');
+  return compactes.length;
+}
+
 // Un fichier autonome : le gabarit HTML, où la feuille de style et le module d'entrée (chemins relatifs à la racine,
 // tels que le gabarit les nomme) sont remplacés par leur contenu. Un gabarit qui ne les nomme pas est une erreur :
 // la page publiée chargerait src/, qui n'est pas publié.
@@ -170,6 +197,7 @@ async function build() {
   const livres = genererLivres();
   const horsLivres = genererHorsLivres();
   genererMonde();
+  const reponses = await genererReleves();
 
   // L'instrument, puis « Un rien » : deux points d'entrée du même src/, deux fichiers autonomes.
   const instrument = await construirePage({
@@ -181,7 +209,7 @@ async function build() {
     version: pkg.version,
   });
   const distPath = instrument.chemin;
-  console.log(`Build OK : ${oeuvres.length} œuvre(s), ${livres.length} Livre(s), ${horsLivres.length} hors des Livres → dist/clinamen.html (${instrument.tailleKo} Ko)`);
+  console.log(`Build OK : ${oeuvres.length} œuvre(s), ${livres.length} Livre(s), ${horsLivres.length} hors des Livres, ${reponses} réponse(s) des relèves → dist/clinamen.html (${instrument.tailleKo} Ko)`);
 
   const unRien = await construirePage({
     entree: path.join('src', 'un-rien', 'main.js'),

@@ -88,7 +88,7 @@ function prereglerOrgue(compile) {
 // enfreint la règle de profondeur, ou si un événement dépasse la page (une page ne déborde pas sur la suivante
 // autrement que par ses résonances : tout ce qu'elle joue commence chez elle).
 export function compilerPage(loi, page, { sans = null } = {}) {
-  const etat = etatDeLaPage(page, loi);
+  const etat = loi.etat ? loi.etat(page * loi.dureeDePage * 1000) : etatDeLaPage(page, loi); // une loi peut dire l'état de ses pages (les relèves)
   const options = etat.optionsDeCompilation;
   // « sans » : la même page, une place vidée (épreuve de l'ablation). Rien n'y sonne, pas même un nom — ni la réponse
   // que cette place donnait : si c'est elle qui répond, l'autre « répond » à sa place, à une place vide où rien n'est capté.
@@ -96,7 +96,7 @@ export function compilerPage(loi, page, { sans = null } = {}) {
   const choixImposes = sans ? { ...options.choixImposes, [sans]: 'absente', ...repond } : options.choixImposes;
   const naissances = { ...options.naissances };
   if (sans) for (const l of etat.lignees) if (l.place === sans) delete naissances[`loi-${l.maniere}`];
-  const compile = compiler(loi.source, { ...options, choixImposes, naissances });
+  const compile = compiler(etat.texte ?? loi.source, { ...options, choixImposes, naissances });
   if (!compile.ok) return { etat, compile };
   const ecoutes = loi.ecoutes ?? ecoutesDe(parser(loi.source, { variables: options.variables }));
   const fautes = fautesDeProfondeur(ecoutes, compile);

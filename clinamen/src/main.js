@@ -270,6 +270,7 @@ function demarrerApplication() {
       else if (destination === 'jeu-libre') fn = monterJeuLibre(conteneur, app, options);
       else if (destination === 'ecrire') fn = monterEcrire(conteneur, app, options);
       else if (destination === 'monde') fn = monterMonde(conteneur, app, options);
+      else if (destination === 'releves') fn = monterMonde(conteneur, app, { ...options, piece: 'releves' });
       // Ne pas écraser une navigation réentrante survenue pendant le montage
       if (monNav === navId) demonterEcran = fn;
     },
