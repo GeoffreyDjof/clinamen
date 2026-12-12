@@ -178,9 +178,19 @@ async function main() {
     assert.equal(await page.locator('.verso').isVisible(), false);
     assert.equal(e.poids[0], 1);
 
-    // 9. Elle se retire encore : la suite refroidit quarante secondes, gèle sur le plus lourd, puis se tait
+    // 9. Elle agite, puis se retire encore. Dès l'accordage, avant le premier son, le texte que rendent les portes
+    // est celui que le verso affiche et que la machine compile — la chaleur de la main y est écrite, pas perdue.
+    for (let k = 0; k < 14; k++) await page.mouse.move(200 + (k % 2) * 1000, 300 + (k % 3) * 120, { steps: 2 });
+    const accord = await page.evaluate(() => {
+      window.UN_RIEN._retirer();
+      return { ...window.UN_RIEN._etat(), verso: document.querySelector('.loi').textContent };
+    });
+    assert.equal(accord.phase, 'accord');
+    assert.ok(Number(accord.verso.match(/température ([\d.]+)→0/)[1]) > 2, `la suite part chaude (${accord.verso.split('\n')[4]})`);
+    assert.equal(accord.texte, accord.verso, 'pendant l’accordage, les portes rendent le texte affiché');
     await attendrePhase(page, 'suite', 9000);
     const derniere = (await etat(page)).texte;
+    assert.equal(derniere, accord.verso, 'le texte joué est le texte affiché dès l’accordage');
     const cd = compiler(derniere);
     await attendrePhase(page, 'tu', 50000);
     e = await etat(page);

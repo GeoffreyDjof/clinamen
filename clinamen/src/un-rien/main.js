@@ -6,7 +6,7 @@
 import { compiler } from '../langue/compile.js';
 import { parserNote } from '../solfege.js';
 import { MoteurSon } from '../son/moteur.js';
-import { HAUTEURS, creerEtat, toucher, toucherVide, chauffer, refroidir, taper, ecrireLoi, viser } from './loi.js';
+import { HAUTEURS, creerEtat, toucher, toucherVide, chauffer, refroidir, taper, temperatureDe, ecrireLoi, viser } from './loi.js';
 import { jouerSuite } from './suite.js';
 import { creerPluie } from './pluie.js';
 import { CLE_ECRIRE, adresseEcrire, nomFichier } from './portes.js';
@@ -49,10 +49,12 @@ function demarrer() {
   // suite : la machine joue seule · tu : la suite est finie
   let phase = 'attente';
   let audio = null;
-  let suite = null; // { texte, compile, ordonnanceur } : la loi telle qu'elle a été compilée
+  // La loi telle que la main l'a laissée : { texte }, dès que la main se retire ; puis { texte, compile,
+  // ordonnanceur }, une fois le moteur accordé.
+  let suite = null;
   let idSuite = 0;
   let minuterie = null;
-  let silencesVus = 0;
+  let tiragesVus = 0;
 
   porteEcrire.href = adresseEcrire(window.location.pathname, { construite: CONSTRUITE });
 
@@ -108,8 +110,9 @@ function demarrer() {
     if (!a || phase === 'attente') return;
     const monId = ++idSuite;
     if (suite?.ordonnanceur) suite.ordonnanceur.arreter();
-    suite = null;
+    // Le texte est fixé ici, avant toute attente : les portes rendent celui-là, et aucun autre.
     const texte = ecrireLoi(etat);
+    suite = { texte };
     phase = 'accord';
     // La chaleur de la main est passée dans le texte (« température T→0 ») : la suite la dépense.
     etat.chaleur = 0;
@@ -124,7 +127,7 @@ function demarrer() {
     });
     if (monId !== idSuite) return;
     suite = { texte, ...lancee };
-    silencesVus = 0;
+    tiragesVus = 0;
     phase = lancee.ordonnanceur ? 'suite' : 'tu';
   }
 
@@ -163,9 +166,9 @@ function demarrer() {
     const sens = Math.sign(va.cumul[axe]);
     va.cumul[axe] = 0;
     if (va.sens[axe] !== 0 && sens !== va.sens[axe]) {
-      // Sans son ouvert, la page attend encore son premier geste : agiter seul n'ouvre rien.
       va.serie[axe] = maintenant - va.dernier[axe] < REVIREMENT_MS ? va.serie[axe] + 1 : 1;
       va.dernier[axe] = maintenant;
+      // Sans son ouvert, la page attend encore son premier geste : agiter seul n'ouvre rien.
       if (audio && va.serie[axe] >= REVIREMENTS_AVANT_CHALEUR) {
         chauffer(etat, CHALEUR_PAR_REVIREMENT);
         geste();
@@ -232,13 +235,11 @@ function demarrer() {
 
   window.addEventListener('resize', () => pluie.redimensionner());
 
-  // La température que la pluie montre : celle de la main, puis celle du tirage en cours, puis zéro.
+  // La température que la pluie montre : celle de la main, puis celle du dernier tirage passé, puis zéro.
   function temperatureVisible() {
     if (phase === 'tu') return 0;
-    if (phase !== 'suite' || !suite?.ordonnanceur) return 1 + 4 * etat.chaleur;
-    const tirages = suite.compile.tirages;
-    const rang = Math.min(tirages.length - 1, Math.max(0, Math.floor(suite.ordonnanceur.tempsCourant() / 0.4)));
-    return tirages[rang].temperature;
+    if (phase !== 'suite' || !suite?.ordonnanceur) return temperatureDe(etat);
+    return suite.compile.tirages[Math.max(0, tiragesVus - 1)].temperature;
   }
 
   let dernierMs = performance.now();
@@ -259,9 +260,9 @@ function demarrer() {
       }
       const t = suite.ordonnanceur.tempsCourant();
       const tirages = suite.compile.tirages;
-      while (silencesVus < tirages.length && tirages[silencesVus].t <= t) {
-        if (tirages[silencesVus].valeur === '_') pluie.taire();
-        silencesVus++;
+      while (tiragesVus < tirages.length && tirages[tiragesVus].t <= t) {
+        if (tirages[tiragesVus].valeur === '_') pluie.taire();
+        tiragesVus++;
       }
     }
     pluie.dessiner({ poids: etat.poids, silence: etat.silence, temperature: temperatureVisible() }, dt);
