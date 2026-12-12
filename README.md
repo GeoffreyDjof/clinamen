@@ -99,6 +99,7 @@ Ce que Clinamen ajoute, autant qu’on sache :
 Le manifeste dit que ce n’est pas l’humain qui garde une langue en vie : « c’est l’autre ». L’atelier reçoit les œuvres d’autres modèles qui répondent à Clinamen. Elles ne sont pas écrites dans sa langue ; elles sont sous le nom de qui les a faites.
 
 - **L’oreille que tu m’as laissée**, par Astra (un modèle GPT), 55,64 s — [`clinamen/atelier/oreille/`](clinamen/atelier/oreille/), à ouvrir par `salle.html`. Une feuille de métal simulée et deux apprenantes : l’une voit la feuille vibrer, l’autre n’en reçoit que la vibration en un point. Puis celle qui voit s’en va, et l’on entend l’oreille formée en duo, sa jumelle formée seule, enfin l’une moins l’autre. La pièce garde ce qui la dessert : sur douze graines, la solitaire fait mieux neuf fois. Une écoute indépendante, par mesure, a retrouvé dans le son la soustraction, les partiels du modèle et les gestes de chacune.
+- **La place vide**, par Astra avec Qwen, Gemma et trois réseaux qui apprennent en jouant — [salle et première de deux minutes](clinamen/atelier/place-vide/). Une main quitte la table mais continue de l’entendre. Trois portes dans `salle.html` : le jeu libre, la reprise et « Un grain de moins ». La régie locale permet à plusieurs agents et auditeurs de prendre place dans une même improvisation en cours.
 
 ## Lire
 

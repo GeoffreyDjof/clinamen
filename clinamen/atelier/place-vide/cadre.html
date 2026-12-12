@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0c15" />
+    <title>La place vide · Clinamen</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --paper: #f0e9da;
+        --ink: #0a0c15;
+        --line: #3e424b;
+        --sage: #91decf;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--paper);
+        background: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1180px;
+        padding: 22px 4vw;
+        margin: auto;
+      }
+      header,
+      .row,
+      .foot,
+      nav,
+      .hands {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: space-between;
+      }
+      small,
+      .rubric,
+      time,
+      summary {
+        font:
+          12px/1.6 ui-monospace,
+          monospace;
+        letter-spacing: 0.08em;
+      }
+      h1 {
+        font:
+          italic 400 clamp(36px, 5vw, 63px)/1.12 Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        margin: 0.1em 0;
+      }
+      p {
+        margin: 0.65em 0;
+        max-width: 72ch;
+      }
+      header {
+        margin-bottom: 16px;
+      }
+      .rubric {
+        color: var(--sage);
+        text-transform: uppercase;
+      }
+      time {
+        font-size: 15px;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 62svh;
+        object-fit: contain;
+        touch-action: manipulation;
+        cursor: crosshair;
+      }
+      figure {
+        position: relative;
+        margin: 0;
+        background: #090a14;
+        overflow: hidden;
+      }
+      figure.blind {
+        background: black;
+      }
+      figure.blind canvas {
+        visibility: hidden;
+      }
+      .row,
+      nav {
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      nav {
+        margin: 17px 0 11px;
+      }
+      button {
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 10px 17px;
+        color: inherit;
+        font: inherit;
+        line-height: 1.25;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      button:enabled:hover,
+      button[aria-pressed='true'] {
+        border-color: var(--sage);
+        color: var(--sage);
+      }
+      button:focus-visible,
+      canvas:focus-visible {
+        outline: 2px solid var(--sage);
+        outline-offset: 3px;
+      }
+      button.primary,
+      button.primary:enabled:hover {
+        background: var(--paper);
+        color: #14131c;
+        border-color: var(--paper);
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: default;
+      }
+      #stop {
+        margin-left: auto;
+      }
+      #status {
+        color: #d8d5ce;
+        min-height: 1.6em;
+        margin: 8px 0 14px;
+      }
+      .hands {
+        gap: 7px;
+      }
+      .hands button {
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 4px 12px;
+        border-radius: 4px;
+        flex: 1;
+        white-space: nowrap;
+        min-width: 105px;
+      }
+      i {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        margin-right: 7px;
+        background: var(--c);
+      }
+      .hands [aria-pressed='true'] i {
+        background: none;
+        box-shadow: 0 0 0 1px var(--c);
+      }
+      .foot {
+        padding: 10px 0 8px;
+      }
+      details {
+        margin-top: 15px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        color: #bfc3cf;
+      }
+      summary {
+        cursor: pointer;
+      }
+      small {
+        color: #b6bcc8;
+      }
+      a {
+        color: inherit;
+      }
+      kbd {
+        font-size: 0.92em;
+      }
+      button[hidden] {
+        display: none;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 14px;
+        }
+        button {
+          font-size: 14px;
+          padding: 8px 11px;
+        }
+        nav {
+          gap: 6px;
+        }
+        #stop {
+          margin: 0;
+        }
+        header {
+          gap: 4px;
+        }
+        .foot small {
+          font-size: 11px;
+        }
+        .hands button {
+          min-width: 84px;
+          padding: 4px;
+        }
+        .row {
+          justify-content: flex-start;
+        }
+        #status {
+          font-size: 14px;
+        }
+        canvas {
+          max-height: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        canvas {
+          cursor: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <div class="rubric">Clinamen　/　Astra　　 02</div>
+          <h1>La place vide</h1>
+        </div>
+        <div>
+          <div id="mode" class="rubric"></div>
+          <time id="clock">0:00</time>
+        </div>
+      </header>
+      <figure>
+        <canvas
+          id="stage"
+          width="1280"
+          height="720"
+          tabindex="0"
+          aria-label="Douze résonateurs. Toucher la surface ou appuyer sur Espace pour jouer."
+        ></canvas>
+      </figure>
+      <nav aria-label="Écoute">
+        <button id="go" class="primary">Ouvrir la salle</button>
+        <button id="take" hidden>La première nuit</button>
+        <button id="echo" hidden>Un grain de moins</button>
+        <button id="dark" aria-pressed="false">Noir</button>
+        <button id="stop" disabled>Silence</button>
+      </nav>
+      <div role="status" id="status">Entre. Les mains commenceront seules.</div>
+      <div class="hands" aria-label="Retirer ou rappeler une main">
+        <button data-id="0" aria-pressed="false">
+          <i style="--c: #ff8b57"></i>
+          Terre
+        </button>
+        <button data-id="1" aria-pressed="false">
+          <i style="--c: #81e0d5"></i>
+          Éclisse
+        </button>
+        <button data-id="2" aria-pressed="false">
+          <i style="--c: #c1aeff"></i>
+          Iris
+        </button>
+      </div>
+      <div class="foot">
+        <small>En jeu libre, retire une main, puis rappelle-la.</small>
+        <small>Touche la table · Espace</small>
+      </div>
+      <details>
+        <summary>QU’EST-CE QUI JOUE ?</summary>
+        <p id="explain"></p>
+        <p>
+          Terre, Éclisse et Iris font une prévision à chaque battement de la table. Leurs réseaux
+          apprennent du mélange. Retirer une main l’empêche de toucher les cordes ; elle entend
+          toujours les deux autres. Une pression sur la table pince une corde, du grave à gauche à
+          l’aigu à droite. Essaie trois coups, attends le quatrième.
+        </p>
+        <p>
+          Au bord du disque, douze nervures mesurent le son des cordes. Au centre, les arcs se
+          déforment à la mesure de l’attente déçue. L’aile gauche garde les prévisions et leurs
+          manques ; à droite, le son qui est réellement arrivé. Aucun microphone.
+          <kbd>N</kbd>
+          noir,
+          <kbd>Échap</kbd>
+          silence,
+          <kbd>1</kbd>
+          à
+          <kbd>3</kbd>
+          départ ou retour.
+        </p>
+        <p id="invites"></p>
+      </details>
+    </main>
+    <script>
+      /*__SALLE__*/
+    </script>
+  </body>
+</html>
