@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { verifierTemoin } from './temoin-force.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Bois } from './bois.mjs';
@@ -12,7 +13,7 @@ test('du film au fauteuil : la neuvième nuit reprend exactement les sons, pas l
     assert.ok(x);
     if (x.bilan?.nuit !== 8) continue;
     const hiver = lire('apres-le-film');
-    assert.deepEqual(continu.sauver(), hiver);
+    verifierTemoin(continu.sauver(), hiver);
     const reprise = Bois.reprendre(hiver);
     assert.equal(reprise.traces.length, 0);
     assert.ok(continu.traces.length);
@@ -76,4 +77,23 @@ test('la bouture 1626 joue sans aucune note enregistrée et déplace la premièr
   const attaques = essais.map(({ pcm }) => Math.floor(pcm.findIndex((x) => x !== 0) / 4));
   assert.ok(attaques[0] > 0 && attaques[1] > 0);
   assert.equal(attaques[0] - attaques[1], 10240);
+});
+
+test('témoins : tolérer le dernier bit de force, pas une substitution de geste ou de courant', () => {
+  const sol = lire('apres-le-film');
+  const copie = structuredClone(sol);
+  const f = copie.places.find((p) => p.fruit.gestes.length && p.fruit.traces.length).fruit;
+  const geste = f.gestes[0];
+  geste.force += Number.EPSILON;
+  const avant = geste.force;
+  verifierTemoin(copie, sol);
+  assert.equal(geste.force, avant);
+  for (const champ of ['at', 'reed', 'force']) {
+    const valeur = geste[champ];
+    geste[champ] += champ === 'force' ? 1e-8 : 1;
+    assert.throws(() => verifierTemoin(copie, sol), assert.AssertionError);
+    geste[champ] = valeur;
+  }
+  f.traces[0][0]++;
+  assert.throws(() => verifierTemoin(copie, sol), assert.AssertionError);
 });

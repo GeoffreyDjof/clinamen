@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { verifierTemoin } from './temoin-force.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { passage } from './relais.mjs';
@@ -11,7 +12,7 @@ test('la reprise sans modèle refait la passation des deux mains du Studio', () 
     const m = passage(source, seed);
     assert.deepEqual(m.oreille, oreille);
     source = m.repondre(choix);
-    assert.deepEqual(source, lire(`temoins/${entree}.json`));
+    verifierTemoin(source, lire(`temoins/${entree}.json`));
     assert.throws(() => m.repondre(choix));
   }
   assert.deepEqual(
