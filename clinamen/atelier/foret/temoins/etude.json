@@ -1,0 +1,568 @@
+{
+  "mille": {
+    "seed": 53,
+    "nuits": 1000,
+    "t": 209043,
+    "greffes": 626,
+    "fourches": 640,
+    "pertes": 11,
+    "veille": 4,
+    "max": 695,
+    "anciennes": 1382,
+    "courants": 874,
+    "contacts": 1434,
+    "activite": 191777,
+    "oreilles": 114028,
+    "lois": {
+      "100": 13,
+      "101": 7,
+      "110": 14,
+      "111": 8,
+      "000": 546,
+      "010": 381,
+      "001": 16,
+      "011": 15
+    },
+    "sha256": "b9e194aa86e27294dff4a02824a4280e20554aeaae13149b36d740298e4a3784"
+  },
+  "famille": {
+    "vivantes": [
+      {
+        "seed": 53,
+        "signal": 7,
+        "pression": 8,
+        "geste": {
+          "t": 8,
+          "avec": [],
+          "sans": [
+            [
+              2,
+              "trait",
+              6
+            ]
+          ]
+        },
+        "rapportDB": -6.16
+      },
+      {
+        "seed": 54,
+        "signal": 7,
+        "pression": 22,
+        "geste": {
+          "t": 22,
+          "avec": [
+            [
+              1,
+              "grain",
+              5
+            ]
+          ],
+          "sans": []
+        },
+        "rapportDB": -5.42
+      },
+      {
+        "seed": 55,
+        "signal": 7,
+        "pression": 21,
+        "geste": {
+          "t": 21,
+          "avec": [
+            [
+              1,
+              "grain",
+              5
+            ]
+          ],
+          "sans": [
+            [
+              1,
+              "grain",
+              6
+            ]
+          ]
+        },
+        "rapportDB": -6.04
+      },
+      {
+        "seed": 56,
+        "signal": 7,
+        "pression": 8,
+        "geste": {
+          "t": 8,
+          "avec": [],
+          "sans": [
+            [
+              2,
+              "trait",
+              5
+            ]
+          ]
+        },
+        "rapportDB": -7.6
+      },
+      {
+        "seed": 57,
+        "signal": 7,
+        "pression": 8,
+        "geste": {
+          "t": 8,
+          "avec": [],
+          "sans": [
+            [
+              2,
+              "trait",
+              7
+            ]
+          ]
+        },
+        "rapportDB": -5.32
+      },
+      {
+        "seed": 58,
+        "signal": 7,
+        "pression": 8,
+        "geste": {
+          "t": 8,
+          "avec": [],
+          "sans": [
+            [
+              2,
+              "trait",
+              5
+            ]
+          ]
+        },
+        "rapportDB": -6.11
+      },
+      {
+        "seed": 59,
+        "signal": 7,
+        "pression": 8,
+        "geste": {
+          "t": 22,
+          "avec": [
+            [
+              1,
+              "grain",
+              5
+            ]
+          ],
+          "sans": [
+            [
+              1,
+              "grain",
+              6
+            ]
+          ]
+        },
+        "rapportDB": -6.77
+      },
+      {
+        "seed": 60,
+        "signal": 7,
+        "pression": 8,
+        "geste": {
+          "t": 8,
+          "avec": [],
+          "sans": [
+            [
+              2,
+              "trait",
+              6
+            ]
+          ]
+        },
+        "rapportDB": -4.88
+      },
+      {
+        "seed": 61,
+        "signal": 7,
+        "pression": 25,
+        "geste": {
+          "t": 25,
+          "avec": [
+            [
+              0,
+              "peau",
+              4
+            ],
+            [
+              1,
+              "grain",
+              6
+            ]
+          ],
+          "sans": [
+            [
+              0,
+              "peau",
+              4
+            ]
+          ]
+        },
+        "rapportDB": -7.46
+      },
+      {
+        "seed": 62,
+        "signal": 7,
+        "pression": 23,
+        "geste": {
+          "t": 23,
+          "avec": [
+            [
+              1,
+              "grain",
+              5
+            ]
+          ],
+          "sans": [
+            [
+              0,
+              "peau",
+              6
+            ]
+          ]
+        },
+        "rapportDB": -6.23
+      },
+      {
+        "seed": 63,
+        "signal": 7,
+        "pression": 25,
+        "geste": {
+          "t": 25,
+          "avec": [
+            [
+              1,
+              "grain",
+              7
+            ]
+          ],
+          "sans": []
+        },
+        "rapportDB": -5.02
+      },
+      {
+        "seed": 64,
+        "signal": 7,
+        "pression": 23,
+        "geste": {
+          "t": 23,
+          "avec": [],
+          "sans": [
+            [
+              0,
+              "peau",
+              5
+            ]
+          ]
+        },
+        "rapportDB": -5.29
+      }
+    ],
+    "fixes": [
+      {
+        "seed": 53,
+        "signal": 7,
+        "pression": 8,
+        "geste": {
+          "t": 8,
+          "avec": [],
+          "sans": [
+            [
+              2,
+              "trait",
+              6
+            ]
+          ]
+        },
+        "rapportDB": -6.16
+      },
+      {
+        "seed": 54,
+        "signal": 7,
+        "pression": 21,
+        "geste": {
+          "t": 21,
+          "avec": [],
+          "sans": [
+            [
+              1,
+              "grain",
+              6
+            ]
+          ]
+        },
+        "rapportDB": -5.42
+      },
+      {
+        "seed": 55,
+        "signal": 7,
+        "pression": 18,
+        "geste": {
+          "t": 18,
+          "avec": [],
+          "sans": [
+            [
+              1,
+              "grain",
+              2
+            ]
+          ]
+        },
+        "rapportDB": -6.04
+      },
+      {
+        "seed": 56,
+        "signal": 7,
+        "pression": 8,
+        "geste": {
+          "t": 8,
+          "avec": [],
+          "sans": [
+            [
+              2,
+              "trait",
+              5
+            ]
+          ]
+        },
+        "rapportDB": -7.6
+      },
+      {
+        "seed": 57,
+        "signal": 7,
+        "pression": 8,
+        "geste": {
+          "t": 8,
+          "avec": [],
+          "sans": [
+            [
+              2,
+              "trait",
+              7
+            ]
+          ]
+        },
+        "rapportDB": -5.32
+      },
+      {
+        "seed": 58,
+        "signal": 7,
+        "pression": 8,
+        "geste": {
+          "t": 8,
+          "avec": [],
+          "sans": [
+            [
+              2,
+              "trait",
+              5
+            ]
+          ]
+        },
+        "rapportDB": -6.11
+      },
+      {
+        "seed": 59,
+        "signal": 7,
+        "pression": 8,
+        "geste": {
+          "t": 19,
+          "avec": [],
+          "sans": [
+            [
+              1,
+              "grain",
+              6
+            ]
+          ]
+        },
+        "rapportDB": -6.77
+      },
+      {
+        "seed": 60,
+        "signal": 7,
+        "pression": 8,
+        "geste": {
+          "t": 8,
+          "avec": [],
+          "sans": [
+            [
+              2,
+              "trait",
+              6
+            ]
+          ]
+        },
+        "rapportDB": -4.88
+      },
+      {
+        "seed": 61,
+        "signal": 7,
+        "pression": 24,
+        "geste": {
+          "t": 24,
+          "avec": [],
+          "sans": [
+            [
+              1,
+              "grain",
+              5
+            ]
+          ]
+        },
+        "rapportDB": -7.46
+      },
+      {
+        "seed": 62,
+        "signal": 7,
+        "pression": 23,
+        "geste": {
+          "t": 23,
+          "avec": [
+            [
+              1,
+              "grain",
+              5
+            ]
+          ],
+          "sans": [
+            [
+              0,
+              "peau",
+              6
+            ],
+            [
+              1,
+              "grain",
+              5
+            ]
+          ]
+        },
+        "rapportDB": -6.23
+      },
+      {
+        "seed": 63,
+        "signal": 7,
+        "pression": 24,
+        "geste": {
+          "t": 24,
+          "avec": [],
+          "sans": [
+            [
+              1,
+              "grain",
+              6
+            ]
+          ]
+        },
+        "rapportDB": -5.02
+      },
+      {
+        "seed": 64,
+        "signal": 7,
+        "pression": 23,
+        "geste": {
+          "t": 23,
+          "avec": [],
+          "sans": [
+            [
+              0,
+              "peau",
+              5
+            ]
+          ]
+        },
+        "rapportDB": -5.29
+      }
+    ],
+    "sourdes": [
+      {
+        "seed": 53,
+        "signal": 7,
+        "pression": null,
+        "geste": null,
+        "rapportDB": -9.48
+      },
+      {
+        "seed": 54,
+        "signal": 7,
+        "pression": null,
+        "geste": null,
+        "rapportDB": -12.6
+      },
+      {
+        "seed": 55,
+        "signal": 7,
+        "pression": null,
+        "geste": null,
+        "rapportDB": -5.78
+      },
+      {
+        "seed": 56,
+        "signal": 7,
+        "pression": null,
+        "geste": null,
+        "rapportDB": -5.82
+      },
+      {
+        "seed": 57,
+        "signal": 7,
+        "pression": null,
+        "geste": null,
+        "rapportDB": -8.39
+      },
+      {
+        "seed": 58,
+        "signal": 7,
+        "pression": null,
+        "geste": null,
+        "rapportDB": -12.58
+      },
+      {
+        "seed": 59,
+        "signal": 7,
+        "pression": null,
+        "geste": null,
+        "rapportDB": -12.74
+      },
+      {
+        "seed": 60,
+        "signal": 7,
+        "pression": null,
+        "geste": null,
+        "rapportDB": -5.7
+      },
+      {
+        "seed": 61,
+        "signal": 7,
+        "pression": null,
+        "geste": null,
+        "rapportDB": -12.78
+      },
+      {
+        "seed": 62,
+        "signal": 7,
+        "pression": null,
+        "geste": null,
+        "rapportDB": -7.02
+      },
+      {
+        "seed": 63,
+        "signal": 7,
+        "pression": null,
+        "geste": null,
+        "rapportDB": -7.13
+      },
+      {
+        "seed": 64,
+        "signal": 7,
+        "pression": null,
+        "geste": null,
+        "rapportDB": -7.36
+      }
+    ]
+  }
+}
