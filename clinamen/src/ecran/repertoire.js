@@ -3,7 +3,8 @@
 
 import { entreeSixLivres, ouvrirSixLivres, sixLivresARouvrir, pointeurABouge, commandeHorsDeLaListe } from './six-livres.js';
 
-// Dix entrées aujourd'hui ; une œuvre de plus ne s'écrirait pas « 11 » au milieu des chiffres romains.
+// Onze entrées aujourd'hui (la onzième n'a pas de touche : flèches et clic) ; une œuvre de plus ne s'écrirait pas
+// en chiffres arabes au milieu des romains.
 const ROMAINS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
 // Les œuvres de la première langue écrivent la suite des notes, pas une loi : elles viennent après, sous cet intertitre.
@@ -27,7 +28,7 @@ export function monterRepertoire(conteneur, app) {
   const oeuvresPrincipales = app.oeuvres.filter((o) => !o.id.startsWith('00-'));
   const listeOeuvres = oeuvresPrincipales.length > 0 ? oeuvresPrincipales : app.oeuvres;
 
-  // D'abord ce qui écrit des lois (les Livres, Le monde), puis les mains (Jeu libre, Écrire) ; les œuvres de la
+  // D'abord ce qui écrit des lois (les Livres, Le monde, Les relèves), puis les mains (Jeu libre, Écrire) ; les œuvres de la
   // première langue, qui écrivent des notes, viennent après, sous l'intertitre « Avant la loi ».
   const entrees = [
     entreeSixLivres(),
@@ -35,6 +36,12 @@ export function monterRepertoire(conteneur, app) {
       type: 'monde',
       titre: 'Le monde',
       detail: 'Une pièce sans début ni fin, la même pour tous au même instant',
+      duree: 'sans fin',
+    },
+    {
+      type: 'releves',
+      titre: 'Les relèves',
+      detail: 'Le monde, où deux fois par jour un modèle écrit la loi du nouveau-né',
       duree: 'sans fin',
     },
     {
@@ -144,6 +151,8 @@ export function monterRepertoire(conteneur, app) {
       ouvrirLivres();
     } else if (ent.type === 'monde') {
       app.naviguer('monde');
+    } else if (ent.type === 'releves') {
+      app.naviguer('releves');
     }
   }
 

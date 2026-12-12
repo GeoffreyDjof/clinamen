@@ -59,17 +59,26 @@ possibles <nom> = <valeur> ×<poids> | <valeur> ×<poids> | …
 Une valeur est une note (do ré mi fa sol la si, altération # ou b, octave : ré4, fa#3, sib5), le silence _, ou une mémoire déclarée plus haut, suivie au besoin de « transpose N » (N demi-tons). Une mémoire s'écrit : mémoire <nom> = <notes ou _, séparées par des espaces>, un élément par quart de seconde, huit éléments au plus. Le poids est un entier positif ; deux possibles au moins.
 
 Dans une pièce sans fin, deux lignées se relaient. À chaque relève, l'une meurt et un nouveau-né prend sa place. `;
-const PIED = `
+// Les versions de la consigne ne diffèrent que par leur dernière phrase. La v1 est celle de la conception ; sa
+// répétition (48 relèves) a tenu les naissances (45 sur 48) mais pas la variété : l'usure réduit en douze heures la loi
+// d'une lignée à un geste, le modèle suivant le recopie (« X ×95 | _ ×5 »), et la chaîne s'y tient. La v2 demande trois
+// possibles au moins, dont aucun ne pèse plus que tous les autres réunis ; elle ne dit rien de l'héritage.
+export const PIEDS = {
+  1: `
 
-Écris la loi du nouveau-né. Réponds seulement par un bloc de code : au plus deux lignes « mémoire », puis la ligne « possibles naissance = … ».`;
-export const VERSION_DE_LA_CONSIGNE = 1;
+Écris la loi du nouveau-né. Réponds seulement par un bloc de code : au plus deux lignes « mémoire », puis la ligne « possibles naissance = … ».`,
+  2: `
+
+Écris la loi du nouveau-né : trois possibles au moins, et aucun ne pèse plus que tous les autres réunis. Réponds seulement par un bloc de code : au plus deux lignes « mémoire », puis la ligne « possibles naissance = … ».`,
+};
+export const VERSION_DE_LA_CONSIGNE = 2;
 
 // La consigne : la même pour toutes les familles ; seule change la loi entendue (null : rien n'a sonné).
-export function consigne(entendue) {
+export function consigne(entendue, version = VERSION_DE_LA_CONSIGNE) {
   const corps = entendue
     ? `Voici la loi de la lignée qui meurt, telle qu'on l'a entendue pendant ses douze dernières heures (un poids : combien de fois sur cent) :\n\n\`\`\`\n${entendue}\n\`\`\``
     : `De la lignée qui meurt, on n'a rien entendu pendant ses douze dernières heures.`;
-  return TETE + corps + PIED;
+  return TETE + corps + PIEDS[version];
 }
 
 // L'empreinte d'un texte : seize chiffres en base 36, sans dépendre d'une bibliothèque (le navigateur la recalcule).

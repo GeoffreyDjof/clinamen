@@ -88,3 +88,30 @@ test('4. les 730 veilles, relèves et pages suivantes compilent sans avertisseme
     }
   }
 });
+
+test('7. chaque nombre écrit dans la pièce est recalculé : le bilan que la construction a figé, le registre, la phrase', async () => {
+  exigerLAnnee();
+  const { RELEVES: GENERE } = await import('../src/generated/releves.js');
+  const { bilan, FAMILLES, PHRASES, SEUIL_DE_PERMUTATION } = await import('../src/monde/releves.js');
+  const { teteDuRegistre } = await import('../src/ecran/registre.js');
+  // Le bilan de la construction est celui du journal, et la page lit bien le journal figé.
+  assert.deepEqual(GENERE.bilan, JSON.parse(JSON.stringify(bilan(LOI))), 'reconstruire : npm run build');
+  assert.equal(GENERE.lignes.length, LIGNES.length);
+  // Recompte direct, sans la normalisation : les verdicts figés.
+  const nees = new Set(LIGNES.filter((l) => l.verdict === 'née').map((l) => l.rang));
+  assert.equal(GENERE.bilan.total.nees, nees.size);
+  assert.equal(GENERE.bilan.total.mortNees, RELEVES - nees.size);
+  for (const f of FAMILLES) {
+    const siennes = LIGNES.filter((l) => l.famille === f);
+    assert.equal(GENERE.bilan.familles[f].essais, siennes.length);
+    assert.equal(GENERE.bilan.familles[f].nees, siennes.filter((l) => l.verdict === 'née').length);
+    assert.equal(GENERE.bilan.familles[f].releves, new Set(siennes.map((l) => l.rang)).size);
+  }
+  // La phrase suit le test de permutation, au seuil fixé avant le calcul.
+  assert.equal(GENERE.bilan.phrase, GENERE.bilan.permutation.p < SEUIL_DE_PERMUTATION ? PHRASES.separees : PHRASES.confondues);
+  // Le registre écrit ces nombres-là, et la phrase.
+  const tete = teteDuRegistre(GENERE.bilan, GENERE.reglages, RELEVES).map((x) => x.texte).join('\n');
+  assert.ok(tete.includes(`${nees.size} nées sur ${RELEVES} relèves écrites, ${RELEVES - nees.size} mort-nées.`));
+  assert.ok(tete.includes(`« ${GENERE.bilan.phrase} »`));
+  assert.ok(tete.includes(`p = ${GENERE.bilan.permutation.p.toFixed(4).replace('.', ',')}`));
+});

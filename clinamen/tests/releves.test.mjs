@@ -12,7 +12,7 @@ import { lireLoi, compilerPage } from '../src/monde/loi.js';
 import { estReponse } from '../src/monde/lecture.js';
 import { empreinteDuSon } from '../tools/empreinte.mjs';
 import {
-  lireReleves, normaliser, consigne, familleDuRang, identifiant, instantDeLaReleve, PLANNING, FAMILLES, RANG_ZERO,
+  lireReleves, normaliser, consigne, VERSION_DE_LA_CONSIGNE, familleDuRang, identifiant, instantDeLaReleve, PLANNING, FAMILLES, RANG_ZERO,
   ESSAIS, permutation, PHRASES,
 } from '../src/monde/releves.js';
 import { entendre } from '../tools/releves/entendre.mjs';
@@ -187,9 +187,21 @@ test('la loi entendue : la cadette compte les gestes de l’aînée pendant ses 
   assert.ok(!texte.includes('écoute') && !texte.includes('génération'));
 });
 
-test('la consigne de la conception, mot pour mot', () => {
-  const entendue = 'mémoire alouette = do5 do5 do5 _ do5 _ _ _\npossibles loi-alouette = alouette ×40 | alouette transpose -7 ×36 | alouette transpose -5 ×23 | alouette transpose -8 ×1';
-  assert.equal(consigne(entendue), `Clinamen est une langue de partition musicale. Une loi de probabilité s'y écrit en une ligne :
+const ALOUETTE = 'mémoire alouette = do5 do5 do5 _ do5 _ _ _\npossibles loi-alouette = alouette ×40 | alouette transpose -7 ×36 | alouette transpose -5 ×23 | alouette transpose -8 ×1';
+
+test('la consigne v2 : celle de la conception, plus une exigence dans la dernière phrase, et rien d’autre', () => {
+  assert.equal(VERSION_DE_LA_CONSIGNE, 2);
+  assert.equal(consigne(ALOUETTE), consigne(ALOUETTE, 1).replace(
+    'Écris la loi du nouveau-né. Réponds',
+    'Écris la loi du nouveau-né : trois possibles au moins, et aucun ne pèse plus que tous les autres réunis. Réponds',
+  ));
+  assert.notEqual(consigne(ALOUETTE), consigne(ALOUETTE, 1));
+  assert.equal(consigne(null), consigne(null, 1).replace('nouveau-né. Réponds', 'nouveau-né : trois possibles au moins, et aucun ne pèse plus que tous les autres réunis. Réponds'));
+});
+
+test('la consigne de la conception (v1), mot pour mot', () => {
+  const entendue = ALOUETTE;
+  assert.equal(consigne(entendue, 1), `Clinamen est une langue de partition musicale. Une loi de probabilité s'y écrit en une ligne :
 possibles <nom> = <valeur> ×<poids> | <valeur> ×<poids> | …
 Une valeur est une note (do ré mi fa sol la si, altération # ou b, octave : ré4, fa#3, sib5), le silence _, ou une mémoire déclarée plus haut, suivie au besoin de « transpose N » (N demi-tons). Une mémoire s'écrit : mémoire <nom> = <notes ou _, séparées par des espaces>, un élément par quart de seconde, huit éléments au plus. Le poids est un entier positif ; deux possibles au moins.
 

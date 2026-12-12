@@ -21,6 +21,13 @@
 //        coût de préparation de chaque événement (synthèse des tampons), hors navigateur
 //   node tools/monde-ecoute.mjs navigateur 2027-01-01T14:31:37Z [--secondes 75]
 //        le jeu sans fin dans Chrome, horloge imposée : entrée au milieu d'une page, frontière, tâches longues, la main
+//   node tools/monde-ecoute.mjs heritage 2027-01-01T06:00:00Z [--pages 24] [--sortie dossier]
+//        « Les relèves » : la veille, la relève et la page suivante, rendues ; dans le son, le dernier mot de la morte,
+//        le nom, les premiers gestes du nouveau-né (le journal dit où chercher, jamais quoi : la hauteur est lue dans
+//        le son, puis comparée). --pages N : N relèves de suite. Limite : on ne lit que la fondamentale.
+//   node tools/monde-ecoute.mjs annee 2027
+//        « Les relèves » : les 730 relèves dans les événements compilés — dernier mot, nom, premiers gestes ; l'enfant
+//        reprend-il, déplace-t-il ou abandonne-t-il ce qui restait ?
 //
 // La loi lue est oeuvres/monde/monde.clinamen ; le rendu passe par dist/clinamen.html (npm run build d'abord).
 
@@ -922,11 +929,133 @@ async function chrono(args) {
 
 // --------------------------------------------------------------------------------------------- commande
 
-const COMMANDES = { ecoute, raccord, releve, ablation, canon, jour, empreinte, chrono, navigateur };
+// --------------------------------------------------------------------------------------------- les relèves
+
+const nomEcrit = (e) => e.organe === 'orgue' && typeof e.rappel === 'string' && (e.rappel === 'ton' || e.rappel === 'ton-haut' || e.rappel.startsWith('nom-écrite-'));
+const ORGANE_PLACE = { matin: 'corde', soir: 'verre' };
+
+// Ce que le journal dit d'une relève de l'année : où sont le dernier mot de la morte (les gestes de sa place dans
+// les trois dernières cellules de la veille), le nom (l'orgue à 0:18), les premiers gestes du nouveau-né (les trois
+// premières cellules de la page suivante). Les instants sont comptés depuis le début de la veille.
+async function journalDeLaReleve(loi, rang) {
+  const { instantDeLaReleve, placeDuRang } = await import('../src/monde/releves.js');
+  const releve = Math.floor(instantDeLaReleve(rang) / 60000);
+  const veille = exigerPage(compilerPage(loi, releve - 1), 'veille');
+  const heure = exigerPage(compilerPage(loi, releve), 'relève');
+  const suite = exigerPage(compilerPage(loi, releve + 1), 'suite');
+  const place = placeDuRang(rang);
+  const gestes = (compile, decalage, de, a) => compile.evenements
+    .filter((e) => e.organe === ORGANE_PLACE[place] && e.tirage && e.notes?.length && e.tNominal >= de && e.tNominal < a)
+    .map((e) => ({ t: decalage + e.tNominal, midi: Math.round(e.notes[0].midi), nom: e.notes[0].nom }));
+  const nee = heure.etat.lignees.find((l) => l.place === place);
+  return {
+    rang,
+    place,
+    ecrite: nee.ecrite ?? null,
+    dernierMot: gestes(veille.compile, 0, 42, 60),
+    nom: heure.compile.evenements.filter(nomEcrit).map((e) => ({ t: 60 + e.tNominal, midi: Math.round(e.notes[0].midi), nom: e.notes[0].nom })),
+    premiers: gestes(suite.compile, 120, 0, 18),
+  };
+}
+
+// Ce qu'une suite de notes fait de la précédente : elle la reprend (toutes ses hauteurs), la déplace (une part), ou
+// l'abandonne (aucune). Rien n'entendu d'un côté : « — ».
+function filiation(avant, apres) {
+  const a = new Set(avant.map((x) => x.midi));
+  const b = new Set(apres.map((x) => x.midi));
+  if (!a.size || !b.size) return '—';
+  const communes = [...b].filter((m) => a.has(m)).length;
+  return communes === b.size && [...a].every((m) => b.has(m)) ? 'reprend' : communes > 0 ? 'déplace' : 'abandonne';
+}
+
+async function heritage(args) {
+  const { lireLoiDesReleves } = await import('./releves/entendre.mjs');
+  const { instantDeLaReleve, RELEVES } = await import('../src/monde/releves.js');
+  const loi = lireLoiDesReleves();
+  const t = instant(args.quand);
+  const premier = Array.from({ length: RELEVES }, (_, r) => r).find((r) => instantDeLaReleve(r) === t);
+  if (premier === undefined) throw new Error('heritage : donner l’instant d’une relève de 2027 (06:00:00Z ou 18:00:00Z)');
+  const n = args.pages ?? 1;
+  const dossier = dossierDe(args, `heritage-${args.quand.replace(/[:]/g, '')}`);
+  const session = await ouvrir();
+  const resultats = [];
+  try {
+    for (let rang = premier; rang < Math.min(RELEVES, premier + n); rang++) {
+      const j = await journalDeLaReleve(loi, rang);
+      const debut = (Math.floor(instantDeLaReleve(rang) / 60000) - 1) * 60000;
+      const { pcm, nans } = await rendre(session, exigerTissu(tisser(loi, debut, 180, { fondu: 0 }), 'héritage'));
+      if (rang === premier) ecrireWav(path.join(dossier, 'son.wav'), pcm);
+      const m = mono(pcm);
+      // La hauteur lue : parmi les notes de do2 à do7 dont la raie attaque à l'instant donné (elle monte de 6 dB au
+      // moins, au-dessus de −70 dB), la plus grave de celles qui sonnent à 15 dB au plus de la plus forte — la
+      // fondamentale, sous ses partiels. Le journal ne donne que l'instant.
+      const lire = (x) => {
+        const attaques = [];
+        for (let midi = 36; midi <= 96; midi++) {
+          const a = attaque(m, hzDe(midi), x.t);
+          if (a.entendue) attaques.push({ midi, montee: a.montee, niveau: a.apres });
+        }
+        if (!attaques.length) return null;
+        const fort = Math.max(...attaques.map((a) => a.niveau));
+        return attaques.find((a) => a.niveau >= fort - 15);
+      };
+      // Une note rejouée moins de 0,6 s après la même ne fait pas monter sa raie : on ne relit que les attaques séparables.
+      const separables = (liste) => liste.filter((x) => !liste.some((y) => y.midi === x.midi && y.t < x.t && y.t > x.t - 0.6));
+      const relire = (liste) => separables(liste).map((x) => ({ ...x, lu: lire(x) }));
+      const parts = { dernierMot: relire(j.dernierMot), nom: relire(j.nom), premiers: relire(j.premiers) };
+      const juste = (liste) => liste.filter((x) => x.lu && x.lu.midi % 12 === x.midi % 12).length;
+      const r = {
+        rang,
+        releve: new Date(instantDeLaReleve(rang)).toISOString().slice(0, 13),
+        place: j.place,
+        lignee: j.ecrite ? (j.ecrite.nee ? `${j.ecrite.id} (${j.ecrite.famille})` : `${j.ecrite.id} mort-née`) : 'du monde',
+        nans,
+        dernierMot: `${juste(parts.dernierMot)}/${parts.dernierMot.length} hauteurs lues (classe juste)`,
+        nom: `${parts.nom.map((x) => `${x.nom}→${x.lu ? x.lu.midi : '∅'}`).join(' ') || 'tu'} · ${juste(parts.nom)}/${parts.nom.length}`,
+        premiers: `${juste(parts.premiers)}/${parts.premiers.length} hauteurs lues`,
+        filiationLue: filiation(parts.dernierMot.filter((x) => x.lu).map((x) => x.lu), parts.premiers.filter((x) => x.lu).map((x) => x.lu)),
+        filiationEcrite: filiation(j.dernierMot, j.premiers),
+        lues: juste(parts.dernierMot) + juste(parts.nom) + juste(parts.premiers),
+        attendues: parts.dernierMot.length + parts.nom.length + parts.premiers.length,
+      };
+      resultats.push(r);
+      console.log(JSON.stringify(r));
+    }
+  } finally {
+    await session.fermer();
+  }
+  const lues = resultats.reduce((s, r) => s + r.lues, 0);
+  const attendues = resultats.reduce((s, r) => s + r.attendues, 0);
+  const memes = resultats.filter((r) => r.filiationLue === r.filiationEcrite).length;
+  const bilanSon = { releves: resultats.length, hauteursLues: lues, hauteursAttendues: attendues, part: +(lues / Math.max(1, attendues)).toFixed(3), filiationsAccordees: memes, nans: resultats.reduce((s, r) => s + r.nans, 0) };
+  fs.writeFileSync(path.join(dossier, 'heritage.json'), JSON.stringify({ resultats, bilan: bilanSon }, null, 1));
+  console.log(JSON.stringify(bilanSon));
+  console.log(`  ${dossier}`);
+}
+
+async function annee() {
+  const { lireLoiDesReleves } = await import('./releves/entendre.mjs');
+  const { RELEVES } = await import('../src/monde/releves.js');
+  const loi = lireLoiDesReleves();
+  const comptes = { reprend: 0, déplace: 0, abandonne: 0, '—': 0 };
+  const noms = { 0: 0, 1: 0, 2: 0, 3: 0 };
+  let vides = 0;
+  for (let rang = 0; rang < loi.releves; rang++) {
+    const j = await journalDeLaReleve(loi, rang);
+    const f = filiation(j.dernierMot, j.premiers);
+    comptes[f]++;
+    noms[j.nom.length]++;
+    if (j.ecrite && !j.ecrite.nee) vides++;
+    console.log(`${String(rang).padStart(3)} ${j.place.padEnd(5)} ${j.ecrite ? j.ecrite.id : '—'} · dernier mot ${[...new Set(j.dernierMot.map((x) => x.nom))].join(' ') || '—'} · nom ${j.nom.map((x) => x.nom).join(' ') || 'tu'} · premiers ${[...new Set(j.premiers.map((x) => x.nom))].join(' ') || '—'} · ${f}`);
+  }
+  console.log(JSON.stringify({ releves: loi.releves, sur: RELEVES, filiation: comptes, notesDuNom: noms, mortNees: vides }));
+}
+
+const COMMANDES = { ecoute, raccord, releve, ablation, canon, jour, empreinte, chrono, navigateur, heritage, annee };
 
 // Lancé comme commande (et non importé par les tests) :
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const USAGE = 'Usage : node tools/monde-ecoute.mjs <ecoute|raccord|releve|ablation|canon|jour|empreinte|chrono|navigateur> <heure UTC> [options] — voir l’en-tête du fichier';
+  const USAGE = 'Usage : node tools/monde-ecoute.mjs <ecoute|raccord|releve|ablation|canon|jour|empreinte|chrono|navigateur|heritage|annee> <heure UTC> [options] — voir l’en-tête du fichier';
   let args;
   try {
     args = lireArgs(process.argv.slice(2));

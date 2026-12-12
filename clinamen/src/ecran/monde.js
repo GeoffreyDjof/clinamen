@@ -4,7 +4,10 @@
 // Pas de pause : Échap quitte le monde, qui continue ; on le retrouve où il en est.
 
 import { MONDE } from '../generated/monde.js';
+import { RELEVES } from '../generated/releves.js';
 import { lireLoi } from '../monde/loi.js';
+import { lireReleves } from '../monde/releves.js';
+import { teteDuRegistre, entreeDuRegistre, relevesPassees } from './registre.js';
 import { JeuSansFin } from '../monde/jeu.js';
 
 const deux = (n) => String(n).padStart(2, '0');
@@ -15,12 +18,14 @@ function direAge(ms) {
 }
 
 // options.horloge : une fonction qui rend des millisecondes UTC (par défaut, l'heure de la machine).
-export function monterMonde(conteneur, app, { horloge = () => Date.now(), retour = 'repertoire' } = {}) {
-  const loi = lireLoi(MONDE.source);
+// options.piece : « monde » ou « releves » — le même lieu ; les relèves y ajoutent le registre (R).
+export function monterMonde(conteneur, app, { horloge = () => Date.now(), retour = 'repertoire', piece = 'monde' } = {}) {
+  const releves = piece === 'releves';
+  const loi = releves ? lireReleves(RELEVES.source, RELEVES.lignes) : lireLoi(MONDE.source);
 
   const el = document.createElement('section');
-  el.className = 'ecran concert monde';
-  el.setAttribute('aria-label', 'Le monde');
+  el.className = `ecran concert monde${releves ? ' releves' : ''}`;
+  el.setAttribute('aria-label', loi.titre);
   el.innerHTML = `
     <div class="concert-accord">
       <div class="concert-accord-texte">On entre…</div>
@@ -40,10 +45,12 @@ export function monterMonde(conteneur, app, { horloge = () => Date.now(), retour
       </div>
       <div class="concert-commandes">
         <button type="button" class="cmd-btn" data-cmd="plein">Plein écran (F)</button>
+        ${releves ? '<button type="button" class="cmd-btn" data-cmd="registre" aria-expanded="false">Registre (R)</button>' : ''}
         <button type="button" class="cmd-btn" data-cmd="aide">Aide (?)</button>
         <button type="button" class="cmd-btn" data-cmd="retour">Quitter le monde (Échap)</button>
       </div>
     </div>
+    ${releves ? '<aside class="registre" aria-label="Registre des relèves" hidden><div class="registre-tete"></div><ol class="registre-liste"></ol></aside>' : ''}
   `;
   conteneur.appendChild(el);
 
@@ -54,6 +61,8 @@ export function monterMonde(conteneur, app, { horloge = () => Date.now(), retour
   const toastEl = el.querySelector('.toast-fugace');
   const champ = (nom) => el.querySelector(`[data-monde="${nom}"]`);
   el.querySelector('.concert-titre').textContent = loi.titre;
+  const registreEl = releves ? el.querySelector('.registre') : null;
+  const boutonRegistre = releves ? el.querySelector('[data-cmd="registre"]') : null;
 
   let demonte = false;
   let jeu = null;
@@ -88,7 +97,9 @@ export function monterMonde(conteneur, app, { horloge = () => Date.now(), retour
     const [ainee, cadette] = e.lignees;
     champ('heure').textContent = `${deux(e.heureUTC.h)}:${deux(e.heureUTC.m)}:${deux(e.heureUTC.s)} UTC`;
     champ('lieu').textContent = `Région : ${e.region.nom}${e.heure === 'ordinaire' ? '' : ` — ${e.heure}`}`;
-    champ('lignees').textContent = `Aînée (${ainee.place}) ${direAge(ainee.age)} · cadette (${cadette.place}) ${direAge(cadette.age)}`;
+    const dire = (l) => `${l.place}${l.ecrite ? (l.ecrite.nee ? ', écrite' : ', place vide') : ''}`;
+    champ('lignees').textContent = `Aînée (${dire(ainee)}) ${direAge(ainee.age)} · cadette (${dire(cadette)}) ${direAge(cadette.age)}`;
+    if (registreEl && !registreEl.hidden && relevesPassees(horloge()) !== registreMontre) ecrireRegistre();
     champ('adresse').textContent = e.adresse.texte;
     // La main se retire d'elle-même : l'énergie de la scène décroît à chaque image, le jeu la reçoit ici. Page
     // cachée, plus d'images (l'énergie resterait figée) et plus de main : rien.
@@ -150,6 +161,38 @@ export function monterMonde(conteneur, app, { horloge = () => Date.now(), retour
     el.querySelector('.concert-accord-texte').textContent = 'Le monde ne s’ouvre pas ici. Échap pour revenir.';
   }
 
+  // Le registre : l'en-tête, puis une entrée par relève passée, la plus récente d'abord. Il se réécrit quand une
+  // relève passe pendant qu'il est ouvert.
+  let registreMontre = -1;
+  function ecrireRegistre() {
+    const n = relevesPassees(horloge());
+    registreMontre = n;
+    const tete = registreEl.querySelector('.registre-tete');
+    tete.textContent = '';
+    for (const { titre, texte } of teteDuRegistre(RELEVES.bilan, RELEVES.reglages, Math.min(n, loi.releves))) {
+      const h = document.createElement('h3');
+      h.textContent = titre;
+      const p = document.createElement('pre');
+      p.textContent = texte;
+      tete.appendChild(h);
+      tete.appendChild(p);
+    }
+    const liste = registreEl.querySelector('.registre-liste');
+    liste.textContent = '';
+    for (let r = Math.min(n, loi.releves) - 1; r >= 0; r--) {
+      const li = document.createElement('li');
+      li.textContent = entreeDuRegistre(loi.ecrite(r)).join('\n');
+      liste.appendChild(li);
+    }
+  }
+  function basculerRegistre() {
+    if (!registreEl) return;
+    registreEl.hidden = !registreEl.hidden;
+    boutonRegistre.setAttribute('aria-expanded', String(!registreEl.hidden));
+    if (!registreEl.hidden) ecrireRegistre();
+    reveillerHud();
+  }
+
   function surPointeurBouge(e) {
     reveillerHud();
     const nx = e.clientX / Math.max(1, window.innerWidth);
@@ -173,6 +216,9 @@ export function monterMonde(conteneur, app, { horloge = () => Date.now(), retour
       e.preventDefault();
       afficherToast('Le monde ne s’arrête pas. Échap pour le quitter : il continuera.');
       reveillerHud();
+    } else if (releves && (e.key === 'r' || e.key === 'R')) {
+      e.preventDefault();
+      basculerRegistre();
     } else if (e.key === 'f' || e.key === 'F') {
       e.preventDefault();
       basculerPleinEcran();
@@ -185,6 +231,7 @@ export function monterMonde(conteneur, app, { horloge = () => Date.now(), retour
 
   el.querySelector('[data-cmd="plein"]').addEventListener('click', basculerPleinEcran);
   el.querySelector('[data-cmd="aide"]').addEventListener('click', () => app.basculerAide());
+  if (boutonRegistre) boutonRegistre.addEventListener('click', basculerRegistre);
   el.querySelector('[data-cmd="retour"]').addEventListener('click', () => app.naviguer(retour));
   el.addEventListener('pointermove', surPointeurBouge);
   window.addEventListener('keydown', onKeyDown);

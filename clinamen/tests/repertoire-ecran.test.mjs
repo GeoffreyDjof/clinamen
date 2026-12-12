@@ -107,8 +107,10 @@ test('répertoire : Entrée sur le bouton « Guide » l’active, elle ne lance 
     assert.equal(navigations.splice(0)[0][0], 'concert');
     touche('Escape');
     assert.equal(principale.hidden, false, 'Échap referme la sous-liste');
-    // Témoin au répertoire : la cinquième touche lance la première œuvre d'avant la loi.
-    assert.equal(touche('5'), true);
+    // Témoin au répertoire : la sixième touche lance la première œuvre d'avant la loi (la troisième, Les relèves).
+    assert.equal(touche('3'), true);
+    assert.deepEqual(navigations.splice(0), [['releves', null]]);
+    assert.equal(touche('6'), true);
     assert.deepEqual(navigations.splice(0), [['concert', 'Œuvre 1']]);
   });
 });
@@ -145,11 +147,11 @@ test('répertoire : après les flèches, le pointeur qui bouge reprend la ligne 
   });
 });
 
-test('répertoire : les lois d’abord — les Six Livres et Le monde, puis Jeu libre et Écrire ; les œuvres de la première langue après, sous « Avant la loi »', async () => {
+test('répertoire : les lois d’abord — les Six Livres, Le monde et Les relèves, puis Jeu libre et Écrire ; les œuvres de la première langue après, sous « Avant la loi »', async () => {
   await avecRepertoire(async ({ crees }) => {
     const boutons = crees.filter((e) => e.dataset.index !== undefined);
     const noms = boutons.map((b) => b.innerHTML.match(/rep-nom">([^<]*)</)[1]);
-    assert.deepEqual(noms, ['Les Six Livres', 'Le monde', 'Jeu libre', 'Écrire', 'Œuvre 1', 'Œuvre 2', 'Œuvre 3', 'Œuvre 4']);
+    assert.deepEqual(noms, ['Les Six Livres', 'Le monde', 'Les relèves', 'Jeu libre', 'Écrire', 'Œuvre 1', 'Œuvre 2', 'Œuvre 3', 'Œuvre 4']);
     const intertitres = crees.filter((e) => e.tagName === 'LI' && e.className === 'rep-intertitre');
     assert.equal(intertitres.length, 1, 'un seul intertitre');
     assert.match(intertitres[0].textContent, /^Avant la loi — /);

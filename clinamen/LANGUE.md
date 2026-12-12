@@ -952,6 +952,8 @@ adresse = { loi, graine, page, texte: "monde:<empreinte de la loi>/<graine du mo
 
 *« Le monde » : ce que l’horloge tire de l’heure universelle (`etatDuMonde`).*
 
+**Une page dont le texte tient à l’adresse.** « Les relèves » (`oeuvres/monde/releves.clinamen`) est la page du monde, ligne pour ligne, plus deux blocs `écrite`, un par place, dont les trois premières lignes sont un emplacement. Sa loi (`lireReleves`, `src/monde/releves.js`) lit aussi le journal figé d’une année de relèves (`oeuvres/monde/releves/2027.jsonl`), et donne elle-même l’état de chaque page (`loi.etat(ms)`) : l’état du monde, plus, là où vit une lignée née d’une relève de cette année, sa manière — `écrite`, `nommée` à l’heure où elle naît, `absente` si elle est mort-née — et le texte de la page, où l’emplacement de sa place porte la loi qu’un modèle a écrite, mise en cellule, et son nom. `compilerPage` compile ce texte aux options de l’heure ; une page se recompile toujours par son seul numéro. Aucun mot n’est ajouté à la langue : l’emplacement est écrit en mémoires et en possibles, ce qui le remplit aussi. Hors de l’année, une page des relèves a les événements de la page du monde (`tests/releves.test.mjs`).
+
 `src/monde/horloge.js` ne lit aucune horloge : l’heure lui est donnée. Deux machines qui lui donnent la même heure compilent la même page ; que leurs horloges s’accordent n’est pas l’affaire de la langue.
 
 **Erreurs** — celles qui tiennent aux options ne portent pas de numéro de ligne, et viennent les premières ; puis celles de la partition, dans l’ordre des lignes
