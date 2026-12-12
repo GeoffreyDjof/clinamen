@@ -1,0 +1,181 @@
+#!/usr/bin/env node
+// Fumée du Duo dans Chrome, sur dist/clinamen.html : bureau 1440×900, puis mobile tactile 390×844.
+// Dans le Jeu libre, le bouton « Duo » ; quatre notes à la cloche ; le silence ; la réponse au verre (le contrôleur
+// dit qu'elle est programmée, la partition l'écrit, et la sortie n'est pas muette après le silence) ; la partition
+// ouverte, son texte recompilé sans erreur ; « Télécharger » ; 0 erreur de console, 0 requête réseau, aucun
+// débordement sur mobile.
+
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { ouvrirClinamen } from '../tools/navigateur.mjs';
+import { compiler } from '../src/langue/compile.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.join(ROOT, 'ecoutes', 'fumee');
+fs.mkdirSync(OUT, { recursive: true });
+const PAGE = path.join(ROOT, 'dist', 'clinamen.html');
+
+// Une sonde sur la sortie audio, posée avant le chargement (comme dans fumee.mjs).
+const poserSonde = () => {
+  const origConnect = AudioNode.prototype.connect;
+  AudioNode.prototype.connect = function (dest, ...rest) {
+    if (dest && typeof AudioDestinationNode !== 'undefined' && dest instanceof AudioDestinationNode) {
+      if (!window.__testMeter || window.__testMeter.context !== this.context) {
+        const meter = this.context.createAnalyser();
+        meter.fftSize = 2048;
+        origConnect.call(this, meter);
+        window.__testMeter = meter;
+      }
+    }
+    return origConnect.call(this, dest, ...rest);
+  };
+};
+
+async function mesurerRmsDb(page, dureeMs) {
+  return await page.evaluate(async (ms) => {
+    const fin = performance.now() + ms;
+    let maxRms = 0;
+    const buf = new Float32Array(2048);
+    while (performance.now() < fin) {
+      const m = window.__testMeter;
+      if (m) {
+        m.getFloatTimeDomainData(buf);
+        let s = 0;
+        for (let i = 0; i < buf.length; i++) s += buf[i] * buf[i];
+        maxRms = Math.max(maxRms, Math.sqrt(s / buf.length));
+      }
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    return maxRms > 1e-8 ? 20 * Math.log10(maxRms) : -120;
+  }, dureeMs);
+}
+
+const etatDuo = (page) => page.evaluate(() => window.CLINAMEN._etat().duo);
+
+// Quatre notes à la cloche (un clic ou un toucher sur la scène, du grave à l'aigu), puis le silence.
+async function jouerUnDuo(page, { toucher, largeur, hauteur, nom }) {
+  if (toucher) await page.tap('[data-cmd="duo"]');
+  else await page.click('[data-cmd="duo"]');
+  await page.waitForSelector('.jeu-libre .partition-panneau.ouvert', { timeout: 3000 });
+  let etat = await etatDuo(page);
+  assert.equal(etat.actif, true, `${nom} : le bouton Duo active le duo`);
+  assert.equal(etat.tours, 0);
+
+  // La scène : à gauche de la partition sur le bureau, sous elle sur mobile.
+  const x = toucher ? largeur * 0.5 : largeur * 0.3;
+  const ys = toucher ? [0.75, 0.65, 0.55, 0.6] : [0.7, 0.55, 0.4, 0.5];
+  for (const fy of ys) {
+    if (toucher) await page.touchscreen.tap(x, hauteur * fy);
+    else await page.mouse.click(x, hauteur * fy);
+    await page.waitForTimeout(300);
+  }
+  etat = await etatDuo(page);
+  assert.equal(etat.tours, 0, `${nom} : tant que la main joue, rien ne répond`);
+
+  // Le silence de 0,6 s ferme le tour ; la réponse vient au verre.
+  await page.waitForFunction(() => window.CLINAMEN._etat().duo.tours === 1, null, { timeout: 4000 });
+  const rmsReponse = await mesurerRmsDb(page, 1500);
+  etat = await etatDuo(page);
+  assert.ok(etat.reponsesJouees >= 1, `${nom} : la réponse est programmée (${etat.reponsesJouees})`);
+  assert.ok(rmsReponse > -60, `${nom} : RMS après le silence trop faible : ${rmsReponse.toFixed(1)} dBFS`);
+  assert.match(etat.texte, /^à 0\.00s cloche \S+ dévie 0$/m, `${nom} : la première note de la main est écrite à 0 s`);
+  assert.equal((etat.texte.match(/ cloche \S+ dévie 0$/gm) || []).length, 4, `${nom} : les quatre notes de la main sont écrites`);
+  assert.match(etat.texte, /^à \S+ verre rappelle appel-1 rétrograde transpose -12 toutes (pouls-1|0\.25s) dévie 0$/m);
+  const r = compiler(etat.texte);
+  assert.ok(r.ok, JSON.stringify(r.erreurs));
+  assert.deepEqual(r.avertissements, []);
+  assert.equal(r.evenements.filter((e) => e.organe === 'verre').length, etat.reponsesJouees, `${nom} : sonne ce que la partition écrit`);
+
+  // La partition est à l'écran, ses lignes comprises ; on la ferme et la rouvre.
+  const lignes = await page.locator('.jeu-libre .partition-panneau .part-code').allTextContents();
+  assert.ok(lignes.some((l) => l.includes('verre rappelle appel-1')), `${nom} : la partition affiche la réponse`);
+  assert.ok(lignes.some((l) => /cloche .* dévie 0/.test(l)), `${nom} : la partition affiche la main`);
+  await page.screenshot({ path: path.join(OUT, `duo-${nom}.png`) });
+
+  // « Télécharger » rend le texte du duo, tel quel.
+  const [telechargement] = await Promise.all([
+    page.waitForEvent('download', { timeout: 3000 }),
+    toucher ? page.tap('[data-cmd="duo-telecharger"]') : page.click('[data-cmd="duo-telecharger"]'),
+  ]);
+  assert.equal(telechargement.suggestedFilename(), 'duo.clinamen');
+  const fichier = await telechargement.path();
+  assert.equal(fs.readFileSync(fichier, 'utf8'), etat.texte, `${nom} : le fichier téléchargé est la partition du duo`);
+
+  // Sans appel, pas de réponse : un silence de plus ne fait pas un tour.
+  await page.waitForTimeout(1000);
+  assert.equal((await etatDuo(page)).tours, 1, `${nom} : sans appel, Clinamen se tait`);
+}
+
+async function main() {
+  const session = await ouvrirClinamen({
+    fichierHtml: PAGE,
+    viewport: { width: 1440, height: 900 },
+    avantChargement: (page) => page.addInitScript(poserSonde),
+  });
+  const { page, browser } = session;
+  try {
+    await page.waitForSelector('.ouverture.visible', { timeout: 5000 });
+    await page.mouse.click(720, 450);
+    await page.waitForSelector('.repertoire.actif', { timeout: 6000 });
+    await page.locator('.rep-btn', { hasText: 'Jeu libre' }).click();
+    await page.waitForSelector('.jeu-libre.actif', { timeout: 5000 });
+    await page.waitForTimeout(450);
+    await jouerUnDuo(page, { toucher: false, largeur: 1440, hauteur: 900, nom: 'bureau' });
+
+    // Le raccourci sans lettre seule : Alt+P ferme la partition, Alt+D arrête le duo ; aucune lettre n'est chantée.
+    await page.keyboard.press('Alt+KeyP');
+    await page.waitForSelector('.jeu-libre .partition-panneau:not(.ouvert)', { state: 'attached', timeout: 2000 });
+    await page.keyboard.press('Alt+KeyD');
+    assert.equal((await etatDuo(page)).actif, false, 'Alt+D arrête le duo');
+    assert.equal(await page.locator('.jeu-mots').textContent(), '', 'aucune lettre n’a été tapée au chœur');
+    await page.keyboard.press('F4');
+    assert.equal((await etatDuo(page)).actif, true, 'F4 relance un duo');
+    assert.equal((await etatDuo(page)).tours, 0, 'un nouveau duo commence vide');
+
+    // Mobile tactile 390×844.
+    const mobCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, offline: true, acceptDownloads: true });
+    await mobCtx.addInitScript(poserSonde);
+    const mob = await mobCtx.newPage();
+    const mobErreurs = [];
+    const mobRequetes = [];
+    mob.on('pageerror', (e) => mobErreurs.push(String(e.message || e)));
+    mob.on('console', (m) => { if (m.type() === 'error') mobErreurs.push(m.text()); });
+    mob.on('request', (req) => { if (/^https?:\/\//i.test(req.url())) mobRequetes.push(req.url()); });
+    await mob.goto(pathToFileURL(PAGE).href, { waitUntil: 'load' });
+    await mob.waitForSelector('.ouverture.visible', { timeout: 5000 });
+    await mob.tap('.ouverture', { position: { x: 195, y: 400 } });
+    await mob.waitForSelector('.repertoire.actif', { timeout: 6000 });
+    await mob.waitForTimeout(500);
+    await mob.locator('.rep-btn', { hasText: 'Jeu libre' }).tap();
+    await mob.waitForSelector('.jeu-libre.actif', { timeout: 5000 });
+    await mob.waitForTimeout(400);
+    await jouerUnDuo(mob, { toucher: true, largeur: 390, hauteur: 844, nom: 'mobile' });
+    const deborde = await mob.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+    assert.equal(deborde, false, 'Débordement horizontal en duo sur mobile 390×844');
+    // La partition tient le haut ; le bandeau reste en bas, entier à l'écran.
+    const place = await mob.evaluate(() => {
+      const p = document.querySelector('.jeu-libre .partition-panneau').getBoundingClientRect();
+      const b = document.querySelector('.jeu-bandeau').getBoundingClientRect();
+      return { partitionBas: p.bottom, bandeauHaut: b.top, bandeauBas: b.bottom, hauteur: window.innerHeight };
+    });
+    assert.ok(place.partitionBas <= place.bandeauHaut, `la partition ne couvre pas le bandeau (${JSON.stringify(place)})`);
+    assert.ok(place.bandeauBas <= place.hauteur, 'le bandeau tient dans l’écran');
+    await mobCtx.close();
+
+    assert.equal(mobErreurs.length, 0, `Erreurs console mobile : ${mobErreurs.join(' | ')}`);
+    assert.equal(mobRequetes.length, 0, `Requêtes réseau mobile : ${mobRequetes.join(', ')}`);
+    assert.equal(session.erreursConsole.length, 0, `Erreurs console bureau : ${session.erreursConsole.join(' | ')}`);
+    assert.equal(session.requetesReseau.length, 0, `Requêtes réseau bureau : ${session.requetesReseau.join(', ')}`);
+    console.log(JSON.stringify({ ok: true, duo: ['bureau', 'mobile'] }));
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

@@ -30,13 +30,14 @@ La fumée, l’écoute, le film et le monde ouvrent Chrome par Playwright et lis
 | `src/lumiere/` | scène WebGL2, particules, shaders, synesthésie, toucher |
 | `src/ecran/` | ouverture, répertoire, concert, partition vivante, jeu libre, écrire, les six Livres, le monde |
 | `src/monde/` | « Le monde » : horloge, loi, tissage des pages, jeu sans fin |
+| `src/duo/` | le Duo du Jeu libre : la partition qui grandit, tour après tour (`duo.js`) — la main écrite à la cloche, la réponse au verre, en langue 2, sans mot nouveau |
 | `src/un-rien/` | « Un rien », la page à côté de l’instrument : la loi que la main pèse et le texte qu’elle écrit (`loi.js` ; les hauteurs des colonnes s’y règlent, dans `HAUTEURS`), la suite (`suite.js`), la pluie en canevas 2D (`pluie.js`), les deux portes vers « Écrire » (`portes.js`) ; son gabarit est `un-rien.html` |
 | `src/generated/` | partitions embarquées, produites par `npm run build` |
 | `src/main.js` | l’application et l’API `window.CLINAMEN` |
 | `docs/` | la documentation : les mécanismes, le dossier pour les scènes ; `schemas/`, les figures que calcule `tools/schemas.mjs` |
 | `oeuvres/` | les six œuvres et le tutoriel (première langue) ; `essais/`, un par organe ; `livres/`, les six Livres (langue 2) ; `monde/`, la loi du monde |
 | `tools/` | construction, lanceur Chrome, écoute hors ligne et ses prothèses (bits, double écoute, monde), film, graines, empreintes, schémas de la documentation |
-| `tests/` | tests unitaires (`*.test.mjs`) et tests navigateur (`fumee.mjs`, `aeronef-interactions.mjs`, `un-rien-fumee.mjs`) |
+| `tests/` | tests unitaires (`*.test.mjs`) et tests navigateur (`fumee.mjs`, `aeronef-interactions.mjs`, `un-rien-fumee.mjs`, `duo-fumee.mjs`) |
 | `dist/` | `clinamen.html`, l’instrument entier, et `un-rien.html`, la page « Un rien » : deux fichiers autonomes, hors ligne ; produits par `npm run build` |
 | `atelier/` | les œuvres d’autres modèles qui répondent à Clinamen, chacune dans son dossier, avec son protocole et ses mesures ; `oreille/` : « L’oreille que tu m’as laissée », par Astra |
 | `site/` | la page d’accueil du site en ligne ; `.github/workflows/site.yml` la publie à la racine, l’instrument sous `instrument/` et « Un rien » sous `un-rien/` |

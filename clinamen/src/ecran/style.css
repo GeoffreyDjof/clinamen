@@ -604,6 +604,17 @@ button:focus-visible, select:focus-visible, textarea:focus-visible {
   color: var(--ivoire-faible);
 }
 
+/* Duo : la partition qui s'écrit, à droite ; le bandeau lui laisse la place. */
+.jeu-duo-statut {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ivoire);
+}
+
+.jeu-libre.avec-partition .jeu-bandeau {
+  right: calc(min(440px, 90vw) + 1rem);
+}
+
 .jeu-mobile-outils {
   display: flex;
   flex-wrap: wrap;
@@ -990,6 +1001,20 @@ button:focus-visible, select:focus-visible, textarea:focus-visible {
   }
   .partition-panneau {
     width: 100vw;
+  }
+  /* En Jeu libre, la partition du duo tient le haut de l'écran : la main garde le bas pour jouer. */
+  .jeu-libre .partition-panneau {
+    bottom: auto;
+    height: 38vh;
+    border-left: none;
+    border-bottom: 1px solid var(--ivoire-ligne);
+    transform: translateY(-100%);
+  }
+  .jeu-libre .partition-panneau.ouvert {
+    transform: translateY(0);
+  }
+  .jeu-libre.avec-partition .jeu-bandeau {
+    right: 0.75rem;
   }
   .concert-hud {
     right: 1rem;
