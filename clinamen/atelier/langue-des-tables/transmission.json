@@ -1,0 +1,137 @@
+{
+  "duos": [
+    {
+      "graine": 1701,
+      "accord": 0.8888888888888888,
+      "justesse": 0.8888888888888888,
+      "decale": 0.22916666666666666,
+      "autre": 0.09090909090909091,
+      "inedite": 0,
+      "erreurs": 0,
+      "erreurs_imitees": 0
+    },
+    {
+      "graine": 1702,
+      "accord": 0.8888888888888888,
+      "justesse": 0.7777777777777778,
+      "decale": 0.09027777777777778,
+      "autre": 0.060606060606060615,
+      "inedite": 32,
+      "erreurs": 32,
+      "erreurs_imitees": 32
+    },
+    {
+      "graine": 1703,
+      "accord": 0.8888888888888888,
+      "justesse": 0.8888888888888888,
+      "decale": 0.0798611111111111,
+      "autre": 0.10132575757575758,
+      "inedite": 0,
+      "erreurs": 0,
+      "erreurs_imitees": 0
+    },
+    {
+      "graine": 1704,
+      "accord": 0.9930555555555556,
+      "justesse": 0.8819444444444444,
+      "decale": 0.06597222222222222,
+      "autre": 0.1212121212121212,
+      "inedite": 32,
+      "erreurs": 32,
+      "erreurs_imitees": 32
+    },
+    {
+      "graine": 1705,
+      "accord": 0.9652777777777778,
+      "justesse": 0.7430555555555556,
+      "decale": 0.13194444444444445,
+      "autre": 0.08143939393939394,
+      "inedite": 32,
+      "erreurs": 64,
+      "erreurs_imitees": 64
+    },
+    {
+      "graine": 1706,
+      "accord": 0.9861111111111112,
+      "justesse": 0.875,
+      "decale": 0.0798611111111111,
+      "autre": 0.09406565656565657,
+      "inedite": 32,
+      "erreurs": 32,
+      "erreurs_imitees": 32
+    },
+    {
+      "graine": 1707,
+      "accord": 1.0,
+      "justesse": 0.7777777777777778,
+      "decale": 0.1736111111111111,
+      "autre": 0.07386363636363637,
+      "inedite": 32,
+      "erreurs": 64,
+      "erreurs_imitees": 64
+    },
+    {
+      "graine": 1708,
+      "accord": 0.8125,
+      "justesse": 0.8125,
+      "decale": 0.09027777777777778,
+      "autre": 0.10132575757575757,
+      "inedite": 0,
+      "erreurs": 0,
+      "erreurs_imitees": 0
+    },
+    {
+      "graine": 1709,
+      "accord": 0.8888888888888888,
+      "justesse": 0.8888888888888888,
+      "decale": 0.06597222222222222,
+      "autre": 0.09911616161616163,
+      "inedite": 0,
+      "erreurs": 0,
+      "erreurs_imitees": 0
+    },
+    {
+      "graine": 1710,
+      "accord": 0.8888888888888888,
+      "justesse": 0.7777777777777778,
+      "decale": 0.24305555555555555,
+      "autre": 0.06186868686868687,
+      "inedite": 32,
+      "erreurs": 32,
+      "erreurs_imitees": 32
+    },
+    {
+      "graine": 1711,
+      "accord": 0.8854166666666666,
+      "justesse": 0.8854166666666666,
+      "decale": 0.19444444444444445,
+      "autre": 0.05934343434343436,
+      "inedite": 0,
+      "erreurs": 0,
+      "erreurs_imitees": 0
+    },
+    {
+      "graine": 1712,
+      "accord": 0.8888888888888888,
+      "justesse": 0.8888888888888888,
+      "decale": 0.1076388888888889,
+      "autre": 0.09406565656565657,
+      "inedite": 0,
+      "erreurs": 0,
+      "erreurs_imitees": 0
+    }
+  ],
+  "bilan": {
+    "n": 12,
+    "gain": 0.7853009259259259,
+    "p": 0.000244140625,
+    "positifs": 12,
+    "accord": 0.9146412037037037,
+    "justesse": 0.8405671296296297,
+    "decale": 0.12934027777777776,
+    "autre": 0.08659511784511785,
+    "inedite": 192,
+    "erreurs": 256,
+    "erreurs_imitees": 256
+  }
+}
